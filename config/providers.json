@@ -1,0 +1,14 @@
+[
+  { "id": "vrtmax", "name": "VRT MAX", "kind": "free", "defaultOn": true },
+  { "id": "vtmgo", "name": "VTM GO", "kind": "free", "defaultOn": true },
+  { "id": "play", "name": "Play", "kind": "free", "defaultOn": true },
+  { "id": "streamz", "name": "Streamz", "kind": "paid", "defaultOn": false },
+  { "id": "netflix", "name": "Netflix", "kind": "paid", "defaultOn": false },
+  { "id": "disneyplus", "name": "Disney+", "kind": "paid", "defaultOn": false },
+  { "id": "youtube", "name": "YouTube", "kind": "free", "defaultOn": true },
+  { "id": "podcast", "name": "Podcasts", "kind": "free", "defaultOn": true },
+  { "id": "tv", "name": "Lineaire tv", "kind": "free", "defaultOn": true },
+  { "id": "hbomax", "name": "HBO Max", "kind": "paid", "defaultOn": false },
+  { "id": "prime", "name": "Prime Video", "kind": "paid", "defaultOn": false },
+  { "id": "appletv", "name": "Apple TV", "kind": "paid", "defaultOn": false }
+]

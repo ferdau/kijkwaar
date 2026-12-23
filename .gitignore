@@ -1,0 +1,9 @@
+node_modules/
+data/cache/
+data/raw/
+data/catalog.json
+data/ingest-report.json
+dist/
+.DS_Store
+.env
+*.log

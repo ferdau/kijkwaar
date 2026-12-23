@@ -1,0 +1,737 @@
+import { cp, mkdir, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { buildSections } from "./sections.js";
+import { readJson } from "./lib/http.js";
+import { brusselsDate, brusselsHour, escapeHtml, formatDate, formatWhen, slugify } from "./lib/text.js";
+import { isInactiveShow } from "./lib/cadence.js";
+
+const root = resolve(import.meta.dirname, "..");
+const dist = resolve(root, "dist");
+
+const PROVIDER_LABELS = {
+  vrtmax: "VRT MAX",
+  vtmgo: "VTM GO",
+  play: "Play",
+  streamz: "Streamz",
+  netflix: "Netflix",
+  disneyplus: "Disney+",
+  youtube: "YouTube",
+  podcast: "Podcast",
+  tv: "Tv",
+  prime: "Prime Video",
+  hbomax: "HBO Max",
+  appletv: "Apple TV",
+};
+
+async function main() {
+  const catalog = await readJson(resolve(root, "data/catalog.json"));
+  if (!catalog) {
+    throw new Error("Geen catalogus. Draai eerst npm run ingest.");
+  }
+  const sectionDefs = await readJson(resolve(root, "config/sections.json"));
+  const providers = await readJson(resolve(root, "config/providers.json"));
+  const sources = await readJson(resolve(root, "config/sources.json"));
+  const sections = buildSections(catalog, sectionDefs);
+  const statusById = Object.fromEntries((catalog.providers || []).map((item) => [item.id, item]));
+  const youtubeIds = Object.fromEntries((sources.youtube || []).map((channel) => [channel.name, channel.id || slugify(channel.name)]));
+
+  await mkdir(dist, { recursive: true });
+  await mkdir(resolve(dist, "titel"), { recursive: true });
+  await mkdir(resolve(dist, "sectie"), { recursive: true });
+  await mkdir(resolve(dist, "podcast"), { recursive: true });
+  await mkdir(resolve(dist, "kanaal"), { recursive: true });
+  await cp(resolve(root, "public"), dist, { recursive: true });
+  await writeFile(resolve(dist, "catalog.json"), JSON.stringify({
+    generatedAt: catalog.generatedAt,
+    titles: catalog.titles,
+    podcastShows: catalog.podcastShows || [],
+    providers: catalog.providers,
+  }));
+
+  const homeSections = sections.filter((section) => section.home && (section.items.length || section.pool?.length));
+  const hero = pickHero(catalog.titles, sections);
+
+  await writeFile(
+    resolve(dist, "index.html"),
+    layout({
+      title: "KijkWaar — Alles wat je kan kijken. Op één plek.",
+      body: `
+        ${heroHtml(hero, "")}
+        <div id="zoekresultaten" class="grid grid-mixed" hidden></div>
+        <div id="home-inhoud">
+        ${homeSections.map((section) => (section.id === "vanavond" ? tonightRowHtml(section, "") : rowHtml(section, ""))).join("\n")}
+        </div>
+      `,
+      providers,
+      statusById,
+    }),
+  );
+
+  const series = catalog.titles.filter((title) => title.type === "series");
+  const films = catalog.titles.filter((title) => title.type === "film");
+  const online = sortByDate(catalog.titles.filter((title) => title.type === "youtube"));
+  const shorts = sortByDate(catalog.titles.filter((title) => title.type === "short"));
+  const nieuw = sections.find((section) => section.id === "nieuw-deze-week")?.items || [];
+
+  await writeFile(
+    resolve(dist, "series.html"),
+    layout({
+      title: "Series — KijkWaar",
+      body: `${pageHead("Series", { search: { scope: "series", placeholder: "Zoek een serie" } })}
+        ${gridHtml(series, "", "poster")}`,
+      providers,
+      statusById,
+    }),
+  );
+
+  await writeFile(
+    resolve(dist, "films.html"),
+    layout({
+      title: "Films — KijkWaar",
+      body: `${pageHead("Films", { search: { scope: "film", placeholder: "Zoek een film" } })}
+        ${gridHtml(films, "", "poster")}`,
+      providers,
+      statusById,
+    }),
+  );
+
+  const onlineChannels = channelGroups(online, youtubeIds, "online");
+  const shortChannels = channelGroups(shorts, youtubeIds, "short");
+
+  await writeFile(
+    resolve(dist, "online.html"),
+    layout({
+      title: "Online — KijkWaar",
+      body: channelPageHtml({
+        title: "Online",
+        channels: onlineChannels,
+        items: online,
+        channelHeading: "Kanalen",
+        itemsHeading: "Recente video's",
+        gridKind: "landscape",
+        base: "",
+        search: { scope: "youtube", placeholder: "Zoek een video of kanaal" },
+      }),
+      providers,
+      statusById,
+    }),
+  );
+
+  await writeFile(
+    resolve(dist, "shorts.html"),
+    layout({
+      title: "Shorts — KijkWaar",
+      body: channelPageHtml({
+        title: "Shorts",
+        channels: shortChannels,
+        items: shorts,
+        channelHeading: "Kanalen",
+        itemsHeading: "Recente Shorts",
+        gridKind: "short",
+        base: "",
+        search: { scope: "short", placeholder: "Zoek een Short of kanaal" },
+      }),
+      providers,
+      statusById,
+    }),
+  );
+
+  await writeFile(
+    resolve(dist, "nieuw.html"),
+    layout({
+      title: "Nieuw — KijkWaar",
+      body: `${pageHead("Nieuw")}
+        ${gridHtml(nieuw, "", "mixed")}`,
+      providers,
+      statusById,
+    }),
+  );
+
+  await writeFile(
+    resolve(dist, "podcasts.html"),
+    layout({
+      title: "Podcasts — KijkWaar",
+      body: podcastsHtml(catalog, ""),
+      providers,
+      statusById,
+    }),
+  );
+
+  for (const channel of [...onlineChannels, ...shortChannels]) {
+    const items = (channel.kind === "short" ? shorts : online).filter((title) => title.channel === channel.name);
+    await writeFile(
+      resolve(dist, "kanaal", `${channel.slug}.html`),
+      layout({
+        title: `${channel.name} — KijkWaar`,
+        body: `${pageHead(channel.name, { search: { scope: channel.kind === "short" ? "short" : "youtube", placeholder: "Zoek in dit kanaal" } })}
+          ${gridHtml(items, "../", channel.kind === "short" ? "short" : "landscape")}`,
+        providers,
+        statusById,
+        base: "../",
+      }),
+    );
+  }
+
+  for (const show of catalog.podcastShows || []) {
+    const episodes = catalog.titles
+      .filter((title) => title.type === "podcast" && title.showSlug === show.slug)
+      .sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")));
+    await writeFile(
+      resolve(dist, "podcast", `${show.slug}.html`),
+      layout({
+        title: `${show.name} — KijkWaar`,
+        body: podcastShowHtml(show, episodes, "../"),
+        providers,
+        statusById,
+        base: "../",
+      }),
+    );
+  }
+
+  await writeFile(
+    resolve(dist, "zoeken.html"),
+    layout({
+      title: "Zoeken — KijkWaar",
+      body: `<section class="page-head"><h1>Zoeken</h1></section>
+        <div id="zoekresultaten" class="grid grid-mixed" hidden></div>`,
+      providers,
+      statusById,
+      searchOpen: true,
+    }),
+  );
+
+  await writeFile(
+    resolve(dist, "secties.html"),
+    layout({
+      title: "Categorieën — KijkWaar",
+      body: `<section class="page-head"><h1>Categorieën</h1>
+        <ul class="section-index">${sections
+          .map((section) => {
+            const count =
+              section.id === "niet-ondersteund"
+                ? (catalog.providers || []).filter((item) => item.status === "unsupported").length
+                : section.pool
+                  ? section.pool.reduce((sum, channel) => sum + channel.programs.length, 0)
+                  : section.items.length;
+            return `<li data-search="${escapeHtml(section.title.toLowerCase())}"><a href="sectie/${section.id}.html">${escapeHtml(section.title)}</a> <span>${count}</span></li>`;
+          })
+          .join("")}</ul></section>`,
+      providers,
+      statusById,
+    }),
+  );
+
+  for (const section of sections) {
+    const unsupported = (catalog.providers || []).filter((item) => item.status === "unsupported");
+    const sectionItems = section.pool ? section.pool.flatMap((channel) => channel.programs) : section.items;
+    const body =
+      section.id === "niet-ondersteund"
+        ? `<section class="page-head"><h1>${escapeHtml(section.title)}</h1><p>Deze diensten staan in de kiezer, maar we kunnen hun catalogus vandaag niet betrouwbaar lezen.</p></section>
+           <ul class="section-index">${unsupported
+             .map((item) => `<li><span>${escapeHtml(PROVIDER_LABELS[item.id] || item.id)}</span><span>${escapeHtml(item.errors?.[0] || "Niet ondersteund")}</span></li>`)
+             .join("")}</ul>`
+        : `${pageHead(section.title)}
+          ${
+            sectionItems.length
+              ? gridHtml(sectionItems, "../", gridKindFor(sectionItems))
+              : `<p class="empty">Voor deze sectie is er vandaag nog geen titel. Probeer een andere rij of pas je diensten aan.</p>`
+          }`;
+    await writeFile(
+      resolve(dist, "sectie", `${section.id}.html`),
+      layout({
+        title: `${section.title} — KijkWaar`,
+        body,
+        providers,
+        statusById,
+        base: "../",
+      }),
+    );
+  }
+
+  for (const title of catalog.titles) {
+    await writeFile(
+      resolve(dist, "titel", `${title.slug}.html`),
+      layout({
+        title: `${title.title} — KijkWaar`,
+        body: titleHtml(title, "../"),
+        providers,
+        statusById,
+        base: "../",
+      }),
+    );
+  }
+
+  await writeFile(
+    resolve(dist, "diensten.html"),
+    layout({
+      title: "Mijn diensten — KijkWaar",
+      body: servicesHtml(providers, statusById),
+      providers,
+      statusById,
+    }),
+  );
+
+  console.log(`Site gebouwd in dist/ (${catalog.titles.length} titels, ${sections.length} secties)`);
+}
+
+function pickHero(titles, sections) {
+  const tonight = sections.find((section) => section.id === "vanavond")?.items || [];
+  const candidates = tonight.filter((title) => {
+    if (title.genres?.includes("nieuws") || /nieuws|journaal|weer/i.test(title.title)) return false;
+    const airing = (title.airings || []).find((item) => ["VRT 1", "VTM", "Play4"].includes(item.channel));
+    if (!airing) return false;
+    const start = new Date(airing.airsAt);
+    const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Brussels", hour: "2-digit", hourCycle: "h23" }).format(start));
+    const duration = airing.endsAt ? (new Date(airing.endsAt) - start) / 60000 : 0;
+    return hour >= 20 && duration >= 20;
+  });
+  const withImage = candidates.filter((title) => title.image);
+  const pool = withImage.length ? withImage : candidates;
+  const flagship = pool[Math.floor(Math.random() * pool.length)];
+  return flagship || tonight.find((title) => title.image) || tonight[0] || sections.find((section) => section.id === "nieuw-24u")?.items[0] || titles[0];
+}
+
+function heroHtml(title, base) {
+  if (!title) {
+    return `<section class="hero"><div class="hero-copy"><p class="kicker">KijkWaar</p><h1>Vanavond begint hier.</h1></div></section>`;
+  }
+  return `<section class="hero" data-providers="${title.providers.join(",")}">
+    <div class="hero-media">${poster(title, "hero")}</div>
+    <div class="hero-copy">
+      <p class="kicker">${heroKicker(title)}</p>
+      <h1>${escapeHtml(title.title)}</h1>
+      <p>${escapeHtml(title.synopsis || "Bekijk waar deze titel te zien is.")}</p>
+      <div class="hero-actions">
+        <a class="btn" href="${base}titel/${title.slug}.html">Waar kijken</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+function rowHtml(section, base) {
+  return `<section class="row" data-section="${section.id}">
+    <div class="row-head">
+      <h2>${escapeHtml(section.title)}</h2>
+      <a href="${base}sectie/${section.id}.html">Alles tonen</a>
+    </div>
+    <div class="rail">${section.items.map((item) => cardHtml(item, base)).join("")}</div>
+  </section>`;
+}
+
+function tonightRowHtml(section, base) {
+  const pool = (section.pool || []).map((channel) => ({
+    name: channel.name,
+    tier: channel.tier,
+    weight: channel.weight,
+    programs: channel.programs.map((title) => ({
+      slug: title.slug,
+      title: title.title,
+      image: title.image,
+      providers: title.providers,
+      type: title.type,
+      synopsis: title.synopsis || "",
+      meta: metaLine(title),
+    })),
+  }));
+  return `<section class="row" data-section="vanavond">
+    <div class="row-head">
+      <h2>${escapeHtml(section.title)}</h2>
+      <a href="${base}sectie/${section.id}.html">Alles tonen</a>
+    </div>
+    <div class="rail" id="vanavond-rail">${section.items.map((item) => cardHtml(item, base)).join("")}</div>
+    <script type="application/json" id="vanavond-pool">${JSON.stringify(pool).replace(/</g, "\\u003c")}</script>
+  </section>`;
+}
+
+function pageHead(title, { search } = {}) {
+  return `<section class="page-head"><div class="page-head-row"><h1>${escapeHtml(title)}</h1>${search ? categorySearchHtml(search) : ""}</div></section>`;
+}
+
+function categorySearchHtml({ scope, placeholder }) {
+  return `<div class="zoek-wrap categorie-zoek">
+      <button type="button" class="zoek-knop" aria-label="${escapeHtml(placeholder)}" aria-expanded="false" aria-controls="paginazoek">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16.5 20.5 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="zoek-paneel">
+        <label class="skip" for="paginazoek">${escapeHtml(placeholder)}</label>
+        <input id="paginazoek" class="search-input" type="search" autocomplete="off" placeholder="${escapeHtml(placeholder)}" data-scope="${escapeHtml(scope)}">
+      </div>
+    </div>`;
+}
+
+function channelPageHtml({ title, channels, items, channelHeading, itemsHeading, gridKind, base, search }) {
+  return `${pageHead(title, { search })}
+    <section class="channel-block">
+      <div class="row-head"><h2>${escapeHtml(channelHeading)}</h2><span>${channels.length}</span></div>
+      <div class="channel-rail">${channels.map((channel) => channelCard(channel, base)).join("")}</div>
+    </section>
+    <section class="content-block">
+      <div class="row-head"><h2>${escapeHtml(itemsHeading)}</h2><span>${items.length}</span></div>
+      ${items.length ? gridHtml(items, base, gridKind) : `<p class="empty">Vandaag zijn er geen items binnengehaald.</p>`}
+    </section>`;
+}
+
+function gridHtml(items, base, kind = "poster") {
+  return `<div class="grid grid-${kind}">${items.map((item) => cardHtml(item, base)).join("")}</div>`;
+}
+
+function gridKindFor(items) {
+  const types = new Set(items.map((item) => item.type));
+  if (types.size === 1 && types.has("youtube")) return "landscape";
+  if (types.size === 1 && types.has("short")) return "short";
+  if (types.size === 1 && types.has("podcast")) return "square";
+  return "mixed";
+}
+
+function cardHtml(title, base) {
+  return `<article class="card" data-providers="${title.providers.join(",")}" data-type="${title.type}" data-search="${escapeHtml(searchText(title))}">
+    <a href="${base}titel/${title.slug}.html">
+      ${poster(title)}
+      <h3>${escapeHtml(title.title)}</h3>
+      <p>${escapeHtml(metaLine(title))}</p>
+    </a>
+  </article>`;
+}
+
+function channelCard(channel, base) {
+  const image = channel.image
+    ? `<img src="${escapeHtml(channel.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(channel.name.slice(0, 42))}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
+    : `<div class="poster-fallback">${escapeHtml(channel.name.slice(0, 42))}</div>`;
+  return `<article class="channel-card" data-providers="${escapeHtml(channel.providers)}" data-type="channel" data-search="${escapeHtml(`${channel.name} ${channel.meta || ""}`.toLowerCase())}">
+    <a href="${base}${channel.href}">
+      ${image}
+      <h3>${escapeHtml(channel.name)}</h3>
+      <p>${escapeHtml(channel.meta)}</p>
+    </a>
+  </article>`;
+}
+
+function poster(title, kind = "card") {
+  if (title.image) {
+    return `<img src="${escapeHtml(title.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(title.title.slice(0, 42))}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`;
+  }
+  return `<div class="poster-fallback ${kind}">${escapeHtml(title.title.slice(0, 42))}</div>`;
+}
+
+function tonightAiring(title) {
+  const today = brusselsDate();
+  return (title.airings || []).find((airing) => {
+    const date = new Date(airing.airsAt);
+    if (brusselsDate(date) !== today) return false;
+    const hour = brusselsHour(date) + date.getMinutes() / 60;
+    return hour >= 19 && hour <= 23.5;
+  }) || null;
+}
+
+function relevantAiring(title) {
+  const airings = title.airings || [];
+  const now = Date.now();
+  return tonightAiring(title) || airings.find((airing) => new Date(airing.endsAt || airing.airsAt).getTime() >= now - 30 * 60000) || airings.at(-1) || null;
+}
+
+function metaLine(title) {
+  const air = relevantAiring(title);
+  if (air) return `${air.channel} · ${formatWhen(air.airsAt)}`;
+  if (title.type === "podcast") {
+    const focus = title.guest || (title.topic && title.topic !== title.title ? title.topic : "");
+    return [title.showTitle, focus, title.publishedAt ? formatDate(title.publishedAt) : title.cadenceLabel].filter(Boolean).join(" · ");
+  }
+  if (title.type === "youtube" || title.type === "short") {
+    return [title.channel, title.publishedAt ? formatDate(title.publishedAt) : ""].filter(Boolean).join(" · ");
+  }
+  return (title.providers || []).map((id) => PROVIDER_LABELS[id] || id).join(" · ");
+}
+
+function searchText(title) {
+  return [title.title, title.showTitle, title.guest, title.topic, title.channel, metaLine(title)].filter(Boolean).join(" ").toLowerCase();
+}
+
+function heroKicker(title) {
+  const airing = (title.airings || []).find((item) => ["VRT 1", "VTM", "Play4"].includes(item.channel)) || relevantAiring(title);
+  if (airing) return `Vanavond op ${escapeHtml(airing.channel)}`;
+  return "Uitgelicht";
+}
+
+function airingGuide(airings) {
+  if (!airings.length) return "";
+  const items = airings.map((airing) => ({ ...airing, ...airingParts(airing.airsAt) }));
+  const nextIndex = items.findIndex((item) => new Date(item.airsAt).getTime() >= Date.now());
+  const days = groupAirings(items);
+  return `<section class="air-guide">
+    <h2>Op tv</h2>
+    <ol class="air-grouped">${days.map((day) => {
+      const next = day.items.some((_, index) => day.start + index === nextIndex);
+      const past = day.items.every((item) => item.past) && !next;
+      return `<li class="${past ? "is-past" : ""}">
+      <div>
+        <strong>${escapeHtml(`${day.weekday} ${day.day} ${day.month}`)}</strong>
+        <span>${escapeHtml(day.channel)}</span>
+      </div>
+      <p>${day.items.map((item, index) => `<time datetime="${escapeHtml(item.airsAt)}" class="${day.start + index === nextIndex ? "is-next" : ""}">${escapeHtml(item.time)}</time>`).join("")}</p>
+    </li>`;
+    }).join("")}</ol>
+  </section>`;
+}
+
+function groupAirings(items) {
+  const days = [];
+  for (const [index, item] of items.entries()) {
+    const last = days[days.length - 1];
+    if (last && last.dateKey === item.dateKey && last.channel === item.channel) {
+      last.items.push(item);
+    } else {
+      days.push({
+        dateKey: item.dateKey,
+        weekday: item.weekday,
+        day: item.day,
+        month: item.month,
+        channel: item.channel,
+        start: index,
+        items: [item],
+      });
+    }
+  }
+  return days;
+}
+
+function airingParts(iso) {
+  const date = new Date(iso);
+  const part = (options) => new Intl.DateTimeFormat("nl-BE", { timeZone: "Europe/Brussels", ...options }).format(date);
+  return {
+    weekday: part({ weekday: "short" }),
+    day: part({ day: "numeric" }),
+    month: part({ month: "short" }),
+    time: part({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
+    dateKey: brusselsDate(date),
+    past: date.getTime() < Date.now(),
+  };
+}
+
+function titleHtml(title, base) {
+  const action = title.type === "podcast" ? "Beluisteren op" : "Kijken op";
+  const externalIcon = `<svg class="watch-ext" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3h7v7M13 3 7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 9v4H3V5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const links = Object.entries(title.links || {})
+    .map(([provider, url]) => {
+      const label = PROVIDER_LABELS[provider] || provider;
+      return `<li data-providers="${provider}"><a class="btn watch-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(`${action} ${label}, opent in een nieuw tabblad`)}">${escapeHtml(`${action} ${label}`)}${externalIcon}</a></li>`;
+    })
+    .join("");
+  const extra = [];
+  if (title.type === "podcast" && title.showTitle) extra.push(`<p>Show: ${title.showSlug ? `<a href="${base}podcast/${escapeHtml(title.showSlug)}.html">${escapeHtml(title.showTitle)}</a>` : escapeHtml(title.showTitle)}</p>`);
+  if (title.type === "podcast" && title.guest) extra.push(`<p>Gast: ${escapeHtml(title.guest)}</p>`);
+  if (title.type === "podcast" && title.topic && title.topic !== title.title) extra.push(`<p>Onderwerp: ${escapeHtml(title.topic)}</p>`);
+  if (title.type === "podcast" && title.publishedAt) extra.push(`<p>Gepubliceerd: ${escapeHtml(formatDate(title.publishedAt))}</p>`);
+  if (title.type === "podcast" && title.cadenceLabel) extra.push(`<p>${escapeHtml(title.cadenceLabel)}${title.nextAt ? ` · volgende verwacht ${escapeHtml(formatWhen(title.nextAt))}` : ""}</p>`);
+  if ((title.type === "youtube" || title.type === "short") && title.channel) extra.push(`<p>Kanaal: ${escapeHtml(title.channel)}</p>`);
+  if ((title.type === "youtube" || title.type === "short") && title.publishedAt) extra.push(`<p>Geplaatst: ${escapeHtml(formatDate(title.publishedAt))}</p>`);
+  return `<article class="title-page" data-providers="${title.providers.join(",")}" data-type="${escapeHtml(title.type)}">
+    <div class="title-poster">${poster(title, "hero")}</div>
+    <div>
+      <p class="kicker">${escapeHtml(title.type)}</p>
+      <h1>${escapeHtml(title.title)}</h1>
+      <p>${escapeHtml(title.synopsis || "Geen beschrijving beschikbaar. Open de aanbieder voor details.")}</p>
+      ${extra.join("")}
+      <h2>${title.type === "podcast" ? "Beluisteren" : "Waar kijken"}</h2>
+      ${links ? `<ul class="watch-list">${links}</ul>` : `<p>${title.type === "podcast" ? "Nog geen luisterlink voor deze aflevering." : "Nog geen kijk-link voor deze titel."}</p>`}
+      ${airingGuide(title.airings || [])}
+    </div>
+  </article>`;
+}
+
+const CADENCE_GROUPS = [
+  ["daily", "Dagelijks"],
+  ["weekday", "Elke werkdag"],
+  ["twice-weekly", "Twee keer per week"],
+  ["weekly", "Wekelijks"],
+  ["biweekly", "Om de twee weken"],
+  ["monthly", "Maandelijks"],
+  ["monthly-end", "Maandelijks, einde van de maand"],
+  ["irregular", "Onregelmatig"],
+  ["unknown", "Ritme nog onbekend"],
+];
+
+function podcastCadenceKind(show) {
+  const kind = show.cadence?.kind || "unknown";
+  return kind === "monthly-start" ? "monthly" : kind;
+}
+
+function podcastCadenceLabel(show) {
+  if (show.cadence?.kind === "monthly-start" || /begin van de maand/i.test(show.cadence?.label || "")) {
+    return "Maandelijks";
+  }
+  return show.cadence?.label || "";
+}
+
+function podcastIsInactive(show) {
+  return Boolean(show.inactive) || isInactiveShow(show.latestAt);
+}
+
+function podcastsHtml(catalog, base) {
+  const shows = catalog.podcastShows || [];
+  const active = shows.filter((show) => !podcastIsInactive(show));
+  const inactive = shows.filter((show) => podcastIsInactive(show));
+  const activeSlugs = new Set(active.map((show) => show.slug));
+  const episodes = sortByDate(
+    catalog.titles.filter((title) => title.type === "podcast" && activeSlugs.has(title.showSlug)),
+  );
+  const groups = CADENCE_GROUPS.map(([kind, label]) => {
+    const items = active.filter((show) => podcastCadenceKind(show) === kind);
+    if (!items.length) return "";
+    return `<section class="channel-group">
+      <div class="row-head"><h3>${escapeHtml(label)}</h3><span>${items.length}</span></div>
+      <div class="channel-grid">${items.map((show) => channelCard(podcastChannel(show), base)).join("")}</div>
+    </section>`;
+  }).join("");
+  const inactiveGroup = inactive.length
+    ? `<section class="channel-group is-inactive">
+      <div class="row-head"><h3>Al even niet meer actief</h3><span>${inactive.length}</span></div>
+      <div class="channel-grid">${inactive.map((show) => channelCard(podcastChannel(show), base)).join("")}</div>
+    </section>`
+    : "";
+  return `${pageHead("Podcasts", { search: { scope: "podcast", placeholder: "Zoek een podcast, gast of onderwerp" } })}
+    <section class="channel-block">
+      <div class="row-head"><h2>Reeksen</h2><span>${shows.length}</span></div>
+      ${groups || inactiveGroup ? `${groups}${inactiveGroup}` : `<p class="empty">Vandaag zijn er geen podcasts binnengehaald.</p>`}
+    </section>
+    <section class="content-block" id="afleveringen">
+      <div class="row-head"><h2>Recente afleveringen</h2><span>${episodes.length}</span></div>
+      ${episodes.length ? gridHtml(episodes, base, "square") : `<p class="empty">Nog geen recente afleveringen.</p>`}
+    </section>`;
+}
+
+function podcastChannel(show) {
+  const latest = show.latestAt ? formatDate(show.latestAt) : "";
+  const inactive = podcastIsInactive(show);
+  const next = !inactive && show.cadence?.nextAt ? `Volgende: ${formatDate(show.cadence.nextAt)}` : "";
+  const rhythm = inactive ? "Al even niet meer actief" : podcastCadenceLabel(show);
+  return {
+    name: show.name,
+    href: `podcast/${show.slug}.html`,
+    image: show.image,
+    providers: "podcast",
+    kindLabel: "Reeks",
+    meta: [rhythm, latest ? `Laatste: ${latest}` : "", next].filter(Boolean).join(" · "),
+  };
+}
+
+function podcastShowHtml(show, episodes, base) {
+  const inactive = podcastIsInactive(show);
+  const next = !inactive && show.cadence?.nextAt ? `Volgende aflevering verwacht rond ${formatWhen(show.cadence.nextAt)}.` : "";
+  const rhythm = inactive ? "Al even niet meer actief" : podcastCadenceLabel(show);
+  const listen = show.url
+    ? `<p><a href="${escapeHtml(show.url)}" target="_blank" rel="noopener noreferrer">Beluister de reeks</a></p>`
+    : "";
+  return `<section class="page-head">
+      <p class="kicker">Reeks</p>
+      <div class="page-head-row"><h1>${escapeHtml(show.name)}</h1>${categorySearchHtml({ scope: "podcast", placeholder: "Zoek in deze reeks" })}</div>
+      <p>${escapeHtml(rhythm)}${show.publisher ? ` · ${escapeHtml(show.publisher)}` : ""}${show.latestAt ? ` · Laatste: ${escapeHtml(formatDate(show.latestAt))}` : ""}</p>
+      ${next ? `<p>${escapeHtml(next)}</p>` : ""}
+      ${listen}
+    </section>
+    ${episodes.length ? gridHtml(episodes, base, "square") : `<p class="empty">Nog geen recente afleveringen.</p>`}`;
+}
+
+function channelGroups(items, youtubeIds, kind) {
+  const groups = new Map();
+  for (const item of items) {
+    const name = item.channel || item.showTitle || "Onbekend kanaal";
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(item);
+  }
+  return [...groups.entries()]
+    .map(([name, channelItems]) => {
+      const latest = sortByDate(channelItems)[0];
+      const id = youtubeIds[name] || slugify(name);
+      return {
+        name,
+        slug: `${kind === "short" ? "short" : "online"}-${id}`,
+        href: `kanaal/${kind === "short" ? "short" : "online"}-${id}.html`,
+        image: latest?.image || null,
+        providers: "youtube",
+        kind,
+        kindLabel: "Kanaal",
+        meta: `${channelItems.length} ${kind === "short" ? (channelItems.length === 1 ? "Short" : "Shorts") : channelItems.length === 1 ? "video" : "video's"}${latest?.publishedAt ? ` · ${formatDate(latest.publishedAt)}` : ""}`,
+      };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name, "nl"));
+}
+
+function sortByDate(items) {
+  return [...items].sort((a, b) => String(b.publishedAt || b.firstSeenAt || "").localeCompare(String(a.publishedAt || a.firstSeenAt || "")));
+}
+
+function servicesHtml(providers, statusById) {
+  return `<section class="page-head"><h1>Mijn diensten</h1><p>Vink aan wat je hebt. Titels van andere diensten verdwijnen uit de rijen.</p></section>
+    <form class="services" id="diensten-form">
+      ${providers
+        .map((provider) => {
+          const status = statusById[provider.id]?.status || (provider.kind === "paid" ? "unsupported" : "ok");
+          const disabled = status === "unsupported";
+          return `<label class="service ${disabled ? "is-off" : ""}">
+            <input type="checkbox" name="dienst" value="${provider.id}" ${provider.defaultOn ? "checked" : ""} ${disabled ? "disabled" : ""}>
+            <span>${escapeHtml(provider.name)}</span>
+            <small>${disabled ? "Niet ondersteund" : status === "limited" ? "Beperkt" : "Beschikbaar"}</small>
+          </label>`;
+        })
+        .join("")}
+    </form>`;
+}
+
+function layout({
+  title,
+  body,
+  providers,
+  statusById,
+  base = "",
+  searchOpen = false,
+}) {
+  const searchPlaceholder = "Zoeken";
+  return `<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(title)}</title>
+  <link rel="icon" href="${base}assets/favicon.svg">
+  <link rel="stylesheet" href="${base}css/site.css">
+</head>
+<body>
+  <a class="skip" href="#inhoud">Naar inhoud</a>
+  <header class="top">
+    <a class="brand" href="${base}index.html"><img src="${base}assets/logo.svg" alt="KijkWaar"></a>
+    <nav>
+      <a href="${base}index.html">Home</a>
+      <a href="${base}series.html">Series</a>
+      <a href="${base}films.html">Films</a>
+      <a href="${base}online.html">Online</a>
+      <a href="${base}podcasts.html">Podcasts</a>
+      <a href="${base}shorts.html">Shorts</a>
+      <a href="${base}nieuw.html">Nieuw</a>
+      <a href="${base}secties.html">Categorieën</a>
+    </nav>
+    <div class="zoek-wrap${searchOpen ? " is-open" : ""}">
+      <button type="button" class="zoek-knop" aria-label="Zoeken" aria-expanded="${searchOpen ? "true" : "false"}" aria-controls="zoekveld">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16.5 20.5 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="zoek-paneel">
+        <label class="skip" for="zoekveld">${escapeHtml(searchPlaceholder)}</label>
+        <input id="zoekveld" class="search-input" type="search" autocomplete="off" placeholder="${escapeHtml(searchPlaceholder)}" data-scope="all">
+      </div>
+    </div>
+    <a class="dienst-knop" href="${base}diensten.html">Mijn diensten</a>
+  </header>
+  <main id="inhoud">${body}</main>
+  <footer>
+    <p>Gids, geen streamingdienst. <a href="https://forms.gle/SXZs9Y3co3t6tc2a7" target="_blank" rel="noopener noreferrer">Feedback</a> · <a href="https://github.com/ferdau/kijkwaar" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    <p>Open source. Posters en beschikbaarheid kunnen van TMDB/JustWatch komen.</p>
+  </footer>
+  <script>window.KIJKWAAR_BASE=${JSON.stringify(base)};window.KIJKWAAR_PROVIDERS=${JSON.stringify(providers)};window.KIJKWAAR_STATUS=${JSON.stringify(statusById)};</script>
+  <script src="${base}js/site.js"></script>
+</body>
+</html>`;
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

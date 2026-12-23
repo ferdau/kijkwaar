@@ -1,0 +1,279 @@
+import { mkdir } from "node:fs/promises";
+import { resolve } from "node:path";
+import { collectDisney } from "./collectors/disneyplus.js";
+import { collectEpg } from "./collectors/epg.js";
+import { collectNetflix } from "./collectors/netflix.js";
+import { collectPlay } from "./collectors/play.js";
+import { collectPodcasts } from "./collectors/podcasts.js";
+import { collectStreamz } from "./collectors/streamz.js";
+import { fetchJsonTmdb, tmdbEnabled } from "./collectors/tmdb.js";
+import { unsupportedProviders } from "./collectors/unsupported.js";
+import { collectVrtMax } from "./collectors/vrtmax.js";
+import { collectVtmGo } from "./collectors/vtmgo.js";
+import { collectYoutube } from "./collectors/youtube.js";
+import { chromeAvailable } from "./lib/chrome.js";
+import { readJson, writeJson } from "./lib/http.js";
+import { brusselsDate, normalizeTitle, slugify } from "./lib/text.js";
+import { loadEnv } from "./lib/env.js";
+import { enrichPosters } from "./lib/posters.js";
+import { enrichSynopses } from "./lib/synopses.js";
+
+const root = resolve(import.meta.dirname, "..");
+
+async function main() {
+  loadEnv(root);
+  const sources = await readJson(resolve(root, "config/sources.json"));
+  const previous = (await readJson(resolve(root, "data/catalog.json"), { titles: [] })) || { titles: [] };
+  const previousByKey = new Map(
+    (previous.titles || []).map((title) => [title.key, title]),
+  );
+
+  await mkdir(resolve(root, "data"), { recursive: true });
+
+  const chromePath = await resolveChromePath(sources.chromePath);
+  const chromeOk = await chromeAvailable(chromePath);
+  const reports = [];
+  let podcastShows = previous.podcastShows || [];
+
+  reports.push(await safe("youtube", () => collectYoutube(sources.youtube)));
+  const podcastReport = await safe("podcast", () => collectPodcasts(sources.podcasts));
+  reports.push(podcastReport);
+  if (podcastReport.shows?.length) podcastShows = podcastReport.shows;
+  reports.push(await safe("play", () => collectPlay()));
+  reports.push(await safe("tv", () => collectEpg(sources.epgUrl, sources.primetimeChannels)));
+
+  if (chromeOk) {
+    reports.push(await safe("vrtmax", () => collectVrtMax(chromePath)));
+    reports.push(await safe("vtmgo", () => collectVtmGo(chromePath)));
+    reports.push(await safe("streamz", () => collectStreamz(chromePath)));
+    reports.push(await safe("netflix", () => collectNetflix(chromePath)));
+    reports.push(await safe("disneyplus", () => collectDisney(chromePath)));
+  } else {
+    for (const provider of ["vrtmax", "vtmgo", "streamz", "netflix", "disneyplus"]) {
+      reports.push({
+        provider,
+        status: "unsupported",
+        items: [],
+        errors: ["Google Chrome ontbreekt, dus JavaScript-catalogi kunnen niet gelezen worden."],
+      });
+    }
+  }
+
+  if (tmdbEnabled()) {
+    for (const provider of ["prime", "hbomax", "appletv"]) {
+      const items = await fetchJsonTmdb(provider).catch(() => []);
+      reports.push({
+        provider,
+        status: items.length ? "ok" : "unsupported",
+        items,
+        errors: items.length ? [] : ["TMDB gaf geen titels terug voor deze dienst."],
+      });
+    }
+  } else {
+    reports.push(...unsupportedProviders());
+  }
+
+  const now = new Date().toISOString();
+  const merged = new Map();
+
+  for (const report of reports) {
+    for (const item of report.items || []) {
+      const key = catalogKey(item);
+      if (!key) continue;
+      const existing = merged.get(key) || previousMatch(previousByKey, key, item);
+      const firstSeenAt = existing?.firstSeenAt || now;
+      const providers = new Set([...(existing?.providers || []), ...(item.providers || [])]);
+      const genres = new Set([...(existing?.genres || []), ...(item.genres || [])]);
+      const links = { ...(existing?.links || {}) };
+      for (const provider of item.providers || []) {
+        if (item.url) links[provider] = item.url;
+      }
+      const airings = [...(existing?.airings || [])];
+      if (item.airsAt) {
+        airings.push({
+          channel: item.channel,
+          channelId: item.channelId,
+          airsAt: item.airsAt,
+          endsAt: item.endsAt,
+          episodeTitle: item.episodeTitle || "",
+        });
+      }
+      merged.set(key, {
+        key,
+        slug: existing?.slug || item.slugHint || slugify(item.title),
+        title: pickTitle(existing?.title, item),
+        showTitle: item.showTitle || existing?.showTitle || null,
+        type: preferType(existing?.type, item.type),
+        providers: [...providers],
+        links,
+        image: item.image || existing?.image || null,
+        synopsis: item.synopsis || existing?.synopsis || "",
+        publishedAt: latest(existing?.publishedAt, item.publishedAt),
+        firstSeenAt,
+        genres: [...genres],
+        isFree: Boolean(existing?.isFree || item.isFree),
+        channel: item.channel || existing?.channel || null,
+        guest: item.guest || existing?.guest || null,
+        topic: item.topic || existing?.topic || null,
+        showSlug: item.showSlug || existing?.showSlug || null,
+        cadenceLabel: item.cadenceLabel || existing?.cadenceLabel || null,
+        nextAt: item.nextAt || existing?.nextAt || null,
+        videoId: item.videoId || existing?.videoId || null,
+        airings: dedupeAirings(airings),
+        sources: [...new Set([...(existing?.sources || []), item.source].filter(Boolean))],
+      });
+    }
+  }
+
+  const usedSlugs = new Set();
+  const titles = await enrichPosters(
+    [...merged.values()]
+      .map((title) => ({
+        ...title,
+        slug: uniqueSlug(title.slug, usedSlugs),
+        airings: title.airings.sort((a, b) => a.airsAt.localeCompare(b.airsAt)).slice(-12),
+      }))
+      .sort((a, b) => a.title.localeCompare(b.title, "nl")),
+    { chromePath: chromeOk ? chromePath : null },
+  );
+  await enrichSynopses(titles, { chromePath: chromeOk ? chromePath : null });
+
+  const catalog = {
+    generatedAt: now,
+    date: brusselsDate(),
+    titleCount: titles.length,
+    providers: reports.map((report) => ({
+      id: report.provider,
+      status: report.status,
+      itemCount: (report.items || []).length,
+      errors: report.errors || [],
+    })),
+    podcastShows,
+    titles,
+  };
+
+  await writeJson(resolve(root, "data/catalog.json"), catalog);
+  await writeJson(resolve(root, "data/ingest-report.json"), {
+    generatedAt: now,
+    chromeOk,
+    tmdb: tmdbEnabled(),
+    providers: catalog.providers,
+  });
+
+  console.log(`Catalogus: ${titles.length} titels`);
+  for (const report of catalog.providers) {
+    console.log(`- ${report.id}: ${report.status} (${report.itemCount})`);
+  }
+}
+
+function catalogKey(item) {
+  const titled = normalizeTitle(item.showTitle && item.type !== "tv" ? `${item.showTitle} ${item.title}` : item.title);
+  if (item.type === "youtube" || item.type === "short") return `${item.type}:${item.videoId || titled}`;
+  if (item.type === "podcast") return `podcast:${normalizeTitle(`${item.showSlug || item.showTitle || ""} ${item.title}`)}`;
+  return titled;
+}
+
+function previousMatch(previousByKey, key, item) {
+  const direct = previousByKey.get(key);
+  if (direct) return sanitizePrevious(direct, item);
+  const legacy = normalizeTitle(item.showTitle && item.type !== "tv" ? `${item.showTitle} ${item.title}` : item.title);
+  const old = previousByKey.get(legacy);
+  if (!old) return null;
+  if (old.type === item.type) return sanitizePrevious(old, item);
+  const loose = new Set(["youtube", "short", "podcast"]);
+  if (!loose.has(item.type) && !loose.has(old.type)) return sanitizePrevious(old, item);
+  return null;
+}
+
+function sanitizePrevious(old, item) {
+  if (item.type === "youtube" || item.type === "short") {
+    return {
+      ...old,
+      type: item.type,
+      providers: ["youtube"],
+      links: old.links?.youtube ? { youtube: old.links.youtube } : {},
+    };
+  }
+  if (item.type === "podcast") {
+    return {
+      ...old,
+      type: "podcast",
+      providers: ["podcast"],
+      links: old.links?.podcast ? { podcast: old.links.podcast } : {},
+    };
+  }
+  const links = { ...(old.links || {}) };
+  delete links.youtube;
+  delete links.podcast;
+  return {
+    ...old,
+    providers: (old.providers || []).filter((id) => id !== "youtube" && id !== "podcast"),
+    links,
+  };
+}
+
+function pickTitle(existing, item) {
+  if (item.type === "youtube" || item.type === "short" || item.type === "podcast") return item.title;
+  return existing || item.title;
+}
+
+function preferType(current, next) {
+  const rank = { film: 4, series: 3, youtube: 2, short: 2, podcast: 2, tv: 1 };
+  if (!current) return next || "series";
+  if (next === "short" || current === "short") return "short";
+  return (rank[next] || 0) > (rank[current] || 0) ? next : current;
+}
+
+function latest(a, b) {
+  if (!a) return b || null;
+  if (!b) return a;
+  return a > b ? a : b;
+}
+
+function dedupeAirings(airings) {
+  const seen = new Set();
+  return airings.filter((airing) => {
+    const key = `${airing.channelId}-${airing.airsAt}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function uniqueSlug(slug, used) {
+  let candidate = slug || "titel";
+  let i = 2;
+  while (used.has(candidate)) {
+    candidate = `${slug}-${i}`;
+    i += 1;
+  }
+  used.add(candidate);
+  return candidate;
+}
+
+async function resolveChromePath(configured) {
+  const candidates = [
+    process.env.CHROME_PATH,
+    configured,
+    "/usr/bin/google-chrome",
+    "/usr/bin/google-chrome-stable",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  ].filter(Boolean);
+  for (const path of candidates) {
+    if (await chromeAvailable(path)) return path;
+  }
+  return configured;
+}
+
+async function safe(name, fn) {
+  try {
+    return await fn();
+  } catch (error) {
+    return { provider: name, status: "error", items: [], errors: [error.message] };
+  }
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
