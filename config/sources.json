@@ -40,9 +40,18 @@
     { "id": "play-kijken", "name": "Play kijken", "channelId": "UCq1M4gWn3TwqKtxasvfELrA" },
     { "id": "play-sports", "name": "Play Sports", "channelId": "UCmzr4VZ0HQ7Pi_SK4bPtRUw" },
     { "id": "njam", "name": "njam!", "channelId": "UCkUT0CKk0USz_kwveiLD1Xg" },
-    { "id": "meisjedjamila", "name": "MeisjeDjamila", "channelId": "UCANa7EO3GwG7fzEMO-fVRWQ" },
-    { "id": "ella-kasumovic", "name": "Ella Kasumovic", "channelId": "UC-AjSJctLEImM02gJZp0Kqw" },
-    { "id": "timothy-tancre", "name": "Timothy Tancré", "channelId": "UCZit6i1Efx743PTt_Te4lGA" }
+    { "id": "timothy-tancre", "name": "Timothy Tancré", "channelId": "UCZit6i1Efx743PTt_Te4lGA" },
+    { "id": "qmusic", "name": "Qmusic", "channelId": "UCCDccz7bJ9XdwTBkEX1qKlg" },
+    { "id": "vtm-nieuws", "name": "VTM NIEUWS", "channelId": "UCm1v16r82bhI5jwur14dK9w" },
+    { "id": "hln", "name": "HLN", "channelId": "UCyMgqzz0cMmxSCAFqAq257Q" },
+    { "id": "mnm", "name": "MNM", "channelId": "UCY6mEUA-8ybHksKP7Xb1nhw" },
+    { "id": "nerdland", "name": "Nerdland", "channelId": "UCPeBWbZ2flzT1ndQ7MddykA" },
+    { "id": "de-standaard", "name": "De Standaard", "channelId": "UCfxpmqWzbsPMY95lyUUsO0g" },
+    { "id": "nieuwsblad", "name": "Nieuwsblad", "channelId": "UCfHF9iLt4ciK8XVOWxoHkeQ" },
+    { "id": "gerben-tuerlinckx", "name": "Gerben Tuerlinckx", "channelId": "UCyNwep3M8aiAic7q29ByOrw" },
+    { "id": "henk-rijckaert", "name": "Henk Rijckaert", "channelId": "UCPjHlmSGP-rMg5PR-PyaJug" },
+    { "id": "kamal-kharmach", "name": "Kamal Kharmach", "channelId": "UCeGIoC6_vAisfbGkePV0Ryw" },
+    { "id": "vexx", "name": "Vexx", "channelId": "UC6FrNJRbr-32LUTmYw1nHFw" }
   ],
   "podcasts": [
     { "id": "achter-de-schermen", "name": "Achter de Schermen", "publisher": "VRT", "feed": "https://www.omnycontent.com/d/playlist/93dbc71c-43a9-4e82-b759-ad0a00a65b7b/cc327aa4-90c2-4512-9132-afba00e6105a/d556661d-5984-4ca7-b10e-afba00ebbb99/podcast.rss" },

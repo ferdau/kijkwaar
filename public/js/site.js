@@ -80,9 +80,7 @@ function setupTonight() {
   const picked = [];
   for (const channel of pool) {
     if (!channel.programs?.length) continue;
-    if (channel.tier !== "prime" && Math.random() > (channel.weight || 0)) continue;
-    const program = channel.programs[Math.floor(Math.random() * channel.programs.length)];
-    picked.push({ ...program, channel: channel.name });
+    for (const program of channel.programs) picked.push({ ...program, channel: channel.name });
   }
   if (!picked.length) return;
   const base = window.KIJKWAAR_BASE || "";
@@ -121,8 +119,124 @@ function setupTonight() {
   }
 }
 
+const HIDDEN_CHANNELS_KEY = "kijkwaar.kanalen.verborgen";
+
+function hiddenChannels() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(HIDDEN_CHANNELS_KEY) || "[]");
+    return new Set(Array.isArray(stored) ? stored : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveHiddenChannels(channels) {
+  localStorage.setItem(HIDDEN_CHANNELS_KEY, JSON.stringify([...channels]));
+}
+
 function cardShown(card) {
-  return !card.classList.contains("is-hidden") && !card.classList.contains("is-filtered");
+  return !card.classList.contains("is-hidden") && !card.classList.contains("is-filtered") && !card.classList.contains("is-channel-hidden");
+}
+
+function applyHiddenChannels() {
+  const hidden = hiddenChannels();
+  const onChannelPage = location.pathname.includes("/kanaal/");
+  document.querySelectorAll(".card[data-channel]").forEach((card) => {
+    const type = card.getAttribute("data-type") || "";
+    const channel = card.getAttribute("data-channel") || "";
+    const hideable = type === "youtube" || type === "short";
+    card.classList.toggle("is-channel-hidden", hideable && !onChannelPage && hidden.has(channel));
+  });
+  document.querySelectorAll(".channel-rail").forEach((rail) => {
+    const cards = [...rail.querySelectorAll(".channel-card")];
+    cards.sort((a, b) => Number(hidden.has(a.getAttribute("data-channel") || "")) - Number(hidden.has(b.getAttribute("data-channel") || "")));
+    cards.forEach((card) => {
+      card.classList.toggle("is-channel-muted", hidden.has(card.getAttribute("data-channel") || ""));
+      rail.append(card);
+    });
+  });
+  document.querySelectorAll(".kanaal-verberg").forEach((button) => {
+    const channel = button.getAttribute("data-channel") || "";
+    const isHidden = hidden.has(channel);
+    button.textContent = isHidden ? "Toon kanaal" : "Verberg kanaal";
+    button.setAttribute("aria-pressed", String(isHidden));
+  });
+}
+
+function setupHiddenChannels() {
+  document.querySelectorAll(".kanaal-verberg").forEach((button) => {
+    button.addEventListener("click", () => {
+      const channel = button.getAttribute("data-channel") || "";
+      if (!channel) return;
+      const hidden = hiddenChannels();
+      if (hidden.has(channel)) hidden.delete(channel);
+      else hidden.add(channel);
+      saveHiddenChannels(hidden);
+      applyHiddenChannels();
+      applyFilter();
+    });
+  });
+  applyHiddenChannels();
+}
+
+function currentView() {
+  return document.querySelector('.view-toggle[aria-pressed="true"]')?.dataset.view || "";
+}
+
+function applyView(view = currentView()) {
+  const toggles = [...document.querySelectorAll(".view-toggle")];
+  if (!toggles.length) return;
+  document.getElementById("inhoud")?.classList.remove("is-view-search");
+  toggles.forEach((toggle) => toggle.setAttribute("aria-pressed", String(toggle.dataset.view === view)));
+  document.querySelectorAll("[data-view-panel]").forEach((panel) => {
+    panel.hidden = panel.getAttribute("data-view-panel") !== view;
+  });
+}
+
+function showSearchPanels() {
+  document.getElementById("inhoud")?.classList.add("is-view-search");
+  document.querySelectorAll("[data-view-panel]").forEach((panel) => {
+    panel.hidden = false;
+  });
+}
+
+function setupViewToggles() {
+  const toggles = [...document.querySelectorAll(".view-toggle")];
+  if (!toggles.length || toggles[0].dataset.bound === "true") {
+    applyView();
+    return;
+  }
+  toggles.forEach((toggle) => {
+    toggle.dataset.bound = "true";
+    toggle.addEventListener("click", () => applyView(toggle.dataset.view));
+  });
+  const pageSearch = document.getElementById("paginazoek");
+  pageSearch?.addEventListener("input", () => {
+    if (!pageSearch.value.trim()) {
+      applyView();
+      return;
+    }
+    showSearchPanels();
+  });
+  applyView();
+}
+
+function searchWords(value) {
+  return String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+}
+
+function matchesSearch(haystack, query) {
+  const needles = searchWords(query);
+  if (!needles.length) return true;
+  const words = searchWords(haystack);
+  return needles.every((needle) =>
+    words.some((word) => (needle.length <= 2 ? word === needle : word === needle || word.startsWith(needle))),
+  );
 }
 
 function applyFilter() {
@@ -132,7 +246,7 @@ function applyFilter() {
     const ids = (node.getAttribute("data-providers") || "").split(",").filter(Boolean);
     node.classList.toggle("is-hidden", !matchesFilter(ids, selected));
   });
-  document.querySelectorAll(".row, .channel-block, .content-block, .channel-group").forEach((row) => {
+  document.querySelectorAll(".row, .channel-block, .content-block, .channel-group, .view-panel").forEach((row) => {
     const cards = [...row.querySelectorAll(".card, .channel-card")];
     const any = cards.some(cardShown);
     row.classList.toggle("is-hidden", cards.length > 0 && !any);
@@ -235,8 +349,8 @@ async function setupSearch() {
     const q = page.value.trim().toLowerCase();
     const nodes = document.querySelectorAll("#inhoud .card, #inhoud .channel-card, #inhoud .section-index li");
     nodes.forEach((node) => {
-      const hay = (node.getAttribute("data-search") || node.textContent || "").toLowerCase();
-      node.classList.toggle("is-filtered", Boolean(q) && !hay.includes(q));
+      const hay = node.getAttribute("data-search") || node.textContent || "";
+      node.classList.toggle("is-filtered", Boolean(q) && !matchesSearch(hay, q));
     });
     applyFilter();
   };
@@ -270,6 +384,7 @@ async function setupCatalogSearch(field) {
         if (node.id !== "zoekresultaten" && node !== home) node.hidden = Boolean(q);
       });
     }
+    if (!q) applyView();
     if (!q) {
       target.hidden = true;
       target.innerHTML = "";
@@ -277,10 +392,10 @@ async function setupCatalogSearch(field) {
     }
     target.hidden = false;
     const hits = (data.titles || [])
-      .filter((title) => [title.title, title.showTitle, title.guest, title.topic, title.channel].some((value) => String(value || "").toLowerCase().includes(q)))
+      .filter((title) => matchesSearch([title.title, title.showTitle, title.guest, title.topic, title.channel].filter(Boolean).join(" "), q))
       .filter((title) => matchesFilter(title.providers || [], selected));
     const showHits = (data.podcastShows || []).filter((show) =>
-      `${show.name} ${show.publisher || ""} ${show.latestTitle || ""}`.toLowerCase().includes(q),
+      matchesSearch(`${show.name} ${show.publisher || ""} ${show.latestTitle || ""}`, q),
     );
     const cards = [
       ...showHits.map((show) => {
@@ -302,6 +417,8 @@ async function setupCatalogSearch(field) {
 
 setupTonight();
 setupServicesForm();
+setupHiddenChannels();
+setupViewToggles();
 applyFilter();
 setupSearchToggle();
 setupSearch();

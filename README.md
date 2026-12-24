@@ -14,13 +14,14 @@ De site staat op [ferdau.github.io/kijkwaar](https://ferdau.github.io/kijkwaar/)
 - Dagelijkse catalogus van Vlaamse tv, streaming, YouTube en podcasts
 - Per titel: waar je kan kijken, met link naar de aanbieder
 - Filter op jouw diensten; standaard staan de gratis diensten aan
-- Homepage met gemengde rijen, van nieuw tot vanavond
-- Vanavond focust op primetime van VRT 1, VTM en Play4. Canvas, Play5 en VTM 2 verschijnen minder vaak. Per zender bewaren we twee programma's; de pagina kiest er bij het laden willekeurig één
+- Homepage zonder de rijen Nieuw in de laatste 24 uur, Nieuw deze week, Podcasts, Vanavond om 20 uur, Gratis kijken en Online. Die blijven bereikbaar via hun eigen pagina of bij Categorieën
+- Vanavond op tv toont de volledige strook: per zender de bewaarde primetimeprogramma's, inclusief Canvas, Play5, VTM 2 en de andere gevolgde zenders
 - Aparte pagina's voor series, films, online, podcasts en Shorts. Die types blijven gescheiden
-- Online, podcasts en Shorts tonen eerst de kanalen of reeksen, daaronder de recente items. Online-video's staan in landscape, met kanaal en publicatiedatum
+- Online opent op de video's, Shorts op de Shorts. Met de toggles wissel je naar de kanalen. Online-video's staan in landscape, met kanaal en publicatiedatum. Op een kanaal- of videopagina kan je een kanaal verbergen; dat kanaal schuift dan naar het einde van de kanalenlijst
+- Podcasts opent op de recente afleveringen. Met de toggles Afleveringen en Podcasts wissel je van lijst
 - Podcasts zonder nieuwe aflevering in ongeveer drie maanden staan in een aparte groep. Maandelijkse reeksen, ook die rond het begin van de maand verschijnen, staan samen bij Maandelijks
 - Zoeken in de header is altijd site-breed. Series, films, online, podcasts en Shorts hebben daarnaast een zoekknop naast de paginatitel, voor zoeken binnen die pagina
-- Statische HTML, elke nacht opnieuw gebouwd. Zoeken, filter en de Vanavond-keuze gebeuren in de browser
+- Statische HTML, elke nacht opnieuw gebouwd. Zoeken en het dienstenfilter gebeuren in de browser. Korte zoektermen zoals AA moeten als heel woord voorkomen
 
 ## Hoe het in elkaar zit
 
@@ -190,7 +191,7 @@ Publieke RSS per reeks. Discovery gebruikt twee Apple-API's, zonder sleutel:
 1. Charts: `https://rss.marketingtools.apple.com/api/v2/be/podcasts/top/50/podcasts.json` en de Apple-comedylijsten `genre=1303` en `genre=1496`
 2. Lookup: `https://itunes.apple.com/lookup?id=…&country=be&entity=podcast` voor de `feedUrl`
 
-Een chartreeks komt erbij als de uitgever Vlaams of lokaal is, of als de publieke RSS `nl-be` of een Vlaamse plaats noemt. Zo blijven onafhankelijke makers zoals Palaver en FOKCAST vindbaar, ook wanneer hun naam geen zender of krant bevat. Collector: `src/collectors/podcasts.js`. De vaste lijst staat in `config/sources.json` onder `podcasts`. Die lijst volgt onder meer de Oorkondes, de Belgian Podcast Awards, de Apple-top in België, populaire Vlaamse comedyreeksen en reeksen op VRT MAX. Voorbeelden zijn Nerdland, Kop of munt, De vierkante paal, De Kroongetuigen, Weetikveel, Universiteit van Vlaanderen, VRT-reeksen en Play-reeksen.
+Een chartreeks komt erbij als de uitgever Vlaams of lokaal is, of als de publieke RSS `nl-be` of een Vlaamse plaats noemt. Zo blijven onafhankelijke makers zoals Palaver en FOKCAST vindbaar, ook wanneer hun naam geen zender of krant bevat. Collector: `src/collectors/podcasts.js`. De vaste lijst staat in `config/sources.json` onder `podcasts`. Een ontbrekende reeks voeg je toe met een pull request: zet id, naam, publisher en de publieke RSS-feed in die lijst. De stappen staan in [CONTRIBUTING.md](CONTRIBUTING.md). Die lijst volgt onder meer de Oorkondes, de Belgian Podcast Awards, de Apple-top in België, populaire Vlaamse comedyreeksen en reeksen op VRT MAX. Voorbeelden zijn Nerdland, Kop of munt, De vierkante paal, De Kroongetuigen, Weetikveel, Universiteit van Vlaanderen, VRT-reeksen en Play-reeksen.
 
 Per reeks lezen we de recentste afleveringen, artwork, gast of onderwerp uit de titel, en het publicatieritme uit de publicatiedata: dagelijks, wekelijks, maandelijks, enzovoort. Een reeks zonder nieuwe aflevering in ongeveer 90 dagen komt bij “Al even niet meer actief”. Recente afleveringen tonen alleen reeksen die nog actief zijn.
 

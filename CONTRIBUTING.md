@@ -51,11 +51,33 @@ De ingest zoekt het channel-id zelf op via de publieke kanaalpagina en leest daa
 
 ## Een podcast toevoegen
 
-1. Zoek de publieke RSS-feed.
-2. Zet id, naam, publisher en feed in `config/sources.json` onder `podcasts`.
-3. Draai `npm run daily` en controleer `/podcasts.html`. Kijk of het ritme klopt, bijvoorbeeld wekelijks of maandelijks. Een reeks zonder nieuwe aflevering in ongeveer drie maanden hoort bij “Al even niet meer actief”.
+1. Zoek de reeks. Voor Vlaanderen is de vaste lijst in `config/sources.json` de betrouwbare basis, ook voor onafhankelijke makers zoals Palaver of FOKCAST.
+2. Zoek de publieke RSS-feed. Die staat soms op de site van de reeks. Anders zoek je de Apple-id en vraag je de feed op zonder sleutel:
 
-De Apple-charts voor België, inclusief comedy, vullen extra Vlaamse reeksen aan. Onafhankelijke makers zonder zendernaam horen in de vaste lijst, of komen binnen via `nl-be` of een Vlaamse plaats in de RSS. Een vaste feed in de config blijft de betrouwbare basis.
+```bash
+curl "https://itunes.apple.com/search?term=Palaver&country=be&media=podcast&entity=podcast"
+```
+
+Kopieer `feedUrl` uit het resultaat. Controleer daarna of de feed publiek opent en afleveringen bevat:
+
+```bash
+curl -I "https://feed.podbean.com/palaver/feed.xml"
+```
+
+3. Voeg in `config/sources.json` onder `podcasts` één regel toe:
+
+```json
+{ "id": "palaver", "name": "Palaver", "publisher": "Edouard De Prez", "feed": "https://feed.podbean.com/palaver/feed.xml" }
+```
+
+- `id`: korte unieke slug, alleen kleine letters, cijfers en streepjes. Die slug wordt de URL, bijvoorbeeld `/podcast/palaver.html`.
+- `name`: de naam zoals luisteraars die kennen.
+- `publisher`: maker, zender of netwerk.
+- `feed`: de publieke RSS-URL. Gebruik geen privéfeed, login of app-token.
+
+4. Open een pull request met alleen die wijziging. Als je lokaal kan controleren: `npm run daily`, daarna `/podcasts.html` en de reekspagina. Het ritme, bijvoorbeeld wekelijks of maandelijks, leidt de ingest af uit de publicatiedata. Een reeks zonder nieuwe aflevering in ongeveer drie maanden hoort bij “Al even niet meer actief”.
+
+De Apple-charts voor België, inclusief comedy, vullen extra Vlaamse reeksen aan. Een chartreeks komt binnen als de uitgever Vlaams of lokaal is, of als de RSS `nl-be` of een Vlaamse plaats noemt. Een vaste feed in de config blijft de betrouwbare basis.
 
 ## Een sectie of zender
 

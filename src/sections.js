@@ -14,7 +14,7 @@ export function buildSections(catalog, sectionDefs, now = new Date()) {
   const built = sectionDefs.map((def) => {
     if (def.id === "vanavond") {
       const pool = tonightPool(titles, today);
-      return { ...def, pool, items: fallbackTonight(pool) };
+      return { ...def, pool, items: completeTonight(pool) };
     }
     return {
       ...def,
@@ -29,7 +29,7 @@ function pick(id, titles, now, today, start) {
     case "nieuw-24u":
       return sortNew(titles.filter((title) => title.type !== "short" && isFresh(title, now, start, 24)));
     case "vanavond":
-      return fallbackTonight(tonightPool(titles, today));
+      return completeTonight(tonightPool(titles, today));
     case "vanavond-20u":
       return tonight(titles, today, 19.75, 21.25).filter((title) =>
         title.airings?.some((airing) => PRIME_CHANNELS.includes(airing.channel)),
@@ -122,7 +122,7 @@ function pick(id, titles, now, today, start) {
     case "klassiekers":
       return titles.filter((title) => /backeljau|fawlty|mr\. bean|columbo|friends/i.test(title.title));
     case "nieuwe-films":
-      return sortNew(titles.filter((title) => title.type === "film" && isFresh(title, now, start, 21 * 24)));
+      return sortLatest(titles.filter((title) => title.type === "film" && isFresh(title, now, start, 21 * 24)));
     case "korte-kijk":
       return sortNew(titles.filter((title) => title.type === "short"));
     case "binge":
@@ -239,8 +239,8 @@ function tonightPool(titles, today) {
     .filter((channel) => channel.programs.length);
 }
 
-function fallbackTonight(pool) {
-  return pool.filter((channel) => channel.tier === "prime").flatMap((channel) => channel.programs.slice(0, 1));
+function completeTonight(pool) {
+  return pool.flatMap((channel) => channel.programs);
 }
 
 function channelAiring(title, channel, today, fromHour, toHour) {
@@ -304,6 +304,15 @@ function byGenre(titles, genre) {
 
 function sortNew(titles) {
   return [...titles].sort((a, b) => String(freshStamp(b)).localeCompare(String(freshStamp(a))));
+}
+
+function sortLatest(titles) {
+  return [...titles].sort(
+    (a, b) =>
+      String(b.firstSeenAt || "").localeCompare(String(a.firstSeenAt || "")) ||
+      String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")) ||
+      a.title.localeCompare(b.title, "nl"),
+  );
 }
 
 function sortAir(titles) {

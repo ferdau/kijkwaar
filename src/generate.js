@@ -1,4 +1,4 @@
-import { cp, mkdir, writeFile } from "node:fs/promises";
+import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { buildSections } from "./sections.js";
 import { readJson } from "./lib/http.js";
@@ -39,6 +39,7 @@ async function main() {
   await mkdir(resolve(dist, "titel"), { recursive: true });
   await mkdir(resolve(dist, "sectie"), { recursive: true });
   await mkdir(resolve(dist, "podcast"), { recursive: true });
+  await rm(resolve(dist, "kanaal"), { recursive: true, force: true });
   await mkdir(resolve(dist, "kanaal"), { recursive: true });
   await cp(resolve(root, "public"), dist, { recursive: true });
   await writeFile(resolve(dist, "catalog.json"), JSON.stringify({
@@ -55,6 +56,7 @@ async function main() {
     resolve(dist, "index.html"),
     layout({
       title: "KijkWaar — Alles wat je kan kijken. Op één plek.",
+      nav: "home",
       body: `
         ${heroHtml(hero, "")}
         <div id="zoekresultaten" class="grid grid-mixed" hidden></div>
@@ -77,6 +79,7 @@ async function main() {
     resolve(dist, "series.html"),
     layout({
       title: "Series — KijkWaar",
+      nav: "series",
       body: `${pageHead("Series", { search: { scope: "series", placeholder: "Zoek een serie" } })}
         ${gridHtml(series, "", "poster")}`,
       providers,
@@ -88,6 +91,7 @@ async function main() {
     resolve(dist, "films.html"),
     layout({
       title: "Films — KijkWaar",
+      nav: "films",
       body: `${pageHead("Films", { search: { scope: "film", placeholder: "Zoek een film" } })}
         ${gridHtml(films, "", "poster")}`,
       providers,
@@ -102,12 +106,14 @@ async function main() {
     resolve(dist, "online.html"),
     layout({
       title: "Online — KijkWaar",
+      nav: "online",
       body: channelPageHtml({
         title: "Online",
         channels: onlineChannels,
         items: online,
         channelHeading: "Kanalen",
-        itemsHeading: "Recente video's",
+        itemsHeading: "Video's",
+        itemsView: "videos",
         gridKind: "landscape",
         base: "",
         search: { scope: "youtube", placeholder: "Zoek een video of kanaal" },
@@ -121,12 +127,14 @@ async function main() {
     resolve(dist, "shorts.html"),
     layout({
       title: "Shorts — KijkWaar",
+      nav: "shorts",
       body: channelPageHtml({
         title: "Shorts",
         channels: shortChannels,
         items: shorts,
         channelHeading: "Kanalen",
-        itemsHeading: "Recente Shorts",
+        itemsHeading: "Shorts",
+        itemsView: "shorts",
         gridKind: "short",
         base: "",
         search: { scope: "short", placeholder: "Zoek een Short of kanaal" },
@@ -140,6 +148,7 @@ async function main() {
     resolve(dist, "nieuw.html"),
     layout({
       title: "Nieuw — KijkWaar",
+      nav: "nieuw",
       body: `${pageHead("Nieuw")}
         ${gridHtml(nieuw, "", "mixed")}`,
       providers,
@@ -151,6 +160,7 @@ async function main() {
     resolve(dist, "podcasts.html"),
     layout({
       title: "Podcasts — KijkWaar",
+      nav: "podcasts",
       body: podcastsHtml(catalog, ""),
       providers,
       statusById,
@@ -163,7 +173,8 @@ async function main() {
       resolve(dist, "kanaal", `${channel.slug}.html`),
       layout({
         title: `${channel.name} — KijkWaar`,
-        body: `${pageHead(channel.name, { search: { scope: channel.kind === "short" ? "short" : "youtube", placeholder: "Zoek in dit kanaal" } })}
+        nav: channel.kind === "short" ? "shorts" : "online",
+        body: `${pageHead(channel.name, { search: { scope: channel.kind === "short" ? "short" : "youtube", placeholder: "Zoek in dit kanaal" }, channel: channel.name })}
           ${gridHtml(items, "../", channel.kind === "short" ? "short" : "landscape")}`,
         providers,
         statusById,
@@ -180,6 +191,7 @@ async function main() {
       resolve(dist, "podcast", `${show.slug}.html`),
       layout({
         title: `${show.name} — KijkWaar`,
+        nav: "podcasts",
         body: podcastShowHtml(show, episodes, "../"),
         providers,
         statusById,
@@ -192,6 +204,7 @@ async function main() {
     resolve(dist, "zoeken.html"),
     layout({
       title: "Zoeken — KijkWaar",
+      nav: "",
       body: `<section class="page-head"><h1>Zoeken</h1></section>
         <div id="zoekresultaten" class="grid grid-mixed" hidden></div>`,
       providers,
@@ -204,8 +217,10 @@ async function main() {
     resolve(dist, "secties.html"),
     layout({
       title: "Categorieën — KijkWaar",
+      nav: "secties",
       body: `<section class="page-head"><h1>Categorieën</h1>
         <ul class="section-index">${sections
+          .filter((section) => section.id !== "vlaamse-fictie" && section.id !== "eigen-bodem")
           .map((section) => {
             const count =
               section.id === "niet-ondersteund"
@@ -240,6 +255,7 @@ async function main() {
       resolve(dist, "sectie", `${section.id}.html`),
       layout({
         title: `${section.title} — KijkWaar`,
+        nav: "secties",
         body,
         providers,
         statusById,
@@ -253,6 +269,7 @@ async function main() {
       resolve(dist, "titel", `${title.slug}.html`),
       layout({
         title: `${title.title} — KijkWaar`,
+        nav: titleNav(title.type),
         body: titleHtml(title, "../"),
         providers,
         statusById,
@@ -265,6 +282,7 @@ async function main() {
     resolve(dist, "diensten.html"),
     layout({
       title: "Mijn diensten — KijkWaar",
+      nav: "diensten",
       body: servicesHtml(providers, statusById),
       providers,
       statusById,
@@ -343,8 +361,34 @@ function tonightRowHtml(section, base) {
   </section>`;
 }
 
-function pageHead(title, { search } = {}) {
-  return `<section class="page-head"><div class="page-head-row"><h1>${escapeHtml(title)}</h1>${search ? categorySearchHtml(search) : ""}</div></section>`;
+function pageHead(title, { search, channel, toggles, suggest } = {}) {
+  return `<section class="page-head"><div class="page-head-row"><h1>${escapeHtml(title)}</h1>${toggles || ""}${suggest ? suggestHtml(suggest) : ""}${channel ? hideChannelHtml(channel) : ""}${search ? categorySearchHtml(search) : ""}</div></section>`;
+}
+
+function hideChannelHtml(channel) {
+  return `<button type="button" class="kanaal-verberg" data-channel="${escapeHtml(channel)}">Verberg kanaal</button>`;
+}
+
+function suggestHtml(label) {
+  return `<a class="suggest-link" href="https://forms.gle/SXZs9Y3co3t6tc2a7" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+}
+
+function podcastTogglesHtml() {
+  return viewTogglesHtml("Podcastweergave", [
+    ["afleveringen", "Afleveringen", true],
+    ["podcasts", "Podcasts", false],
+  ]);
+}
+
+function viewTogglesHtml(label, views) {
+  return `<div class="view-toggles" role="group" aria-label="${escapeHtml(label)}">
+      ${views
+        .map(
+          ([id, text, pressed]) =>
+            `<button type="button" class="view-toggle" data-view="${escapeHtml(id)}" aria-pressed="${pressed ? "true" : "false"}">${escapeHtml(text)}</button>`,
+        )
+        .join("")}
+    </div>`;
 }
 
 function categorySearchHtml({ scope, placeholder }) {
@@ -359,14 +403,21 @@ function categorySearchHtml({ scope, placeholder }) {
     </div>`;
 }
 
-function channelPageHtml({ title, channels, items, channelHeading, itemsHeading, gridKind, base, search }) {
-  return `${pageHead(title, { search })}
-    <section class="channel-block">
-      <div class="row-head"><h2>${escapeHtml(channelHeading)}</h2><span>${channels.length}</span></div>
+function channelPageHtml({ title, channels, items, channelHeading, itemsHeading, itemsView, gridKind, base, search }) {
+  return `${pageHead(title, {
+    search,
+    suggest: "Kanaal suggereren",
+    toggles: viewTogglesHtml(`${title}weergave`, [
+      [itemsView, itemsHeading, true],
+      ["kanalen", channelHeading, false],
+    ]),
+  })}
+    <section class="view-panel" data-view-panel="kanalen" hidden>
+      <div class="row-head view-panel-head"><h2>${escapeHtml(channelHeading)}</h2><span>${channels.length}</span></div>
       <div class="channel-rail">${channels.map((channel) => channelCard(channel, base)).join("")}</div>
     </section>
-    <section class="content-block">
-      <div class="row-head"><h2>${escapeHtml(itemsHeading)}</h2><span>${items.length}</span></div>
+    <section class="view-panel content-block" data-view-panel="${escapeHtml(itemsView)}">
+      <div class="row-head view-panel-head"><h2>${escapeHtml(itemsHeading)}</h2><span>${items.length}</span></div>
       ${items.length ? gridHtml(items, base, gridKind) : `<p class="empty">Vandaag zijn er geen items binnengehaald.</p>`}
     </section>`;
 }
@@ -384,7 +435,7 @@ function gridKindFor(items) {
 }
 
 function cardHtml(title, base) {
-  return `<article class="card" data-providers="${title.providers.join(",")}" data-type="${title.type}" data-search="${escapeHtml(searchText(title))}">
+  return `<article class="card" data-providers="${title.providers.join(",")}" data-type="${title.type}" data-channel="${escapeHtml(title.channel || title.showTitle || "")}" data-search="${escapeHtml(searchText(title))}">
     <a href="${base}titel/${title.slug}.html">
       ${poster(title)}
       <h3>${escapeHtml(title.title)}</h3>
@@ -397,7 +448,7 @@ function channelCard(channel, base) {
   const image = channel.image
     ? `<img src="${escapeHtml(channel.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(channel.name.slice(0, 42))}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
     : `<div class="poster-fallback">${escapeHtml(channel.name.slice(0, 42))}</div>`;
-  return `<article class="channel-card" data-providers="${escapeHtml(channel.providers)}" data-type="channel" data-search="${escapeHtml(`${channel.name} ${channel.meta || ""}`.toLowerCase())}">
+  return `<article class="channel-card" data-providers="${escapeHtml(channel.providers)}" data-type="channel" data-channel="${escapeHtml(channel.name)}" data-search="${escapeHtml(`${channel.name} ${channel.meta || ""}`.toLowerCase())}">
     <a href="${base}${channel.href}">
       ${image}
       <h3>${escapeHtml(channel.name)}</h3>
@@ -522,7 +573,10 @@ function titleHtml(title, base) {
   if (title.type === "podcast" && title.topic && title.topic !== title.title) extra.push(`<p>Onderwerp: ${escapeHtml(title.topic)}</p>`);
   if (title.type === "podcast" && title.publishedAt) extra.push(`<p>Gepubliceerd: ${escapeHtml(formatDate(title.publishedAt))}</p>`);
   if (title.type === "podcast" && title.cadenceLabel) extra.push(`<p>${escapeHtml(title.cadenceLabel)}${title.nextAt ? ` · volgende verwacht ${escapeHtml(formatWhen(title.nextAt))}` : ""}</p>`);
-  if ((title.type === "youtube" || title.type === "short") && title.channel) extra.push(`<p>Kanaal: ${escapeHtml(title.channel)}</p>`);
+  if ((title.type === "youtube" || title.type === "short") && title.channel) {
+    extra.push(`<p>Kanaal: ${escapeHtml(title.channel)}</p>`);
+    extra.push(hideChannelHtml(title.channel));
+  }
   if ((title.type === "youtube" || title.type === "short") && title.publishedAt) extra.push(`<p>Geplaatst: ${escapeHtml(formatDate(title.publishedAt))}</p>`);
   return `<article class="title-page" data-providers="${title.providers.join(",")}" data-type="${escapeHtml(title.type)}">
     <div class="title-poster">${poster(title, "hero")}</div>
@@ -588,13 +642,13 @@ function podcastsHtml(catalog, base) {
       <div class="channel-grid">${inactive.map((show) => channelCard(podcastChannel(show), base)).join("")}</div>
     </section>`
     : "";
-  return `${pageHead("Podcasts", { search: { scope: "podcast", placeholder: "Zoek een podcast, gast of onderwerp" } })}
-    <section class="channel-block">
-      <div class="row-head"><h2>Reeksen</h2><span>${shows.length}</span></div>
+  return `${pageHead("Podcasts", { search: { scope: "podcast", placeholder: "Zoek een podcast, gast of onderwerp" }, toggles: podcastTogglesHtml(), suggest: "Kanaal suggereren" })}
+    <section class="view-panel" data-view-panel="podcasts" hidden>
+      <div class="row-head view-panel-head"><h2>Podcasts</h2><span>${shows.length}</span></div>
       ${groups || inactiveGroup ? `${groups}${inactiveGroup}` : `<p class="empty">Vandaag zijn er geen podcasts binnengehaald.</p>`}
     </section>
-    <section class="content-block" id="afleveringen">
-      <div class="row-head"><h2>Recente afleveringen</h2><span>${episodes.length}</span></div>
+    <section class="view-panel content-block" id="afleveringen" data-view-panel="afleveringen">
+      <div class="row-head view-panel-head"><h2>Afleveringen</h2><span>${episodes.length}</span></div>
       ${episodes.length ? gridHtml(episodes, base, "square") : `<p class="empty">Nog geen recente afleveringen.</p>`}
     </section>`;
 }
@@ -677,6 +731,33 @@ function servicesHtml(providers, statusById) {
     </form>`;
 }
 
+const NAV_ITEMS = [
+  ["home", "index.html", "Home"],
+  ["series", "series.html", "Series"],
+  ["films", "films.html", "Films"],
+  ["online", "online.html", "Online"],
+  ["podcasts", "podcasts.html", "Podcasts"],
+  ["shorts", "shorts.html", "Shorts"],
+  ["nieuw", "nieuw.html", "Nieuw"],
+  ["secties", "secties.html", "Categorieën"],
+];
+
+function titleNav(type) {
+  if (type === "series") return "series";
+  if (type === "film") return "films";
+  if (type === "youtube") return "online";
+  if (type === "short") return "shorts";
+  if (type === "podcast") return "podcasts";
+  return "";
+}
+
+function navHtml(base, current) {
+  return NAV_ITEMS.map(([id, href, label]) => {
+    const active = id === current ? ` class="is-active" aria-current="page"` : "";
+    return `<a href="${base}${href}"${active}>${label}</a>`;
+  }).join("\n      ");
+}
+
 function layout({
   title,
   body,
@@ -684,6 +765,7 @@ function layout({
   statusById,
   base = "",
   searchOpen = false,
+  nav = "",
 }) {
   const searchPlaceholder = "Zoeken";
   return `<!doctype html>
@@ -700,14 +782,7 @@ function layout({
   <header class="top">
     <a class="brand" href="${base}index.html"><img src="${base}assets/logo.svg" alt="KijkWaar"></a>
     <nav>
-      <a href="${base}index.html">Home</a>
-      <a href="${base}series.html">Series</a>
-      <a href="${base}films.html">Films</a>
-      <a href="${base}online.html">Online</a>
-      <a href="${base}podcasts.html">Podcasts</a>
-      <a href="${base}shorts.html">Shorts</a>
-      <a href="${base}nieuw.html">Nieuw</a>
-      <a href="${base}secties.html">Categorieën</a>
+      ${navHtml(base, nav)}
     </nav>
     <div class="zoek-wrap${searchOpen ? " is-open" : ""}">
       <button type="button" class="zoek-knop" aria-label="Zoeken" aria-expanded="${searchOpen ? "true" : "false"}" aria-controls="zoekveld">
@@ -718,11 +793,11 @@ function layout({
         <input id="zoekveld" class="search-input" type="search" autocomplete="off" placeholder="${escapeHtml(searchPlaceholder)}" data-scope="all">
       </div>
     </div>
-    <a class="dienst-knop" href="${base}diensten.html">Mijn diensten</a>
+    <a class="dienst-knop${nav === "diensten" ? " is-active" : ""}" href="${base}diensten.html"${nav === "diensten" ? ` aria-current="page"` : ""}>Mijn diensten</a>
   </header>
   <main id="inhoud">${body}</main>
   <footer>
-    <p>Gids, geen streamingdienst. <a href="https://forms.gle/SXZs9Y3co3t6tc2a7" target="_blank" rel="noopener noreferrer">Feedback</a> · <a href="https://github.com/ferdau/kijkwaar" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    <p>KijkWaar is geen streamingdienst, maar een gids. <a href="https://forms.gle/SXZs9Y3co3t6tc2a7" target="_blank" rel="noopener noreferrer">Feedback</a> · <a href="https://github.com/ferdau/kijkwaar" target="_blank" rel="noopener noreferrer">GitHub</a></p>
     <p>Open source. Posters en beschikbaarheid kunnen van TMDB/JustWatch komen.</p>
   </footer>
   <script>window.KIJKWAAR_BASE=${JSON.stringify(base)};window.KIJKWAAR_PROVIDERS=${JSON.stringify(providers)};window.KIJKWAAR_STATUS=${JSON.stringify(statusById)};</script>
