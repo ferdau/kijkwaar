@@ -22,15 +22,60 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/cache
+          key: kijkwaar-lookup-${{ github.run_id }}
+          restore-keys: |
+            kijkwaar-lookup-
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/catalog.json
+            data/ingest-report.json
+          key: kijkwaar-catalog-${{ github.run_id }}
+          restore-keys: |
+            kijkwaar-catalog-
+      - name: Kies refresh of alleen bouwen
+        id: mode
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_BEFORE: ${{ github.event.before }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: node scripts/pages-mode.js
       - name: Catalogus ophalen en site bouwen
+        if: steps.mode.outputs.refresh == 'true'
         env:
           CHROME_PATH: /usr/bin/google-chrome
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
         run: npm run daily
+      - name: Site bouwen met bewaarde catalogus
+        if: steps.mode.outputs.refresh != 'true'
+        run: npm run build
+      - name: Controleren welke cache bestaat
+        id: cache-files
+        if: success()
+        run: |
+          echo "lookup=$([ -d data/cache ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "catalog=$([ -f data/catalog.json ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/save@v4
+        if: success() && steps.cache-files.outputs.lookup == 'true'
+        with:
+          path: data/cache
+          key: kijkwaar-lookup-${{ github.run_id }}
+      - uses: actions/cache/save@v4
+        if: success() && steps.cache-files.outputs.catalog == 'true'
+        with:
+          path: |
+            data/catalog.json
+            data/ingest-report.json
+          key: kijkwaar-catalog-${{ github.run_id }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

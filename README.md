@@ -113,10 +113,16 @@ De live site is [https://ferdau.github.io/kijkwaar/](https://ferdau.github.io/ki
 
 `kijkwaar.github.io` vraagt een GitHub-organisatie of -account met de naam `kijkwaar`. Tot die bestaat, hosten we de site als projectpagina van deze repo.
 
-Elke nacht om 00:00 Belgische tijd, en bij elke push naar `main`, draait de workflow in `.github/workflows/pages.yml`:
+De workflow in `.github/workflows/pages.yml` publiceert `dist/` naar GitHub Pages. GitHub bewaart `data/catalog.json` en `data/cache/` in de Actions-cache. Die bestanden blijven uit git.
 
-1. `npm run daily` haalt de catalogus op en bouwt `dist/`
-2. GitHub Pages publiceert die map
+Een volledige refresh (`npm run daily`) draait:
+
+- elke nacht om 00:00 Belgische tijd
+- bij een handmatige start: Actions → Pages → Run workflow
+- bij een push naar `main` die bronnen raakt: `config/sources.json`, `config/providers.json`, `src/ingest.js`, `src/collectors/`, `src/lib/`, `package.json` of de Pages-workflow zelf
+- als er nog geen bewaarde catalogus is
+
+Een push naar `main` met alleen sitebestanden, zoals `public/`, `src/generate.js`, `src/sections.js` of `config/sections.json`, zet de bewaarde catalogus terug en draait alleen `npm run build`. De live site krijgt dan de nieuwe vormgeving met de catalogus van de laatste refresh.
 
 Op de GitHub-runner staat Chrome op `/usr/bin/google-chrome`. De workflow zet daarom `CHROME_PATH`. TMDB-sleutels horen in Actions secrets `TMDB_API_KEY` en `TMDB_READ_TOKEN`, niet in de repo.
 
@@ -216,7 +222,7 @@ Series en films zonder bruikbare tekst krijgen een omschrijving uit publieke bro
 
 Lege cache-resultaten worden bij een volgende run opnieuw geprobeerd.
 
-Caches staan in `data/cache/` en gaan niet mee in git.
+Caches staan in `data/cache/` en gaan niet mee in git. Op GitHub bewaart de Pages-workflow die cache en de catalogus tussen runs.
 
 ## Projectstructuur
 
@@ -232,6 +238,7 @@ src/lib/                 HTTP, Chrome, posters, omschrijvingen, tekst, podcast-r
 src/sections.js          welke titels in welke rij komen
 public/                  CSS, JS, logo
 scripts/daily.sh         nachtelijke run
+scripts/pages-mode.js    kiest op GitHub tussen refresh en alleen bouwen
 data/                    catalogus en cache, lokaal
 dist/                    gegenereerde site, lokaal
 ```
