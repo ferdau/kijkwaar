@@ -147,6 +147,18 @@
     { "id": "de-gifmenger", "name": "De Gifmenger", "publisher": "VRT", "feed": "https://podcasts.vrt.be/v1/program-dddd9dcc-9fbc-4928-93e4-8463fbabe063" },
     { "id": "kinderen-van-de-kerk", "name": "Kinderen van de kerk", "publisher": "HLN", "feed": "https://www.omnycontent.com/d/playlist/c292b3ac-094e-4616-a956-a99800ed54e9/839de4da-ea31-4cfd-8a9e-b0d500901572/aaabfd31-b501-4ba3-bb63-b0d500b58178/podcast.rss" },
     { "id": "terug-naar-de-jaren-nul", "name": "Terug naar de jaren nul", "publisher": "VRT", "feed": "https://podcasts.vrt.be/v1/program-40ecba80-3dbf-4f65-bf8a-3e40c5fbd5f5" },
-    { "id": "senor-sarens", "name": "Señor Sarens", "publisher": "VRT", "feed": "https://podcasts.vrt.be/v1/program-152215dd-4585-47f4-b15a-6748b46a32bd" }
+    { "id": "senor-sarens", "name": "Señor Sarens", "publisher": "VRT", "feed": "https://podcasts.vrt.be/v1/program-152215dd-4585-47f4-b15a-6748b46a32bd" },
+    { "id": "palaver", "name": "Palaver", "publisher": "Edouard De Prez", "feed": "https://feed.podbean.com/palaver/feed.xml" },
+    { "id": "fokcast", "name": "FOKCAST", "publisher": "Fokke van der Meulen", "feed": "https://rss.libsyn.com/shows/59979/destinations/230581.xml" },
+    { "id": "elektra-podcast", "name": "Elektra Podcast", "publisher": "Wouter Monden", "feed": "https://feeds.redcircle.com/9a43318e-280b-4a53-a74a-9352802a8513" },
+    { "id": "de-ongelogen-waarheid", "name": "De ongelogen waarheid", "publisher": "Humo", "feed": "https://www.omnycontent.com/d/playlist/c292b3ac-094e-4616-a956-a99800ed54e9/c3bbc84c-0df4-4fc7-bfa2-adf600bd04ab/52d3492c-2e37-4a31-8391-adf600bdb763/podcast.rss" },
+    { "id": "shht-de-gebuurs", "name": "Shht de gebuurs", "publisher": "Bram Vuylsteker", "feed": "https://anchor.fm/s/de2aef34/podcast/rss" },
+    { "id": "jeroen-leenders-experience", "name": "Jeroen Leenders Experience", "publisher": "Jeroen Leenders", "feed": "https://feeds.soundcloud.com/users/soundcloud:users:430686624/sounds.rss" },
+    { "id": "wezienwel", "name": "WeZienWel", "publisher": "Dimitri De Brucker & Gilles Van Schuylenbergh", "feed": "https://feed.podcasts.com/rss_feed/42732a37c4637033b567d0783422fd4d?inti=cool" },
+    { "id": "ambetant", "name": "Ambetant", "publisher": "Peter De Klerck & Christophe De Mulder", "feed": "https://anchor.fm/s/1036b0e14/podcast/rss" },
+    { "id": "julie-olly-wannabe-late-night", "name": "Julie & Olly Wannabe Late Night", "publisher": "VRT", "feed": "https://podcasts.vrt.be/v1/program-b4eb426f-13fa-45a8-8959-dc63314d2fe5" },
+    { "id": "proper-geknipt", "name": "Proper Geknipt", "publisher": "Gert Thielemans & Gert Rombouts", "feed": "https://feeds.acast.com/public/shows/64312511db149500113c168e" },
+    { "id": "kletsuurtje", "name": "Kletsuurtje", "publisher": "Kletsuurtje", "feed": "https://anchor.fm/s/e88bf9f0/podcast/rss" },
+    { "id": "moules-de-geek", "name": "Moules de Geek", "publisher": "Mosselen0130 Podcast Netwerk", "feed": "https://rss.libsyn.com/shows/54445/destinations/199622.xml" }
   ]
 }

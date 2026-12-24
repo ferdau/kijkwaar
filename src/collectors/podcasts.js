@@ -4,7 +4,10 @@ import { slugify } from "../lib/text.js";
 import { analyzeCadence, episodeFocus, isInactiveShow } from "../lib/cadence.js";
 
 const FLEMISH_HINT =
-  /vrt|radio 1|radio 2|sporza|play|hln|nieuwsblad|standaard|de tijd|de morgen|vtm|klara|mnm|qmusic|stubru|studio story|nerdland|universiteit van vlaanderen|hbvl|roularta|goplay|audiohuis|ketnet|canvas|voetbal|vierkante paal|tendances|trends/i;
+  /vrt|radio 1|radio 2|sporza|play|hln|humo|nieuwsblad|standaard|de tijd|de morgen|vtm|klara|mnm|qmusic|stubru|studio story|nerdland|universiteit van vlaanderen|hbvl|roularta|goplay|audiohuis|ketnet|canvas|voetbal|vierkante paal|tendances|trends/i;
+const FLEMISH_PLACE =
+  /vlaanderen|vlaamse|belgië|belgie|antwerpen|gentse|\bgent\b|brugge|leuven|mechelen|hasselt|kortrijk|oostende|west-vlaams|antwerps|limburg/i;
+const FLEMISH_FEED = new RegExp(`nl-be|${FLEMISH_PLACE.source}`, "i");
 const SKIP_CHART =
   /rtl|france|bbc|goalhanger|new york times|konbini|rmc|europe 1|radio classique|grosses têtes|c dans l'air|heure du crime|affaires sensibles|hondelatte|rest is /i;
 
@@ -17,7 +20,9 @@ export async function collectPodcasts(shows) {
   for (const show of catalog) {
     try {
       const xml = await fetchText(show.feed);
-      const episodes = rssItems(xml).filter((entry) => entry.title);
+      const episodes = rssItems(xml)
+        .filter((entry) => entry.title)
+        .sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0));
       const cadence = analyzeCadence(episodes.map((entry) => entry.publishedAt).filter(Boolean));
       const image = episodes.find((entry) => entry.image)?.image || show.image || null;
       const showUrl = podcastShowUrl(xml, show);
@@ -75,13 +80,13 @@ export async function collectPodcasts(shows) {
 async function expandShows(shows) {
   const byFeed = new Map(shows.map((show) => [show.feed, show]));
   try {
-    const chart = JSON.parse(await fetchText("https://rss.marketingtools.apple.com/api/v2/be/podcasts/top/50/podcasts.json"));
-    for (const row of chart.feed?.results || []) {
+    for (const row of await chartRows()) {
       const hay = `${row.name} ${row.artistName}`;
-      if (SKIP_CHART.test(hay) || !FLEMISH_HINT.test(hay)) continue;
+      if (SKIP_CHART.test(hay)) continue;
       const lookup = JSON.parse(await fetchText(`https://itunes.apple.com/lookup?id=${row.id}&country=be&entity=podcast`));
       const hit = lookup.results?.[0];
       if (!hit?.feedUrl || byFeed.has(hit.feedUrl)) continue;
+      if (!(await chartEligible(hay, hit.feedUrl))) continue;
       byFeed.set(hit.feedUrl, {
         id: slugify(hit.collectionName),
         name: hit.collectionName,
@@ -94,6 +99,58 @@ async function expandShows(shows) {
     // Chart is extra discovery; curated feeds blijven de basis.
   }
   return [...byFeed.values()];
+}
+
+async function chartRows() {
+  const rows = [];
+  const seen = new Set();
+  const add = (row) => {
+    if (!row?.id || seen.has(row.id)) return;
+    seen.add(row.id);
+    rows.push(row);
+  };
+
+  const top = JSON.parse(await fetchText("https://rss.marketingtools.apple.com/api/v2/be/podcasts/top/50/podcasts.json"));
+  for (const row of top.feed?.results || []) add(row);
+
+  for (const genre of ["1303", "1496"]) {
+    const chart = JSON.parse(await fetchText(`https://itunes.apple.com/be/rss/toppodcasts/limit=50/genre=${genre}/json`));
+    for (const entry of chart.feed?.entry || []) {
+      add({
+        id: entry.id?.attributes?.["im:id"],
+        name: entry["im:name"]?.label,
+        artistName: entry["im:artist"]?.label,
+        artworkUrl100: entry["im:image"]?.[0]?.label || null,
+      });
+    }
+  }
+  return rows;
+}
+
+async function chartEligible(hay, feedUrl) {
+  const info = await feedInfo(feedUrl);
+  if (!info) return FLEMISH_HINT.test(hay);
+  if (SKIP_CHART.test(info.hay)) return false;
+  if (/^nl-nl\b/i.test(info.language) && !FLEMISH_PLACE.test(info.hay)) return false;
+  return FLEMISH_HINT.test(hay) || FLEMISH_FEED.test(info.hay);
+}
+
+async function feedInfo(feedUrl) {
+  try {
+    const xml = await fetchText(feedUrl);
+    const channel = xml.split(/<item[\s>]/i)[0] || xml;
+    const language = xmlTag(channel, "language");
+    const hay = [
+      language,
+      xmlTag(channel, "title"),
+      xmlTag(channel, "description"),
+      xmlTag(channel, "itunes:author"),
+      xmlTag(channel, "itunes:summary"),
+    ].join(" ");
+    return { language, hay };
+  } catch {
+    return null;
+  }
 }
 
 function podcastShowUrl(xml, show) {

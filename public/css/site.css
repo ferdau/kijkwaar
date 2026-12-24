@@ -121,6 +121,7 @@ h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.05; margin: 0 0 12px; }
 .channel-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.35; }
 .grid .channel-card { width: auto; }
 .search-label { display: block; margin: 18px 0 8px; }
+input, select, textarea { font: inherit; font-size: 16px; }
 .search-input {
   width: min(520px, 100%);
   padding: 10px 14px;
@@ -128,6 +129,7 @@ h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.05; margin: 0 0 12px; }
   border: 1px solid var(--line);
   background: #141418;
   color: var(--papier);
+  font-size: 16px;
   outline: none;
   box-shadow: none;
   appearance: none;

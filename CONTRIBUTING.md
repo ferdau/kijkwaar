@@ -55,7 +55,7 @@ De ingest zoekt het channel-id zelf op via de publieke kanaalpagina en leest daa
 2. Zet id, naam, publisher en feed in `config/sources.json` onder `podcasts`.
 3. Draai `npm run daily` en controleer `/podcasts.html`. Kijk of het ritme klopt, bijvoorbeeld wekelijks of maandelijks. Een reeks zonder nieuwe aflevering in ongeveer drie maanden hoort bij “Al even niet meer actief”.
 
-De Apple-chart voor België vult extra Vlaamse reeksen aan. Een vaste feed in de config blijft de betrouwbare basis.
+De Apple-charts voor België, inclusief comedy, vullen extra Vlaamse reeksen aan. Onafhankelijke makers zonder zendernaam horen in de vaste lijst, of komen binnen via `nl-be` of een Vlaamse plaats in de RSS. Een vaste feed in de config blijft de betrouwbare basis.
 
 ## Een sectie of zender
 

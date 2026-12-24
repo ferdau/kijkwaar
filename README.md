@@ -187,10 +187,10 @@ Per kanaal nemen we de recentste items uit de RSS. Shorts staan op een eigen pag
 
 Publieke RSS per reeks. Discovery gebruikt twee Apple-API's, zonder sleutel:
 
-1. Charts: `https://rss.marketingtools.apple.com/api/v2/be/podcasts/top/50/podcasts.json`
+1. Charts: `https://rss.marketingtools.apple.com/api/v2/be/podcasts/top/50/podcasts.json` en de Apple-comedylijsten `genre=1303` en `genre=1496`
 2. Lookup: `https://itunes.apple.com/lookup?id=…&country=be&entity=podcast` voor de `feedUrl`
 
-Alleen Vlaamse of duidelijk lokale uitgevers uit de chart worden toegevoegd. Collector: `src/collectors/podcasts.js`. De vaste lijst staat in `config/sources.json` onder `podcasts`. Die lijst volgt onder meer de Oorkondes, de Belgian Podcast Awards, de Apple-top in België en populaire reeksen op VRT MAX. Voorbeelden zijn Nerdland, Kop of munt, De vierkante paal, De Kroongetuigen, Weetikveel, Universiteit van Vlaanderen, VRT-reeksen en Play-reeksen.
+Een chartreeks komt erbij als de uitgever Vlaams of lokaal is, of als de publieke RSS `nl-be` of een Vlaamse plaats noemt. Zo blijven onafhankelijke makers zoals Palaver en FOKCAST vindbaar, ook wanneer hun naam geen zender of krant bevat. Collector: `src/collectors/podcasts.js`. De vaste lijst staat in `config/sources.json` onder `podcasts`. Die lijst volgt onder meer de Oorkondes, de Belgian Podcast Awards, de Apple-top in België, populaire Vlaamse comedyreeksen en reeksen op VRT MAX. Voorbeelden zijn Nerdland, Kop of munt, De vierkante paal, De Kroongetuigen, Weetikveel, Universiteit van Vlaanderen, VRT-reeksen en Play-reeksen.
 
 Per reeks lezen we de recentste afleveringen, artwork, gast of onderwerp uit de titel, en het publicatieritme uit de publicatiedata: dagelijks, wekelijks, maandelijks, enzovoort. Een reeks zonder nieuwe aflevering in ongeveer 90 dagen komt bij “Al even niet meer actief”. Recente afleveringen tonen alleen reeksen die nog actief zijn.
 
