@@ -4,6 +4,7 @@ import { buildSections } from "./sections.js";
 import { readJson } from "./lib/http.js";
 import { brusselsDate, brusselsHour, escapeHtml, formatDate, formatWhen, slugify } from "./lib/text.js";
 import { isInactiveShow } from "./lib/cadence.js";
+import { formatDuration } from "./lib/timing.js";
 
 const root = resolve(import.meta.dirname, "..");
 const dist = resolve(root, "dist");
@@ -24,6 +25,7 @@ const PROVIDER_LABELS = {
 };
 
 async function main() {
+  const buildStarted = Date.now();
   const catalog = await readJson(resolve(root, "data/catalog.json"));
   if (!catalog) {
     throw new Error("Geen catalogus. Draai eerst npm run ingest.");
@@ -289,6 +291,19 @@ async function main() {
     }),
   );
 
+  const buildMs = Date.now() - buildStarted;
+  await writeFile(
+    resolve(dist, "admin.html"),
+    layout({
+      title: "Admin — KijkWaar",
+      nav: "",
+      body: adminHtml(catalog, buildMs),
+      providers,
+      statusById,
+    }),
+  );
+
+  console.log(`Tijd site bouwen: ${formatDuration(buildMs)}`);
   console.log(`Site gebouwd in dist/ (${catalog.titles.length} titels, ${sections.length} secties)`);
 }
 
@@ -749,6 +764,73 @@ function titleNav(type) {
   if (type === "short") return "shorts";
   if (type === "podcast") return "podcasts";
   return "";
+}
+
+function adminHtml(catalog, buildMs) {
+  const phases = catalog.timings?.phases || [];
+  const ingestMs = catalog.timings?.totalMs;
+  const problems = (catalog.providers || []).filter(
+    (item) => item.status !== "ok" || (item.errors || []).length,
+  );
+  const missingImages = (catalog.titles || []).filter((title) => !title.image);
+  const missingSynopses = (catalog.titles || []).filter(
+    (title) => ["series", "film"].includes(title.type) && !usableAdminSynopsis(title.synopsis),
+  );
+  const generated = catalog.generatedAt ? formatWhen(catalog.generatedAt) : "onbekend";
+
+  return `<section class="page-head"><h1>Admin</h1><p>Catalogus van ${escapeHtml(generated)}. Deze pagina is publiek.</p></section>
+    <section class="admin">
+      <h2>Fases</h2>
+      ${
+        phases.length
+          ? `<table class="admin-table">
+              <thead><tr><th>Fase</th><th>Duur</th></tr></thead>
+              <tbody>
+                ${phases
+                  .map(
+                    (phase) =>
+                      `<tr><td>${escapeHtml(phase.label || phase.id)}</td><td>${escapeHtml(formatDuration(phase.ms))}</td></tr>`,
+                  )
+                  .join("")}
+                <tr><td>Ingest totaal</td><td>${escapeHtml(formatDuration(ingestMs))}</td></tr>
+                <tr><td>Site bouwen</td><td>${escapeHtml(formatDuration(buildMs))}</td></tr>
+              </tbody>
+            </table>`
+          : `<p class="empty">Nog geen tijden. Draai eerst npm run ingest.</p>`
+      }
+      <h2>Wat ging mis</h2>
+      ${
+        problems.length
+          ? `<ul class="admin-list">${problems
+              .map((item) => {
+                const label = PROVIDER_LABELS[item.id] || item.id;
+                const detail = (item.errors || []).join(" ") || item.status;
+                return `<li><strong>${escapeHtml(label)}</strong> <span>${escapeHtml(item.status)} · ${escapeHtml(detail)}</span></li>`;
+              })
+              .join("")}</ul>`
+          : `<p class="empty">Geen bronfouten in de laatste catalogus.</p>`
+      }
+      <h2>Zonder afbeelding <span>${missingImages.length}</span></h2>
+      ${adminTitleList(missingImages, "Elke titel heeft een afbeelding.")}
+      <h2>Zonder omschrijving <span>${missingSynopses.length}</span></h2>
+      ${adminTitleList(missingSynopses, "Elke serie en film heeft een omschrijving.")}
+    </section>`;
+}
+
+function usableAdminSynopsis(value) {
+  const text = String(value || "").replace(/\s+/g, " ").trim();
+  if (text.length < 24) return false;
+  return !/geen uitzending|wordt aangekondigd|geen beschrijving/i.test(text);
+}
+
+function adminTitleList(titles, emptyText) {
+  if (!titles.length) return `<p class="empty">${escapeHtml(emptyText)}</p>`;
+  return `<ul class="admin-list">${titles
+    .map((title) => {
+      const providers = (title.providers || []).map((id) => PROVIDER_LABELS[id] || id).join(" · ");
+      return `<li><a href="titel/${escapeHtml(title.slug)}.html">${escapeHtml(title.title)}</a> <span>${escapeHtml(title.type || "")}${providers ? ` · ${escapeHtml(providers)}` : ""}</span></li>`;
+    })
+    .join("")}</ul>`;
 }
 
 function navHtml(base, current) {

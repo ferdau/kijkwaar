@@ -74,7 +74,7 @@ npm run daily
 npm run serve
 ```
 
-Open [http://localhost:4173](http://localhost:4173).
+Open [http://localhost:4173](http://localhost:4173). De publieke statuspagina staat op [http://localhost:4173/admin.html](http://localhost:4173/admin.html).
 
 | Commando | Wat het doet |
 | --- | --- |
@@ -84,7 +84,7 @@ Open [http://localhost:4173](http://localhost:4173).
 | `npm run serve` | Lokale server op `dist/` |
 | `npm start` | Daily + serve |
 
-De eerste ingest duurt enkele minuten: Chrome leest JavaScript-catalogi, en ontbrekende VRT-posters worden per programmapagina opgezocht. Resultaten komen in `data/cache/` en versnellen de volgende run.
+De eerste ingest duurt enkele minuten: Chrome leest JavaScript-catalogi, en ontbrekende VRT-posters worden per programmapagina opgezocht. Resultaten komen in `data/cache/` en versnellen de volgende run. De ingest logt de duur van elke fase. Die tijden, bronfouten en titels zonder afbeelding of omschrijving staan op `admin.html`.
 
 ## Elke nacht om 00:00
 
@@ -234,7 +234,7 @@ src/ingest.js            catalogus ophalen en samenvoegen
 src/generate.js          statische HTML
 src/serve.js             lokale server
 src/collectors/          één bestand per bron
-src/lib/                 HTTP, Chrome, posters, omschrijvingen, tekst, podcast-ritme
+src/lib/                 HTTP, Chrome, posters, omschrijvingen, tekst, podcast-ritme, fasetiming
 src/sections.js          welke titels in welke rij komen
 public/                  CSS, JS, logo
 scripts/daily.sh         nachtelijke run

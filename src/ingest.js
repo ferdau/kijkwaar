@@ -17,6 +17,7 @@ import { brusselsDate, normalizeTitle, slugify } from "./lib/text.js";
 import { loadEnv } from "./lib/env.js";
 import { enrichPosters } from "./lib/posters.js";
 import { enrichSynopses } from "./lib/synopses.js";
+import { formatDuration, timePhase } from "./lib/timing.js";
 
 const root = resolve(import.meta.dirname, "..");
 
@@ -33,21 +34,23 @@ async function main() {
   const chromePath = await resolveChromePath(sources.chromePath);
   const chromeOk = await chromeAvailable(chromePath);
   const reports = [];
+  const phases = [];
+  const ingestStarted = Date.now();
   let podcastShows = previous.podcastShows || [];
 
-  reports.push(await safe("youtube", () => collectYoutube(sources.youtube)));
-  const podcastReport = await safe("podcast", () => collectPodcasts(sources.podcasts));
+  reports.push(await timePhase(phases, "youtube", "YouTube", () => safe("youtube", () => collectYoutube(sources.youtube))));
+  const podcastReport = await timePhase(phases, "podcast", "Podcasts", () => safe("podcast", () => collectPodcasts(sources.podcasts)));
   reports.push(podcastReport);
   if (podcastReport.shows?.length) podcastShows = podcastReport.shows;
-  reports.push(await safe("play", () => collectPlay()));
-  reports.push(await safe("tv", () => collectEpg(sources.epgUrl, sources.primetimeChannels)));
+  reports.push(await timePhase(phases, "play", "Play", () => safe("play", () => collectPlay())));
+  reports.push(await timePhase(phases, "tv", "Tv-gids", () => safe("tv", () => collectEpg(sources.epgUrl, sources.primetimeChannels))));
 
   if (chromeOk) {
-    reports.push(await safe("vrtmax", () => collectVrtMax(chromePath)));
-    reports.push(await safe("vtmgo", () => collectVtmGo(chromePath)));
-    reports.push(await safe("streamz", () => collectStreamz(chromePath)));
-    reports.push(await safe("netflix", () => collectNetflix(chromePath)));
-    reports.push(await safe("disneyplus", () => collectDisney(chromePath)));
+    reports.push(await timePhase(phases, "vrtmax", "VRT MAX", () => safe("vrtmax", () => collectVrtMax(chromePath))));
+    reports.push(await timePhase(phases, "vtmgo", "VTM GO", () => safe("vtmgo", () => collectVtmGo(chromePath))));
+    reports.push(await timePhase(phases, "streamz", "Streamz", () => safe("streamz", () => collectStreamz(chromePath))));
+    reports.push(await timePhase(phases, "netflix", "Netflix", () => safe("netflix", () => collectNetflix(chromePath))));
+    reports.push(await timePhase(phases, "disneyplus", "Disney+", () => safe("disneyplus", () => collectDisney(chromePath))));
   } else {
     for (const provider of ["vrtmax", "vtmgo", "streamz", "netflix", "disneyplus"]) {
       reports.push({
@@ -60,8 +63,12 @@ async function main() {
   }
 
   if (tmdbEnabled()) {
-    for (const provider of ["prime", "hbomax", "appletv"]) {
-      const items = await fetchJsonTmdb(provider).catch(() => []);
+    for (const [provider, label] of [
+      ["prime", "Prime Video"],
+      ["hbomax", "HBO Max"],
+      ["appletv", "Apple TV"],
+    ]) {
+      const items = await timePhase(phases, provider, label, () => fetchJsonTmdb(provider).catch(() => []));
       reports.push({
         provider,
         status: items.length ? "ok" : "unsupported",
@@ -126,17 +133,25 @@ async function main() {
   }
 
   const usedSlugs = new Set();
-  const titles = await enrichPosters(
-    [...merged.values()]
-      .map((title) => ({
-        ...title,
-        slug: uniqueSlug(title.slug, usedSlugs),
-        airings: title.airings.sort((a, b) => a.airsAt.localeCompare(b.airsAt)).slice(-12),
-      }))
-      .sort((a, b) => a.title.localeCompare(b.title, "nl")),
-    { chromePath: chromeOk ? chromePath : null },
+  const titles = await timePhase(phases, "posters", "Posters", () =>
+    enrichPosters(
+      [...merged.values()]
+        .map((title) => ({
+          ...title,
+          slug: uniqueSlug(title.slug, usedSlugs),
+          airings: title.airings.sort((a, b) => a.airsAt.localeCompare(b.airsAt)).slice(-12),
+        }))
+        .sort((a, b) => a.title.localeCompare(b.title, "nl")),
+      { chromePath: chromeOk ? chromePath : null },
+    ),
   );
-  await enrichSynopses(titles, { chromePath: chromeOk ? chromePath : null });
+  await timePhase(phases, "synopses", "Omschrijvingen", () =>
+    enrichSynopses(titles, { chromePath: chromeOk ? chromePath : null }),
+  );
+
+  const ingestMs = Date.now() - ingestStarted;
+  const timings = { totalMs: ingestMs, phases };
+  console.log(`Tijd ingest totaal: ${formatDuration(ingestMs)}`);
 
   const catalog = {
     generatedAt: now,
@@ -148,6 +163,7 @@ async function main() {
       itemCount: (report.items || []).length,
       errors: report.errors || [],
     })),
+    timings,
     podcastShows,
     titles,
   };
@@ -158,6 +174,7 @@ async function main() {
     chromeOk,
     tmdb: tmdbEnabled(),
     providers: catalog.providers,
+    timings,
   });
 
   console.log(`Catalogus: ${titles.length} titels`);
