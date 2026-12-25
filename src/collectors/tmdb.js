@@ -1,5 +1,6 @@
 import { slugify } from "../lib/text.js";
 import { guessGenres } from "../lib/classify.js";
+import { catalogGenres, genresFromTmdbIds } from "../lib/genres.js";
 
 const PROVIDER_IDS = {
   netflix: 8,
@@ -63,7 +64,7 @@ export async function fetchJsonTmdb(provider) {
           image: row.poster_path ? `https://image.tmdb.org/t/p/w342${row.poster_path}` : null,
           synopsis: await tmdbOverview(media, row),
           publishedAt: row.release_date || row.first_air_date || null,
-          genres: guessGenres(title),
+          genres: catalogGenres([...genresFromTmdbIds(row.genre_ids || []), ...guessGenres(title)]),
           isFree: false,
           source: "tmdb",
           slugHint: slugify(title),

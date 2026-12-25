@@ -5,6 +5,7 @@ import { readJson } from "./lib/http.js";
 import { brusselsDate, brusselsHour, escapeHtml, formatDate, formatWhen, slugify } from "./lib/text.js";
 import { isInactiveShow } from "./lib/cadence.js";
 import { formatDuration } from "./lib/timing.js";
+import { GENRE_LABELS, catalogGenres } from "./lib/genres.js";
 
 const root = resolve(import.meta.dirname, "..");
 const dist = resolve(root, "dist");
@@ -86,6 +87,7 @@ async function main() {
       title: "Series — KijkWaar",
       nav: "series",
       body: `${pageHead("Series", { search: { scope: "series", placeholder: "Zoek een serie" } })}
+        ${genreFilterHtml(series)}
         ${gridHtml(series, "", "poster")}`,
       providers,
       statusById,
@@ -98,6 +100,7 @@ async function main() {
       title: "Films — KijkWaar",
       nav: "films",
       body: `${pageHead("Films", { search: { scope: "film", placeholder: "Zoek een film" } })}
+        ${genreFilterHtml(films)}
         ${gridHtml(films, "", "poster")}`,
       providers,
       statusById,
@@ -379,6 +382,27 @@ function tonightRowHtml(section, base) {
   </section>`;
 }
 
+function genreLine(title) {
+  const labels = catalogGenres(title.genres).map((genre) => GENRE_LABELS[genre]).filter(Boolean);
+  if (!labels.length || (title.type !== "film" && title.type !== "series")) return "";
+  return `<p class="genre-line">${escapeHtml(labels.join(" · "))}</p>`;
+}
+
+function genreFilterHtml(titles) {
+  const present = new Set();
+  for (const title of titles) {
+    for (const genre of catalogGenres(title.genres)) present.add(genre);
+  }
+  const genres = [...present].sort((a, b) => GENRE_LABELS[a].localeCompare(GENRE_LABELS[b], "nl"));
+  if (!genres.length) return "";
+  return `<div class="genre-filters" role="group" aria-label="Genre">
+      <button type="button" class="genre-filter" data-genre="" aria-pressed="true">Alles</button>
+      ${genres
+        .map((genre) => `<button type="button" class="genre-filter" data-genre="${escapeHtml(genre)}" aria-pressed="false">${escapeHtml(GENRE_LABELS[genre])}</button>`)
+        .join("")}
+    </div>`;
+}
+
 function pageHead(title, { search, channel, toggles, suggest } = {}) {
   return `<section class="page-head"><div class="page-head-row"><h1>${escapeHtml(title)}</h1>${toggles || ""}${suggest ? suggestHtml(suggest) : ""}${channel ? hideChannelHtml(channel) : ""}${search ? categorySearchHtml(search) : ""}</div></section>`;
 }
@@ -453,7 +477,7 @@ function gridKindFor(items) {
 }
 
 function cardHtml(title, base) {
-  return `<article class="card" data-providers="${title.providers.join(",")}" data-type="${title.type}" data-channel="${escapeHtml(title.channel || title.showTitle || "")}" data-search="${escapeHtml(searchText(title))}">
+  return `<article class="card" data-providers="${title.providers.join(",")}" data-type="${title.type}" data-genres="${escapeHtml(catalogGenres(title.genres).join(","))}" data-channel="${escapeHtml(title.channel || title.showTitle || "")}" data-search="${escapeHtml(searchText(title))}">
     <a href="${base}titel/${title.slug}.html">
       ${poster(title)}
       <h3>${escapeHtml(title.title)}</h3>
@@ -601,6 +625,7 @@ function titleHtml(title, base) {
     <div>
       <p class="kicker">${escapeHtml(title.type)}</p>
       <h1>${escapeHtml(title.title)}</h1>
+      ${genreLine(title)}
       <p>${escapeHtml(title.synopsis || "Geen beschrijving beschikbaar. Open de aanbieder voor details.")}</p>
       ${extra.join("")}
       <h2>${title.type === "podcast" ? "Beluisteren" : "Waar kijken"}</h2>

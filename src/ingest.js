@@ -16,6 +16,7 @@ import { readJson, writeJson } from "./lib/http.js";
 import { brusselsDate, normalizeTitle, slugify } from "./lib/text.js";
 import { loadEnv } from "./lib/env.js";
 import { enrichPosters } from "./lib/posters.js";
+import { enrichGenres } from "./lib/genres.js";
 import { enrichSynopses } from "./lib/synopses.js";
 import { formatDuration, timePhase } from "./lib/timing.js";
 
@@ -118,10 +119,11 @@ async function main() {
     for (const item of report.items || []) {
       const key = catalogKey(item);
       if (!key) continue;
-      const existing = merged.get(key) || previousMatch(previousByKey, key, item);
+      const prior = merged.get(key);
+      const existing = prior || previousMatch(previousByKey, key, item);
       const firstSeenAt = existing?.firstSeenAt || now;
       const providers = new Set([...(existing?.providers || []), ...(item.providers || [])]);
-      const genres = new Set([...(existing?.genres || []), ...(item.genres || [])]);
+      const genres = new Set([...(prior?.genres || []), ...(item.genres || [])]);
       const links = { ...(existing?.links || {}) };
       if ((item.providers || []).includes("vtmgoplus") && !(item.providers || []).includes("vtmgo")) {
         providers.delete("vtmgo");
@@ -193,6 +195,7 @@ async function main() {
       { chromePath: chromeOk ? chromePath : null },
     ),
   );
+  await timePhase(phases, "genres", "Genres", () => enrichGenres(titles));
   await timePhase(phases, "synopses", "Omschrijvingen", () =>
     enrichSynopses(titles, { chromePath: chromeOk ? chromePath : null }),
   );

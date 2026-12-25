@@ -17,6 +17,7 @@ De site staat op [ferdau.github.io/kijkwaar](https://ferdau.github.io/kijkwaar/)
 - Homepage zonder de rijen Nieuw in de laatste 24 uur, Nieuw deze week, Podcasts, Vanavond om 20 uur, Gratis kijken en Online. Die blijven bereikbaar via hun eigen pagina of bij Categorieën
 - Vanavond op tv toont de volledige strook: per zender de bewaarde primetimeprogramma's, inclusief Canvas, Play5, VTM 2 en de andere gevolgde zenders
 - Aparte pagina's voor series, films, online, podcasts en Shorts. Die types blijven gescheiden
+- Films en series kan je filteren op genre. De genres komen van TMDB, aangevuld met wat we al uit de titel of de tv-gids halen.
 - Online opent op de video's, Shorts op de Shorts. Met de toggles wissel je naar de kanalen. Online-video's staan in landscape, met kanaal en publicatiedatum. Op een kanaal- of videopagina kan je een kanaal verbergen; dat kanaal schuift dan naar het einde van de kanalenlijst
 - Podcasts opent op de recente afleveringen. Met de toggles Afleveringen en Podcasts wissel je van lijst
 - Podcasts zonder nieuwe aflevering in ongeveer drie maanden staan in een aparte groep. Maandelijkse reeksen, ook die rond het begin van de maand verschijnen, staan samen bij Maandelijks
@@ -60,7 +61,7 @@ TMDB_READ_TOKEN=jouw-leestoken
 Een sleutel maak je op [themoviedb.org](https://www.themoviedb.org/settings/api). Met die sleutel:
 
 - worden Netflix, Disney+, Prime Video, HBO Max en Apple TV vollediger
-- vullen we ontbrekende posters en omschrijvingen aan via TMDB
+- vullen we ontbrekende posters, genres en omschrijvingen aan via TMDB
 - vermeldt de site TMDB en JustWatch, omdat beschikbaarheidsdata van TMDB daarvandaan komt
 
 Zonder sleutel blijven Prime Video, HBO Max en Apple TV **niet ondersteund**. Netflix en Disney+ vallen terug op een kleine publieke selectie.
@@ -85,7 +86,7 @@ Open [http://localhost:4173](http://localhost:4173). De publieke statuspagina st
 | `npm run serve` | Lokale server op `dist/` |
 | `npm start` | Daily + serve |
 
-De eerste ingest duurt enkele minuten: Chrome leest JavaScript-catalogi, ontbrekende VRT-posters worden per programmapagina opgezocht, en VTM GO+- en VTM Cinema-titels worden op de publieke titelpagina gecontroleerd. Resultaten komen in `data/cache/` en versnellen de volgende run. De ingest logt de duur van elke fase. Die tijden, bronfouten en titels zonder afbeelding of omschrijving staan op `admin.html`.
+De eerste ingest duurt enkele minuten: Chrome leest JavaScript-catalogi, ontbrekende VRT-posters worden per programmapagina opgezocht, genres van films en series komen van TMDB, en VTM GO+- en VTM Cinema-titels worden op de publieke titelpagina gecontroleerd. Resultaten komen in `data/cache/` en versnellen de volgende run. De ingest logt de duur van elke fase. Die tijden, bronfouten en titels zonder afbeelding of omschrijving staan op `admin.html`.
 
 ## Elke nacht om 00:00
 
@@ -225,6 +226,8 @@ Series en films zonder bruikbare tekst krijgen een omschrijving uit publieke bro
 4. Een omschrijving van een zuster-titel in dezelfde catalogus, bijvoorbeeld de reeks bij een aflevering
 
 Lege cache-resultaten worden bij een volgende run opnieuw geprobeerd.
+
+Genres van films en series komen uit TMDB-zoekresultaten en, voor Netflix en de andere TMDB-catalogi, uit de discover-lijst. Die genres blijven in `data/cache/tmdb-genres.json`. Zonder TMDB-sleutel blijven alleen de genres over die we zelf uit de titel of de tv-gids halen.
 
 Caches staan in `data/cache/` en gaan niet mee in git. Op GitHub bewaart de Pages-workflow die cache en de catalogus tussen runs.
 

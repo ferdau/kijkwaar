@@ -138,7 +138,7 @@ function saveHiddenChannels(channels) {
 }
 
 function cardShown(card) {
-  return !card.classList.contains("is-hidden") && !card.classList.contains("is-filtered") && !card.classList.contains("is-channel-hidden");
+  return !card.classList.contains("is-hidden") && !card.classList.contains("is-filtered") && !card.classList.contains("is-channel-hidden") && !card.classList.contains("is-genre-hidden");
 }
 
 function applyHiddenChannels() {
@@ -250,7 +250,7 @@ function applyFilter() {
     node.classList.toggle("is-hidden", !matchesFilter(ids, selected));
   });
   document.querySelectorAll(".row, .channel-block, .content-block, .channel-group, .view-panel").forEach((row) => {
-    const cards = [...row.querySelectorAll(".card, .channel-card")];
+    const cards = [...row.querySelectorAll("article.card, .channel-card")];
     const any = cards.some(cardShown);
     row.classList.toggle("is-hidden", cards.length > 0 && !any);
     const count = row.querySelector(":scope > .row-head span");
@@ -258,7 +258,7 @@ function applyFilter() {
   });
   const main = document.getElementById("inhoud");
   if (!main) return;
-  const cards = [...main.querySelectorAll(".card, .channel-card")];
+  const cards = [...main.querySelectorAll("article.card, .channel-card")];
   const blocked = cards.length > 0 && !cards.some(cardShown);
   let note = document.getElementById("filter-leeg");
   if (blocked) {
@@ -270,7 +270,10 @@ function applyFilter() {
     }
     const base = window.KIJKWAAR_BASE || "";
     note.hidden = false;
-    note.innerHTML = `Niets zichtbaar met je huidige diensten. Pas ze aan bij <a href="${base}diensten.html">Mijn diensten</a>.`;
+    const genre = document.querySelector('.genre-filter[aria-pressed="true"]')?.dataset.genre || "";
+    note.innerHTML = genre
+      ? `Geen titels in dit genre met je huidige diensten. Kies een ander genre of pas <a href="${base}diensten.html">Mijn diensten</a> aan.`
+      : `Niets zichtbaar met je huidige diensten. Pas ze aan bij <a href="${base}diensten.html">Mijn diensten</a>.`;
   } else if (note) {
     note.hidden = true;
   }
@@ -441,10 +444,36 @@ setupTonight();
 setupServicesForm();
 setupHiddenChannels();
 setupViewToggles();
+setupGenreFilter();
 applyFilter();
 setupSearchToggle();
 setupSearch();
 setupInstall();
+
+function setupGenreFilter() {
+  const buttons = [...document.querySelectorAll(".genre-filter")];
+  if (!buttons.length) return;
+  const requested = new URLSearchParams(location.search).get("genre") || "";
+  const start = buttons.some((button) => button.dataset.genre === requested) ? requested : "";
+  const apply = (genre) => {
+    buttons.forEach((button) => button.setAttribute("aria-pressed", String((button.dataset.genre || "") === genre)));
+    document.querySelectorAll("article.card[data-genres]").forEach((card) => {
+      const genres = (card.getAttribute("data-genres") || "").split(",").filter(Boolean);
+      const matches = !genre || genres.includes(genre);
+      card.classList.toggle("is-genre-hidden", !matches);
+    });
+    const url = new URL(location.href);
+    if (genre) url.searchParams.set("genre", genre);
+    else url.searchParams.delete("genre");
+    history.replaceState(null, "", url);
+    buttons.find((button) => (button.dataset.genre || "") === genre)?.scrollIntoView({ inline: "nearest", block: "nearest" });
+    applyFilter();
+  };
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => apply(button.dataset.genre || ""));
+  });
+  apply(start);
+}
 
 function setupInstall() {
   if (!("serviceWorker" in navigator)) return;
