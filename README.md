@@ -17,7 +17,7 @@ De site staat op [ferdau.github.io/kijkwaar](https://ferdau.github.io/kijkwaar/)
 - Homepage zonder de rijen Nieuw in de laatste 24 uur, Nieuw deze week, Podcasts, Vanavond om 20 uur, Gratis kijken en Online. Die blijven bereikbaar via hun eigen pagina of bij Categorieën
 - Vanavond op tv toont de volledige strook: per zender de bewaarde primetimeprogramma's, inclusief Canvas, Play5, VTM 2 en de andere gevolgde zenders
 - Aparte pagina's voor series, films, online, podcasts en Shorts. Die types blijven gescheiden
-- Films en series kan je filteren op genre. De genres komen van TMDB, aangevuld met wat we al uit de titel of de tv-gids halen.
+- Films en series kan je filteren op genre. De genres komen van TMDB, aangevuld met wat we al uit de titel of de tv-gids halen. Als de catalogus de data heeft, staan er ook chips voor Recent toegevoegd (nieuw in de catalogus in de laatste 30 dagen, zonder de eerste catalogusbatch) en Recent uitgebracht (de 50 meest recent uitgebrachte titels met een releasedatum of eerste uitzenddatum, nieuwste eerst)
 - Online opent op de video's, Shorts op de Shorts. Met de toggles wissel je naar de kanalen. Online-video's staan in landscape, met kanaal en publicatiedatum. Op een kanaal- of videopagina kan je een kanaal verbergen; dat kanaal schuift dan naar het einde van de kanalenlijst
 - Podcasts opent op de recente afleveringen. Met de toggles Afleveringen en Podcasts wissel je van lijst
 - Podcasts zonder nieuwe aflevering in ongeveer drie maanden staan in een aparte groep. Maandelijkse reeksen, ook die rond het begin van de maand verschijnen, staan samen bij Maandelijks

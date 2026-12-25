@@ -144,7 +144,7 @@ function cardShown(card) {
 function applyHiddenChannels() {
   const hidden = hiddenChannels();
   const onChannelPage = location.pathname.includes("/kanaal/");
-  document.querySelectorAll(".card[data-channel]").forEach((card) => {
+  document.querySelectorAll("article.card[data-channel]").forEach((card) => {
     const type = card.getAttribute("data-type") || "";
     const channel = card.getAttribute("data-channel") || "";
     const hideable = type === "youtube" || type === "short";
@@ -271,8 +271,11 @@ function applyFilter() {
     const base = window.KIJKWAAR_BASE || "";
     note.hidden = false;
     const genre = document.querySelector('.genre-filter[aria-pressed="true"]')?.dataset.genre || "";
+    const timeCategory = genre === "recent-toegevoegd" || genre === "recent-uitgebracht";
     note.innerHTML = genre
-      ? `Geen titels in dit genre met je huidige diensten. Kies een ander genre of pas <a href="${base}diensten.html">Mijn diensten</a> aan.`
+      ? timeCategory
+        ? `Geen titels in deze categorie met je huidige diensten. Kies Alles of pas <a href="${base}diensten.html">Mijn diensten</a> aan.`
+        : `Geen titels in dit genre met je huidige diensten. Kies een ander genre of pas <a href="${base}diensten.html">Mijn diensten</a> aan.`
       : `Niets zichtbaar met je huidige diensten. Pas ze aan bij <a href="${base}diensten.html">Mijn diensten</a>.`;
   } else if (note) {
     note.hidden = true;
@@ -372,7 +375,7 @@ async function setupSearch() {
   if (!page) return;
   const render = () => {
     const q = page.value.trim().toLowerCase();
-    const nodes = document.querySelectorAll("#inhoud .card, #inhoud .channel-card, #inhoud .section-index li");
+    const nodes = document.querySelectorAll("#inhoud article.card, #inhoud .channel-card, #inhoud .section-index li");
     nodes.forEach((node) => {
       const hay = node.getAttribute("data-search") || node.textContent || "";
       node.classList.toggle("is-filtered", Boolean(q) && !matchesSearch(hay, q));
@@ -450,18 +453,54 @@ setupSearchToggle();
 setupSearch();
 setupInstall();
 
+function catalogGrids() {
+  return [...document.querySelectorAll("#inhoud .grid")].filter((grid) => grid.querySelector("article.card[data-genres]"));
+}
+
+function catalogCards(grid) {
+  return [...grid.children].filter((node) => node.matches("article.card[data-genres]"));
+}
+
+function rememberCatalogOrder() {
+  for (const grid of catalogGrids()) {
+    catalogCards(grid).forEach((card, index) => {
+      if (!card.dataset.catalogOrder) card.dataset.catalogOrder = String(index);
+    });
+  }
+}
+
+function orderCatalogGrid(genre) {
+  for (const grid of catalogGrids()) {
+    const cards = catalogCards(grid);
+    cards.sort((a, b) => {
+      if (genre === "recent-uitgebracht") {
+        const byDate = String(b.getAttribute("data-release-date") || "").localeCompare(String(a.getAttribute("data-release-date") || ""));
+        if (byDate) return byDate;
+      }
+      return Number(a.dataset.catalogOrder || 0) - Number(b.dataset.catalogOrder || 0);
+    });
+    cards.forEach((card) => grid.append(card));
+  }
+}
+
 function setupGenreFilter() {
   const buttons = [...document.querySelectorAll(".genre-filter")];
   if (!buttons.length) return;
+  rememberCatalogOrder();
   const requested = new URLSearchParams(location.search).get("genre") || "";
   const start = buttons.some((button) => button.dataset.genre === requested) ? requested : "";
   const apply = (genre) => {
     buttons.forEach((button) => button.setAttribute("aria-pressed", String((button.dataset.genre || "") === genre)));
     document.querySelectorAll("article.card[data-genres]").forEach((card) => {
       const genres = (card.getAttribute("data-genres") || "").split(",").filter(Boolean);
-      const matches = !genre || genres.includes(genre);
+      const matches =
+        !genre ||
+        (genre === "recent-toegevoegd" && card.getAttribute("data-recent-added") === "1") ||
+        (genre === "recent-uitgebracht" && card.getAttribute("data-recent-released") === "1") ||
+        (genre !== "recent-toegevoegd" && genre !== "recent-uitgebracht" && genres.includes(genre));
       card.classList.toggle("is-genre-hidden", !matches);
     });
+    orderCatalogGrid(genre);
     const url = new URL(location.href);
     if (genre) url.searchParams.set("genre", genre);
     else url.searchParams.delete("genre");

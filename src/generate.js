@@ -2,13 +2,17 @@ import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { buildSections } from "./sections.js";
 import { readJson } from "./lib/http.js";
-import { brusselsDate, brusselsHour, escapeHtml, formatDate, formatWhen, slugify } from "./lib/text.js";
+import { brusselsDate, brusselsHour, daysAgo, escapeHtml, formatDate, formatWhen, slugify } from "./lib/text.js";
 import { isInactiveShow } from "./lib/cadence.js";
 import { formatDuration } from "./lib/timing.js";
 import { GENRE_LABELS, catalogGenres } from "./lib/genres.js";
 
 const root = resolve(import.meta.dirname, "..");
 const dist = resolve(root, "dist");
+const RECENT_ADDED_DAYS = 30;
+const RECENT_RELEASED_LIMIT = 50;
+let recencyContext = { now: new Date(), start: null };
+const recentlyReleasedSlugs = new Set();
 
 const PROVIDER_LABELS = {
   vrtmax: "VRT MAX",
@@ -34,6 +38,12 @@ async function main() {
   if (!catalog) {
     throw new Error("Geen catalogus. Draai eerst npm run ingest.");
   }
+  recencyContext = {
+    now: new Date(),
+    start: (catalog.titles || []).map((title) => title.firstSeenAt).filter(Boolean).sort()[0] || null,
+  };
+  rememberRecentlyReleased((catalog.titles || []).filter((title) => title.type === "series"));
+  rememberRecentlyReleased((catalog.titles || []).filter((title) => title.type === "film"));
   const sectionDefs = await readJson(resolve(root, "config/sections.json"));
   const providers = await readJson(resolve(root, "config/providers.json"));
   const sources = await readJson(resolve(root, "config/sources.json"));
@@ -79,7 +89,6 @@ async function main() {
   const films = catalog.titles.filter((title) => title.type === "film");
   const online = sortByDate(catalog.titles.filter((title) => title.type === "youtube"));
   const shorts = sortByDate(catalog.titles.filter((title) => title.type === "short"));
-  const nieuw = sections.find((section) => section.id === "nieuw-deze-week")?.items || [];
 
   await writeFile(
     resolve(dist, "series.html"),
@@ -388,15 +397,56 @@ function genreLine(title) {
   return `<p class="genre-line">${escapeHtml(labels.join(" · "))}</p>`;
 }
 
+function isFirstCatalogBatch(title, start) {
+  if (!title.firstSeenAt || !start) return false;
+  return Math.abs(new Date(title.firstSeenAt) - new Date(start)) < 3 * 36e5;
+}
+
+function isRecentlyAdded(title, now = recencyContext.now, start = recencyContext.start) {
+  if (!title.firstSeenAt || isFirstCatalogBatch(title, start)) return false;
+  const age = daysAgo(title.firstSeenAt, now);
+  return age >= 0 && age <= RECENT_ADDED_DAYS;
+}
+
+function releaseDate(title) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(title.publishedAt || "") ? title.publishedAt : "";
+}
+
+function rememberRecentlyReleased(titles) {
+  const ranked = titles
+    .filter((title) => releaseDate(title))
+    .sort((a, b) => releaseDate(b).localeCompare(releaseDate(a)) || String(a.title).localeCompare(String(b.title), "nl"));
+  for (const title of ranked.slice(0, RECENT_RELEASED_LIMIT)) {
+    if (title.slug) recentlyReleasedSlugs.add(title.slug);
+  }
+}
+
+function isRecentlyReleased(title) {
+  return Boolean(title.slug) && recentlyReleasedSlugs.has(title.slug);
+}
+
+function recencyAttrs(title) {
+  if (title.type !== "series" && title.type !== "film") return "";
+  const released = releaseDate(title);
+  return ` data-recent-added="${isRecentlyAdded(title) ? "1" : "0"}" data-recent-released="${isRecentlyReleased(title) ? "1" : "0"}"${released ? ` data-release-date="${released}"` : ""}`;
+}
+
 function genreFilterHtml(titles) {
   const present = new Set();
   for (const title of titles) {
     for (const genre of catalogGenres(title.genres)) present.add(genre);
   }
   const genres = [...present].sort((a, b) => GENRE_LABELS[a].localeCompare(GENRE_LABELS[b], "nl"));
-  if (!genres.length) return "";
-  return `<div class="genre-filters" role="group" aria-label="Genre">
+  const recentAdded = titles.some((title) => isRecentlyAdded(title));
+  const recentReleased = titles.some((title) => isRecentlyReleased(title));
+  if (!genres.length && !recentAdded && !recentReleased) return "";
+  const recentChips = [
+    recentAdded ? `<button type="button" class="genre-filter" data-genre="recent-toegevoegd" aria-pressed="false">Recent toegevoegd</button>` : "",
+    recentReleased ? `<button type="button" class="genre-filter" data-genre="recent-uitgebracht" aria-pressed="false">Recent uitgebracht</button>` : "",
+  ].join("");
+  return `<div class="genre-filters" role="group" aria-label="Categorie">
       <button type="button" class="genre-filter" data-genre="" aria-pressed="true">Alles</button>
+      ${recentChips}
       ${genres
         .map((genre) => `<button type="button" class="genre-filter" data-genre="${escapeHtml(genre)}" aria-pressed="false">${escapeHtml(GENRE_LABELS[genre])}</button>`)
         .join("")}
@@ -477,7 +527,7 @@ function gridKindFor(items) {
 }
 
 function cardHtml(title, base) {
-  return `<article class="card" data-providers="${title.providers.join(",")}" data-type="${title.type}" data-genres="${escapeHtml(catalogGenres(title.genres).join(","))}" data-channel="${escapeHtml(title.channel || title.showTitle || "")}" data-search="${escapeHtml(searchText(title))}">
+  return `<article class="card" data-providers="${title.providers.join(",")}" data-type="${title.type}" data-genres="${escapeHtml(catalogGenres(title.genres).join(","))}"${recencyAttrs(title)} data-channel="${escapeHtml(title.channel || title.showTitle || "")}" data-search="${escapeHtml(searchText(title))}">
     <a href="${base}titel/${title.slug}.html">
       ${poster(title)}
       <h3>${escapeHtml(title.title)}</h3>
