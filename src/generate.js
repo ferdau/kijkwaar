@@ -161,17 +161,7 @@ async function main() {
     }),
   );
 
-  await writeFile(
-    resolve(dist, "nieuw.html"),
-    layout({
-      title: "Nieuw — KijkWaar",
-      nav: "nieuw",
-      body: `${pageHead("Nieuw")}
-        ${gridHtml(nieuw, "", "mixed")}`,
-      providers,
-      statusById,
-    }),
-  );
+  await rm(resolve(dist, "nieuw.html"), { force: true });
 
   await writeFile(
     resolve(dist, "podcasts.html"),
@@ -230,29 +220,6 @@ async function main() {
     }),
   );
 
-  await writeFile(
-    resolve(dist, "secties.html"),
-    layout({
-      title: "Categorieën — KijkWaar",
-      nav: "secties",
-      body: `<section class="page-head"><h1>Categorieën</h1>
-        <ul class="section-index">${sections
-          .filter((section) => section.id !== "vlaamse-fictie" && section.id !== "eigen-bodem")
-          .map((section) => {
-            const count =
-              section.id === "niet-ondersteund"
-                ? (catalog.providers || []).filter((item) => item.status === "unsupported").length
-                : section.pool
-                  ? section.pool.reduce((sum, channel) => sum + channel.programs.length, 0)
-                  : section.items.length;
-            return `<li data-search="${escapeHtml(section.title.toLowerCase())}"><a href="sectie/${section.id}.html">${escapeHtml(section.title)}</a> <span>${count}</span></li>`;
-          })
-          .join("")}</ul></section>`,
-      providers,
-      statusById,
-    }),
-  );
-
   for (const section of sections) {
     const unsupported = (catalog.providers || []).filter((item) => item.status === "unsupported");
     const sectionItems = section.pool ? section.pool.flatMap((channel) => channel.programs) : section.items;
@@ -272,7 +239,7 @@ async function main() {
       resolve(dist, "sectie", `${section.id}.html`),
       layout({
         title: `${section.title} — KijkWaar`,
-        nav: "secties",
+        nav: "",
         body,
         providers,
         statusById,
@@ -856,7 +823,6 @@ const NAV_ITEMS = [
   ["online", "online.html", "Online"],
   ["podcasts", "podcasts.html", "Podcasts"],
   ["shorts", "shorts.html", "Shorts"],
-  ["nieuw", "nieuw.html", "Nieuw"],
   ["secties", "secties.html", "Categorieën"],
 ];
 
