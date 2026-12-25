@@ -4,6 +4,7 @@
   { "id": "vtmgoplus", "name": "VTM GO+", "kind": "paid", "defaultOn": false },
   { "id": "play", "name": "Play", "kind": "free", "defaultOn": true },
   { "id": "streamz", "name": "Streamz", "kind": "paid", "defaultOn": false },
+  { "id": "streamzplus", "name": "Streamz Premium+", "kind": "paid", "defaultOn": false },
   { "id": "netflix", "name": "Netflix", "kind": "paid", "defaultOn": false },
   { "id": "disneyplus", "name": "Disney+", "kind": "paid", "defaultOn": false },
   { "id": "youtube", "name": "YouTube", "kind": "free", "defaultOn": true },

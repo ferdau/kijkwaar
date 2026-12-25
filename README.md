@@ -165,7 +165,8 @@ Per programma lezen we titel, start, einde, beschrijving en, als die er is, de E
 | **VTM GO** | Headless Chrome op `vtmgo.be`: home, series, films, kids | Titel, link, afbeelding | Publieke storefront, geen login. Gratis VTM GO |
 | **VTM GO+** | VTM GO+-banner op de publieke kaarten, daarna de tekst op de publieke titelpagina | Exclusieve titels alleen bij VTM GO+. Titels met extra GO+-afleveringen blijven ook bij VTM GO | Betalend. Wie VTM GO+ aanvinkt, ziet ook de gratis VTM GO-titels. De toegangscontrole staat een week in `data/cache/vtmgo-access.json` |
 | **Play** | Gewone HTTP-fetch van `https://www.play.tv/`; poster van dezelfde kaart als de titel. Ontbrekende posters van de publieke titelpagina of, voor kookprogramma's, van njam | Titels, links en afbeeldingen van de publieke homepage | Geen API; de homepage is een selectie, geen volledige catalogus |
-| **Streamz** | Eerst TMDB provider-id `1814`. In België geeft die nu 0 titels, daarna Chrome op `streamz.be` | Publieke selectie op de homepage | Volledige catalogus vraagt login; status blijft beperkt |
+| **Streamz** | Eerst TMDB provider-id `1814`. In België geeft die nu 0 titels, daarna Chrome op `streamz.be` | Publieke selectie op de homepage | Basic en Premium delen dezelfde catalogus. Volledige catalogus vraagt login; status blijft beperkt |
+| **Streamz Premium+** | Publieke pagina [Niet te missen op Streamz Premium+](https://www.streamz.be/streamz/storefront/main/detail/f339e1b3-0a2e-4660-9592-b7e185621ff7) | Recente blockbusters die niet in Basic of Premium zitten | Betalend. Wie Streamz Premium+ aanvinkt, ziet ook de gewone Streamz-titels |
 | **Netflix BE** | Met TMDB-sleutel: API discover, provider-id `8`, `watch_region=BE`. Zonder sleutel: Chrome op `netflix.com/be` | Met TMDB: populaire titels + poster. Zonder: kleine landingsselectie | Geen officiële Netflix-catalogus-API |
 | **Disney+ BE** | Met TMDB-sleutel: provider-id `337`. Zonder sleutel: Chrome op `disneyplus.com/nl-be` | Met TMDB: catalogusselectie + poster. Zonder: top 10 van de landingspagina | Zonder sleutel beperkt |
 | **Prime Video** | Alleen TMDB, provider-id `119` | Discover per regio BE | Zonder sleutel niet ondersteund |
@@ -248,7 +249,7 @@ dist/                    gegenereerde site, lokaal
 
 - VTM GO+ volgt de publieke banner en titelpagina, niet de volledige betaalde catalogus
 - Play toont de homepage, niet de volledige catalogus
-- Streamz blijft beperkt zonder login
+- Streamz blijft beperkt zonder login. Basic en Premium hebben dezelfde titels; Premium+ voegt de publieke blockbusterlijst toe
 - Internationale beschikbaarheid kan per dag wijzigen; TMDB/JustWatch is een momentopname voor België
 - Een titel zonder afbeelding krijgt een tekstvlak, geen verzonnen poster
 - Diensten die we niet betrouwbaar kunnen lezen, staan in de kiezer als niet ondersteund

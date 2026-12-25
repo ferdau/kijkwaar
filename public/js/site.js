@@ -66,6 +66,7 @@ function matchesFilter(ids, selected) {
   if (!ids.length) return true;
   const visible = new Set(selected);
   if (visible.has("vtmgoplus")) visible.add("vtmgo");
+  if (visible.has("streamzplus")) visible.add("streamz");
   return ids.some((id) => visible.has(id));
 }
 

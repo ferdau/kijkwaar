@@ -58,11 +58,25 @@ async function main() {
       items: plusItems,
       errors: plusItems.length ? [] : ["Geen VTM GO+-titels gevonden op de publieke titelpagina's."],
     });
-    reports.push(await timePhase(phases, "streamz", "Streamz", () => safe("streamz", () => collectStreamz(chromePath))));
+    const streamzReport = await timePhase(phases, "streamz", "Streamz", () => safe("streamz", () => collectStreamz(chromePath)));
+    const streamzItems = streamzReport.items || [];
+    reports.push({
+      ...streamzReport,
+      items: streamzItems.filter((item) => (item.providers || []).includes("streamz")),
+    });
+    const streamzPlusItems = streamzItems.filter((item) => (item.providers || []).includes("streamzplus"));
+    reports.push({
+      provider: "streamzplus",
+      status: streamzPlusItems.length ? "limited" : streamzReport.status === "unsupported" ? "unsupported" : "limited",
+      items: streamzPlusItems,
+      errors: streamzPlusItems.length
+        ? ["Streamz Premium+ toont de publieke blockbusterlijst, niet de volledige catalogus."]
+        : ["Geen Streamz Premium+-titels gevonden op de publieke pagina."],
+    });
     reports.push(await timePhase(phases, "netflix", "Netflix", () => safe("netflix", () => collectNetflix(chromePath))));
     reports.push(await timePhase(phases, "disneyplus", "Disney+", () => safe("disneyplus", () => collectDisney(chromePath))));
   } else {
-    for (const provider of ["vrtmax", "vtmgo", "vtmgoplus", "streamz", "netflix", "disneyplus"]) {
+    for (const provider of ["vrtmax", "vtmgo", "vtmgoplus", "streamz", "streamzplus", "netflix", "disneyplus"]) {
       reports.push({
         provider,
         status: "unsupported",
@@ -106,6 +120,11 @@ async function main() {
         providers.delete("vtmgo");
         if (links.vtmgo && !item.url) links.vtmgoplus = links.vtmgo;
         delete links.vtmgo;
+      }
+      if ((item.providers || []).includes("streamzplus") && !(item.providers || []).includes("streamz")) {
+        providers.delete("streamz");
+        if (links.streamz && !item.url) links.streamzplus = links.streamz;
+        delete links.streamz;
       }
       for (const provider of item.providers || []) {
         if (item.url) links[provider] = item.url;
@@ -199,7 +218,8 @@ async function main() {
 }
 
 function freeAfterMerge(existing, item, providers) {
-  const exclusivePlus = providers.has("vtmgoplus") && !providers.has("vtmgo");
+  const exclusivePlus = (providers.has("vtmgoplus") && !providers.has("vtmgo"))
+    || (providers.has("streamzplus") && !providers.has("streamz") && !providers.has("vtmgo") && !providers.has("play"));
   if (exclusivePlus) {
     return ["vrtmax", "play", "tv", "youtube", "podcast"].some((id) => providers.has(id));
   }

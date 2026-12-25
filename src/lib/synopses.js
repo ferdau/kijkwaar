@@ -220,7 +220,7 @@ function vtmUrlFor(title) {
 }
 
 function streamzUrlFor(title) {
-  const linked = title.links?.streamz || "";
+  const linked = title.links?.streamz || title.links?.streamzplus || "";
   return /https:\/\/www\.streamz\.be\//i.test(linked) ? linked : "";
 }
 
@@ -229,7 +229,7 @@ function vrtSlugCandidates(title) {
 }
 
 function localProvider(title) {
-  return (title.providers || []).some((id) => ["play", "vtmgo", "vtmgoplus", "vrtmax", "streamz"].includes(id));
+  return (title.providers || []).some((id) => ["play", "vtmgo", "vtmgoplus", "vrtmax", "streamz", "streamzplus"].includes(id));
 }
 
 function pageMatches(title, url, html, trusted) {
