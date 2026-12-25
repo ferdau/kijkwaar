@@ -729,6 +729,20 @@ function sortByDate(items) {
   return [...items].sort((a, b) => String(b.publishedAt || b.firstSeenAt || "").localeCompare(String(a.publishedAt || a.firstSeenAt || "")));
 }
 
+const PARTIAL_CATALOG = new Set([
+  "vrtmax",
+  "vtmgo",
+  "play",
+  "streamz",
+  "netflix",
+  "disneyplus",
+  "prime",
+  "hbomax",
+  "appletv",
+  "youtube",
+  "podcast",
+]);
+
 function servicesHtml(providers, statusById) {
   return `<section class="page-head"><h1>Mijn diensten</h1><p>Vink aan wat je hebt. Titels van andere diensten verdwijnen uit de rijen.</p></section>
     <form class="services" id="diensten-form">
@@ -736,10 +750,11 @@ function servicesHtml(providers, statusById) {
         .map((provider) => {
           const status = statusById[provider.id]?.status || (provider.kind === "paid" ? "unsupported" : "ok");
           const disabled = status === "unsupported";
+          const partial = !disabled && (status === "limited" || PARTIAL_CATALOG.has(provider.id));
           return `<label class="service ${disabled ? "is-off" : ""}">
             <input type="checkbox" name="dienst" value="${provider.id}" ${provider.defaultOn ? "checked" : ""} ${disabled ? "disabled" : ""}>
-            <span>${escapeHtml(provider.name)}</span>
-            <small>${disabled ? "Niet ondersteund" : status === "limited" ? "Beperkt" : "Beschikbaar"}</small>
+            <span>${escapeHtml(provider.name)}${partial ? " (beperkt)" : ""}</span>
+            <small>${disabled ? "Niet ondersteund" : partial ? "Geen volledige catalogus" : "Beschikbaar"}</small>
           </label>`;
         })
         .join("")}

@@ -250,6 +250,7 @@ dist/                    gegenereerde site, lokaal
 - Internationale beschikbaarheid kan per dag wijzigen; TMDB/JustWatch is een momentopname voor België
 - Een titel zonder afbeelding krijgt een tekstvlak, geen verzonnen poster
 - Diensten die we niet betrouwbaar kunnen lezen, staan in de kiezer als niet ondersteund
+- Diensten zonder volledige catalogus staan op Mijn diensten als “(beperkt)”
 
 ## Licentie en attributie
 
