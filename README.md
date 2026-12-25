@@ -85,7 +85,7 @@ Open [http://localhost:4173](http://localhost:4173). De publieke statuspagina st
 | `npm run serve` | Lokale server op `dist/` |
 | `npm start` | Daily + serve |
 
-De eerste ingest duurt enkele minuten: Chrome leest JavaScript-catalogi, ontbrekende VRT-posters worden per programmapagina opgezocht, en VTM GO+-titels worden op de publieke titelpagina gecontroleerd. Resultaten komen in `data/cache/` en versnellen de volgende run. De ingest logt de duur van elke fase. Die tijden, bronfouten en titels zonder afbeelding of omschrijving staan op `admin.html`.
+De eerste ingest duurt enkele minuten: Chrome leest JavaScript-catalogi, ontbrekende VRT-posters worden per programmapagina opgezocht, en VTM GO+- en VTM Cinema-titels worden op de publieke titelpagina gecontroleerd. Resultaten komen in `data/cache/` en versnellen de volgende run. De ingest logt de duur van elke fase. Die tijden, bronfouten en titels zonder afbeelding of omschrijving staan op `admin.html`.
 
 ## Elke nacht om 00:00
 
@@ -163,8 +163,9 @@ Per programma lezen we titel, start, einde, beschrijving en, als die er is, de E
 | Dienst | Methode | Wat we ophalen | Grenzen |
 | --- | --- | --- | --- |
 | **VRT MAX** | Headless Chrome op publieke pagina's: `/vrtmax/`, series, films, docu, kijk, Ketnet, zoeken. Titel en link komen van dezelfde kaart. Extra titels via TMDB discover, provider-id `312`, regio BE | Titel, VRT MAX-link, afbeelding van `images.vrt.be` | Geen interne GraphQL. Zonder Chrome valt deze bron uit |
-| **VTM GO** | Headless Chrome op `vtmgo.be`: home, series, films, kids | Titel, link, afbeelding | Publieke storefront, geen login. Gratis VTM GO |
+| **VTM GO** | Headless Chrome op `vtmgo.be`: home, series, films, kids | Titel, link, afbeelding | Publieke storefront, geen login. Gratis VTM GO. Cinema-huurfilms horen niet bij VTM GO |
 | **VTM GO+** | VTM GO+-banner op de publieke kaarten, daarna de tekst op de publieke titelpagina | Exclusieve titels alleen bij VTM GO+. Titels met extra GO+-afleveringen blijven ook bij VTM GO | Betalend. Wie VTM GO+ aanvinkt, ziet ook de gratis VTM GO-titels. De toegangscontrole staat een week in `data/cache/vtmgo-access.json` |
+| **VTM Cinema** | Cinema-banner of de publieke Cinema-storefront, daarna de tekst `Kijk exclusief met Cinema` op de titelpagina | Films om te huren of te kopen | Betalend per film. Staat los van VTM GO en VTM GO+. Standaard uit in de dienstenkiezer |
 | **Play** | Gewone HTTP-fetch van `https://www.play.tv/`; poster van dezelfde kaart als de titel. Ontbrekende posters van de publieke titelpagina of, voor kookprogramma's, van njam | Titels, links en afbeeldingen van de publieke homepage | Geen API; de homepage is een selectie, geen volledige catalogus |
 | **Streamz** | Eerst TMDB provider-id `1814`. In België geeft die nu 0 titels, daarna Chrome op `streamz.be` | Publieke selectie op de homepage | Basic en Premium delen dezelfde catalogus. Volledige catalogus vraagt login; status blijft beperkt |
 | **Streamz Premium+** | Publieke pagina [Niet te missen op Streamz Premium+](https://www.streamz.be/streamz/storefront/main/detail/f339e1b3-0a2e-4660-9592-b7e185621ff7) | Recente blockbusters die niet in Basic of Premium zitten | Betalend. Wie Streamz Premium+ aanvinkt, ziet ook de gewone Streamz-titels |
@@ -249,12 +250,13 @@ dist/                    gegenereerde site, lokaal
 ## Grenzen
 
 - VTM GO+ volgt de publieke banner en titelpagina, niet de volledige betaalde catalogus
+- VTM Cinema volgt de publieke Cinema-kaarten en titelpagina. Een film met `Kijk exclusief met Cinema` telt niet als gratis VTM GO
 - Play toont de homepage, niet de volledige catalogus
 - Streamz blijft beperkt zonder login. Basic en Premium hebben dezelfde titels; Premium+ voegt de publieke blockbusterlijst toe
 - Internationale beschikbaarheid kan per dag wijzigen; TMDB/JustWatch is een momentopname voor België
 - Een titel zonder afbeelding krijgt een tekstvlak, geen verzonnen poster
 - Diensten die we niet betrouwbaar kunnen lezen, staan in de kiezer als niet ondersteund
-- Mijn diensten vermeldt per dienst wat we volgen. VTM GO+ toont ook de gratis VTM GO-titels
+- Mijn diensten vermeldt per dienst wat we volgen. VTM GO+ toont ook de gratis VTM GO-titels. VTM Cinema staat apart, voor films om te huren of te kopen
 
 ## Licentie en attributie
 

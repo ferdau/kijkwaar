@@ -215,7 +215,7 @@ function vrtUrlFor(title) {
 }
 
 function vtmUrlFor(title) {
-  const linked = title.links?.vtmgo || title.links?.vtmgoplus || "";
+  const linked = title.links?.vtmgo || title.links?.vtmgoplus || title.links?.vtmcinema || "";
   return /https:\/\/www\.vtmgo\.be\/vtmgo\//i.test(linked) ? linked : "";
 }
 
@@ -229,7 +229,7 @@ function vrtSlugCandidates(title) {
 }
 
 function localProvider(title) {
-  return (title.providers || []).some((id) => ["play", "vtmgo", "vtmgoplus", "vrtmax", "streamz", "streamzplus"].includes(id));
+  return (title.providers || []).some((id) => ["play", "vtmgo", "vtmgoplus", "vtmcinema", "vrtmax", "streamz", "streamzplus"].includes(id));
 }
 
 function pageMatches(title, url, html, trusted) {

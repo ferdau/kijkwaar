@@ -2,6 +2,7 @@
   { "id": "vrtmax", "name": "VRT MAX", "kind": "free", "defaultOn": true },
   { "id": "vtmgo", "name": "VTM GO", "kind": "free", "defaultOn": true },
   { "id": "vtmgoplus", "name": "VTM GO+", "kind": "paid", "defaultOn": false },
+  { "id": "vtmcinema", "name": "VTM Cinema", "kind": "paid", "defaultOn": false },
   { "id": "play", "name": "Play", "kind": "free", "defaultOn": true },
   { "id": "streamz", "name": "Streamz", "kind": "paid", "defaultOn": false },
   { "id": "streamzplus", "name": "Streamz Premium+", "kind": "paid", "defaultOn": false },

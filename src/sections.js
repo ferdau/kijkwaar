@@ -217,7 +217,7 @@ function isLongRunner(title) {
 }
 
 function isFlemish(title) {
-  return (title.providers || []).some((provider) => ["vrtmax", "vtmgo", "vtmgoplus", "play", "streamz", "streamzplus"].includes(provider));
+  return (title.providers || []).some((provider) => ["vrtmax", "vtmgo", "vtmgoplus", "vtmcinema", "play", "streamz", "streamzplus"].includes(provider));
 }
 
 function tonightPool(titles, today) {

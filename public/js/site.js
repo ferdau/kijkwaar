@@ -274,6 +274,25 @@ function applyFilter() {
   } else if (note) {
     note.hidden = true;
   }
+  const titlePage = main.querySelector(".title-page");
+  if (!titlePage) return;
+  const watchItems = [...titlePage.querySelectorAll(".watch-list li")];
+  const watchVisible = watchItems.some((item) => !item.classList.contains("is-hidden"));
+  let titleNote = document.getElementById("titel-filter");
+  if (watchItems.length && !watchVisible) {
+    if (!titleNote) {
+      titleNote = document.createElement("p");
+      titleNote.id = "titel-filter";
+      titleNote.className = "title-filter";
+      titlePage.querySelector(".watch-list")?.after(titleNote);
+    }
+    const base = window.KIJKWAAR_BASE || "";
+    const labels = watchItems.map((item) => item.textContent.replace(/\s+/g, " ").trim()).filter(Boolean);
+    titleNote.hidden = false;
+    titleNote.innerHTML = `${labels.join(" · ")}. Die dienst staat uit bij <a href="${base}diensten.html">Mijn diensten</a>.`;
+  } else if (titleNote) {
+    titleNote.hidden = true;
+  }
 }
 
 function setupServicesForm() {

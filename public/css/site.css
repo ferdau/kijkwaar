@@ -193,6 +193,8 @@ input, select, textarea { font: inherit; font-size: 16px; }
 .air-grouped time.is-next { color: #1a1408; background: var(--amber); }
 .air-grouped .is-past { opacity: .48; }
 .note { color: var(--muted); }
+.title-filter { color: var(--muted); margin: 12px 0 0; }
+.title-filter a { color: var(--amber); }
 .empty { padding: 0 28px 28px; color: var(--muted); }
 .empty a { color: var(--amber); }
 

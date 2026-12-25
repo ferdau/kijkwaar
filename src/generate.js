@@ -13,6 +13,7 @@ const PROVIDER_LABELS = {
   vrtmax: "VRT MAX",
   vtmgo: "VTM GO",
   vtmgoplus: "VTM GO+",
+  vtmcinema: "VTM Cinema",
   play: "Play",
   streamz: "Streamz",
   streamzplus: "Streamz Premium+",
@@ -576,11 +577,11 @@ function airingParts(iso) {
 }
 
 function titleHtml(title, base) {
-  const action = title.type === "podcast" ? "Beluisteren op" : "Kijken op";
   const externalIcon = `<svg class="watch-ext" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3h7v7M13 3 7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 9v4H3V5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const links = Object.entries(title.links || {})
     .map(([provider, url]) => {
       const label = PROVIDER_LABELS[provider] || provider;
+      const action = provider === "vtmcinema" ? "Huren op" : title.type === "podcast" ? "Beluisteren op" : "Kijken op";
       return `<li data-providers="${provider}"><a class="btn watch-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(`${action} ${label}, opent in een nieuw tabblad`)}">${escapeHtml(`${action} ${label}`)}${externalIcon}</a></li>`;
     })
     .join("");
@@ -735,6 +736,7 @@ const SERVICE_SUPPORT = {
   vrtmax: "Publieke VRT MAX-pagina's",
   vtmgo: "Gratis titels van de publieke storefront",
   vtmgoplus: "Exclusieve titels, en ook de gratis VTM GO-titels",
+  vtmcinema: "Films om te huren of te kopen",
   play: "Titels van de publieke homepage",
   streamz: "Publieke selectie voor Basic en Premium",
   streamzplus: "Recente blockbusters, en ook de Streamz-titels",
@@ -756,7 +758,7 @@ function serviceSupport(provider, status) {
 }
 
 function servicesHtml(providers, statusById) {
-  return `<section class="page-head"><h1>Mijn diensten</h1><p>Vink aan wat je hebt. Titels van andere diensten verdwijnen uit de rijen. Wie VTM GO+ aanvinkt, ziet ook de gratis VTM GO-titels.</p></section>
+  return `<section class="page-head"><h1>Mijn diensten</h1><p>Vink aan wat je hebt. Titels van andere diensten verdwijnen uit de rijen. Wie VTM GO+ aanvinkt, ziet ook de gratis VTM GO-titels. VTM Cinema zijn films om te huren of te kopen.</p></section>
     <form class="services" id="diensten-form">
       ${providers
         .map((provider) => {
