@@ -162,6 +162,7 @@ async function main() {
   );
 
   await rm(resolve(dist, "nieuw.html"), { force: true });
+  await rm(resolve(dist, "secties.html"), { force: true });
 
   await writeFile(
     resolve(dist, "podcasts.html"),
@@ -823,7 +824,6 @@ const NAV_ITEMS = [
   ["online", "online.html", "Online"],
   ["podcasts", "podcasts.html", "Podcasts"],
   ["shorts", "shorts.html", "Shorts"],
-  ["secties", "secties.html", "Categorieën"],
 ];
 
 function titleNav(type) {
