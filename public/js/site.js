@@ -425,3 +425,10 @@ setupViewToggles();
 applyFilter();
 setupSearchToggle();
 setupSearch();
+setupInstall();
+
+function setupInstall() {
+  if (!("serviceWorker" in navigator)) return;
+  const base = window.KIJKWAAR_BASE || "";
+  navigator.serviceWorker.register(`${base}sw.js`).catch(() => {});
+}

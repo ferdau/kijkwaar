@@ -874,8 +874,13 @@ function layout({
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="KijkWaar">
   <title>${escapeHtml(title)}</title>
   <link rel="icon" href="${base}assets/favicon.svg">
+  <link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png">
+  <link rel="manifest" href="${base}manifest.webmanifest">
   <link rel="stylesheet" href="${base}css/site.css">
 </head>
 <body>

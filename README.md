@@ -22,6 +22,7 @@ De site staat op [ferdau.github.io/kijkwaar](https://ferdau.github.io/kijkwaar/)
 - Podcasts zonder nieuwe aflevering in ongeveer drie maanden staan in een aparte groep. Maandelijkse reeksen, ook die rond het begin van de maand verschijnen, staan samen bij Maandelijks
 - Zoeken in de header is altijd site-breed. Series, films, online, podcasts en Shorts hebben daarnaast een zoekknop naast de paginatitel, voor zoeken binnen die pagina
 - Statische HTML, elke nacht opnieuw gebouwd. Zoeken en het dienstenfilter gebeuren in de browser. Korte zoektermen zoals AA moeten als heel woord voorkomen
+- De site is installeerbaar als app. Op de live HTTPS-site of op localhost kies je in de browser Installeren of Zet op beginscherm. Er is geen aparte app-storeversie
 
 ## Hoe het in elkaar zit
 
@@ -238,7 +239,7 @@ src/serve.js             lokale server
 src/collectors/          één bestand per bron
 src/lib/                 HTTP, Chrome, posters, omschrijvingen, tekst, podcast-ritme, fasetiming
 src/sections.js          welke titels in welke rij komen
-public/                  CSS, JS, logo
+public/                  CSS, JS, logo, manifest en service worker
 scripts/daily.sh         nachtelijke run
 scripts/pages-mode.js    kiest op GitHub tussen refresh en alleen bouwen
 data/                    catalogus en cache, lokaal
