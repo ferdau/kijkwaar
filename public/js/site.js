@@ -238,7 +238,7 @@ function matchesSearch(haystack, query) {
   if (!needles.length) return true;
   const words = searchWords(haystack);
   return needles.every((needle) =>
-    words.some((word) => (needle.length <= 2 ? word === needle : word === needle || word.startsWith(needle))),
+    words.some((word) => word === needle || word.startsWith(needle)),
   );
 }
 
