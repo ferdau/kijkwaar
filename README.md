@@ -84,7 +84,7 @@ Open [http://localhost:4173](http://localhost:4173). De publieke statuspagina st
 | `npm run serve` | Lokale server op `dist/` |
 | `npm start` | Daily + serve |
 
-De eerste ingest duurt enkele minuten: Chrome leest JavaScript-catalogi, en ontbrekende VRT-posters worden per programmapagina opgezocht. Resultaten komen in `data/cache/` en versnellen de volgende run. De ingest logt de duur van elke fase. Die tijden, bronfouten en titels zonder afbeelding of omschrijving staan op `admin.html`.
+De eerste ingest duurt enkele minuten: Chrome leest JavaScript-catalogi, ontbrekende VRT-posters worden per programmapagina opgezocht, en VTM GO+-titels worden op de publieke titelpagina gecontroleerd. Resultaten komen in `data/cache/` en versnellen de volgende run. De ingest logt de duur van elke fase. Die tijden, bronfouten en titels zonder afbeelding of omschrijving staan op `admin.html`.
 
 ## Elke nacht om 00:00
 
@@ -162,7 +162,8 @@ Per programma lezen we titel, start, einde, beschrijving en, als die er is, de E
 | Dienst | Methode | Wat we ophalen | Grenzen |
 | --- | --- | --- | --- |
 | **VRT MAX** | Headless Chrome op publieke pagina's: `/vrtmax/`, series, films, docu, kijk, Ketnet, zoeken. Titel en link komen van dezelfde kaart. Extra titels via TMDB discover, provider-id `312`, regio BE | Titel, VRT MAX-link, afbeelding van `images.vrt.be` | Geen interne GraphQL. Zonder Chrome valt deze bron uit |
-| **VTM GO** | Headless Chrome op `vtmgo.be`: home, series, films, kids | Titel, link, afbeelding | Publieke storefront, geen login |
+| **VTM GO** | Headless Chrome op `vtmgo.be`: home, series, films, kids | Titel, link, afbeelding | Publieke storefront, geen login. Gratis VTM GO |
+| **VTM GO+** | VTM GO+-banner op de publieke kaarten, daarna de tekst op de publieke titelpagina | Exclusieve titels alleen bij VTM GO+. Titels met extra GO+-afleveringen blijven ook bij VTM GO | Betalend. Wie VTM GO+ aanvinkt, ziet ook de gratis VTM GO-titels. De toegangscontrole staat een week in `data/cache/vtmgo-access.json` |
 | **Play** | Gewone HTTP-fetch van `https://www.play.tv/`; poster van dezelfde kaart als de titel. Ontbrekende posters van de publieke titelpagina of, voor kookprogramma's, van njam | Titels, links en afbeeldingen van de publieke homepage | Geen API; de homepage is een selectie, geen volledige catalogus |
 | **Streamz** | Eerst TMDB provider-id `1814`. In België geeft die nu 0 titels, daarna Chrome op `streamz.be` | Publieke selectie op de homepage | Volledige catalogus vraagt login; status blijft beperkt |
 | **Netflix BE** | Met TMDB-sleutel: API discover, provider-id `8`, `watch_region=BE`. Zonder sleutel: Chrome op `netflix.com/be` | Met TMDB: populaire titels + poster. Zonder: kleine landingsselectie | Geen officiële Netflix-catalogus-API |
@@ -245,6 +246,7 @@ dist/                    gegenereerde site, lokaal
 
 ## Grenzen
 
+- VTM GO+ volgt de publieke banner en titelpagina, niet de volledige betaalde catalogus
 - Play toont de homepage, niet de volledige catalogus
 - Streamz blijft beperkt zonder login
 - Internationale beschikbaarheid kan per dag wijzigen; TMDB/JustWatch is een momentopname voor België

@@ -47,12 +47,22 @@ async function main() {
 
   if (chromeOk) {
     reports.push(await timePhase(phases, "vrtmax", "VRT MAX", () => safe("vrtmax", () => collectVrtMax(chromePath))));
-    reports.push(await timePhase(phases, "vtmgo", "VTM GO", () => safe("vtmgo", () => collectVtmGo(chromePath))));
+    const vtmReport = await timePhase(phases, "vtmgo", "VTM GO", () => safe("vtmgo", () => collectVtmGo(chromePath)));
+    const vtmItems = vtmReport.items || [];
+    const freeItems = vtmItems.filter((item) => (item.providers || []).includes("vtmgo"));
+    const plusItems = vtmItems.filter((item) => (item.providers || []).includes("vtmgoplus"));
+    reports.push({ ...vtmReport, items: freeItems });
+    reports.push({
+      provider: "vtmgoplus",
+      status: plusItems.length ? "ok" : vtmReport.status === "unsupported" ? "unsupported" : "limited",
+      items: plusItems,
+      errors: plusItems.length ? [] : ["Geen VTM GO+-titels gevonden op de publieke titelpagina's."],
+    });
     reports.push(await timePhase(phases, "streamz", "Streamz", () => safe("streamz", () => collectStreamz(chromePath))));
     reports.push(await timePhase(phases, "netflix", "Netflix", () => safe("netflix", () => collectNetflix(chromePath))));
     reports.push(await timePhase(phases, "disneyplus", "Disney+", () => safe("disneyplus", () => collectDisney(chromePath))));
   } else {
-    for (const provider of ["vrtmax", "vtmgo", "streamz", "netflix", "disneyplus"]) {
+    for (const provider of ["vrtmax", "vtmgo", "vtmgoplus", "streamz", "netflix", "disneyplus"]) {
       reports.push({
         provider,
         status: "unsupported",
@@ -92,6 +102,11 @@ async function main() {
       const providers = new Set([...(existing?.providers || []), ...(item.providers || [])]);
       const genres = new Set([...(existing?.genres || []), ...(item.genres || [])]);
       const links = { ...(existing?.links || {}) };
+      if ((item.providers || []).includes("vtmgoplus") && !(item.providers || []).includes("vtmgo")) {
+        providers.delete("vtmgo");
+        if (links.vtmgo && !item.url) links.vtmgoplus = links.vtmgo;
+        delete links.vtmgo;
+      }
       for (const provider of item.providers || []) {
         if (item.url) links[provider] = item.url;
       }
@@ -118,7 +133,7 @@ async function main() {
         publishedAt: latest(existing?.publishedAt, item.publishedAt),
         firstSeenAt,
         genres: [...genres],
-        isFree: Boolean(existing?.isFree || item.isFree),
+        isFree: freeAfterMerge(existing, item, providers),
         channel: item.channel || existing?.channel || null,
         guest: item.guest || existing?.guest || null,
         topic: item.topic || existing?.topic || null,
@@ -181,6 +196,14 @@ async function main() {
   for (const report of catalog.providers) {
     console.log(`- ${report.id}: ${report.status} (${report.itemCount})`);
   }
+}
+
+function freeAfterMerge(existing, item, providers) {
+  const exclusivePlus = providers.has("vtmgoplus") && !providers.has("vtmgo");
+  if (exclusivePlus) {
+    return ["vrtmax", "play", "tv", "youtube", "podcast"].some((id) => providers.has(id));
+  }
+  return Boolean(existing?.isFree || item.isFree);
 }
 
 function catalogKey(item) {

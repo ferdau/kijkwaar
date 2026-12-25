@@ -80,13 +80,13 @@ function pick(id, titles, now, today, start) {
     case "vlaamse-fictie":
       return titles.filter((title) => title.type === "series" && isFlemish(title));
     case "internationale-series":
-      return titles.filter((title) => title.type === "series" && !isFlemish(title) && title.providers?.some((p) => ["netflix", "disneyplus", "streamz", "play", "vtmgo"].includes(p)));
+      return titles.filter((title) => title.type === "series" && !isFlemish(title) && title.providers?.some((p) => ["netflix", "disneyplus", "streamz", "play", "vtmgo", "vtmgoplus"].includes(p)));
     case "gratis":
       return popularish(titles.filter((title) => title.isFree));
     case "vrtmax":
       return popularish(titles.filter((title) => title.providers?.includes("vrtmax")));
     case "vtmgo":
-      return popularish(titles.filter((title) => title.providers?.includes("vtmgo")));
+      return popularish(titles.filter((title) => title.providers?.some((provider) => provider === "vtmgo" || provider === "vtmgoplus")));
     case "play":
       return popularish(titles.filter((title) => title.providers?.includes("play")));
     case "streamz":
@@ -217,7 +217,7 @@ function isLongRunner(title) {
 }
 
 function isFlemish(title) {
-  return (title.providers || []).some((provider) => ["vrtmax", "vtmgo", "play", "streamz"].includes(provider));
+  return (title.providers || []).some((provider) => ["vrtmax", "vtmgo", "vtmgoplus", "play", "streamz"].includes(provider));
 }
 
 function tonightPool(titles, today) {

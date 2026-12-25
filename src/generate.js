@@ -12,6 +12,7 @@ const dist = resolve(root, "dist");
 const PROVIDER_LABELS = {
   vrtmax: "VRT MAX",
   vtmgo: "VTM GO",
+  vtmgoplus: "VTM GO+",
   play: "Play",
   streamz: "Streamz",
   netflix: "Netflix",
@@ -732,6 +733,7 @@ function sortByDate(items) {
 const PARTIAL_CATALOG = new Set([
   "vrtmax",
   "vtmgo",
+  "vtmgoplus",
   "play",
   "streamz",
   "netflix",

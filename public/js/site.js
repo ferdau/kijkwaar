@@ -64,7 +64,9 @@ function saveServices(ids) {
 
 function matchesFilter(ids, selected) {
   if (!ids.length) return true;
-  return ids.some((id) => selected.has(id));
+  const visible = new Set(selected);
+  if (visible.has("vtmgoplus")) visible.add("vtmgo");
+  return ids.some((id) => visible.has(id));
 }
 
 function setupTonight() {
