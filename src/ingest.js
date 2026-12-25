@@ -8,7 +8,7 @@ import { collectPodcasts } from "./collectors/podcasts.js";
 import { collectStreamz } from "./collectors/streamz.js";
 import { fetchJsonTmdb, tmdbEnabled } from "./collectors/tmdb.js";
 import { unsupportedProviders } from "./collectors/unsupported.js";
-import { collectVrtMax } from "./collectors/vrtmax.js";
+import { collectVrtMax, pickVrtMaxWatchUrl, vrtMaxSearchUrl } from "./collectors/vrtmax.js";
 import { collectVtmGo } from "./collectors/vtmgo.js";
 import { collectYoutube } from "./collectors/youtube.js";
 import { chromeAvailable } from "./lib/chrome.js";
@@ -143,6 +143,12 @@ async function main() {
         delete links.streamz;
       }
       for (const provider of item.providers || []) {
+        if (provider === "vrtmax") {
+          const next = item.url && !/themoviedb\.org/i.test(item.url) ? item.url : vrtMaxSearchUrl(item.title);
+          const picked = pickVrtMaxWatchUrl(links[provider], next);
+          if (picked) links[provider] = picked;
+          continue;
+        }
         if (item.url) links[provider] = item.url;
       }
       const airings = [...(existing?.airings || [])];
@@ -180,6 +186,12 @@ async function main() {
         sources: [...new Set([...(existing?.sources || []), item.source].filter(Boolean))],
       });
     }
+  }
+
+  for (const title of merged.values()) {
+    const current = title.links?.vrtmax;
+    if (!current || !/themoviedb\.org/i.test(current)) continue;
+    title.links = { ...title.links, vrtmax: vrtMaxSearchUrl(title.title) };
   }
 
   const usedSlugs = new Set();
