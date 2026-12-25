@@ -731,34 +731,41 @@ function sortByDate(items) {
   return [...items].sort((a, b) => String(b.publishedAt || b.firstSeenAt || "").localeCompare(String(a.publishedAt || a.firstSeenAt || "")));
 }
 
-const PARTIAL_CATALOG = new Set([
-  "vrtmax",
-  "vtmgo",
-  "vtmgoplus",
-  "play",
-  "streamz",
-  "streamzplus",
-  "netflix",
-  "disneyplus",
-  "prime",
-  "hbomax",
-  "appletv",
-  "youtube",
-  "podcast",
-]);
+const SERVICE_SUPPORT = {
+  vrtmax: "Publieke VRT MAX-pagina's",
+  vtmgo: "Gratis titels van de publieke storefront",
+  vtmgoplus: "Exclusieve titels, en ook de gratis VTM GO-titels",
+  play: "Titels van de publieke homepage",
+  streamz: "Publieke selectie voor Basic en Premium",
+  streamzplus: "Recente blockbusters, en ook de Streamz-titels",
+  netflix: "Populaire titels voor België",
+  disneyplus: "Populaire titels voor België",
+  youtube: "Gevolgde kanalen, video's en Shorts",
+  podcast: "Gevolgde podcasts en recente afleveringen",
+  tv: "Primetime en de tv-gids",
+  hbomax: "Populaire titels voor België",
+  prime: "Populaire titels voor België",
+  appletv: "Populaire titels voor België",
+};
+
+function serviceSupport(provider, status) {
+  if (status === "limited" && (provider.id === "netflix" || provider.id === "disneyplus")) {
+    return "Selectie van de publieke startpagina";
+  }
+  return SERVICE_SUPPORT[provider.id] || "Beschikbaar";
+}
 
 function servicesHtml(providers, statusById) {
-  return `<section class="page-head"><h1>Mijn diensten</h1><p>Vink aan wat je hebt. Titels van andere diensten verdwijnen uit de rijen.</p></section>
+  return `<section class="page-head"><h1>Mijn diensten</h1><p>Vink aan wat je hebt. Titels van andere diensten verdwijnen uit de rijen. Wie VTM GO+ aanvinkt, ziet ook de gratis VTM GO-titels.</p></section>
     <form class="services" id="diensten-form">
       ${providers
         .map((provider) => {
           const status = statusById[provider.id]?.status || (provider.kind === "paid" ? "unsupported" : "ok");
           const disabled = status === "unsupported";
-          const partial = !disabled && (status === "limited" || PARTIAL_CATALOG.has(provider.id));
           return `<label class="service ${disabled ? "is-off" : ""}">
             <input type="checkbox" name="dienst" value="${provider.id}" ${provider.defaultOn ? "checked" : ""} ${disabled ? "disabled" : ""}>
-            <span>${escapeHtml(provider.name)}${partial ? " (beperkt)" : ""}</span>
-            <small>${disabled ? "Niet ondersteund" : partial ? "Geen volledige catalogus" : "Beschikbaar"}</small>
+            <span>${escapeHtml(provider.name)}</span>
+            <small>${disabled ? "Niet ondersteund" : escapeHtml(serviceSupport(provider, status))}</small>
           </label>`;
         })
         .join("")}
