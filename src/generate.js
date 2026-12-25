@@ -847,7 +847,7 @@ function adminHtml(catalog, buildMs) {
   );
   const generated = catalog.generatedAt ? formatWhen(catalog.generatedAt) : "onbekend";
 
-  return `<section class="page-head"><h1>Admin</h1><p>Catalogus van ${escapeHtml(generated)}. Deze pagina is publiek.</p></section>
+  return `<section class="page-head"><h1>Admin</h1><p>Hi there, nope: je hebt geen achterpoortje gevonden. Deze pagina is gewoon publiek toegankelijk en bevat enkel wat debuginformatie. Maar toch: welgekomen!</p><p>Catalogus van ${escapeHtml(generated)}.</p></section>
     <section class="admin">
       <h2>Fases</h2>
       ${
