@@ -101,7 +101,7 @@ npm run build     # alleen HTML, catalogus moet al bestaan
 npm run daily     # beide
 ```
 
-Gegenereerde bestanden (`data/catalog.json`, `data/cache/`, `dist/`) blijven lokaal en gaan niet mee in git. Op GitHub bewaart de Pages-workflow de catalogus en de cache tussen runs. Een push met alleen sitebestanden bouwt de HTML opnieuw zonder de catalogus opnieuw op te halen.
+`dist/` blijft lokaal. `data/catalog.json` en `data/cache/` mag je committen als je een lokaal geteste sync live wil zetten. Een push die `data/catalog.json` wijzigt, laat GitHub de site bouwen zonder de catalogus opnieuw op te halen. De nachtelijke Actions-refresh blijft de dagelijkse sync doen. Zet geen `.env` of TMDB-sleutels in die data.
 
 ## Een wijziging voorstellen
 

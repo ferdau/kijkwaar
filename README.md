@@ -34,7 +34,7 @@ bronnen  →  npm run ingest  →  data/catalog.json  →  npm run build  →  d
 ```
 
 1. **Ingest** (`src/ingest.js`) leest elke bron, voegt titels samen en vult ontbrekende posters en omschrijvingen aan.
-2. **Catalogus** (`data/catalog.json`) is de enige databron voor de site. Dit bestand staat niet in git.
+2. **Catalogus** (`data/catalog.json`) is de enige databron voor de site. Tijdens ontwikkeling kan je die catalogus en `data/cache/` committen, zodat de live site jouw lokale sync gebruikt.
 3. **Build** (`src/generate.js`) schrijft statische HTML naar `dist/`: homepage, titelpagina's, secties, podcasts, zoeken.
 4. **Serve** (`src/serve.js`) zet `dist/` lokaal klaar op poort 4173.
 
@@ -115,16 +115,18 @@ De live site is [https://ferdau.github.io/kijkwaar/](https://ferdau.github.io/ki
 
 `kijkwaar.github.io` vraagt een GitHub-organisatie of -account met de naam `kijkwaar`. Tot die bestaat, hosten we de site als projectpagina van deze repo.
 
-De workflow in `.github/workflows/pages.yml` publiceert `dist/` naar GitHub Pages. GitHub bewaart `data/catalog.json` en `data/cache/` in de Actions-cache. Die bestanden blijven uit git.
+De workflow in `.github/workflows/pages.yml` publiceert `dist/` naar GitHub Pages. GitHub bewaart `data/catalog.json` en `data/cache/` in de Actions-cache. Die bestanden mogen ook in git, als je een lokale sync live wil zetten.
 
 Een volledige refresh (`npm run daily`) draait:
 
 - elke nacht om 00:00 Belgische tijd
 - bij een handmatige start: Actions → Pages → Run workflow
-- bij een push naar `main` die bronnen raakt: `config/sources.json`, `config/providers.json`, `src/ingest.js`, `src/collectors/`, `src/lib/`, `package.json` of de Pages-workflow zelf
+- bij een push naar `main` die bronnen raakt: `config/sources.json`, `config/providers.json`, `src/ingest.js`, `src/collectors/`, `src/lib/`, `package.json` of de Pages-workflow zelf, en die push geen nieuwe `data/catalog.json` meebrengt
 - als er nog geen bewaarde catalogus is
 
 Een push naar `main` met alleen sitebestanden, zoals `public/`, `src/generate.js`, `src/sections.js` of `config/sections.json`, zet de bewaarde catalogus terug en draait alleen `npm run build`. De live site krijgt dan de nieuwe vormgeving met de catalogus van de laatste refresh.
+
+Tijdens ontwikkeling kan je de sync op je laptop draaien en die data naar GitHub pushen. Draai `npm run daily`, controleer de site, en commit `data/catalog.json`, `data/ingest-report.json` en `data/cache/`. Als die push `data/catalog.json` wijzigt, slaat Actions de fetch over en bouwt de site met jouw catalogus. De cache gaat mee, zodat de volgende nachtelijke run incrementeel blijft. Zet `.env` of TMDB-sleutels niet in die commit. De nachtelijke Actions-refresh blijft daarna gewoon lopen.
 
 Op de GitHub-runner staat Chrome op `/usr/bin/google-chrome`. De workflow zet daarom `CHROME_PATH`. TMDB-sleutels horen in Actions secrets `TMDB_API_KEY` en `TMDB_READ_TOKEN`, niet in de repo.
 
@@ -229,7 +231,7 @@ Lege cache-resultaten worden bij een volgende run opnieuw geprobeerd.
 
 Genres van films en series komen uit TMDB-zoekresultaten en, voor Netflix en de andere TMDB-catalogi, uit de discover-lijst. Die genres blijven in `data/cache/tmdb-genres.json`. Zonder TMDB-sleutel blijven alleen de genres over die we zelf uit de titel of de tv-gids halen.
 
-Caches staan in `data/cache/` en gaan niet mee in git. Op GitHub bewaart de Pages-workflow die cache en de catalogus tussen runs.
+Caches staan in `data/cache/`. Commit ze samen met de catalogus als je een lokale sync live zet. Anders bewaart de Pages-workflow die cache en de catalogus tussen runs.
 
 ## Projectstructuur
 
@@ -246,7 +248,7 @@ src/sections.js          welke titels in welke rij komen
 public/                  CSS, JS, logo, manifest en service worker
 scripts/daily.sh         nachtelijke run
 scripts/pages-mode.js    kiest op GitHub tussen refresh en alleen bouwen
-data/                    catalogus en cache, lokaal
+data/                    catalogus en cache; committen als je een lokale sync live zet
 dist/                    gegenereerde site, lokaal
 ```
 

@@ -27,13 +27,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Kijk of deze push lokale data meebrengt
+        id: published
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_BEFORE: ${{ github.event.before }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: node scripts/pages-mode.js published
       - uses: actions/cache/restore@v4
+        if: steps.published.outputs.cache != 'true'
         with:
           path: data/cache
           key: kijkwaar-lookup-${{ github.run_id }}
           restore-keys: |
             kijkwaar-lookup-
       - uses: actions/cache/restore@v4
+        if: steps.published.outputs.catalog != 'true'
         with:
           path: |
             data/catalog.json

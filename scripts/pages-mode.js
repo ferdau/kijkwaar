@@ -20,8 +20,21 @@ export function needsRefresh(files) {
   return files.some((file) => REFRESH_PATHS.some((pattern) => pattern.test(file)));
 }
 
-export function decideMode({ event, hasCatalog, files }) {
+export function publishedData(files) {
+  const list = files || [];
+  return {
+    catalog: list.includes("data/catalog.json"),
+    cache: list.some((file) => file === "data/cache" || file.startsWith("data/cache/")),
+  };
+}
+
+export function decideMode({ event, hasCatalog, files, publishedCatalog = false }) {
   if (event !== "push") return { refresh: true, reason: event || "volledige refresh" };
+  if (publishedCatalog) {
+    return hasCatalog
+      ? { refresh: false, reason: "lokale catalogus gepusht" }
+      : { refresh: true, reason: "gepushte catalogus ontbreekt" };
+  }
   if (!hasCatalog) return { refresh: true, reason: "geen bewaarde catalogus" };
   if (!files) return { refresh: true, reason: "gewijzigde bestanden onbekend" };
   if (needsRefresh(files)) return { refresh: true, reason: "bronbestanden gewijzigd" };
@@ -48,17 +61,37 @@ function changedFiles() {
   }
 }
 
+function writeOutput(values) {
+  if (!process.env.GITHUB_OUTPUT) return;
+  for (const [key, value] of Object.entries(values)) {
+    appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${value}\n`);
+  }
+}
+
 function main() {
+  const event = process.env.GITHUB_EVENT_NAME || "";
+  const files = event === "push" ? changedFiles() : [];
+  const published = publishedData(files);
+  const command = process.argv[2] || "mode";
+
+  if (command === "published") {
+    console.log(`Gepubliceerde data: catalogus=${published.catalog} cache=${published.cache}`);
+    writeOutput({
+      catalog: published.catalog,
+      cache: published.cache,
+    });
+    return;
+  }
+
   const decision = decideMode({
-    event: process.env.GITHUB_EVENT_NAME || "",
+    event,
     hasCatalog: existsSync(catalogPath),
-    files: (process.env.GITHUB_EVENT_NAME || "") === "push" ? changedFiles() : [],
+    files,
+    publishedCatalog: published.catalog,
   });
   const mode = decision.refresh ? "daily" : "build";
   console.log(`Pages-modus: ${mode} (${decision.reason})`);
-  if (process.env.GITHUB_OUTPUT) {
-    appendFileSync(process.env.GITHUB_OUTPUT, `refresh=${decision.refresh}\n`);
-  }
+  writeOutput({ refresh: decision.refresh });
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) {

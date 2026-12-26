@@ -1,0 +1,181 @@
+{
+  "generatedAt": "2026-12-26T13:44:42.674Z",
+  "chromeOk": true,
+  "tmdb": true,
+  "providers": [
+    {
+      "id": "youtube",
+      "status": "ok",
+      "itemCount": 421,
+      "errors": []
+    },
+    {
+      "id": "podcast",
+      "status": "ok",
+      "itemCount": 690,
+      "errors": []
+    },
+    {
+      "id": "play",
+      "status": "ok",
+      "itemCount": 220,
+      "errors": []
+    },
+    {
+      "id": "tv",
+      "status": "ok",
+      "itemCount": 2091,
+      "errors": []
+    },
+    {
+      "id": "vrtmax",
+      "status": "ok",
+      "itemCount": 194,
+      "errors": []
+    },
+    {
+      "id": "vtmgo",
+      "status": "ok",
+      "itemCount": 603,
+      "errors": []
+    },
+    {
+      "id": "vtmgoplus",
+      "status": "ok",
+      "itemCount": 340,
+      "errors": []
+    },
+    {
+      "id": "vtmcinema",
+      "status": "ok",
+      "itemCount": 458,
+      "errors": []
+    },
+    {
+      "id": "streamz",
+      "status": "limited",
+      "itemCount": 19,
+      "errors": [
+        "Streamz toont publiek alleen een selectie. De volledige catalogus vraagt een login."
+      ]
+    },
+    {
+      "id": "streamzplus",
+      "status": "limited",
+      "itemCount": 104,
+      "errors": [
+        "Streamz Premium+ toont de publieke blockbusterlijst, niet de volledige catalogus."
+      ]
+    },
+    {
+      "id": "netflix",
+      "status": "ok",
+      "itemCount": 160,
+      "errors": []
+    },
+    {
+      "id": "disneyplus",
+      "status": "ok",
+      "itemCount": 160,
+      "errors": []
+    },
+    {
+      "id": "prime",
+      "status": "ok",
+      "itemCount": 160,
+      "errors": []
+    },
+    {
+      "id": "hbomax",
+      "status": "ok",
+      "itemCount": 160,
+      "errors": []
+    },
+    {
+      "id": "appletv",
+      "status": "ok",
+      "itemCount": 160,
+      "errors": []
+    }
+  ],
+  "timings": {
+    "totalMs": 1310572,
+    "phases": [
+      {
+        "id": "youtube",
+        "label": "YouTube",
+        "ms": 18699
+      },
+      {
+        "id": "podcast",
+        "label": "Podcasts",
+        "ms": 82680
+      },
+      {
+        "id": "play",
+        "label": "Play",
+        "ms": 624
+      },
+      {
+        "id": "tv",
+        "label": "Tv-gids",
+        "ms": 1457
+      },
+      {
+        "id": "vrtmax",
+        "label": "VRT MAX",
+        "ms": 38760
+      },
+      {
+        "id": "vtmgo",
+        "label": "VTM GO",
+        "ms": 38043
+      },
+      {
+        "id": "streamz",
+        "label": "Streamz",
+        "ms": 6670
+      },
+      {
+        "id": "netflix",
+        "label": "Netflix",
+        "ms": 4117
+      },
+      {
+        "id": "disneyplus",
+        "label": "Disney+",
+        "ms": 4449
+      },
+      {
+        "id": "prime",
+        "label": "Prime Video",
+        "ms": 4125
+      },
+      {
+        "id": "hbomax",
+        "label": "HBO Max",
+        "ms": 3802
+      },
+      {
+        "id": "appletv",
+        "label": "Apple TV",
+        "ms": 5402
+      },
+      {
+        "id": "posters",
+        "label": "Posters",
+        "ms": 154562
+      },
+      {
+        "id": "genres",
+        "label": "Genres",
+        "ms": 123132
+      },
+      {
+        "id": "synopses",
+        "label": "Omschrijvingen",
+        "ms": 823980
+      }
+    ]
+  }
+}
