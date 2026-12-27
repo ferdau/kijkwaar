@@ -47,6 +47,7 @@ async function main() {
   const sectionDefs = await readJson(resolve(root, "config/sections.json"));
   const providers = await readJson(resolve(root, "config/providers.json"));
   const sources = await readJson(resolve(root, "config/sources.json"));
+  const report = (await readJson(resolve(root, "data/ingest-report.json"), {})) || {};
   const sections = buildSections(catalog, sectionDefs);
   const statusById = Object.fromEntries((catalog.providers || []).map((item) => [item.id, item]));
   const youtubeIds = Object.fromEntries((sources.youtube || []).map((channel) => [channel.name, channel.id || slugify(channel.name)]));
@@ -280,7 +281,7 @@ async function main() {
     layout({
       title: "Admin — KijkWaar",
       nav: "",
-      body: adminHtml(catalog, buildMs),
+      body: adminHtml(catalog, buildMs, report, providers),
       providers,
       statusById,
     }),
@@ -793,11 +794,220 @@ const SERVICE_SUPPORT = {
   appletv: "Populaire titels voor België",
 };
 
+const SCOPE_LABELS = {
+  full: "Volledige catalogus",
+  selection: "Deel van het aanbod",
+  recent: "Recente items",
+  guide: "Tv-gids",
+};
+
 function serviceSupport(provider, status) {
   if (status === "limited" && (provider.id === "netflix" || provider.id === "disneyplus")) {
     return "Selectie van de publieke startpagina";
   }
   return SERVICE_SUPPORT[provider.id] || "Beschikbaar";
+}
+
+const SERVICE_GUIDE = {
+  vrtmax: {
+    summary: "Series, films en programma's van VRT MAX.",
+    scope: "full",
+    admin: [
+      ["Catalogus", "Publieke VRT MAX-catalogus, zonder login. Eerst de lijsten per zender, type en genre, daarna elke programmapagina."],
+      ["Bijwerken", "Volledige opbouw op de laptop, daarna incrementeel vanuit de bewaarde snapshot."],
+      ["Afbeeldingen", "Poster van de programmapagina of van de cataloguskaart."],
+      ["Omschrijvingen", "Tekst van de programmapagina."],
+      ["Genres", "Uit de VRT MAX-genrelijsten. Zonder genrelijst blijft het genre leeg."],
+      ["Link", "Rechtstreekse programmalink op vrt.be/vrtmax."],
+      ["Andere data", "Type, jaar als VRT MAX dat toont, zender, en of de titel gratis is."],
+    ],
+  },
+  vtmgo: {
+    summary: "Gratis series, films en programma's van VTM GO.",
+    scope: "full",
+    admin: [
+      ["Catalogus", "Publieke VTM GO-sitemap, daarna elke titelpagina. Geen login en geen streams."],
+      ["Bijwerken", "Volledige opbouw op de laptop, daarna incrementeel vanuit de bewaarde snapshot."],
+      ["Afbeeldingen", "Poster van de titelpagina."],
+      ["Omschrijvingen", "Beschrijving van de titelpagina."],
+      ["Genres", "Genrevelden van de titelpagina."],
+      ["Link", "Rechtstreekse titelpagina op vtmgo.be."],
+      ["Andere data", "Type, productiejaar, en of de titel ook op VTM GO+ of Cinema staat."],
+    ],
+  },
+  vtmgoplus: {
+    summary: "Exclusieve titels en titels met extra afleveringen op VTM GO+.",
+    scope: "selection",
+    admin: [
+      ["Catalogus", "Zelfde VTM GO-sitemap en titelpagina's. De toegangstekst bepaalt VTM GO+."],
+      ["Afbeeldingen", "Zelfde poster als de VTM GO-titelpagina."],
+      ["Omschrijvingen", "Zelfde beschrijving als de VTM GO-titelpagina."],
+      ["Genres", "Zelfde genres als de VTM GO-titelpagina."],
+      ["Link", "Rechtstreekse titelpagina op vtmgo.be."],
+      ["Andere data", "Exclusieve titels horen alleen bij VTM GO+. Titels met extra GO+-afleveringen blijven ook bij VTM GO."],
+    ],
+  },
+  vtmcinema: {
+    summary: "Films om te huren of te kopen bij VTM Cinema.",
+    scope: "full",
+    admin: [
+      ["Catalogus", "Zelfde VTM GO-sitemap. De tekst Kijk exclusief met Cinema zet de film bij Cinema."],
+      ["Afbeeldingen", "Zelfde poster als de VTM GO-titelpagina."],
+      ["Omschrijvingen", "Zelfde beschrijving als de VTM GO-titelpagina."],
+      ["Genres", "Zelfde genres als de VTM GO-titelpagina."],
+      ["Link", "Rechtstreekse titelpagina op vtmgo.be."],
+      ["Andere data", "Huren of kopen per film."],
+    ],
+  },
+  play: {
+    summary: "Series, films en programma's van Play.",
+    scope: "full",
+    admin: [
+      ["Catalogus", "Publieke Play-programmalijst, aangevuld met de sitemap, daarna elke titelpagina."],
+      ["Bijwerken", "Volledige opbouw op de laptop, daarna incrementeel vanuit de bewaarde snapshot."],
+      ["Afbeeldingen", "Poster van de programmalijst of van de titelpagina."],
+      ["Omschrijvingen", "Beschrijving van de titelpagina."],
+      ["Genres", "Categorie, merk en tags van Play."],
+      ["Link", "Rechtstreekse titelpagina op play.tv."],
+      ["Andere data", "Type film of serie. Productiejaar alleen als het in de bestandsnaam van de afbeelding staat."],
+    ],
+  },
+  streamz: {
+    summary: "Series en films van Streamz Basic en Premium.",
+    scope: "full",
+    admin: [
+      ["Catalogus", "Publieke Streamz-sitemap, genrecollecties en storefronts, daarna elke titelpagina."],
+      ["Bijwerken", "Volledige opbouw op de laptop, daarna incrementeel vanuit de bewaarde snapshot."],
+      ["Afbeeldingen", "Poster van de titelpagina of van de cataloguskaart."],
+      ["Omschrijvingen", "Beschrijving van de titelpagina."],
+      ["Genres", "Streamz-genrevelden, omgezet naar onze genrelijst."],
+      ["Link", "Rechtstreekse titelpagina op streamz.be."],
+      ["Andere data", "Login-only rijen blijven buiten. Komende titels blijven in de catalogus."],
+    ],
+  },
+  streamzplus: {
+    summary: "Premium+-titels, plus de gewone Streamz-catalogus.",
+    scope: "full",
+    admin: [
+      ["Catalogus", "Zelfde Streamz-catalogus. De Premium+-lijst en de titelpagina bepalen exclusieve titels."],
+      ["Afbeeldingen", "Poster van de Streamz-titelpagina of van de cataloguskaart."],
+      ["Omschrijvingen", "Beschrijving van de titelpagina."],
+      ["Genres", "Streamz-genrevelden, omgezet naar onze genrelijst."],
+      ["Link", "Rechtstreekse titelpagina op streamz.be."],
+      ["Andere data", "Betalend. Wie Premium+ aanvinkt, ziet ook de gewone Streamz-titels."],
+    ],
+  },
+  netflix: {
+    summary: "Series en films die Netflix in België laat zien.",
+    scope: "selection",
+    admin: [
+      ["Catalogus", "Publieke Belgische Netflix-genrepagina's, daarna elke titelpagina. Geen login en geen streams."],
+      ["Bijwerken", "Volledige opbouw op de laptop, daarna incrementeel vanuit de bewaarde snapshot."],
+      ["Afbeeldingen", "Artwork van de publieke titelpagina."],
+      ["Omschrijvingen", "Synopsis van de publieke titelpagina."],
+      ["Genres", "Netflix-genrevelden, omgezet naar onze genrelijst."],
+      ["Link", "Rechtstreekse titelpagina op netflix.com/be."],
+      ["Andere data", "Publieke subset. Zoeken, de ledenbibliotheek en genrepagina's achter login blijven buiten."],
+    ],
+  },
+  disneyplus: {
+    summary: "Series en films van Disney+ in België.",
+    scope: "full",
+    admin: [
+      ["Catalogus", "Publieke Disney+-sitemap, alleen nl-be-titels, daarna elke titelpagina."],
+      ["Bijwerken", "Volledige opbouw op de laptop, daarna incrementeel vanuit de bewaarde snapshot."],
+      ["Afbeeldingen", "Poster van de publieke titelpagina."],
+      ["Omschrijvingen", "Beschrijving van de publieke titelpagina."],
+      ["Genres", "Disney+-genrevelden, omgezet naar onze genrelijst."],
+      ["Link", "Rechtstreekse titelpagina op disneyplus.com/nl-be."],
+      ["Andere data", "De sitemaplijst leest wereldwijde deelsitemaps en houdt alleen Belgische titels over."],
+    ],
+  },
+  prime: {
+    summary: "Series en films die bij het Prime-abonnement inbegrepen zijn.",
+    scope: "selection",
+    admin: [
+      ["Catalogus", "Publieke Prime Video-storefront voor België, daarna elke titelpagina. Alleen titels bij Prime inbegrepen."],
+      ["Bijwerken", "Volledige opbouw op de laptop, daarna incrementeel vanuit de bewaarde snapshot."],
+      ["Afbeeldingen", "Poster van de publieke titelpagina."],
+      ["Omschrijvingen", "Synopsis van de storefront of titelpagina."],
+      ["Genres", "Prime-genrevelden, omgezet naar onze genrelijst."],
+      ["Link", "Rechtstreekse titelpagina op primevideo.com."],
+      ["Andere data", "Huur- of kooptitels en extra zenderabonnementen blijven buiten."],
+    ],
+  },
+  hbomax: {
+    summary: "Series en films van HBO Max in België.",
+    scope: "full",
+    admin: [
+      ["Catalogus", "Publieke HBO Max-sitemaps voor films en series in België, daarna elke titelpagina."],
+      ["Bijwerken", "Volledige opbouw op de laptop, daarna incrementeel vanuit de bewaarde snapshot."],
+      ["Afbeeldingen", "Poster van de publieke titelpagina."],
+      ["Omschrijvingen", "Beschrijving van de publieke titelpagina."],
+      ["Genres", "HBO Max-genrevelden, omgezet naar onze genrelijst."],
+      ["Link", "Rechtstreekse titelpagina op hbomax.com/be/nl."],
+      ["Andere data", "Sport- en live-titels vallen buiten de film- en seriesitemaps."],
+    ],
+  },
+  appletv: {
+    summary: "Apple Originals en titels op het Apple TV-abonnement.",
+    scope: "full",
+    admin: [
+      ["Catalogus", "Publieke Apple TV-sitemaps en cataloguspagina's voor België, daarna elke titelpagina."],
+      ["Bijwerken", "Volledige opbouw op de laptop, daarna incrementeel vanuit de bewaarde snapshot."],
+      ["Afbeeldingen", "Artwork van de publieke titelpagina."],
+      ["Omschrijvingen", "Beschrijving van de publieke titelpagina."],
+      ["Genres", "Apple TV-genrevelden, omgezet naar onze genrelijst."],
+      ["Link", "Rechtstreekse titelpagina op tv.apple.com/be."],
+      ["Andere data", "Apple Originals en titels op het Apple TV-abonnement."],
+    ],
+  },
+  youtube: {
+    summary: "Recente video's en Shorts van de gevolgde kanalen.",
+    scope: "recent",
+    admin: [
+      ["Catalogus", "Publieke RSS per gevolgd kanaal. Shorts komen van de Shorts-pagina, van #shorts, of van een korte speelduur."],
+      ["Afbeeldingen", "YouTube-thumbnail uit de RSS."],
+      ["Omschrijvingen", "Beschrijving uit de RSS."],
+      ["Genres", "Online of Short."],
+      ["Link", "YouTube-video of Short."],
+      ["Andere data", "Kanaalnaam, videoid en publicatiedatum. Recentste items per kanaal."],
+    ],
+  },
+  podcast: {
+    summary: "Gevolgde podcasts en hun recente afleveringen.",
+    scope: "recent",
+    admin: [
+      ["Catalogus", "Publieke RSS per reeks. Extra Vlaamse reeksen komen uit de Apple-charts, zonder sleutel."],
+      ["Afbeeldingen", "Artwork uit de RSS."],
+      ["Omschrijvingen", "Afleveringsbeschrijving uit de RSS."],
+      ["Genres", "Geen film- of seriegenres. Wel gast of onderwerp uit de afleveringstitel."],
+      ["Link", "Afleveringslink of de reekspagina."],
+      ["Andere data", "Uitgever, publicatiedatum, ritme, en of de reeks nog actief is."],
+    ],
+  },
+  tv: {
+    summary: "Vanavond en de tv-gids van de gevolgde Vlaamse zenders.",
+    scope: "guide",
+    admin: [
+      ["Catalogus", "Publieke XMLTV-feed van FreeEPG voor de gevolgde Vlaamse zenders."],
+      ["Afbeeldingen", "EPG-icoon als dat er is. Anders dezelfde aanvulling als bij films en series."],
+      ["Omschrijvingen", "Korte EPG-beschrijving. Ontbreekt die, dan de gewone aanvulling."],
+      ["Genres", "Uit de EPG-categorie, de titel en de zender."],
+      ["Link", "Geen eigen kijk-link."],
+      ["Andere data", "Zender, start, einde en afleveringstitel. Vanavond gebruikt de primetime van deze gids."],
+    ],
+  },
+};
+
+function serviceGuide(provider) {
+  return (
+    SERVICE_GUIDE[provider.id] || {
+      summary: "Beschikbaar in KijkWaar.",
+      scope: "selection",
+      admin: [],
+    }
+  );
 }
 
 function servicesHtml(providers, statusById) {
@@ -835,7 +1045,7 @@ function titleNav(type) {
   return "";
 }
 
-function adminHtml(catalog, buildMs) {
+function adminHtml(catalog, buildMs, report = {}, providers = []) {
   const phases = catalog.timings?.phases || [];
   const ingestMs = catalog.timings?.totalMs;
   const problems = (catalog.providers || []).filter(
@@ -846,35 +1056,45 @@ function adminHtml(catalog, buildMs) {
     (title) => ["series", "film"].includes(title.type) && !usableAdminSynopsis(title.synopsis),
   );
   const generated = catalog.generatedAt ? formatWhen(catalog.generatedAt) : "onbekend";
+  const titles = catalog.titles || [];
+  const withImage = titles.filter((title) => title.image).length;
+  const filmsAndSeries = titles.filter((title) => ["series", "film"].includes(title.type));
+  const withSynopsis = filmsAndSeries.filter((title) => usableAdminSynopsis(title.synopsis)).length;
 
-  return `<section class="page-head"><h1>Admin</h1><p>Hi there, nope: je hebt geen achterpoortje gevonden. Deze pagina is gewoon publiek toegankelijk en bevat enkel wat debuginformatie. Maar toch: welgekomen!</p><p>Catalogus van ${escapeHtml(generated)}.</p></section>
+  return `<section class="page-head"><h1>Admin</h1><p>Publieke status van de catalogus. Hier zie je per dienst welke gegevens we ophalen, hoe volledig de bron is, en waar nog gaten zitten.</p></section>
     <section class="admin">
-      <h2>Fases</h2>
+      <div class="admin-stats">
+        ${adminStat("Catalogus", generated)}
+        ${adminStat("Titels", String(titles.length))}
+        ${adminStat("Met afbeelding", `${withImage}/${titles.length}`)}
+        ${adminStat("Met omschrijving", `${withSynopsis}/${filmsAndSeries.length}`)}
+        ${adminStat("Ingest", formatDuration(ingestMs))}
+        ${adminStat("Site bouwen", formatDuration(buildMs))}
+      </div>
+      ${sourceNotesHtml(catalog, providers)}
+      <h2>Tijden</h2>
       ${
         phases.length
-          ? `<table class="admin-table">
-              <thead><tr><th>Fase</th><th>Duur</th></tr></thead>
-              <tbody>
+          ? `<ol class="admin-times">
                 ${phases
                   .map(
                     (phase) =>
-                      `<tr><td>${escapeHtml(phase.label || phase.id)}</td><td>${escapeHtml(formatDuration(phase.ms))}</td></tr>`,
+                      `<li><span>${escapeHtml(phase.label || phase.id)}</span><strong>${escapeHtml(formatDuration(phase.ms))}</strong></li>`,
                   )
                   .join("")}
-                <tr><td>Ingest totaal</td><td>${escapeHtml(formatDuration(ingestMs))}</td></tr>
-                <tr><td>Site bouwen</td><td>${escapeHtml(formatDuration(buildMs))}</td></tr>
-              </tbody>
-            </table>`
-          : `<p class="empty">Nog geen tijden. Draai eerst npm run ingest.</p>`
+                <li><span>Ingest totaal</span><strong>${escapeHtml(formatDuration(ingestMs))}</strong></li>
+                <li><span>Site bouwen</span><strong>${escapeHtml(formatDuration(buildMs))}</strong></li>
+            </ol>`
+          : `<p class="empty">Nog geen tijden. Draai eerst een ingest.</p>`
       }
-      <h2>Wat ging mis</h2>
+      <h2>Aandachtspunten</h2>
       ${
         problems.length
-          ? `<ul class="admin-list">${problems
+          ? `<ul class="admin-problems">${problems
               .map((item) => {
                 const label = PROVIDER_LABELS[item.id] || item.id;
-                const detail = (item.errors || []).join(" ") || item.status;
-                return `<li><strong>${escapeHtml(label)}</strong> <span>${escapeHtml(item.status)} · ${escapeHtml(detail)}</span></li>`;
+                const detail = (item.errors || []).join(" ") || statusLabel(item.status);
+                return `<li><strong>${escapeHtml(label)}</strong><span class="status-pill is-${escapeHtml(item.status || "error")}">${escapeHtml(statusLabel(item.status))}</span><p>${escapeHtml(detail)}</p></li>`;
               })
               .join("")}</ul>`
           : `<p class="empty">Geen bronfouten in de laatste catalogus.</p>`
@@ -886,6 +1106,73 @@ function adminHtml(catalog, buildMs) {
     </section>`;
 }
 
+function adminStat(label, value) {
+  return `<div class="admin-stat"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value || "—")}</strong></div>`;
+}
+
+function statusLabel(status) {
+  if (status === "ok") return "In orde";
+  if (status === "limited") return "Beperkt";
+  if (status === "unsupported") return "Niet beschikbaar";
+  if (status === "error") return "Fout";
+  return status || "Onbekend";
+}
+
+function sourceNotesHtml(catalog, providers = []) {
+  const statusById = Object.fromEntries((catalog.providers || []).map((item) => [item.id, item]));
+  const ids = (providers.length ? providers.map((item) => item.id) : Object.keys(PROVIDER_LABELS));
+  return `<h2>Diensten</h2>
+      <p class="admin-lead">Elke dienst levert eerst haar eigen catalogus. Daarna vullen we ontbrekende beelden, genres en omschrijvingen aan. Titels met dezelfde naam worden samengevoegd. Voor titels op VRT MAX blijven beeld, tekst, genres en releasedatum van VRT MAX leidend. Daarna gaan VTM GO-gegevens voor, daarna Play.</p>
+      <div class="admin-sources">
+        ${ids.map((id) => sourceNoteHtml(id, statusById[id], catalog, providers)).join("")}
+      </div>`;
+}
+
+function sourceNoteHtml(id, status, catalog, providers = []) {
+  const label = providers.find((item) => item.id === id)?.name || PROVIDER_LABELS[id] || id;
+  const guide = serviceGuide({ id });
+  const coverage = providerCoverage(catalog, id);
+  const fetched = status?.itemCount;
+  return `<article class="admin-source">
+          <header>
+            <h3>${escapeHtml(label)}</h3>
+            <span class="status-pill is-${escapeHtml(status?.status || "unsupported")}">${escapeHtml(statusLabel(status?.status))}</span>
+          </header>
+          <p class="admin-source-meta">${escapeHtml(SCOPE_LABELS[guide.scope] || SCOPE_LABELS.selection)} · ${coverage.count} titels in de catalogus${fetched != null ? ` · ${fetched} opgehaald` : ""}</p>
+          <p class="admin-source-summary">${escapeHtml(guide.summary)}</p>
+          <ul class="admin-coverage">
+            ${coverageMeter("Afbeeldingen", coverage.images, coverage.count)}
+            ${coverageMeter("Omschrijvingen", coverage.synopses, coverage.count)}
+            ${coverageMeter("Genres", coverage.genres, coverage.count)}
+            ${coverageMeter("Links", coverage.links, coverage.count)}
+          </ul>
+          <details>
+            <summary>Bron en velden</summary>
+            <dl>
+              ${(guide.admin || [])
+                .map(([term, detail]) => `<div><dt>${escapeHtml(term)}</dt><dd>${escapeHtml(detail)}</dd></div>`)
+                .join("")}
+            </dl>
+          </details>
+        </article>`;
+}
+
+function coverageMeter(label, value, total) {
+  const pct = total ? Math.round((value / total) * 100) : 0;
+  return `<li><span>${escapeHtml(label)}</span><strong>${value}/${total}</strong><i style="--p:${pct}%"></i></li>`;
+}
+
+function providerCoverage(catalog, id) {
+  const items = (catalog.titles || []).filter((title) => (title.providers || []).includes(id));
+  return {
+    count: items.length,
+    images: items.filter((title) => title.image).length,
+    synopses: items.filter((title) => usableAdminSynopsis(title.synopsis) || String(title.synopsis || "").trim().length >= 24).length,
+    genres: items.filter((title) => (title.genres || []).length).length,
+    links: items.filter((title) => Boolean(title.links?.[id])).length,
+  };
+}
+
 function usableAdminSynopsis(value) {
   const text = String(value || "").replace(/\s+/g, " ").trim();
   if (text.length < 24) return false;
@@ -894,12 +1181,14 @@ function usableAdminSynopsis(value) {
 
 function adminTitleList(titles, emptyText) {
   if (!titles.length) return `<p class="empty">${escapeHtml(emptyText)}</p>`;
-  return `<ul class="admin-list">${titles
+  const shown = titles.slice(0, 40);
+  const extra = titles.length - shown.length;
+  return `<ul class="admin-list">${shown
     .map((title) => {
       const providers = (title.providers || []).map((id) => PROVIDER_LABELS[id] || id).join(" · ");
       return `<li><a href="titel/${escapeHtml(title.slug)}.html">${escapeHtml(title.title)}</a> <span>${escapeHtml(title.type || "")}${providers ? ` · ${escapeHtml(providers)}` : ""}</span></li>`;
     })
-    .join("")}</ul>`;
+    .join("")}</ul>${extra ? `<p class="admin-more">En nog ${extra} titels.</p>` : ""}`;
 }
 
 function navHtml(base, current) {
