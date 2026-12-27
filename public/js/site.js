@@ -7,7 +7,33 @@ window.kijkwaarFallback = function kijkwaarFallback(img) {
   fallback.className = "poster-fallback";
   fallback.textContent = img.getAttribute("data-fallback") || "";
   img.replaceWith(fallback);
+  const page = fallback.closest(".title-page");
+  if (page) delete page.dataset.imageFormat;
 };
+
+function imageFormat(width, height) {
+  if (!width || !height) return "";
+  const ratio = width / height;
+  if (ratio >= 1.15) return "landscape";
+  if (ratio <= 0.87) return "portrait";
+  return "square";
+}
+
+function applyTitlePosterFormat(page, img) {
+  const format = imageFormat(img.naturalWidth, img.naturalHeight);
+  if (!format) return;
+  page.dataset.imageFormat = format;
+  img.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+}
+
+function setupTitlePoster() {
+  const page = document.querySelector(".title-page");
+  const img = page?.querySelector(".title-poster img");
+  if (!page || !img) return;
+  const apply = () => applyTitlePosterFormat(page, img);
+  if (img.complete && img.naturalWidth) apply();
+  else img.addEventListener("load", apply, { once: true });
+}
 
 function escapeHtml(value = "") {
   return String(value)
@@ -465,6 +491,7 @@ async function setupCatalogSearch(field) {
 }
 
 setupTonight();
+setupTitlePoster();
 setupServicesForm();
 setupHiddenChannels();
 setupViewToggles();
