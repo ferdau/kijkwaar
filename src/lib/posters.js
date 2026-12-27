@@ -152,9 +152,9 @@ async function fillFromPlay(titles) {
 
 function playUrls(title) {
   const urls = [];
-  const linked = title.links?.play;
+  const linked = title.links?.play || title.links?.playkinepolis;
   if (linked && /^https:\/\/www\.play\.tv\/[a-z0-9~-]+\/?$/i.test(linked)) urls.push(linked.replace(/\/$/, ""));
-  const playChannel = (title.airings || []).some((airing) => /^Play[4-7]$/i.test(airing.channel || "")) || (title.providers || []).includes("play");
+  const playChannel = (title.airings || []).some((airing) => /^Play[4-7]$/i.test(airing.channel || "")) || (title.providers || []).some((id) => id === "play" || id === "playkinepolis");
   if (playChannel) {
     for (const slug of playSlugs(title.title)) urls.push(`https://www.play.tv/${slug}`);
   }
@@ -197,7 +197,7 @@ async function fillFromNjam(titles) {
   let dirty = false;
   for (const title of titles) {
     if (title.image || !["series", "film"].includes(title.type) || SKIP_LOOKUP.test(title.title)) continue;
-    const playChannel = (title.airings || []).some((airing) => /^Play[4-7]$/i.test(airing.channel || "")) || (title.providers || []).includes("play");
+    const playChannel = (title.airings || []).some((airing) => /^Play[4-7]$/i.test(airing.channel || "")) || (title.providers || []).some((id) => id === "play" || id === "playkinepolis");
     if (!playChannel) continue;
     for (const slug of playSlugs(title.title)) {
       if (!(slug in cache) || cache[slug] == null) {

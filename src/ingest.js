@@ -71,7 +71,19 @@ async function main() {
 
   reports.push(youtubeReport, podcastReport);
   if (podcastReport.shows?.length) podcastShows = podcastReport.shows;
-  reports.push(playReport, tvReport, vrtReport);
+  const playItems = playReport.items || [];
+  reports.push({
+    ...playReport,
+    items: playItems.filter((item) => (item.providers || []).includes("play")),
+  });
+  const kinepolisItems = playItems.filter((item) => (item.providers || []).includes("playkinepolis"));
+  reports.push({
+    provider: "playkinepolis",
+    status: kinepolisItems.length ? "ok" : playReport.status === "error" ? "error" : "limited",
+    items: kinepolisItems,
+    errors: kinepolisItems.length ? [] : ["Geen Play Kinepolis-films gevonden op de publieke titelpagina's."],
+  });
+  reports.push(tvReport, vrtReport);
   const vtmItems = vtmReport.items || [];
   const freeItems = vtmItems.filter((item) => (item.providers || []).includes("vtmgo"));
   const plusItems = vtmItems.filter((item) => (item.providers || []).includes("vtmgoplus"));
@@ -119,6 +131,7 @@ async function main() {
         : (existing?.providers || []).filter((id) => !isCatalogProvider(id));
       const providers = new Set([...inheritedProviders, ...(item.providers || [])]);
       const playFree = (item.providers || []).includes("play") ? item.isFree !== false : existing?.playFree;
+      const price = mergedPrice(prior, existing, item);
       const genres = mergeGenres(prior, item);
       const links = { ...(existing?.links || {}) };
       if (!prior) {
@@ -177,6 +190,7 @@ async function main() {
         firstSeenAt,
         genres: [...genres],
         isFree: freeAfterMerge(existing, item, providers, playFree),
+        price,
         playFree,
         channel: item.channel || existing?.channel || null,
         guest: item.guest || existing?.guest || null,
@@ -193,6 +207,7 @@ async function main() {
 
   for (const title of merged.values()) {
     delete title.playFree;
+    if (title.price == null) delete title.price;
     title.sources = (title.sources || []).filter((source) => source !== "tmdb");
     if (title.image && /image\.tmdb\.org/i.test(title.image)) title.image = null;
     const links = { ...(title.links || {}) };
@@ -269,7 +284,20 @@ function freeAfterMerge(existing, item, providers, playFree) {
     if (freeElsewhere) return true;
     return Boolean(existing?.isFree && (existing?.providers || []).some((id) => id !== "play"));
   }
+  if ((item.providers || []).includes("playkinepolis")) {
+    const freeElsewhere = ["vrtmax", "vtmgo", "play", "tv", "youtube", "podcast"].some((id) => providers.has(id));
+    if (freeElsewhere) return true;
+    return Boolean(existing?.isFree && (existing?.providers || []).some((id) => id !== "playkinepolis" && id !== "play"));
+  }
   return Boolean(existing?.isFree || item.isFree);
+}
+
+function mergedPrice(prior, existing, item) {
+  const next = Number(item.price);
+  if (!prior) return Number.isFinite(next) && next > 0 ? next : null;
+  const prev = Number(existing?.price);
+  const values = [prev, next].filter((value) => Number.isFinite(value) && value > 0);
+  return values.length ? Math.min(...values) : null;
 }
 
 function catalogKey(item) {
@@ -342,6 +370,7 @@ const CATALOG_PROVIDERS = [
   "vtmgoplus",
   "vtmcinema",
   "play",
+  "playkinepolis",
   "streamz",
   "streamzplus",
   "netflix",
@@ -363,13 +392,17 @@ function hasVtmProvider(title) {
   return (title?.providers || []).some(isVtmProvider);
 }
 
+function hasPlayProvider(title) {
+  return (title?.providers || []).some((id) => id === "play" || id === "playkinepolis");
+}
+
 function pickMergedImage(existing, item) {
   if ((item.providers || []).includes("vrtmax") && item.image) return item.image;
   if ((existing?.providers || []).includes("vrtmax") && existing?.image) return existing.image;
   if (hasVtmProvider(item) && item.image) return item.image;
   if (hasVtmProvider(existing) && existing?.image) return existing.image;
-  if ((item.providers || []).includes("play") && item.image) return item.image;
-  if ((existing?.providers || []).includes("play") && existing?.image) return existing.image;
+  if (hasPlayProvider(item) && item.image) return item.image;
+  if (hasPlayProvider(existing) && existing?.image) return existing.image;
   const fallback = item.image || existing?.image || null;
   return fallback && /image\.tmdb\.org/i.test(fallback) ? item.image || null : fallback;
 }
@@ -379,8 +412,8 @@ function pickMergedSynopsis(existing, item) {
   if ((existing?.providers || []).includes("vrtmax") && existing?.synopsis) return existing.synopsis;
   if (hasVtmProvider(item) && item.synopsis) return item.synopsis;
   if (hasVtmProvider(existing) && existing?.synopsis) return existing.synopsis;
-  if ((item.providers || []).includes("play") && item.synopsis) return item.synopsis;
-  if ((existing?.providers || []).includes("play") && existing?.synopsis) return existing.synopsis;
+  if (hasPlayProvider(item) && item.synopsis) return item.synopsis;
+  if (hasPlayProvider(existing) && existing?.synopsis) return existing.synopsis;
   return item.synopsis || existing?.synopsis || "";
 }
 
@@ -393,8 +426,8 @@ function mergeGenres(prior, item) {
   const priorIsVtm = hasVtmProvider(prior);
   if (itemIsVtm) return new Set([...(priorIsVtm ? prior.genres || [] : []), ...(item.genres || [])]);
   if (priorIsVtm) return new Set(prior.genres || []);
-  const itemIsPlay = (item.providers || []).includes("play");
-  const priorIsPlay = (prior?.providers || []).includes("play");
+  const itemIsPlay = hasPlayProvider(item);
+  const priorIsPlay = hasPlayProvider(prior);
   if (itemIsPlay) return new Set([...(priorIsPlay ? prior.genres || [] : []), ...(item.genres || [])]);
   if (priorIsPlay) return new Set(prior.genres || []);
   return new Set([...(prior?.genres || []), ...(item.genres || [])]);
@@ -405,8 +438,8 @@ function pickMergedPublishedAt(existing, item) {
   if ((existing?.providers || []).includes("vrtmax")) return existing.publishedAt || null;
   if (hasVtmProvider(item)) return item.publishedAt || null;
   if (hasVtmProvider(existing)) return existing.publishedAt || null;
-  if ((item.providers || []).includes("play")) return item.publishedAt || null;
-  if ((existing?.providers || []).includes("play")) return existing.publishedAt || null;
+  if (hasPlayProvider(item)) return item.publishedAt || null;
+  if (hasPlayProvider(existing)) return existing.publishedAt || null;
   return latest(existing?.publishedAt, item.publishedAt);
 }
 

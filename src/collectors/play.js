@@ -2,6 +2,7 @@ import { resolve } from "node:path";
 import { readJson, writeJson } from "../lib/http.js";
 import {
   fetchProgramDetails,
+  isKinepolisProgram,
   listCatalogPrograms,
   listingFingerprint,
   mapLimit,
@@ -41,13 +42,15 @@ export async function collectPlay({ mode } = {}) {
     const fingerprint = listingFingerprint(listedProgram);
     const prior = previous[listedProgram.path];
     const priorSkip = previousSkipped[listedProgram.path];
+    const kinepolis = isKinepolisProgram(listedProgram) || isKinepolisProgram(prior || {});
     const canReuseProgram =
       runMode === "incremental" &&
+      !kinepolis &&
       prior &&
       prior.fingerprint === fingerprint &&
       prior.title &&
       prior.url;
-    const canReuseSkip = runMode === "incremental" && priorSkip && priorSkip.fingerprint === fingerprint;
+    const canReuseSkip = runMode === "incremental" && !kinepolis && priorSkip && priorSkip.fingerprint === fingerprint;
 
     if (canReuseProgram) {
       nextPrograms[listedProgram.path] = { ...prior, fingerprint };
@@ -125,7 +128,11 @@ function mergeProgram(listed, details, fingerprint) {
     type: details?.type || (listed.subtype === "movie" ? "film" : "series"),
     genres: details?.genres || [],
     brandName: details?.brandName || listed.brandName || "",
-    isFree: details?.isFree !== false,
+    kinepolis: Boolean(details?.kinepolis) || isKinepolisProgram({ ...listed, ...details, path: listed.path }),
+    price: details?.price || details?.rentPrice || null,
+    rentPrice: details?.rentPrice || details?.price || null,
+    buyPrice: details?.buyPrice || null,
+    isFree: (Boolean(details?.kinepolis) || isKinepolisProgram({ ...listed, ...details, path: listed.path })) ? false : details?.isFree !== false,
     fingerprint,
     fetchedAt: new Date().toISOString(),
   };

@@ -17,12 +17,13 @@ De site staat op [ferdau.github.io/kijkwaar](https://ferdau.github.io/kijkwaar/)
 - Homepage zonder de rijen Nieuw in de laatste 24 uur, Nieuw deze week, Podcasts, Vanavond om 20 uur, Gratis kijken en Online. Die blijven bereikbaar via hun eigen pagina
 - Vanavond op tv toont de volledige strook: per zender de bewaarde primetimeprogramma's, inclusief Canvas, Play5, VTM 2 en de andere gevolgde zenders
 - Aparte pagina's voor series, films, online, podcasts en Shorts. Die types blijven gescheiden
-- Films en series kan je filteren op genre. Elke dienst levert genres uit haar eigen publieke catalogus, aangevuld met wat we al uit de titel of de tv-gids halen. Als de catalogus de data heeft, staan er ook chips voor Recent toegevoegd (nieuw in de catalogus in de laatste 30 dagen, zonder de eerste catalogusbatch) en Recent uitgebracht (de 50 meest recent uitgebrachte titels met een releasedatum of eerste uitzenddatum, nieuwste eerst)
+- Films en series laden een compacte lijst en tonen pas titels nadat het filter op jouw diensten is toegepast. Tijdens het laden zie je geen ongefilterde catalogus
+- Films en series kan je filteren op genre. Elke dienst levert genres uit haar eigen publieke catalogus, aangevuld met wat we al uit de titel of de tv-gids halen. Als de catalogus de data heeft, staan er ook chips voor Recent toegevoegd en Recent uitgebracht. Die tonen telkens de 50 meest recente titels binnen jouw diensten, nieuwste eerst
 - Online opent op de video's, Shorts op de Shorts. Met de toggles wissel je naar de kanalen. Online-video's staan in landscape, met kanaal en publicatiedatum. Op een kanaal- of videopagina kan je een kanaal verbergen; dat kanaal schuift dan naar het einde van de kanalenlijst
 - Podcasts opent op de recente afleveringen. Met de toggles Afleveringen en Podcasts wissel je van lijst
 - Podcasts zonder nieuwe aflevering in ongeveer drie maanden staan in een aparte groep. Maandelijkse reeksen, ook die rond het begin van de maand verschijnen, staan samen bij Maandelijks
 - Zoeken in de header is altijd site-breed. Series, films, online, podcasts en Shorts hebben daarnaast een zoekknop naast de paginatitel, voor zoeken binnen die pagina
-- Statische HTML, elke nacht opnieuw gebouwd. Zoeken en het dienstenfilter gebeuren in de browser. Een zoekterm matcht een heel woord of het begin van een woord, ook bij één of twee letters. Letters midden in een woord tellen niet mee, zodat AA niet in waarheid of gaan voorkomt
+- Statische HTML, elke nacht opnieuw gebouwd. Zoeken en het dienstenfilter gebeuren in de browser. Films en series komen uit `films.json` en `series.json`, zodat de pagina eerst kan filteren en daarna pas kaarten tekent. Een zoekterm matcht een heel woord of het begin van een woord, ook bij één of twee letters. Letters midden in een woord tellen niet mee, zodat AA niet in waarheid of gaan voorkomt
 - De site is installeerbaar als app. Op de live HTTPS-site of op localhost kies je in de browser Installeren of Zet op beginscherm. Er is geen aparte app-storeversie
 
 ## Hoe het in elkaar zit
@@ -35,7 +36,7 @@ bronnen  →  npm run ingest  →  data/catalog.json  →  npm run build  →  d
 
 1. **Ingest** (`src/ingest.js`) leest elke bron, voegt titels samen en vult ontbrekende posters en omschrijvingen aan.
 2. **Catalogus** (`data/catalog.json`) is de enige databron voor de site. Tijdens ontwikkeling kan je die catalogus en `data/cache/` committen, zodat de live site jouw lokale sync gebruikt.
-3. **Build** (`src/generate.js`) schrijft statische HTML naar `dist/`: homepage, titelpagina's, secties, podcasts, zoeken.
+3. **Build** (`src/generate.js`) schrijft statische HTML naar `dist/`: homepage, titelpagina's, secties, podcasts, zoeken, plus `films.json` en `series.json` voor de film- en seriepagina's.
 4. **Serve** (`src/serve.js`) zet `dist/` lokaal klaar op poort 4173.
 
 Er zijn geen npm-dependencies. Node 20 of nieuwer volstaat.
@@ -152,7 +153,8 @@ Per programma lezen we titel, start, einde, beschrijving en, als die er is, de E
 | **VTM GO** | Publieke sitemap van `vtmgo.be`, daarna titel, tekst, jaar, genres, afbeelding en toegang per titelpagina | Volledige catalogus, VTM GO-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Chrome is voor deze bron niet nodig. Cinema-huurfilms horen niet bij VTM GO |
 | **VTM GO+** | Zelfde VTM GO-sitemap. De tekst op de publieke titelpagina | Exclusieve titels alleen bij VTM GO+. Titels met extra GO+-afleveringen blijven ook bij VTM GO | Betalend. Wie VTM GO+ aanvinkt, ziet ook de gratis VTM GO-titels |
 | **VTM Cinema** | Zelfde VTM GO-sitemap, daarna de tekst `Kijk exclusief met Cinema` op de titelpagina | Films om te huren of te kopen | Betalend per film. Staat los van VTM GO en VTM GO+. Standaard uit in de dienstenkiezer |
-| **Play** | Publieke programmalijst van `play.tv/programmas`, aangevuld met de sitemap, daarna titel, tekst, genres en afbeelding per titelpagina | Volledige catalogus, Play-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Chrome is voor deze bron niet nodig. Play Kinepolis-films zijn betalend |
+| **Play** | Publieke programmalijst van `play.tv/programmas`, aangevuld met de sitemap, daarna titel, tekst, genres en afbeelding per titelpagina | Volledige catalogus, Play-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Chrome is voor deze bron niet nodig. Play Kinepolis-films horen bij een aparte dienst |
+| **Play Kinepolis** | Zelfde Play-lijst en sitemap. Pad `kp-`, merk Play Kinepolis en de titelpagina. Huurprijs uit de publieke JSON-LD | Films om te huren of te kopen, Play Kinepolis-link, synopsis, genres, afbeelding en prijs | Betalend per film. Staat los van Play. Films met `noindex` of die niet langer beschikbaar zijn, vallen weg |
 | **Streamz** | Publieke sitemap, genrecollecties en storefronts van `streamz.be`, daarna titel, tekst, genres en afbeelding per titelpagina | Publieke Streamz-catalogus, Streamz-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Basic en Premium delen dezelfde catalogus. Login-only rijen blijven buiten |
 | **Streamz Premium+** | Zelfde Streamz-catalogus. De Premium+-lijst en de titelpagina bepalen exclusieve titels | Publieke Premium+-titels | Betalend. Wie Streamz Premium+ aanvinkt, ziet ook de gewone Streamz-titels |
 | **Netflix BE** | Publieke Belgische genrepagina's van `netflix.com/be`, daarna titel, tekst, genres en afbeelding per titelpagina | Publieke Netflix-subset, Netflix-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Zoeken, de ledenbibliotheek en genrepagina's achter login blijven buiten |
@@ -219,7 +221,7 @@ config/sources.json      zenders, YouTube-kanalen, podcastfeeds, EPG-url, Chrome
 config/providers.json    diensten in de kiezer
 config/sections.json     homepage- en sectierijen
 src/ingest.js            catalogus ophalen en samenvoegen
-src/generate.js          statische HTML
+src/generate.js          statische HTML, films.json en series.json
 src/serve.js             lokale server
 src/collectors/          één bestand per bron
 src/lib/                 HTTP, Chrome, posters, omschrijvingen, tekst, podcast-ritme, fasetiming
@@ -235,14 +237,15 @@ dist/                    gegenereerde site, lokaal
 
 - VTM GO+ volgt de publieke banner en titelpagina, niet de volledige betaalde catalogus
 - VTM Cinema volgt de publieke Cinema-kaarten en titelpagina. Een film met `Kijk exclusief met Cinema` telt niet als gratis VTM GO
-- Play Kinepolis-films staan bij Play, maar zijn betalend om te huren of te kopen
+- Play Kinepolis volgt de publieke Play-titelpagina. Een film met merk Play Kinepolis telt niet als gratis Play. Niet langer beschikbare films blijven soms op Play staan, maar komen niet in de catalogus
+- Op de homepage, de Films-pagina en de titelpagina staat de huurprijs als klein label rechtsonder op de poster, als er geen gratis stream is
 - Streamz toont de publieke catalogus zonder login. Basic en Premium hebben dezelfde titels; Premium+ heeft daarnaast exclusieve titels
 - Netflix toont de publieke Belgische subset, niet de ledenbibliotheek
 - Prime Video toont titels die bij het abonnement inbegrepen zijn, geen huur- of koopcatalogus
 - Internationale beschikbaarheid kan per dag wijzigen; elke dienst is een momentopname van haar publieke Belgische catalogus
 - Een titel zonder afbeelding krijgt een tekstvlak, geen verzonnen poster
 - Diensten die we niet betrouwbaar kunnen lezen, staan in de kiezer als niet ondersteund
-- Mijn diensten toont een badge wanneer we een deel van het aanbod of enkel recente items volgen. VTM GO, VTM GO+ en VTM Cinema zijn afzonderlijk te kiezen
+- Mijn diensten toont een badge wanneer we een deel van het aanbod of enkel recente items volgen. VTM GO, VTM GO+ en VTM Cinema zijn afzonderlijk te kiezen. Play en Play Kinepolis ook
 
 ## Licentie en attributie
 

@@ -20,6 +20,7 @@ const PROVIDER_LABELS = {
   vtmgoplus: "VTM GO+",
   vtmcinema: "VTM Cinema",
   play: "Play",
+  playkinepolis: "Play Kinepolis",
   streamz: "Streamz",
   streamzplus: "Streamz Premium+",
   netflix: "Netflix",
@@ -92,6 +93,9 @@ async function main() {
   const online = sortByDate(catalog.titles.filter((title) => title.type === "youtube"));
   const shorts = sortByDate(catalog.titles.filter((title) => title.type === "short"));
 
+  await writeFile(resolve(dist, "series.json"), JSON.stringify(series.map((title) => catalogCardRecord(title))));
+  await writeFile(resolve(dist, "films.json"), JSON.stringify(films.map((title) => catalogCardRecord(title, true))));
+
   await writeFile(
     resolve(dist, "series.html"),
     layout({
@@ -99,7 +103,7 @@ async function main() {
       nav: "series",
       body: `${pageHead("Series", { search: { scope: "series", placeholder: "Zoek een serie" } })}
         ${genreFilterHtml(series)}
-        ${gridHtml(series, "", "poster")}`,
+        ${catalogGridHtml("poster", "series", "Series laden…")}`,
       providers,
       statusById,
     }),
@@ -112,7 +116,7 @@ async function main() {
       nav: "films",
       body: `${pageHead("Films", { search: { scope: "film", placeholder: "Zoek een film" } })}
         ${genreFilterHtml(films)}
-        ${gridHtml(films, "", "poster")}`,
+        ${catalogGridHtml("poster", "films", "Films laden…", true)}`,
       providers,
       statusById,
     }),
@@ -314,7 +318,7 @@ function heroHtml(title, base) {
     return `<section class="hero"><div class="hero-copy"><p class="kicker">KijkWaar</p><h1>Vanavond begint hier.</h1></div></section>`;
   }
   return `<section class="hero" data-providers="${title.providers.join(",")}">
-    <div class="hero-media">${poster(title, "hero")}</div>
+    <div class="hero-media">${posterBlock(title, "hero", true)}</div>
     <div class="hero-copy">
       <p class="kicker">${heroKicker(title)}</p>
       <h1>${escapeHtml(title.title)}</h1>
@@ -332,7 +336,7 @@ function rowHtml(section, base) {
       <h2>${escapeHtml(section.title)}</h2>
       <a href="${base}sectie/${section.id}.html">Alles tonen</a>
     </div>
-    <div class="rail">${section.items.map((item) => cardHtml(item, base)).join("")}</div>
+    <div class="rail">${section.items.map((item) => cardHtml(item, base, true)).join("")}</div>
   </section>`;
 }
 
@@ -356,7 +360,7 @@ function tonightRowHtml(section, base) {
       <h2>${escapeHtml(section.title)}</h2>
       <a href="${base}sectie/${section.id}.html">Alles tonen</a>
     </div>
-    <div class="rail" id="vanavond-rail">${section.items.map((item) => cardHtml(item, base)).join("")}</div>
+    <div class="rail" id="vanavond-rail">${section.items.map((item) => cardHtml(item, base, true)).join("")}</div>
     <script type="application/json" id="vanavond-pool">${JSON.stringify(pool).replace(/</g, "\\u003c")}</script>
   </section>`;
 }
@@ -407,8 +411,8 @@ function genreFilterHtml(titles) {
     for (const genre of catalogGenres(title.genres)) present.add(genre);
   }
   const genres = [...present].sort((a, b) => GENRE_LABELS[a].localeCompare(GENRE_LABELS[b], "nl"));
-  const recentAdded = titles.some((title) => isRecentlyAdded(title));
-  const recentReleased = titles.some((title) => isRecentlyReleased(title));
+  const recentAdded = titles.some((title) => title.firstSeenAt);
+  const recentReleased = titles.some((title) => releaseDate(title));
   if (!genres.length && !recentAdded && !recentReleased) return "";
   const recentChips = [
     recentAdded ? `<button type="button" class="genre-filter" data-genre="recent-toegevoegd" aria-pressed="false">Recent toegevoegd</button>` : "",
@@ -484,8 +488,42 @@ function channelPageHtml({ title, channels, items, channelHeading, itemsHeading,
     </section>`;
 }
 
-function gridHtml(items, base, kind = "poster") {
-  return `<div class="grid grid-${kind}">${items.map((item) => cardHtml(item, base)).join("")}</div>`;
+function gridHtml(items, base, kind = "poster", showPrice = false) {
+  return `<div class="grid grid-${kind}">${items.map((item) => cardHtml(item, base, showPrice)).join("")}</div>`;
+}
+
+function catalogGridHtml(kind, catalog, laden, showPrice = false) {
+  return `<p class="empty" id="catalog-laden">${escapeHtml(laden)}</p>
+    <div class="grid grid-${kind}" data-catalog="${escapeHtml(catalog)}"${showPrice ? ` data-show-price="1"` : ""} hidden></div>
+    <noscript>
+      <style>#catalog-laden{display:none}</style>
+      <p class="empty">Zet JavaScript aan om deze lijst volgens jouw diensten te tonen.</p>
+    </noscript>`;
+}
+
+function catalogCardRecord(title, showPrice = false) {
+  const air = relevantAiring(title);
+  const meta = metaLine(title, air);
+  const record = {
+    slug: title.slug,
+    title: title.title,
+    type: title.type,
+    providers: title.providers || [],
+    genres: catalogGenres(title.genres),
+    channel: title.channel || title.showTitle || "",
+    search: searchText(title, meta),
+    meta,
+  };
+  if (title.image) record.image = title.image;
+  if (title.firstSeenAt) record.addedAt = title.firstSeenAt;
+  if ((title.type === "film" || title.type === "series") && air) record.tvMeta = meta;
+  const released = releaseDate(title);
+  if (released) record.releaseDate = released;
+  if (showPrice) {
+    record.isFree = Boolean(title.isFree);
+    if (Number.isFinite(Number(title.price)) && Number(title.price) > 0) record.price = Number(title.price);
+  }
+  return record;
 }
 
 function gridKindFor(items) {
@@ -496,13 +534,13 @@ function gridKindFor(items) {
   return "mixed";
 }
 
-function cardHtml(title, base) {
+function cardHtml(title, base, showPrice = false) {
   const air = relevantAiring(title);
   const meta = metaLine(title, air);
   const showProviders = title.type === "film" || title.type === "series";
   return `<article class="card" data-providers="${title.providers.join(",")}" data-type="${title.type}" data-genres="${escapeHtml(catalogGenres(title.genres).join(","))}"${recencyAttrs(title)} data-channel="${escapeHtml(title.channel || title.showTitle || "")}" data-search="${escapeHtml(searchText(title, meta))}">
     <a href="${base}titel/${title.slug}.html">
-      ${poster(title)}
+      ${posterBlock(title, "card", showPrice)}
       <h3>${escapeHtml(title.title)}</h3>
       <p${showProviders ? " data-provider-labels" : ""}${showProviders && air ? ` data-tv-meta="${escapeHtml(meta)}"` : ""}>${escapeHtml(meta)}</p>
     </a>
@@ -527,6 +565,22 @@ function poster(title, kind = "card") {
     return `<img src="${escapeHtml(title.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(title.title.slice(0, 42))}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`;
   }
   return `<div class="poster-fallback ${kind}">${escapeHtml(title.title.slice(0, 42))}</div>`;
+}
+
+function posterBlock(title, kind = "card", showPrice = false) {
+  const badge = showPrice ? priceBadge(title) : "";
+  const media = poster(title, kind);
+  return badge ? `<span class="poster-wrap">${media}${badge}</span>` : media;
+}
+
+function priceBadge(title) {
+  if (title.isFree || !Number.isFinite(Number(title.price)) || Number(title.price) <= 0) return "";
+  const label = formatPrice(title.price);
+  return `<span class="price-badge">${escapeHtml(label)}</span>`;
+}
+
+function formatPrice(value) {
+  return new Intl.NumberFormat("nl-BE", { style: "currency", currency: "EUR" }).format(Number(value));
 }
 
 function tonightAiring(title) {
@@ -627,7 +681,7 @@ function titleHtml(title, base) {
   const links = Object.entries(title.links || {})
     .map(([provider, url]) => {
       const label = PROVIDER_LABELS[provider] || provider;
-      const action = provider === "vtmcinema" ? "Huren op" : title.type === "podcast" ? "Beluisteren op" : "Kijken op";
+      const action = provider === "vtmcinema" || provider === "playkinepolis" ? "Huren op" : title.type === "podcast" ? "Beluisteren op" : "Kijken op";
       return `<li data-providers="${provider}"><a class="btn watch-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(`${action} ${label}, opent in een nieuw tabblad`)}"><span>${escapeHtml(`${action} ${label}`)}</span>${externalIcon}</a></li>`;
     })
     .join("");
@@ -643,7 +697,7 @@ function titleHtml(title, base) {
   }
   if ((title.type === "youtube" || title.type === "short") && title.publishedAt) extra.push(`<p>Geplaatst: ${escapeHtml(formatDate(title.publishedAt))}</p>`);
   return `<article class="title-page" data-providers="${title.providers.join(",")}" data-type="${escapeHtml(title.type)}">
-    <div class="title-poster">${poster(title, "hero")}</div>
+    <div class="title-poster">${posterBlock(title, "hero", true)}</div>
     <div>
       <p class="kicker">${escapeHtml(title.type)}</p>
       <h1>${escapeHtml(title.title)}</h1>
@@ -848,6 +902,18 @@ const SERVICE_GUIDE = {
       ["Genres", "Categorie, merk en tags van Play."],
       ["Link", "Rechtstreekse titelpagina op play.tv."],
       ["Andere data", "Type film of serie. Productiejaar alleen als het in de bestandsnaam van de afbeelding staat."],
+    ],
+  },
+  playkinepolis: {
+    summary: "Films om te huren of te kopen bij Play Kinepolis.",
+    scope: "full",
+    admin: [
+      ["Catalogus", "Zelfde Play-programmalijst en sitemap. Pad, merk Play Kinepolis en de titelpagina bepalen deze films."],
+      ["Afbeeldingen", "Zelfde poster als de Play-titelpagina."],
+      ["Omschrijvingen", "Zelfde beschrijving als de Play-titelpagina."],
+      ["Genres", "Zelfde genres als de Play-titelpagina."],
+      ["Link", "Rechtstreekse titelpagina op play.tv."],
+      ["Andere data", "Huurprijs van de publieke titelpagina. Films met noindex of ‘Niet langer beschikbaar’ vallen weg."],
     ],
   },
   streamz: {
@@ -1206,6 +1272,7 @@ function layout({
   <link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png">
   <link rel="manifest" href="${base}manifest.webmanifest">
   <link rel="stylesheet" href="${base}css/site.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <a class="skip" href="#inhoud">Naar inhoud</a>

@@ -378,13 +378,79 @@ function resultCard(title, base, selected) {
   const image = title.image
     ? `<img src="${escapeHtml(title.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(title.title)}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
     : `<div class="poster-fallback">${escapeHtml(title.title)}</div>`;
+  const price = homePriceBadge(title);
+  const media = price ? `<span class="poster-wrap">${image}${price}</span>` : image;
   return `<article class="card" data-providers="${escapeHtml(providers)}" data-type="${escapeHtml(title.type || "")}">
     <a href="${base}titel/${escapeHtml(title.slug)}.html">
-      ${image}
+      ${media}
       <h3>${escapeHtml(title.title)}</h3>
       <p${title.type === "film" || title.type === "series" ? " data-provider-labels" : ""}>${escapeHtml(resultMeta(title, selected))}</p>
     </a>
   </article>`;
+}
+
+function homePriceBadge(title) {
+  const filmsPage = /(?:^|\/)films\.html$/.test(location.pathname);
+  if (!document.getElementById("home-inhoud") && !filmsPage) return "";
+  return priceBadgeHtml(title);
+}
+
+function priceBadgeHtml(title) {
+  if (title.isFree || !Number.isFinite(Number(title.price)) || Number(title.price) <= 0) return "";
+  const label = new Intl.NumberFormat("nl-BE", { style: "currency", currency: "EUR" }).format(Number(title.price));
+  return `<span class="price-badge">${escapeHtml(label)}</span>`;
+}
+
+function catalogCardHtml(title, base, showPrice) {
+  const providers = (title.providers || []).join(",");
+  const image = title.image
+    ? `<img src="${escapeHtml(title.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(String(title.title || "").slice(0, 42))}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
+    : `<div class="poster-fallback">${escapeHtml(String(title.title || "").slice(0, 42))}</div>`;
+  const price = showPrice ? priceBadgeHtml(title) : "";
+  const media = price ? `<span class="poster-wrap">${image}${price}</span>` : image;
+  const showProviders = title.type === "film" || title.type === "series";
+  const released = title.releaseDate ? ` data-release-date="${escapeHtml(title.releaseDate)}"` : "";
+  const added = title.addedAt ? ` data-added-at="${escapeHtml(title.addedAt)}"` : "";
+  return `<article class="card" data-providers="${escapeHtml(providers)}" data-type="${escapeHtml(title.type || "")}" data-genres="${escapeHtml((title.genres || []).join(","))}"${added}${released} data-channel="${escapeHtml(title.channel || "")}" data-search="${escapeHtml(title.search || "")}">
+    <a href="${base}titel/${escapeHtml(title.slug)}.html">
+      ${media}
+      <h3>${escapeHtml(title.title)}</h3>
+      <p${showProviders ? " data-provider-labels" : ""}${title.tvMeta ? ` data-tv-meta="${escapeHtml(title.tvMeta)}"` : ""}>${escapeHtml(title.meta || "")}</p>
+    </a>
+  </article>`;
+}
+
+async function setupCatalogPages() {
+  const grid = document.querySelector("[data-catalog]");
+  if (!grid) return;
+  const laden = document.getElementById("catalog-laden");
+  const base = window.KIJKWAAR_BASE || "";
+  const name = grid.getAttribute("data-catalog") || "";
+  const showPrice = grid.getAttribute("data-show-price") === "1";
+  try {
+    const response = await fetch(`${base}${name}.json`);
+    if (!response.ok) throw new Error("catalogus ontbreekt");
+    const items = await response.json();
+    const selected = new Set(loadServices());
+    const visible = (Array.isArray(items) ? items : []).filter((title) => matchesFilter(title.providers || [], selected));
+    grid.innerHTML = visible.map((title) => catalogCardHtml(title, base, showPrice)).join("");
+    grid.hidden = false;
+    if (laden) laden.dataset.ready = "1";
+  } catch {
+    grid.innerHTML = "";
+    grid.hidden = true;
+    if (laden) {
+      laden.hidden = false;
+      laden.dataset.ready = "0";
+      laden.textContent = "De lijst kon niet geladen worden. Probeer de pagina opnieuw.";
+    }
+  }
+}
+
+function revealCatalogPage() {
+  document.documentElement.classList.add("filter-klaar");
+  const laden = document.getElementById("catalog-laden");
+  if (laden?.dataset.ready === "1") laden.hidden = true;
 }
 
 function setupSearchToggle() {
@@ -447,16 +513,24 @@ async function setupCatalogSearch(field) {
   const home = document.getElementById("home-inhoud");
   const hero = document.querySelector(".hero");
   const base = window.KIJKWAAR_BASE || "";
-  const response = await fetch(`${base}catalog.json`);
-  const data = await response.json();
-  const render = () => {
+  let catalogPromise = null;
+  const loadCatalog = () => {
+    if (!catalogPromise) catalogPromise = fetch(`${base}catalog.json`).then((response) => response.json());
+    return catalogPromise;
+  };
+  const render = async () => {
     const q = field.value.trim().toLowerCase();
     const selected = new Set(loadServices());
     if (home) home.hidden = Boolean(q);
     if (hero) hero.hidden = Boolean(q);
     if (main) {
       [...main.children].forEach((node) => {
-        if (node.id !== "zoekresultaten" && node !== home) node.hidden = Boolean(q);
+        if (node.id === "zoekresultaten" || node === home) return;
+        if (!q && node.id === "catalog-laden") {
+          node.hidden = node.dataset.ready === "1";
+          return;
+        }
+        node.hidden = Boolean(q);
       });
     }
     if (!q) applyView();
@@ -466,6 +540,9 @@ async function setupCatalogSearch(field) {
       return;
     }
     target.hidden = false;
+    target.innerHTML = `<p class="empty">Zoeken…</p>`;
+    const data = await loadCatalog();
+    if (field.value.trim().toLowerCase() !== q) return;
     const hits = (data.titles || [])
       .filter((title) => matchesSearch([title.title, title.showTitle, title.guest, title.topic, title.channel].filter(Boolean).join(" "), q))
       .filter((title) => matchesFilter(title.providers || [], selected));
@@ -490,20 +567,30 @@ async function setupCatalogSearch(field) {
   render();
 }
 
-setupTonight();
-setupTitlePoster();
-setupServicesForm();
-setupHiddenChannels();
-setupViewToggles();
-setupGenreFilter();
-applyFilter();
-setupSearchToggle();
-setupSearch();
-setupInstall();
-
-window.addEventListener("pageshow", (event) => {
-  if (!event.persisted) return;
+async function startSite() {
+  setupTonight();
+  setupTitlePoster();
+  setupServicesForm();
+  setupHiddenChannels();
+  setupViewToggles();
+  await setupCatalogPages();
+  setupGenreFilter();
   applyFilter();
+  revealCatalogPage();
+  setupSearchToggle();
+  setupSearch();
+  setupInstall();
+}
+
+startSite();
+
+window.addEventListener("pageshow", async (event) => {
+  if (!event.persisted) return;
+  await setupCatalogPages();
+  rememberCatalogOrder();
+  applyGenreFilter(document.querySelector('.genre-filter[aria-pressed="true"]')?.dataset.genre || "");
+  applyFilter();
+  revealCatalogPage();
   const selected = new Set(loadServices());
   document.querySelectorAll('#diensten-form input[name="dienst"]:enabled').forEach((input) => {
     input.checked = selected.has(input.value);
@@ -528,18 +615,58 @@ function rememberCatalogOrder() {
   }
 }
 
+const RECENT_LIMIT = 50;
+
+function cardTitle(card) {
+  return card.querySelector("h3")?.textContent || "";
+}
+
+function recentCatalogCards(cards, genre) {
+  const attr = genre === "recent-toegevoegd" ? "data-added-at" : "data-release-date";
+  return cards
+    .filter((card) => card.getAttribute(attr))
+    .sort((a, b) => {
+      const byDate = String(b.getAttribute(attr) || "").localeCompare(String(a.getAttribute(attr) || ""));
+      if (byDate) return byDate;
+      return cardTitle(a).localeCompare(cardTitle(b), "nl");
+    })
+    .slice(0, RECENT_LIMIT);
+}
+
 function orderCatalogGrid(genre) {
   for (const grid of catalogGrids()) {
     const cards = catalogCards(grid);
     cards.sort((a, b) => {
-      if (genre === "recent-uitgebracht") {
-        const byDate = String(b.getAttribute("data-release-date") || "").localeCompare(String(a.getAttribute("data-release-date") || ""));
+      if (genre === "recent-toegevoegd" || genre === "recent-uitgebracht") {
+        const attr = genre === "recent-toegevoegd" ? "data-added-at" : "data-release-date";
+        const byDate = String(b.getAttribute(attr) || "").localeCompare(String(a.getAttribute(attr) || ""));
         if (byDate) return byDate;
+        const byTitle = cardTitle(a).localeCompare(cardTitle(b), "nl");
+        if (byTitle) return byTitle;
       }
       return Number(a.dataset.catalogOrder || 0) - Number(b.dataset.catalogOrder || 0);
     });
     cards.forEach((card) => grid.append(card));
   }
+}
+
+function applyGenreFilter(genre) {
+  const buttons = [...document.querySelectorAll(".genre-filter")];
+  buttons.forEach((button) => button.setAttribute("aria-pressed", String((button.dataset.genre || "") === genre)));
+  const cards = [...document.querySelectorAll("article.card[data-genres]")];
+  const recent = genre === "recent-toegevoegd" || genre === "recent-uitgebracht" ? new Set(recentCatalogCards(cards, genre)) : null;
+  cards.forEach((card) => {
+    const genres = (card.getAttribute("data-genres") || "").split(",").filter(Boolean);
+    const matches = !genre || (recent ? recent.has(card) : genres.includes(genre));
+    card.classList.toggle("is-genre-hidden", !matches);
+  });
+  orderCatalogGrid(genre);
+  const url = new URL(location.href);
+  if (genre) url.searchParams.set("genre", genre);
+  else url.searchParams.delete("genre");
+  history.replaceState(null, "", url);
+  buttons.find((button) => (button.dataset.genre || "") === genre)?.scrollIntoView({ inline: "nearest", block: "nearest" });
+  applyFilter();
 }
 
 function setupGenreFilter() {
@@ -548,29 +675,13 @@ function setupGenreFilter() {
   rememberCatalogOrder();
   const requested = new URLSearchParams(location.search).get("genre") || "";
   const start = buttons.some((button) => button.dataset.genre === requested) ? requested : "";
-  const apply = (genre) => {
-    buttons.forEach((button) => button.setAttribute("aria-pressed", String((button.dataset.genre || "") === genre)));
-    document.querySelectorAll("article.card[data-genres]").forEach((card) => {
-      const genres = (card.getAttribute("data-genres") || "").split(",").filter(Boolean);
-      const matches =
-        !genre ||
-        (genre === "recent-toegevoegd" && card.getAttribute("data-recent-added") === "1") ||
-        (genre === "recent-uitgebracht" && card.getAttribute("data-recent-released") === "1") ||
-        (genre !== "recent-toegevoegd" && genre !== "recent-uitgebracht" && genres.includes(genre));
-      card.classList.toggle("is-genre-hidden", !matches);
+  if (buttons[0].dataset.bound !== "true") {
+    buttons.forEach((button) => {
+      button.dataset.bound = "true";
+      button.addEventListener("click", () => applyGenreFilter(button.dataset.genre || ""));
     });
-    orderCatalogGrid(genre);
-    const url = new URL(location.href);
-    if (genre) url.searchParams.set("genre", genre);
-    else url.searchParams.delete("genre");
-    history.replaceState(null, "", url);
-    buttons.find((button) => (button.dataset.genre || "") === genre)?.scrollIntoView({ inline: "nearest", block: "nearest" });
-    applyFilter();
-  };
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => apply(button.dataset.genre || ""));
-  });
-  apply(start);
+  }
+  applyGenreFilter(start);
 }
 
 function setupInstall() {

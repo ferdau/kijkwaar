@@ -81,18 +81,28 @@ export function listingFingerprint(program) {
   ].join("|");
 }
 
+export function isKinepolisProgram(program = {}) {
+  return Boolean(
+    program.kinepolis ||
+      /^kp-/i.test(program.path || "") ||
+      /kinepolis/i.test(program.brandName || ""),
+  );
+}
+
 export function programToItem(program) {
+  const kinepolis = isKinepolisProgram(program);
   return {
     title: program.title,
     type: program.type === "film" ? "film" : "series",
-    providers: ["play"],
+    providers: kinepolis ? ["playkinepolis"] : ["play"],
     url: program.url,
     image: program.image || null,
     synopsis: program.synopsis || "",
     publishedAt: program.publishedAt || null,
     genres: catalogGenres(program.genres || []),
-    isFree: program.isFree !== false,
-    source: "play",
+    isFree: kinepolis ? false : program.isFree !== false,
+    price: kinepolis ? program.price || program.rentPrice || null : null,
+    source: kinepolis ? "playkinepolis" : "play",
     slugHint: slugify(program.title),
     playPath: program.path,
   };
@@ -172,10 +182,14 @@ function parseTitlePage(html, path, listed) {
   const pageTitle = decodeEntities(html.match(/<title>([^<]+)/i)?.[1] || "");
   const listedImage = cleanUrl(listed.image);
   const watchable = meta?.type === "program" || (Boolean(cleanText(listed.title)) && Boolean(listedImage) && /online kijken/i.test(pageTitle));
+  const robots = html.match(/name="robots" content="([^"]+)"/i)?.[1] || "";
   if (!watchable || meta?.published === false) {
     return { skip: true, path, reason: "geen programmapagina" };
   }
   if (meta?.dateUnpublished && meta.dateUnpublished * 1000 < Date.now()) {
+    return { skip: true, path, reason: "niet meer beschikbaar" };
+  }
+  if (meta?.noIndex === true || /\bnoindex\b/i.test(robots) || /niet langer beschikbaar/i.test(html)) {
     return { skip: true, path, reason: "niet meer beschikbaar" };
   }
 
@@ -188,6 +202,8 @@ function parseTitlePage(html, path, listed) {
   const image = pickImage(html, listed.image, meta?.images?.default);
   const type = detectType({ path, listed, html, brandName });
   const year = yearFromImages([image, listed.image, meta?.images?.default, html]);
+  const kinepolis = isKinepolisProgram({ path, brandName, kinepolis: /^kp-/i.test(path) });
+  const offers = kinepolis ? readOfferPrices(html) : { rent: null, buy: null };
 
   return {
     skip: false,
@@ -200,7 +216,33 @@ function parseTitlePage(html, path, listed) {
     type,
     genres: playGenres(listed.categoryName, tags, brandName),
     brandName,
-    isFree: !isPaidBrand(brandName),
+    kinepolis,
+    price: offers.rent || offers.buy || null,
+    rentPrice: offers.rent,
+    buyPrice: offers.buy,
+    isFree: !kinepolis && !isPaidBrand(brandName),
+  };
+}
+
+function readOfferPrices(html) {
+  const values = [];
+  for (const block of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const data = JSON.parse(block[1]);
+      const items = Array.isArray(data) ? data : [data];
+      for (const item of items) {
+        if (item?.["@type"] !== "Product") continue;
+        const value = Number(item?.offers?.price);
+        if (Number.isFinite(value) && value > 0) values.push(value);
+      }
+    } catch {
+      // Skip malformed structured data.
+    }
+  }
+  const unique = [...new Set(values)].sort((a, b) => a - b);
+  return {
+    rent: unique[0] ?? null,
+    buy: unique.length > 1 ? unique[unique.length - 1] : null,
   };
 }
 

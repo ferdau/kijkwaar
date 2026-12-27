@@ -126,7 +126,7 @@ function providerPages(title) {
 }
 
 function playUrl(title) {
-  const linked = title.links?.play;
+  const linked = title.links?.play || title.links?.playkinepolis;
   if (linked && /^https:\/\/www\.play\.tv\/[a-z0-9~-]+\/?$/i.test(linked)) return linked.replace(/\/$/, "");
   return "";
 }
