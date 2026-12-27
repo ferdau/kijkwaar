@@ -67,7 +67,7 @@ export async function enrichPosters(titles, { chromePath } = {}) {
 function dropGenericImages(titles) {
   for (const title of titles) {
     if (!["series", "film"].includes(title.type)) continue;
-    if (title.image && (GENERIC_IMAGE.test(title.image) || /image\.tmdb\.org/i.test(title.image))) title.image = null;
+    if (title.image && GENERIC_IMAGE.test(title.image)) title.image = null;
   }
 }
 

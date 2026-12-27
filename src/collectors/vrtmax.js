@@ -144,7 +144,7 @@ function mergeProgram(listed, details, fingerprint) {
 function vrtUrlScore(url) {
   if (isVrtMaxProgramUrl(url)) return 3;
   if (isPublicVrtMaxUrl(url)) return 2;
-  if (!url || /themoviedb\.org/i.test(url)) return 0;
+  if (!url) return 0;
   return 1;
 }
 

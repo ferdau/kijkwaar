@@ -136,9 +136,6 @@ async function main() {
       const links = { ...(existing?.links || {}) };
       if (!prior) {
         for (const id of CATALOG_PROVIDERS) delete links[id];
-        for (const [id, url] of Object.entries(links)) {
-          if (/themoviedb\.org/i.test(url || "")) delete links[id];
-        }
       }
       if ((item.providers || []).includes("vtmgoplus") && !(item.providers || []).includes("vtmgo")) {
         providers.delete("vtmgo");
@@ -159,7 +156,7 @@ async function main() {
       }
       for (const provider of item.providers || []) {
         if (provider === "vrtmax") {
-          const next = item.url && !/themoviedb\.org/i.test(item.url) ? item.url : vrtMaxSearchUrl(item.title);
+          const next = item.url || vrtMaxSearchUrl(item.title);
           const picked = pickVrtMaxWatchUrl(links[provider], next);
           if (picked) links[provider] = picked;
           continue;
@@ -200,7 +197,7 @@ async function main() {
         nextAt: item.nextAt || existing?.nextAt || null,
         videoId: item.videoId || existing?.videoId || null,
         airings: dedupeAirings(airings),
-        sources: [...new Set([...(existing?.sources || []).filter((source) => source !== "tmdb"), item.source].filter(Boolean))],
+        sources: [...new Set([...(existing?.sources || []), item.source].filter(Boolean))],
       });
     }
   }
@@ -208,16 +205,6 @@ async function main() {
   for (const title of merged.values()) {
     delete title.playFree;
     if (title.price == null) delete title.price;
-    title.sources = (title.sources || []).filter((source) => source !== "tmdb");
-    if (title.image && /image\.tmdb\.org/i.test(title.image)) title.image = null;
-    const links = { ...(title.links || {}) };
-    for (const [id, url] of Object.entries(links)) {
-      if (/themoviedb\.org/i.test(url || "")) delete links[id];
-    }
-    title.links = links;
-    const current = title.links?.vrtmax;
-    if (!current || !/themoviedb\.org/i.test(current)) continue;
-    title.links = { ...title.links, vrtmax: vrtMaxSearchUrl(title.title) };
   }
 
   const usedSlugs = new Set();
@@ -403,8 +390,7 @@ function pickMergedImage(existing, item) {
   if (hasVtmProvider(existing) && existing?.image) return existing.image;
   if (hasPlayProvider(item) && item.image) return item.image;
   if (hasPlayProvider(existing) && existing?.image) return existing.image;
-  const fallback = item.image || existing?.image || null;
-  return fallback && /image\.tmdb\.org/i.test(fallback) ? item.image || null : fallback;
+  return item.image || existing?.image || null;
 }
 
 function pickMergedSynopsis(existing, item) {
