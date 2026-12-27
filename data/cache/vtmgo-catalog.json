@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-26T21:06:39.016Z",
+  "generatedAt": "2026-12-27T09:04:10.946Z",
   "mode": "incremental",
-  "listed": 3473,
+  "listed": 3465,
   "fetched": 0,
-  "reused": 3473,
+  "reused": 3465,
   "programs": {
     "plop-in-de-wolken~003fbcd1-af14-47a9-a72e-362810f5165a": {
       "path": "plop-in-de-wolken~003fbcd1-af14-47a9-a72e-362810f5165a",
@@ -1177,21 +1177,6 @@
       "fingerprint": "hypnotic~053b52fd-be94-4b74-87d7-4352f011c290|https://www.vtmgo.be/vtmgo/hypnotic~053b52fd-be94-4b74-87d7-4352f011c290",
       "fetchedAt": "2026-12-26T15:30:41.695Z"
     },
-    "xena-warrior-princess~055cb5b2-b90f-4aac-9673-94b5264619cc": {
-      "path": "xena-warrior-princess~055cb5b2-b90f-4aac-9673-94b5264619cc",
-      "title": "Xena - Warrior Princess",
-      "url": "https://www.vtmgo.be/vtmgo/xena-warrior-princess~055cb5b2-b90f-4aac-9673-94b5264619cc",
-      "image": "https://images3.persgroep.net/rcs/0B5f0WngHZS4GfIjN8GzQSDnEUk/diocontent/259472475/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Lucy Lawless in haar doorbraakrol van de machtige krijger Xena, die haar krachten aanwendt om onschuldige mensen te beschermen tegen roofzuchtige bendes.",
-      "publishedAt": "2000-01-01",
-      "type": "series",
-      "genres": [
-        "avontuur"
-      ],
-      "access": "free",
-      "fingerprint": "xena-warrior-princess~055cb5b2-b90f-4aac-9673-94b5264619cc|https://www.vtmgo.be/vtmgo/xena-warrior-princess~055cb5b2-b90f-4aac-9673-94b5264619cc",
-      "fetchedAt": "2026-12-26T15:30:41.680Z"
-    },
     "hostage~0564087f-4bbe-4b84-bc42-70b3722e8415": {
       "path": "hostage~0564087f-4bbe-4b84-bc42-70b3722e8415",
       "title": "Hostage",
@@ -1560,21 +1545,6 @@
       "access": "cinema",
       "fingerprint": "eddington~0702ede4-fe5c-4ebc-aa39-bec8d8d77bee|https://www.vtmgo.be/vtmgo/eddington~0702ede4-fe5c-4ebc-aa39-bec8d8d77bee",
       "fetchedAt": "2026-12-26T15:30:42.393Z"
-    },
-    "total-recall~075a9683-dd02-4dd9-b412-2888a0a0e84f": {
-      "path": "total-recall~075a9683-dd02-4dd9-b412-2888a0a0e84f",
-      "title": "Total Recall",
-      "url": "https://www.vtmgo.be/vtmgo/total-recall~075a9683-dd02-4dd9-b412-2888a0a0e84f",
-      "image": "https://images4.persgroep.net/rcs/dZqr824KZkkTzw0-XepHQRoFEOU/diocontent/243296067/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Bouwvakker Douglas Quaid droomt al jaren van een reis naar Mars, tot ergernis van zijn vrouw Lori. Omdat hij een reis naar Mars niet kan betalen, besluit hij door de firma Rekall Inc. een chip met vakantieavonturen in zijn hersenen te laten implanteren. Tijdens de ingreep gaat het echter fout.",
-      "publishedAt": "1990-01-01",
-      "type": "film",
-      "genres": [
-        "sciencefiction"
-      ],
-      "access": "free",
-      "fingerprint": "total-recall~075a9683-dd02-4dd9-b412-2888a0a0e84f|https://www.vtmgo.be/vtmgo/total-recall~075a9683-dd02-4dd9-b412-2888a0a0e84f",
-      "fetchedAt": "2026-12-26T15:30:42.428Z"
     },
     "youre-cordially-invited~076ed09b-21d7-4817-8cbc-a282e36cd5e0": {
       "path": "youre-cordially-invited~076ed09b-21d7-4817-8cbc-a282e36cd5e0",
@@ -2981,23 +2951,6 @@
       "access": "exclusive",
       "fingerprint": "een-nacht-in-tokyo~0db772da-4aa4-492d-a2c2-62031244cbb4|https://www.vtmgo.be/vtmgo/een-nacht-in-tokyo~0db772da-4aa4-492d-a2c2-62031244cbb4",
       "fetchedAt": "2026-12-26T15:30:45.146Z"
-    },
-    "mufasa-de-leeuwenkoning~0dc6a212-e8d4-4e9c-ace2-4c6fc00fdbc0": {
-      "path": "mufasa-de-leeuwenkoning~0dc6a212-e8d4-4e9c-ace2-4c6fc00fdbc0",
-      "title": "Mufasa: De Leeuwenkoning",
-      "url": "https://www.vtmgo.be/vtmgo/mufasa-de-leeuwenkoning~0dc6a212-e8d4-4e9c-ace2-4c6fc00fdbc0",
-      "image": "https://images0.persgroep.net/rcs/idDX27WsdGibXrLlR6b-UQvQ9VY/diocontent/280961786/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Verdwaald en alleen ontmoet de weeswelp Mufasa de meelevende leeuw Taka, erfgenaam van een koninklijke bloedlijn. Die toevallige ontmoeting zet een bont gezelschap buitenbeentjes op een groots avontuur, op zoek naar hun ware bestemming.",
-      "publishedAt": "2024-01-01",
-      "type": "film",
-      "genres": [
-        "kinderen",
-        "animatie",
-        "avontuur"
-      ],
-      "access": "free",
-      "fingerprint": "mufasa-de-leeuwenkoning~0dc6a212-e8d4-4e9c-ace2-4c6fc00fdbc0|https://www.vtmgo.be/vtmgo/mufasa-de-leeuwenkoning~0dc6a212-e8d4-4e9c-ace2-4c6fc00fdbc0",
-      "fetchedAt": "2026-12-26T15:30:45.112Z"
     },
     "the-end-of-the-fing-world~0dd4410c-2d1c-47ab-aad5-a56b739f4924": {
       "path": "the-end-of-the-fing-world~0dd4410c-2d1c-47ab-aad5-a56b739f4924",
@@ -12222,22 +12175,6 @@
       "access": "cinema",
       "fingerprint": "the-hobbit-the-battle-of-the-five-armies-extended~3aac7850-df5b-43ae-b5e1-546fe707e29b|https://www.vtmgo.be/vtmgo/the-hobbit-the-battle-of-the-five-armies-extended~3aac7850-df5b-43ae-b5e1-546fe707e29b",
       "fetchedAt": "2026-12-26T15:31:01.578Z"
-    },
-    "le-flic-de-belleville~3aadb32b-a55b-4abb-a0cf-2b841063c6c6": {
-      "path": "le-flic-de-belleville~3aadb32b-a55b-4abb-a0cf-2b841063c6c6",
-      "title": "Le Flic de Belleville",
-      "url": "https://www.vtmgo.be/vtmgo/le-flic-de-belleville~3aadb32b-a55b-4abb-a0cf-2b841063c6c6",
-      "image": "https://images0.persgroep.net/rcs/T0_sLdLGZ25QKmTZ5Uxlx3G0GF8/diocontent/245894426/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "De Franse agent Sebastian 'Baaba' Bouchard ziet zijn jeugdvriend Roland voor zijn ogen vermoord worden. De man was de verbindingsofficier tussen Frankrijk en Miami. Baaba moet diens plaats innemen om de moordenaar te vinden. In Miami wordt hij op sleeptouw genomen door agent Ricardo. Samen zullen ze het tegen plaatselijke drugsbendes moeten opnemen.",
-      "publishedAt": "2018-01-01",
-      "type": "film",
-      "genres": [
-        "misdaad",
-        "komedie"
-      ],
-      "access": "free",
-      "fingerprint": "le-flic-de-belleville~3aadb32b-a55b-4abb-a0cf-2b841063c6c6|https://www.vtmgo.be/vtmgo/le-flic-de-belleville~3aadb32b-a55b-4abb-a0cf-2b841063c6c6",
-      "fetchedAt": "2026-12-26T15:31:01.599Z"
     },
     "onze-jongens-in-miami~3accb55f-edc6-4b72-9f64-f348be56dbae": {
       "path": "onze-jongens-in-miami~3accb55f-edc6-4b72-9f64-f348be56dbae",
@@ -26009,23 +25946,6 @@
       "access": "free",
       "fingerprint": "pride-prejudice~7ba21c6a-4e28-4ace-883f-49cad99aac2d|https://www.vtmgo.be/vtmgo/pride-prejudice~7ba21c6a-4e28-4ace-883f-49cad99aac2d",
       "fetchedAt": "2026-12-26T15:31:26.421Z"
-    },
-    "a-heavenly-christmas~7bb5d117-cb79-4e93-a0c8-2ced575be57b": {
-      "path": "a-heavenly-christmas~7bb5d117-cb79-4e93-a0c8-2ced575be57b",
-      "title": "A Heavenly Christmas",
-      "url": "https://www.vtmgo.be/vtmgo/a-heavenly-christmas~7bb5d117-cb79-4e93-a0c8-2ced575be57b",
-      "image": "https://images4.persgroep.net/rcs/LtIiN1tqtFlUKQpc_RvOqggiCQY/diocontent/280644718/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Na haar onverwachte dood wordt carrièrevrouw Eve een kerstengel in opleiding. Terwijl ze Max, een man die het moeilijk heeft, weer hoop probeert te geven, wordt ze onverwacht verliefd en ontdekt ze zelf de magie van kerst.",
-      "publishedAt": "2016-01-01",
-      "type": "film",
-      "genres": [
-        "fantasie",
-        "romantiek",
-        "drama"
-      ],
-      "access": "exclusive",
-      "fingerprint": "a-heavenly-christmas~7bb5d117-cb79-4e93-a0c8-2ced575be57b|https://www.vtmgo.be/vtmgo/a-heavenly-christmas~7bb5d117-cb79-4e93-a0c8-2ced575be57b",
-      "fetchedAt": "2026-12-26T15:31:26.437Z"
     },
     "the-batman~7bc4353e-7dd8-4e7e-8664-9afcc8ff584b": {
       "path": "the-batman~7bc4353e-7dd8-4e7e-8664-9afcc8ff584b",
@@ -42572,21 +42492,6 @@
       "fingerprint": "het-smelt~c8f930f3-e81e-4122-aeee-e2f5c06f3471|https://www.vtmgo.be/vtmgo/het-smelt~c8f930f3-e81e-4122-aeee-e2f5c06f3471",
       "fetchedAt": "2026-12-26T15:31:55.508Z"
     },
-    "the-last-gunfight~c912d946-862b-4f56-b28c-e03868cdd62e": {
-      "path": "the-last-gunfight~c912d946-862b-4f56-b28c-e03868cdd62e",
-      "title": "The Last Gunfight",
-      "url": "https://www.vtmgo.be/vtmgo/the-last-gunfight~c912d946-862b-4f56-b28c-e03868cdd62e",
-      "image": "https://images2.persgroep.net/rcs/lopa5izJt5veM_4QjTuGMm4Rm2E/diocontent/266314891/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "In een meedogenloos ondergronds toernooi nemen 's werelds beste huurmoordenaars het op tegen een rebelse bende met een dodelijk plan: het toernooi infiltreren, het bloedbad overleven en het meesterbrein erachter uitschakelen.",
-      "publishedAt": "2025-01-01",
-      "type": "film",
-      "genres": [
-        "actie"
-      ],
-      "access": "free",
-      "fingerprint": "the-last-gunfight~c912d946-862b-4f56-b28c-e03868cdd62e|https://www.vtmgo.be/vtmgo/the-last-gunfight~c912d946-862b-4f56-b28c-e03868cdd62e",
-      "fetchedAt": "2026-12-26T15:31:55.479Z"
-    },
     "bridget-jones-mad-about-the-boy~c91e580c-e4ea-42c3-a8a3-62c5990224eb": {
       "path": "bridget-jones-mad-about-the-boy~c91e580c-e4ea-42c3-a8a3-62c5990224eb",
       "title": "Bridget Jones: Mad About the Boy",
@@ -52718,21 +52623,6 @@
       "fingerprint": "anubis-en-de-wraak-van-arghus~f77f33bb-b0ed-47dc-a8da-f7c451ada602|https://www.vtmgo.be/vtmgo/anubis-en-de-wraak-van-arghus~f77f33bb-b0ed-47dc-a8da-f7c451ada602",
       "fetchedAt": "2026-12-26T15:32:13.161Z"
     },
-    "christmas-in-evergreen-tidings-of-joy~f78a4e25-c804-4c04-b0f8-f0770a3d00d1": {
-      "path": "christmas-in-evergreen-tidings-of-joy~f78a4e25-c804-4c04-b0f8-f0770a3d00d1",
-      "title": "Christmas in Evergreen: Tidings of Joy",
-      "url": "https://www.vtmgo.be/vtmgo/christmas-in-evergreen-tidings-of-joy~f78a4e25-c804-4c04-b0f8-f0770a3d00d1",
-      "image": "https://images4.persgroep.net/rcs/1a0iSs96Rs1rnv8P4pW9vZd-VqQ/diocontent/280644725/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Sceptische journaliste Katie trekt naar Evergreen om de kerstgekte te onderzoeken. Tijdens de zoektocht naar een verloren tijdcapsule ontdekt ze de charme van het dorp én bloeit de liefde op met Ben.",
-      "publishedAt": "2019-01-01",
-      "type": "film",
-      "genres": [
-        "romantiek"
-      ],
-      "access": "exclusive",
-      "fingerprint": "christmas-in-evergreen-tidings-of-joy~f78a4e25-c804-4c04-b0f8-f0770a3d00d1|https://www.vtmgo.be/vtmgo/christmas-in-evergreen-tidings-of-joy~f78a4e25-c804-4c04-b0f8-f0770a3d00d1",
-      "fetchedAt": "2026-12-26T15:32:13.170Z"
-    },
     "h4z4rd~f799243f-8c8b-4ef3-8f43-246ecbedb62f": {
       "path": "h4z4rd~f799243f-8c8b-4ef3-8f43-246ecbedb62f",
       "title": "H4Z4RD",
@@ -53555,23 +53445,6 @@
       "access": "exclusive",
       "fingerprint": "pech-onderweg~fa59d839-1630-4b1a-abbb-d5ef320b0d06|https://www.vtmgo.be/vtmgo/pech-onderweg~fa59d839-1630-4b1a-abbb-d5ef320b0d06",
       "fetchedAt": "2026-12-26T15:32:14.453Z"
-    },
-    "the-nutcracker-and-the-four-realms~fa610c09-f167-4578-80f8-7119a16c9173": {
-      "path": "the-nutcracker-and-the-four-realms~fa610c09-f167-4578-80f8-7119a16c9173",
-      "title": "The Nutcracker and the Four Realms",
-      "url": "https://www.vtmgo.be/vtmgo/the-nutcracker-and-the-four-realms~fa610c09-f167-4578-80f8-7119a16c9173",
-      "image": "https://images4.persgroep.net/rcs/5PexwID1LbQ6F0_n5P_EJrPQyno/diocontent/267873746/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Clara krijgt op kerstavond een mysterieus geschenk van haar overleden moeder. Ze belandt in een magische wereld, waar ze op zoek gaat naar een sleutel en haar ware kracht ontdekt. Onderweg ontmoet ze bijzondere bondgenoten en trotseert ze gevaar.",
-      "publishedAt": "2018-01-01",
-      "type": "film",
-      "genres": [
-        "familie",
-        "fantasie",
-        "avontuur"
-      ],
-      "access": "free",
-      "fingerprint": "the-nutcracker-and-the-four-realms~fa610c09-f167-4578-80f8-7119a16c9173|https://www.vtmgo.be/vtmgo/the-nutcracker-and-the-four-realms~fa610c09-f167-4578-80f8-7119a16c9173",
-      "fetchedAt": "2026-12-26T15:32:14.435Z"
     },
     "familiegeheimen-rube-en-paul~fa7e3881-e8bb-45e2-a3b3-0dd56cfba24e": {
       "path": "familiegeheimen-rube-en-paul~fa7e3881-e8bb-45e2-a3b3-0dd56cfba24e",

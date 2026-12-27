@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-26T21:07:15.459Z",
+  "generatedAt": "2026-12-27T09:04:49.548Z",
   "mode": "incremental",
-  "listed": 1158,
-  "fetched": 3,
-  "reused": 1155,
+  "listed": 1157,
+  "fetched": 0,
+  "reused": 1157,
   "programs": {
     "/vrtmax/a-z/nieuwjaarsconcert/": {
       "path": "/vrtmax/a-z/nieuwjaarsconcert/",
@@ -236,6 +236,30 @@
       "fingerprint": "Kaat & co::Kaat Cremer, haar familie en vrienden beleven de gewone dingen des levens: verliefdheden, ruzies, moeizame relaties, puberkwalen, enzovoort.::https://images.vrt.be/orig/2023/10/18/b60c5e5a-6da1-11ee-91d7-02b7b76bf47f.jpg?w=426::Series::::series",
       "fetchedAt": "2026-12-26T14:11:07.030Z"
     },
+    "/vrtmax/a-z/villa-politica/": {
+      "path": "/vrtmax/a-z/villa-politica/",
+      "title": "VRT NWS Villa politica",
+      "url": "https://www.vrt.be/vrtmax/a-z/villa-politica/",
+      "image": "https://images.vrt.be/orig/2026/08/31/8b8f3669-7928-4add-adf3-bb4b76114caa.jpg?gravity=50p%2C8p&w=426",
+      "synopsis": "Politieke verslaggeving vanuit het Vlaams en Federaal Parlement door Goedele Devroy.",
+      "publishedAt": null,
+      "meta": [
+        "Nieuws en actua",
+        "1 Seizoen",
+        "VRT 1"
+      ],
+      "genres": [
+        "nieuws-en-actua"
+      ],
+      "contentTypes": [],
+      "brands": [
+        "een",
+        "canvas"
+      ],
+      "brand": "een",
+      "fingerprint": "VRT NWS Villa politica::Politieke verslaggeving vanuit het Vlaams en Federaal Parlement door Goedele Devroy.::https://images.vrt.be/orig/2026/08/31/42ed7bec-6a12-4491-b282-279d08021d1c.jpg?w=426::Nieuws en actua::nieuws-en-actua::",
+      "fetchedAt": "2026-12-26T14:11:07.330Z"
+    },
     "/vrtmax/a-z/haemers/": {
       "path": "/vrtmax/a-z/haemers/",
       "title": "Haemers",
@@ -451,30 +475,6 @@
       "brand": "een",
       "fingerprint": "Blokken::Spannend spel waarin twee kandidaten het tegen elkaar opnemen in een quiz over algemene kennis en een blokkenspel.::https://images.vrt.be/orig/2026/08/19/d2f83b1a-f09f-48a5-9d94-0910fa9510ca.jpg?w=426::Entertainment::entertainment::",
       "fetchedAt": "2026-12-26T14:11:07.279Z"
-    },
-    "/vrtmax/a-z/villa-politica/": {
-      "path": "/vrtmax/a-z/villa-politica/",
-      "title": "VRT NWS Villa politica",
-      "url": "https://www.vrt.be/vrtmax/a-z/villa-politica/",
-      "image": "https://images.vrt.be/orig/2026/08/31/8b8f3669-7928-4add-adf3-bb4b76114caa.jpg?gravity=50p%2C8p&w=426",
-      "synopsis": "Politieke verslaggeving vanuit het Vlaams en Federaal Parlement door Goedele Devroy.",
-      "publishedAt": null,
-      "meta": [
-        "Nieuws en actua",
-        "1 Seizoen",
-        "VRT 1"
-      ],
-      "genres": [
-        "nieuws-en-actua"
-      ],
-      "contentTypes": [],
-      "brands": [
-        "een",
-        "canvas"
-      ],
-      "brand": "een",
-      "fingerprint": "VRT NWS Villa politica::Politieke verslaggeving vanuit het Vlaams en Federaal Parlement door Goedele Devroy.::https://images.vrt.be/orig/2026/08/31/42ed7bec-6a12-4491-b282-279d08021d1c.jpg?w=426::Nieuws en actua::nieuws-en-actua::",
-      "fetchedAt": "2026-12-26T14:11:07.330Z"
     },
     "/vrtmax/a-z/reasons-to-love/": {
       "path": "/vrtmax/a-z/reasons-to-love/",
@@ -6131,6 +6131,76 @@
       "fingerprint": "De inzichten::Reeks met diepgaande gesprekken met inspirerende gasten over hun levensinzichten.::https://images.vrt.be/orig/2026/02/23/68b83f5e-30a8-42e5-af13-78af868a4035.jpg?w=426::Levensbeschouwing|Human interest::human-interest,levensbeschouwing::",
       "fetchedAt": "2026-12-26T14:11:14.696Z"
     },
+    "/vrtmax/a-z/carol/": {
+      "path": "/vrtmax/a-z/carol/",
+      "title": "Carol",
+      "url": "https://www.vrt.be/vrtmax/a-z/carol/",
+      "image": "https://images.vrt.be/orig/2020/11/26/9c7adda0-301b-11eb-aae0-02b7b76bf47f.jpg?gravity=54p%2C12p&w=426",
+      "synopsis": "Winkelbediende Therese is een meisje van in de twintig dat verlangt naar een ander leven. Tijdens de kerstperiode ontmoet ze de elegante en rijke Carol.",
+      "publishedAt": null,
+      "meta": [
+        "Film",
+        "1 Seizoen",
+        "VRT CANVAS",
+        "Films"
+      ],
+      "genres": [],
+      "contentTypes": [
+        "films"
+      ],
+      "brands": [
+        "canvas"
+      ],
+      "brand": "canvas",
+      "fingerprint": "Carol::Winkelbediende Therese is een meisje van in de twintig dat verlangt naar een ander leven. Tijdens de kerstperiode ontmoet ze de elegante en rijke Carol.::https://images.vrt.be/orig/2024/05/07/434f0f5a-0c7b-11ef-8fc9-02b7b76bf47f.jpg?w=426::Films::::films",
+      "fetchedAt": "2026-12-26T21:07:15.364Z"
+    },
+    "/vrtmax/a-z/the-island/": {
+      "path": "/vrtmax/a-z/the-island/",
+      "title": "The island",
+      "url": "https://www.vrt.be/vrtmax/a-z/the-island/",
+      "image": "https://images.vrt.be/orig/2026/12/14/b06ccc3c-57e5-4130-86d6-20e3dfa417c1.jpg?gravity=73p%2C15p&w=426",
+      "synopsis": "Een jonge politieagente keert terug naar het eiland dat ze ontvluchtte. Ze onderzoekt een moord die duistere familiegeheimen en haar eigen verleden blootlegt.",
+      "publishedAt": null,
+      "meta": [
+        "Series",
+        "1 Seizoen",
+        "VRT CANVAS"
+      ],
+      "genres": [],
+      "contentTypes": [
+        "series"
+      ],
+      "brands": [
+        "canvas"
+      ],
+      "brand": "canvas",
+      "fingerprint": "The island::Een jonge politieagente keert terug naar het eiland dat ze ontvluchtte. Ze onderzoekt een moord die duistere familiegeheimen en haar eigen verleden blootlegt.::https://images.vrt.be/orig/2026/12/18/55c6cb67-8127-419f-a826-43b49088fb07.jpg?w=426::Series::::series",
+      "fetchedAt": "2026-12-26T21:07:15.458Z"
+    },
+    "/vrtmax/a-z/bergerac/": {
+      "path": "/vrtmax/a-z/bergerac/",
+      "title": "Bergerac",
+      "url": "https://www.vrt.be/vrtmax/a-z/bergerac/",
+      "image": "https://images.vrt.be/orig/2026/12/22/4a9883b6-7d75-4bc0-b887-a638c37f5036.jpg?gravity=52p%2C29p&w=426",
+      "synopsis": "Wanneer de bruidegom tijdens zijn huwelijk wordt vermoord, raakt rechercheur Jim Bergerac verwikkeld in een complexe zaak vol familiegeheimen, oude vetes en corruptie.",
+      "publishedAt": null,
+      "meta": [
+        "Series",
+        "1 Seizoen",
+        "VRT CANVAS"
+      ],
+      "genres": [],
+      "contentTypes": [
+        "series"
+      ],
+      "brands": [
+        "canvas"
+      ],
+      "brand": "canvas",
+      "fingerprint": "Bergerac::Wanneer de bruidegom tijdens zijn huwelijk wordt vermoord, raakt rechercheur Jim Bergerac verwikkeld in een complexe zaak vol familiegeheimen, oude vetes en corruptie.::https://images.vrt.be/orig/2026/12/22/4de93b40-1d0c-4ee2-86a3-9c53e35862f0.jpg?w=426::Series::::series",
+      "fetchedAt": "2026-12-26T21:07:15.458Z"
+    },
     "/vrtmax/a-z/in-restless-dreams--the-music-of-paul-simon/": {
       "path": "/vrtmax/a-z/in-restless-dreams--the-music-of-paul-simon/",
       "title": "In restless dreams: the music of Paul Simon",
@@ -8430,32 +8500,6 @@
       "fingerprint": "Julius Caesar: the making of a dictator::Julius Caesar ontmantelt vijf eeuwen oude Romeinse democratie in slechts 16 jaar.::https://images.vrt.be/orig/2024/12/03/f75b9693-04e6-4191-97e6-74a1ae412f50.jpg?w=426::Docu::::docu",
       "fetchedAt": "2026-12-26T14:11:17.231Z"
     },
-    "/vrtmax/a-z/disco--soundtrack-of-a-revolution/": {
-      "path": "/vrtmax/a-z/disco--soundtrack-of-a-revolution/",
-      "title": "Disco: soundtrack of a revolution",
-      "url": "https://www.vrt.be/vrtmax/a-z/disco--soundtrack-of-a-revolution/",
-      "image": "https://images.vrt.be/orig/2024/05/31/b9851d72-1f53-11ef-8fc9-02b7b76bf47f.jpg?gravity=50p%2C50p&w=426",
-      "synopsis": "Duik in de geschiedenis van het dansmuziekgenre disco.",
-      "publishedAt": null,
-      "meta": [
-        "Docu",
-        "1 Seizoen",
-        "VRT CANVAS",
-        "Muziek"
-      ],
-      "genres": [
-        "muziek"
-      ],
-      "contentTypes": [
-        "docu"
-      ],
-      "brands": [
-        "canvas"
-      ],
-      "brand": "canvas",
-      "fingerprint": "Disco: soundtrack of a revolution::Duik in de geschiedenis van het dansmuziekgenre disco.::https://images.vrt.be/orig/2024/05/31/b7a97fa1-1f53-11ef-8fc9-02b7b76bf47f.jpg?w=426::Docu|Muziek::muziek::docu",
-      "fetchedAt": "2026-12-26T14:11:17.307Z"
-    },
     "/vrtmax/a-z/de-nieuwe-frontlijn/": {
       "path": "/vrtmax/a-z/de-nieuwe-frontlijn/",
       "title": "De nieuwe frontlijn",
@@ -8931,6 +8975,32 @@
       "fingerprint": "Poorten van Europa::Kan Europa zijn grenzen bewaken én tegelijkertijd mensenrechten beschermen? Frontex, het EU-grensagentschap, staat onder druk vanwege mensenrechtenschendingen.::https://images.vrt.be/orig/2026/10/04/95c56028-b76b-45d3-9a7b-2588c3ba81e9.jpg?w=426::Docu|Nieuws en actua::nieuws-en-actua::docu",
       "fetchedAt": "2026-12-26T14:11:17.802Z"
     },
+    "/vrtmax/a-z/hacks/": {
+      "path": "/vrtmax/a-z/hacks/",
+      "title": "Hacks",
+      "url": "https://www.vrt.be/vrtmax/a-z/hacks/",
+      "image": "https://images.vrt.be/orig/2026/10/08/810fdb49-36d1-48f9-a096-77e6ab354eaa.jpg?gravity=76p%2C14p&w=426",
+      "synopsis": "Een doorgewinterde comédienne krijgt hulp van een jonge, ambitieuze schrijfster om haar carrière nieuw leven in te blazen.",
+      "publishedAt": null,
+      "meta": [
+        "Series",
+        "5 Seizoenen",
+        "VRT CANVAS",
+        "Humor"
+      ],
+      "genres": [
+        "humor"
+      ],
+      "contentTypes": [
+        "series"
+      ],
+      "brands": [
+        "canvas"
+      ],
+      "brand": "canvas",
+      "fingerprint": "Hacks::Een doorgewinterde comédienne krijgt hulp van een jonge, ambitieuze schrijfster om haar carrière nieuw leven in te blazen.::https://images.vrt.be/orig/2026/10/15/09d5a3d1-27b1-48e5-aa50-2aae637d535f.png?w=426::Series|Humor::humor::series",
+      "fetchedAt": "2026-12-26T14:11:18.027Z"
+    },
     "/vrtmax/a-z/say-nothing/": {
       "path": "/vrtmax/a-z/say-nothing/",
       "title": "Say nothing",
@@ -9125,32 +9195,6 @@
       "brand": "canvas",
       "fingerprint": "Amsterdam narcos::Hoe transformeerde Amsterdam tussen de jaren 70 en de vroege jaren 2000 van een tolerante cultuurhaven tot de drugshoofdstad van Europa?::https://images.vrt.be/orig/2026/09/29/b6427999-ac4b-45c8-b225-d45695578735.jpg?w=426::Docu::::docu",
       "fetchedAt": "2026-12-26T14:11:18.014Z"
-    },
-    "/vrtmax/a-z/hacks/": {
-      "path": "/vrtmax/a-z/hacks/",
-      "title": "Hacks",
-      "url": "https://www.vrt.be/vrtmax/a-z/hacks/",
-      "image": "https://images.vrt.be/orig/2026/10/08/810fdb49-36d1-48f9-a096-77e6ab354eaa.jpg?gravity=76p%2C14p&w=426",
-      "synopsis": "Een doorgewinterde comédienne krijgt hulp van een jonge, ambitieuze schrijfster om haar carrière nieuw leven in te blazen.",
-      "publishedAt": null,
-      "meta": [
-        "Series",
-        "5 Seizoenen",
-        "VRT CANVAS",
-        "Humor"
-      ],
-      "genres": [
-        "humor"
-      ],
-      "contentTypes": [
-        "series"
-      ],
-      "brands": [
-        "canvas"
-      ],
-      "brand": "canvas",
-      "fingerprint": "Hacks::Een doorgewinterde comédienne krijgt hulp van een jonge, ambitieuze schrijfster om haar carrière nieuw leven in te blazen.::https://images.vrt.be/orig/2026/10/15/09d5a3d1-27b1-48e5-aa50-2aae637d535f.png?w=426::Series|Humor::humor::series",
-      "fetchedAt": "2026-12-26T14:11:18.027Z"
     },
     "/vrtmax/a-z/het-vaticaan--de-staat-van-de-kerk/": {
       "path": "/vrtmax/a-z/het-vaticaan--de-staat-van-de-kerk/",
@@ -27930,76 +27974,6 @@
       "brand": "radio1",
       "fingerprint": "Universiteit van Vlaanderen::Wetenschappers van de vijf Vlaamse universiteiten delen enthousiast en begrijpelijk hun kennis en inzichten.::https://images.vrt.be/orig/2022/12/19/f0f8893e-7f7e-11ed-b07d-02b7b76bf47f.png?w=426::Wetenschap en natuur::wetenschap-en-natuur::",
       "fetchedAt": "2026-12-26T14:11:41.479Z"
-    },
-    "/vrtmax/a-z/carol/": {
-      "path": "/vrtmax/a-z/carol/",
-      "title": "Carol",
-      "url": "https://www.vrt.be/vrtmax/a-z/carol/",
-      "image": "https://images.vrt.be/orig/2020/11/26/9c7adda0-301b-11eb-aae0-02b7b76bf47f.jpg?gravity=54p%2C12p&w=426",
-      "synopsis": "Winkelbediende Therese is een meisje van in de twintig dat verlangt naar een ander leven. Tijdens de kerstperiode ontmoet ze de elegante en rijke Carol.",
-      "publishedAt": null,
-      "meta": [
-        "Film",
-        "1 Seizoen",
-        "VRT CANVAS",
-        "Films"
-      ],
-      "genres": [],
-      "contentTypes": [
-        "films"
-      ],
-      "brands": [
-        "canvas"
-      ],
-      "brand": "canvas",
-      "fingerprint": "Carol::Winkelbediende Therese is een meisje van in de twintig dat verlangt naar een ander leven. Tijdens de kerstperiode ontmoet ze de elegante en rijke Carol.::https://images.vrt.be/orig/2024/05/07/434f0f5a-0c7b-11ef-8fc9-02b7b76bf47f.jpg?w=426::Films::::films",
-      "fetchedAt": "2026-12-26T21:07:15.364Z"
-    },
-    "/vrtmax/a-z/the-island/": {
-      "path": "/vrtmax/a-z/the-island/",
-      "title": "The island",
-      "url": "https://www.vrt.be/vrtmax/a-z/the-island/",
-      "image": "https://images.vrt.be/orig/2026/12/14/b06ccc3c-57e5-4130-86d6-20e3dfa417c1.jpg?gravity=73p%2C15p&w=426",
-      "synopsis": "Een jonge politieagente keert terug naar het eiland dat ze ontvluchtte. Ze onderzoekt een moord die duistere familiegeheimen en haar eigen verleden blootlegt.",
-      "publishedAt": null,
-      "meta": [
-        "Series",
-        "1 Seizoen",
-        "VRT CANVAS"
-      ],
-      "genres": [],
-      "contentTypes": [
-        "series"
-      ],
-      "brands": [
-        "canvas"
-      ],
-      "brand": "canvas",
-      "fingerprint": "The island::Een jonge politieagente keert terug naar het eiland dat ze ontvluchtte. Ze onderzoekt een moord die duistere familiegeheimen en haar eigen verleden blootlegt.::https://images.vrt.be/orig/2026/12/18/55c6cb67-8127-419f-a826-43b49088fb07.jpg?w=426::Series::::series",
-      "fetchedAt": "2026-12-26T21:07:15.458Z"
-    },
-    "/vrtmax/a-z/bergerac/": {
-      "path": "/vrtmax/a-z/bergerac/",
-      "title": "Bergerac",
-      "url": "https://www.vrt.be/vrtmax/a-z/bergerac/",
-      "image": "https://images.vrt.be/orig/2026/12/22/4a9883b6-7d75-4bc0-b887-a638c37f5036.jpg?gravity=52p%2C29p&w=426",
-      "synopsis": "Wanneer de bruidegom tijdens zijn huwelijk wordt vermoord, raakt rechercheur Jim Bergerac verwikkeld in een complexe zaak vol familiegeheimen, oude vetes en corruptie.",
-      "publishedAt": null,
-      "meta": [
-        "Series",
-        "1 Seizoen",
-        "VRT CANVAS"
-      ],
-      "genres": [],
-      "contentTypes": [
-        "series"
-      ],
-      "brands": [
-        "canvas"
-      ],
-      "brand": "canvas",
-      "fingerprint": "Bergerac::Wanneer de bruidegom tijdens zijn huwelijk wordt vermoord, raakt rechercheur Jim Bergerac verwikkeld in een complexe zaak vol familiegeheimen, oude vetes en corruptie.::https://images.vrt.be/orig/2026/12/22/4de93b40-1d0c-4ee2-86a3-9c53e35862f0.jpg?w=426::Series::::series",
-      "fetchedAt": "2026-12-26T21:07:15.458Z"
     }
   }
 }

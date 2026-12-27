@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-26T21:06:48.567Z",
+  "generatedAt": "2026-12-27T09:04:21.818Z",
   "mode": "incremental",
-  "listed": 889,
+  "listed": 888,
   "fetched": 0,
-  "reused": 889,
+  "reused": 888,
   "programs": {
     "12-years-a-slave~edb19c46-8c9c-44f4-90c1-6a7cc678d1fa": {
       "path": "12-years-a-slave~edb19c46-8c9c-44f4-90c1-6a7cc678d1fa",
@@ -13148,22 +13148,6 @@
       "comingSoon": false,
       "fingerprint": "the-last-front~d86b0b58-45f5-4a85-8273-8f742a81eed6|The Last Front|273419354|film|streamz|now",
       "fetchedAt": "2026-12-26T16:17:41.225Z"
-    },
-    "the-last-gunfight~c912d946-862b-4f56-b28c-e03868cdd62e": {
-      "path": "the-last-gunfight~c912d946-862b-4f56-b28c-e03868cdd62e",
-      "title": "The Last Gunfight",
-      "url": "https://www.streamz.be/streamz/the-last-gunfight~c912d946-862b-4f56-b28c-e03868cdd62e",
-      "image": "https://images2.persgroep.net/rcs/lopa5izJt5veM_4QjTuGMm4Rm2E/diocontent/266314891/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "In een meedogenloos ondergronds toernooi nemen 's werelds beste huurmoordenaars het op tegen een rebelse bende met een dodelijk plan: het toernooi infiltreren, het bloedbad overleven en het meesterbrein erachter uitschakelen.",
-      "publishedAt": "2025-01-01",
-      "type": "film",
-      "genres": [
-        "actie"
-      ],
-      "premiumPlus": true,
-      "comingSoon": false,
-      "fingerprint": "the-last-gunfight~c912d946-862b-4f56-b28c-e03868cdd62e|The Last Gunfight|266314891||plus|now",
-      "fetchedAt": "2026-12-26T16:17:41.317Z"
     },
     "the-last-letter-from-your-lover~ad20406d-26d5-439a-829e-3492727bcffb": {
       "path": "the-last-letter-from-your-lover~ad20406d-26d5-439a-829e-3492727bcffb",

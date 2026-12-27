@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-26T21:06:41.825Z",
+  "generatedAt": "2026-12-27T09:04:14.187Z",
   "mode": "incremental",
-  "listed": 1635,
-  "fetched": 0,
-  "reused": 1635,
+  "listed": 1637,
+  "fetched": 3,
+  "reused": 1634,
   "skipped": 0,
   "programs": {
     "movie/0027ade1-142b-4b46-8a66-4b8fbcae25af": {
@@ -531,22 +531,6 @@
       "isFree": false,
       "fingerprint": "movie/0a01e016-2569-421e-9361-54b3a3a54138|Sully|Feature|0a01e016-2569-421e-9361-54b3a3a54138",
       "fetchedAt": "2026-12-26T16:15:23.830Z"
-    },
-    "movie/0a5e55e7-c941-48c8-bbdf-3aa50fde1b8a": {
-      "path": "movie/0a5e55e7-c941-48c8-bbdf-3aa50fde1b8a",
-      "title": "Look for the Star",
-      "url": "https://www.hbomax.com/be/nl/movie/0a5e55e7-c941-48c8-bbdf-3aa50fde1b8a",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/0a5e55e7-c941-48c8-bbdf-3aa50fde1b8a/ff8af228-d78d-4a3e-b690-9997f987f95e.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Het verhaal van Starter, het sportkledingmerk dat uitgroeide tot een cultureel icoon en de werelden van profsport, mode en fancultuur samenbracht.",
-      "publishedAt": "2027-02-23",
-      "type": "film",
-      "genres": [
-        "documentaire"
-      ],
-      "hbomaxId": "0a5e55e7-c941-48c8-bbdf-3aa50fde1b8a",
-      "isFree": false,
-      "fingerprint": "movie/0a5e55e7-c941-48c8-bbdf-3aa50fde1b8a|Look for the Star|Feature|0a5e55e7-c941-48c8-bbdf-3aa50fde1b8a",
-      "fetchedAt": "2026-12-26T16:15:23.463Z"
     },
     "movie/0ae3ced5-06ed-444d-b29f-4157e7871fa1": {
       "path": "movie/0ae3ced5-06ed-444d-b29f-4157e7871fa1",
@@ -28065,6 +28049,63 @@
       "isFree": false,
       "fingerprint": "show/fff09eaf-17c3-446b-be32-8a0d47e4ccf1|Tijd voor Avontuur|Series|fff09eaf-17c3-446b-be32-8a0d47e4ccf1",
       "fetchedAt": "2026-12-26T16:24:22.286Z"
+    },
+    "movie/61afe246-659b-404b-ab30-facab965b34d": {
+      "path": "movie/61afe246-659b-404b-ab30-facab965b34d",
+      "title": "The Iron Giant",
+      "url": "https://www.hbomax.com/be/nl/movie/61afe246-659b-404b-ab30-facab965b34d",
+      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/61afe246-659b-404b-ab30-facab965b34d/7d7d0d74-e785-11f1-ba16-02ffd1ecab83.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
+      "synopsis": "De avontuurlijke Hogarth Hughes redt een lieve ijzeren robot en sluit er vriendschap mee. Het verhaal speelt zich af in het fictieve stadje Rockwell.",
+      "publishedAt": "1999-08-04",
+      "type": "film",
+      "genres": [
+        "kinderen",
+        "familie",
+        "sciencefiction",
+        "fantasie",
+        "animatie"
+      ],
+      "hbomaxId": "61afe246-659b-404b-ab30-facab965b34d",
+      "isFree": false,
+      "fingerprint": "movie/61afe246-659b-404b-ab30-facab965b34d|The Iron Giant|Feature|61afe246-659b-404b-ab30-facab965b34d",
+      "fetchedAt": "2026-12-27T09:04:13.912Z"
+    },
+    "movie/a8b36b0b-5644-4179-84a7-cce257ff8205": {
+      "path": "movie/a8b36b0b-5644-4179-84a7-cce257ff8205",
+      "title": "Storks",
+      "url": "https://www.hbomax.com/be/nl/movie/a8b36b0b-5644-4179-84a7-cce257ff8205",
+      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/a8b36b0b-5644-4179-84a7-cce257ff8205/de32f339-7eae-4f61-a513-cec4061e057e.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
+      "synopsis": "Ooievaars bezorgen geen baby's meer maar pakketjes. Maar wanneer er een bestelling voor een baby verschijnt, moet de beste bezorgooievaar hard zijn best doen om de fout te herstellen en de baby te bezorgen.",
+      "publishedAt": "2016-09-23",
+      "type": "film",
+      "genres": [
+        "komedie",
+        "kinderen",
+        "familie",
+        "animatie"
+      ],
+      "hbomaxId": "a8b36b0b-5644-4179-84a7-cce257ff8205",
+      "isFree": false,
+      "fingerprint": "movie/a8b36b0b-5644-4179-84a7-cce257ff8205|Storks|Feature|a8b36b0b-5644-4179-84a7-cce257ff8205",
+      "fetchedAt": "2026-12-27T09:04:14.165Z"
+    },
+    "show/8208d87a-aaf3-4926-9790-78118da68641": {
+      "path": "show/8208d87a-aaf3-4926-9790-78118da68641",
+      "title": "In the Eye of the Storm: Chasers",
+      "url": "https://www.hbomax.com/be/nl/show/8208d87a-aaf3-4926-9790-78118da68641",
+      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/8208d87a-aaf3-4926-9790-78118da68641/56d50b4f-10c7-4fae-b489-aeecd1c3ee2f.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
+      "synopsis": "Elk jaar verzamelen tornadojagers zich massaal in Tornado Alley in de VS. Deze stormjagers nemen grote risico's om te bewijzen dat ze de beste zijn.",
+      "publishedAt": "2026-01-01",
+      "type": "series",
+      "genres": [
+        "reality",
+        "documentaire",
+        "avontuur"
+      ],
+      "hbomaxId": "8208d87a-aaf3-4926-9790-78118da68641",
+      "isFree": false,
+      "fingerprint": "show/8208d87a-aaf3-4926-9790-78118da68641|In the Eye of the Storm: Chasers|Series|8208d87a-aaf3-4926-9790-78118da68641",
+      "fetchedAt": "2026-12-27T09:04:14.186Z"
     }
   },
   "skippedPages": {}
