@@ -496,11 +496,14 @@ function gridKindFor(items) {
 }
 
 function cardHtml(title, base) {
-  return `<article class="card" data-providers="${title.providers.join(",")}" data-type="${title.type}" data-genres="${escapeHtml(catalogGenres(title.genres).join(","))}"${recencyAttrs(title)} data-channel="${escapeHtml(title.channel || title.showTitle || "")}" data-search="${escapeHtml(searchText(title))}">
+  const air = relevantAiring(title);
+  const meta = metaLine(title, air);
+  const showProviders = title.type === "film" || title.type === "series";
+  return `<article class="card" data-providers="${title.providers.join(",")}" data-type="${title.type}" data-genres="${escapeHtml(catalogGenres(title.genres).join(","))}"${recencyAttrs(title)} data-channel="${escapeHtml(title.channel || title.showTitle || "")}" data-search="${escapeHtml(searchText(title, meta))}">
     <a href="${base}titel/${title.slug}.html">
       ${poster(title)}
       <h3>${escapeHtml(title.title)}</h3>
-      <p>${escapeHtml(metaLine(title))}</p>
+      <p${showProviders ? " data-provider-labels" : ""}${showProviders && air ? ` data-tv-meta="${escapeHtml(meta)}"` : ""}>${escapeHtml(meta)}</p>
     </a>
   </article>`;
 }
@@ -541,8 +544,7 @@ function relevantAiring(title) {
   return tonightAiring(title) || airings.find((airing) => new Date(airing.endsAt || airing.airsAt).getTime() >= now - 30 * 60000) || airings.at(-1) || null;
 }
 
-function metaLine(title) {
-  const air = relevantAiring(title);
+function metaLine(title, air = relevantAiring(title)) {
   if (air) return `${air.channel} · ${formatWhen(air.airsAt)}`;
   if (title.type === "podcast") {
     const focus = title.guest || (title.topic && title.topic !== title.title ? title.topic : "");
@@ -554,8 +556,8 @@ function metaLine(title) {
   return (title.providers || []).map((id) => PROVIDER_LABELS[id] || id).join(" · ");
 }
 
-function searchText(title) {
-  return [title.title, title.showTitle, title.guest, title.topic, title.channel, metaLine(title)].filter(Boolean).join(" ").toLowerCase();
+function searchText(title, meta = metaLine(title)) {
+  return [title.title, title.showTitle, title.guest, title.topic, title.channel, meta].filter(Boolean).join(" ").toLowerCase();
 }
 
 function heroKicker(title) {
@@ -569,7 +571,7 @@ function airingGuide(airings) {
   const items = airings.map((airing) => ({ ...airing, ...airingParts(airing.airsAt) }));
   const nextIndex = items.findIndex((item) => new Date(item.airsAt).getTime() >= Date.now());
   const days = groupAirings(items);
-  return `<section class="air-guide">
+  return `<section class="air-guide" data-providers="tv">
     <h2>Op tv</h2>
     <ol class="air-grouped">${days.map((day) => {
       const next = day.items.some((_, index) => day.start + index === nextIndex);
@@ -625,7 +627,7 @@ function titleHtml(title, base) {
     .map(([provider, url]) => {
       const label = PROVIDER_LABELS[provider] || provider;
       const action = provider === "vtmcinema" ? "Huren op" : title.type === "podcast" ? "Beluisteren op" : "Kijken op";
-      return `<li data-providers="${provider}"><a class="btn watch-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(`${action} ${label}, opent in een nieuw tabblad`)}">${escapeHtml(`${action} ${label}`)}${externalIcon}</a></li>`;
+      return `<li data-providers="${provider}"><a class="btn watch-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(`${action} ${label}, opent in een nieuw tabblad`)}"><span>${escapeHtml(`${action} ${label}`)}</span>${externalIcon}</a></li>`;
     })
     .join("");
   const extra = [];

@@ -1,5 +1,6 @@
 const STORAGE_KEY = "kijkwaar.diensten";
 const KNOWN_KEY = "kijkwaar.diensten.bekend";
+const PROVIDER_NAMES = new Map((window.KIJKWAAR_PROVIDERS || []).map(({ id, name }) => [id, name]));
 
 window.kijkwaarFallback = function kijkwaarFallback(img) {
   const fallback = document.createElement("div");
@@ -58,11 +59,19 @@ function saveServices(ids) {
   localStorage.setItem(KNOWN_KEY, JSON.stringify(providers.map((provider) => provider.id)));
 }
 
+function selectedProvider(id, selected) {
+  if (selected.has(id)) return id;
+  if (id === "streamz" && selected.has("streamzplus")) return "streamzplus";
+  return null;
+}
+
 function matchesFilter(ids, selected) {
-  if (!ids.length) return true;
-  const visible = new Set(selected);
-  if (visible.has("streamzplus")) visible.add("streamz");
-  return ids.some((id) => visible.has(id));
+  return !ids.length || ids.some((id) => selectedProvider(id, selected));
+}
+
+function providerLabels(ids, selected) {
+  const visible = new Set(ids.map((id) => selectedProvider(id, selected)).filter(Boolean));
+  return [...visible].map((id) => PROVIDER_NAMES.get(id) || id).join(" · ");
 }
 
 function setupTonight() {
@@ -91,7 +100,7 @@ function setupTonight() {
         <a href="${base}titel/${escapeHtml(title.slug)}.html">
           ${image}
           <h3>${escapeHtml(title.title)}</h3>
-          <p>${escapeHtml(title.meta || title.channel)}</p>
+          <p data-provider-labels data-tv-meta="${escapeHtml(title.meta || title.channel)}">${escapeHtml(title.meta || title.channel)}</p>
         </a>
       </article>`;
     })
@@ -242,7 +251,14 @@ function applyFilter() {
   document.querySelectorAll("[data-providers]").forEach((node) => {
     if (node.classList.contains("title-page")) return;
     const ids = (node.getAttribute("data-providers") || "").split(",").filter(Boolean);
-    node.classList.toggle("is-hidden", !matchesFilter(ids, selected));
+    const visible = matchesFilter(ids, selected);
+    node.classList.toggle("is-hidden", !visible);
+    if (!visible || !node.classList.contains("card")) return;
+    const meta = node.querySelector("[data-provider-labels]");
+    if (meta) {
+      const label = (selected.has("tv") && meta.dataset.tvMeta) || providerLabels(ids, selected);
+      if (meta.textContent !== label) meta.textContent = label;
+    }
   });
   document.querySelectorAll(".row, .channel-block, .content-block, .channel-group, .view-panel").forEach((row) => {
     const cards = [...row.querySelectorAll("article.card, .channel-card")];
@@ -278,6 +294,17 @@ function applyFilter() {
   const titlePage = main.querySelector(".title-page");
   if (!titlePage) return;
   const watchItems = [...titlePage.querySelectorAll(".watch-list li")];
+  const streamz = watchItems.find((item) => item.dataset.providers === "streamz");
+  const streamzButton = streamz?.querySelector(".watch-btn");
+  const streamzLabel = streamzButton?.querySelector("span");
+  if (streamzLabel) {
+    const id = selectedProvider("streamz", selected);
+    const inherited = id === "streamzplus";
+    if (inherited && watchItems.some((item) => item.dataset.providers === id)) streamz.classList.add("is-hidden");
+    const label = `Kijken op ${PROVIDER_NAMES.get(inherited ? id : "streamz") || "Streamz"}`;
+    streamzLabel.textContent = label;
+    streamzButton.setAttribute("aria-label", `${label}, opent in een nieuw tabblad`);
+  }
   const watchVisible = watchItems.some((item) => !item.classList.contains("is-hidden"));
   let titleNote = document.getElementById("titel-filter");
   if (watchItems.length && !watchVisible) {
@@ -288,9 +315,8 @@ function applyFilter() {
       titlePage.querySelector(".watch-list")?.after(titleNote);
     }
     const base = window.KIJKWAAR_BASE || "";
-    const labels = watchItems.map((item) => item.textContent.replace(/\s+/g, " ").trim()).filter(Boolean);
     titleNote.hidden = false;
-    titleNote.innerHTML = `${labels.join(" · ")}. Die dienst staat uit bij <a href="${base}diensten.html">Mijn diensten</a>.`;
+    titleNote.innerHTML = `Geen kijk- of luisterlink bij je gekozen diensten. Pas je keuzes aan bij <a href="${base}diensten.html">Mijn diensten</a>.`;
   } else if (titleNote) {
     titleNote.hidden = true;
   }
@@ -310,7 +336,7 @@ function setupServicesForm() {
   });
 }
 
-function resultMeta(title) {
+function resultMeta(title, selected) {
   if (title.type === "youtube" || title.type === "short") {
     return [title.channel, formatDate(title.publishedAt)].filter(Boolean).join(" · ");
   }
@@ -318,10 +344,10 @@ function resultMeta(title) {
     const focus = title.guest || (title.topic && title.topic !== title.title ? title.topic : "");
     return [title.showTitle, focus, formatDate(title.publishedAt)].filter(Boolean).join(" · ");
   }
-  return (title.providers || []).join(" · ");
+  return providerLabels(title.providers || [], selected);
 }
 
-function resultCard(title, base) {
+function resultCard(title, base, selected) {
   const providers = (title.providers || []).join(",");
   const image = title.image
     ? `<img src="${escapeHtml(title.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(title.title)}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
@@ -330,7 +356,7 @@ function resultCard(title, base) {
     <a href="${base}titel/${escapeHtml(title.slug)}.html">
       ${image}
       <h3>${escapeHtml(title.title)}</h3>
-      <p>${escapeHtml(resultMeta(title))}</p>
+      <p${title.type === "film" || title.type === "series" ? " data-provider-labels" : ""}>${escapeHtml(resultMeta(title, selected))}</p>
     </a>
   </article>`;
 }
@@ -417,9 +443,9 @@ async function setupCatalogSearch(field) {
     const hits = (data.titles || [])
       .filter((title) => matchesSearch([title.title, title.showTitle, title.guest, title.topic, title.channel].filter(Boolean).join(" "), q))
       .filter((title) => matchesFilter(title.providers || [], selected));
-    const showHits = (data.podcastShows || []).filter((show) =>
+    const showHits = selected.has("podcast") ? (data.podcastShows || []).filter((show) =>
       matchesSearch(`${show.name} ${show.publisher || ""} ${show.latestTitle || ""}`, q),
-    );
+    ) : [];
     const cards = [
       ...showHits.map((show) => {
         const image = show.image
@@ -429,7 +455,7 @@ async function setupCatalogSearch(field) {
           <a href="${base}podcast/${escapeHtml(show.slug)}.html">${image}<h3>${escapeHtml(show.name)}</h3><p>${escapeHtml(show.cadence?.label || "Podcast")}</p></a>
         </article>`;
       }),
-      ...hits.map((title) => resultCard(title, base)),
+      ...hits.map((title) => resultCard(title, base, selected)),
     ];
     target.className = "grid grid-mixed";
     target.innerHTML = cards.join("") || `<p class="empty">Geen titel gevonden. Probeer een andere zoekterm of zet extra diensten aan.</p>`;
@@ -447,6 +473,17 @@ applyFilter();
 setupSearchToggle();
 setupSearch();
 setupInstall();
+
+window.addEventListener("pageshow", (event) => {
+  if (!event.persisted) return;
+  applyFilter();
+  const selected = new Set(loadServices());
+  document.querySelectorAll('#diensten-form input[name="dienst"]:enabled').forEach((input) => {
+    input.checked = selected.has(input.value);
+  });
+  const search = document.getElementById("zoekveld");
+  if (search?.value.trim()) search.dispatchEvent(new Event("input"));
+});
 
 function catalogGrids() {
   return [...document.querySelectorAll("#inhoud .grid")].filter((grid) => grid.querySelector("article.card[data-genres]"));
