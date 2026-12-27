@@ -38,18 +38,14 @@ function loadServices() {
     } catch {
       known = null;
     }
-    const knownSet = new Set(Array.isArray(known) ? known : []);
-    const firstMigration = !Array.isArray(known);
+    // Older preferences without a known list still represent the user's choices.
+    const knownSet = new Set(Array.isArray(known) ? known : providers.map((provider) => provider.id));
     const merged = [...stored];
-    let changed = firstMigration;
-    for (const provider of providers) {
-      const unseen = firstMigration || !knownSet.has(provider.id);
-      if (unseen && provider.defaultOn && !merged.includes(provider.id)) {
-        merged.push(provider.id);
-        changed = true;
-      }
+    const newProviders = providers.filter((provider) => !knownSet.has(provider.id));
+    for (const provider of newProviders) {
+      if (provider.defaultOn && !merged.includes(provider.id)) merged.push(provider.id);
     }
-    if (changed || providers.some((provider) => !knownSet.has(provider.id))) saveServices(merged);
+    if (!Array.isArray(known) || newProviders.length) saveServices(merged);
     return merged;
   } catch {
     return fallback;
@@ -65,7 +61,6 @@ function saveServices(ids) {
 function matchesFilter(ids, selected) {
   if (!ids.length) return true;
   const visible = new Set(selected);
-  if (visible.has("vtmgoplus")) visible.add("vtmgo");
   if (visible.has("streamzplus")) visible.add("streamz");
   return ids.some((id) => visible.has(id));
 }

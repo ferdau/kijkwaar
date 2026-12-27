@@ -776,37 +776,12 @@ function sortByDate(items) {
   return [...items].sort((a, b) => String(b.publishedAt || b.firstSeenAt || "").localeCompare(String(a.publishedAt || a.firstSeenAt || "")));
 }
 
-const SERVICE_SUPPORT = {
-  vrtmax: "Publieke VRT MAX-pagina's",
-  vtmgo: "Gratis titels van de publieke storefront",
-  vtmgoplus: "Exclusieve titels, en ook de gratis VTM GO-titels",
-  vtmcinema: "Films om te huren of te kopen",
-  play: "Titels van de publieke homepage",
-  streamz: "Publieke selectie voor Basic en Premium",
-  streamzplus: "Recente blockbusters, en ook de Streamz-titels",
-  netflix: "Populaire titels voor België",
-  disneyplus: "Populaire titels voor België",
-  youtube: "Gevolgde kanalen, video's en Shorts",
-  podcast: "Gevolgde podcasts en recente afleveringen",
-  tv: "Primetime en de tv-gids",
-  hbomax: "Populaire titels voor België",
-  prime: "Populaire titels voor België",
-  appletv: "Populaire titels voor België",
-};
-
 const SCOPE_LABELS = {
   full: "Volledige catalogus",
   selection: "Deel van het aanbod",
   recent: "Recente items",
   guide: "Tv-gids",
 };
-
-function serviceSupport(provider, status) {
-  if (status === "limited" && (provider.id === "netflix" || provider.id === "disneyplus")) {
-    return "Selectie van de publieke startpagina";
-  }
-  return SERVICE_SUPPORT[provider.id] || "Beschikbaar";
-}
 
 const SERVICE_GUIDE = {
   vrtmax: {
@@ -1011,16 +986,23 @@ function serviceGuide(provider) {
 }
 
 function servicesHtml(providers, statusById) {
-  return `<section class="page-head"><h1>Mijn diensten</h1><p>Vink aan wat je hebt. Titels van andere diensten verdwijnen uit de rijen. Wie VTM GO+ aanvinkt, ziet ook de gratis VTM GO-titels. VTM Cinema zijn films om te huren of te kopen.</p></section>
+  return `<section class="page-head"><h1>Mijn diensten</h1><p>Kies van welke diensten je titels wil zien.</p></section>
     <form class="services" id="diensten-form">
       ${providers
         .map((provider) => {
           const status = statusById[provider.id]?.status || (provider.kind === "paid" ? "unsupported" : "ok");
           const disabled = status === "unsupported";
-          return `<label class="service ${disabled ? "is-off" : ""}">
-            <input type="checkbox" name="dienst" value="${provider.id}" ${provider.defaultOn ? "checked" : ""} ${disabled ? "disabled" : ""}>
-            <span>${escapeHtml(provider.name)}</span>
-            <small>${disabled ? "Niet ondersteund" : escapeHtml(serviceSupport(provider, status))}</small>
+          const scope = serviceGuide(provider).scope;
+          let badge = "";
+          if (disabled) badge = "Niet beschikbaar";
+          else if (scope === "recent") badge = SCOPE_LABELS.recent;
+          else if (scope === "selection" || status === "limited") badge = "Deel van aanbod";
+          return `<label class="service${disabled ? " is-off" : ""}">
+            <input type="checkbox" name="dienst" value="${escapeHtml(provider.id)}"${disabled ? " disabled" : provider.defaultOn ? " checked" : ""}>
+            <span class="service-copy">
+              <span class="service-name">${escapeHtml(provider.name)}</span>
+              ${badge ? `<span class="service-scope">${escapeHtml(badge)}</span>` : ""}
+            </span>
           </label>`;
         })
         .join("")}

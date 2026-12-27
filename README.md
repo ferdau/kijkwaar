@@ -13,7 +13,7 @@ De site staat op [ferdau.github.io/kijkwaar](https://ferdau.github.io/kijkwaar/)
 
 - Dagelijkse catalogus van Vlaamse tv, streaming, YouTube en podcasts
 - Per titel: waar je kan kijken, met link naar de aanbieder
-- Filter op jouw diensten; standaard staan de gratis diensten aan
+- Filter op jouw diensten: bij je eerste bezoek staan alle beschikbare diensten aan. Je keuzes blijven bewaard in je browser
 - Homepage zonder de rijen Nieuw in de laatste 24 uur, Nieuw deze week, Podcasts, Vanavond om 20 uur, Gratis kijken en Online. Die blijven bereikbaar via hun eigen pagina
 - Vanavond op tv toont de volledige strook: per zender de bewaarde primetimeprogramma's, inclusief Canvas, Play5, VTM 2 en de andere gevolgde zenders
 - Aparte pagina's voor series, films, online, podcasts en Shorts. Die types blijven gescheiden
@@ -242,7 +242,7 @@ dist/                    gegenereerde site, lokaal
 - Internationale beschikbaarheid kan per dag wijzigen; elke dienst is een momentopname van haar publieke Belgische catalogus
 - Een titel zonder afbeelding krijgt een tekstvlak, geen verzonnen poster
 - Diensten die we niet betrouwbaar kunnen lezen, staan in de kiezer als niet ondersteund
-- Mijn diensten vermeldt per dienst wat we volgen. VTM GO+ toont ook de gratis VTM GO-titels. VTM Cinema staat apart, voor films om te huren of te kopen
+- Mijn diensten toont een badge wanneer we een deel van het aanbod of enkel recente items volgen. VTM GO, VTM GO+ en VTM Cinema zijn afzonderlijk te kiezen
 
 ## Licentie en attributie
 
