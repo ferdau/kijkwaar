@@ -53,6 +53,7 @@ async function main() {
   const youtubeIds = Object.fromEntries((sources.youtube || []).map((channel) => [channel.name, channel.id || slugify(channel.name)]));
 
   await mkdir(dist, { recursive: true });
+  await rm(resolve(dist, "titel"), { recursive: true, force: true });
   await mkdir(resolve(dist, "titel"), { recursive: true });
   await mkdir(resolve(dist, "sectie"), { recursive: true });
   await mkdir(resolve(dist, "podcast"), { recursive: true });
