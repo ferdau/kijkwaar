@@ -1,7 +1,6 @@
 {
-  "generatedAt": "2026-12-26T13:44:42.674Z",
+  "generatedAt": "2026-12-26T21:14:04.622Z",
   "chromeOk": true,
-  "tmdb": true,
   "providers": [
     {
       "id": "youtube",
@@ -12,169 +11,167 @@
     {
       "id": "podcast",
       "status": "ok",
-      "itemCount": 690,
+      "itemCount": 702,
       "errors": []
     },
     {
       "id": "play",
       "status": "ok",
-      "itemCount": 220,
+      "itemCount": 2185,
       "errors": []
     },
     {
       "id": "tv",
       "status": "ok",
-      "itemCount": 2091,
+      "itemCount": 2110,
       "errors": []
     },
     {
       "id": "vrtmax",
       "status": "ok",
-      "itemCount": 194,
+      "itemCount": 1158,
       "errors": []
     },
     {
       "id": "vtmgo",
       "status": "ok",
-      "itemCount": 603,
+      "itemCount": 1409,
       "errors": []
     },
     {
       "id": "vtmgoplus",
       "status": "ok",
-      "itemCount": 340,
+      "itemCount": 722,
       "errors": []
     },
     {
       "id": "vtmcinema",
       "status": "ok",
-      "itemCount": 458,
+      "itemCount": 1414,
       "errors": []
     },
     {
       "id": "streamz",
-      "status": "limited",
-      "itemCount": 19,
-      "errors": [
-        "Streamz toont publiek alleen een selectie. De volledige catalogus vraagt een login."
-      ]
+      "status": "ok",
+      "itemCount": 785,
+      "errors": []
     },
     {
       "id": "streamzplus",
-      "status": "limited",
+      "status": "ok",
       "itemCount": 104,
-      "errors": [
-        "Streamz Premium+ toont de publieke blockbusterlijst, niet de volledige catalogus."
-      ]
+      "errors": []
     },
     {
       "id": "netflix",
       "status": "ok",
-      "itemCount": 160,
-      "errors": []
+      "itemCount": 6234,
+      "errors": [
+        "78 Netflix-genrepagina's vragen een login en zijn overgeslagen."
+      ]
     },
     {
       "id": "disneyplus",
       "status": "ok",
-      "itemCount": 160,
+      "itemCount": 3824,
       "errors": []
     },
     {
       "id": "prime",
       "status": "ok",
-      "itemCount": 160,
+      "itemCount": 10552,
       "errors": []
     },
     {
       "id": "hbomax",
       "status": "ok",
-      "itemCount": 160,
+      "itemCount": 1635,
       "errors": []
     },
     {
       "id": "appletv",
       "status": "ok",
-      "itemCount": 160,
+      "itemCount": 368,
       "errors": []
     }
   ],
   "timings": {
-    "totalMs": 1310572,
+    "totalMs": 747892,
     "phases": [
       {
-        "id": "youtube",
-        "label": "YouTube",
-        "ms": 18699
-      },
-      {
-        "id": "podcast",
-        "label": "Podcasts",
-        "ms": 82680
-      },
-      {
-        "id": "play",
-        "label": "Play",
-        "ms": 624
+        "id": "vtmgo",
+        "label": "VTM GO",
+        "ms": 828
       },
       {
         "id": "tv",
         "label": "Tv-gids",
-        "ms": 1457
+        "ms": 1194
       },
       {
-        "id": "vrtmax",
-        "label": "VRT MAX",
-        "ms": 38760
-      },
-      {
-        "id": "vtmgo",
-        "label": "VTM GO",
-        "ms": 38043
-      },
-      {
-        "id": "streamz",
-        "label": "Streamz",
-        "ms": 6670
-      },
-      {
-        "id": "netflix",
-        "label": "Netflix",
-        "ms": 4117
-      },
-      {
-        "id": "disneyplus",
-        "label": "Disney+",
-        "ms": 4449
-      },
-      {
-        "id": "prime",
-        "label": "Prime Video",
-        "ms": 4125
+        "id": "play",
+        "label": "Play",
+        "ms": 1791
       },
       {
         "id": "hbomax",
         "label": "HBO Max",
-        "ms": 3802
+        "ms": 3609
+      },
+      {
+        "id": "streamz",
+        "label": "Streamz",
+        "ms": 10348
       },
       {
         "id": "appletv",
         "label": "Apple TV",
-        "ms": 5402
+        "ms": 19055
+      },
+      {
+        "id": "youtube",
+        "label": "YouTube",
+        "ms": 25753
+      },
+      {
+        "id": "vrtmax",
+        "label": "VRT MAX",
+        "ms": 37248
+      },
+      {
+        "id": "podcast",
+        "label": "Podcasts",
+        "ms": 119433
+      },
+      {
+        "id": "netflix",
+        "label": "Netflix",
+        "ms": 134476
+      },
+      {
+        "id": "disneyplus",
+        "label": "Disney+",
+        "ms": 264809
+      },
+      {
+        "id": "prime",
+        "label": "Prime Video",
+        "ms": 446390
       },
       {
         "id": "posters",
         "label": "Posters",
-        "ms": 154562
+        "ms": 242088
       },
       {
         "id": "genres",
         "label": "Genres",
-        "ms": 123132
+        "ms": 59
       },
       {
         "id": "synopses",
         "label": "Omschrijvingen",
-        "ms": 823980
+        "ms": 59037
       }
     ]
   }

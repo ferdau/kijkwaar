@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-12-26T15:41:44.442Z",
+  "snapshotAt": "2026-12-26T15:34:31.166Z",
+  "listed": 3473,
+  "snapshotCount": 3473,
+  "freshCount": 3473,
+  "missingInSnapshot": 0,
+  "extraInSnapshot": 0,
+  "changed": 0,
+  "outOfSync": 0,
+  "errors": [],
+  "samples": {
+    "missingInSnapshot": [],
+    "extraInSnapshot": [],
+    "changed": []
+  }
+}

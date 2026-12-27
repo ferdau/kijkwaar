@@ -1,0 +1,689 @@
+{
+  "generatedAt": "2026-12-26T19:07:52.449Z",
+  "snapshotAt": "2026-12-26T17:50:23.804Z",
+  "listed": 16850,
+  "snapshotCount": 16834,
+  "freshCount": 16850,
+  "missingInSnapshot": 49,
+  "extraInSnapshot": 33,
+  "changed": 17,
+  "outOfSync": 99,
+  "errors": [],
+  "samples": {
+    "missingInSnapshot": [
+      {
+        "path": "film:amzn1.dv.gti.00100f76-7864-4b63-a215-c4cc5aea67e4",
+        "title": "Hairspray Live!",
+        "url": "https://www.primevideo.com/-/nl/detail/0F5QR7CM2PTYBPOCUJW5G9FPIC"
+      },
+      {
+        "path": "film:amzn1.dv.gti.02a9f7b0-6672-43bd-d983-92ca2a84f878",
+        "title": "Flipped (2010)",
+        "url": "https://www.primevideo.com/-/nl/detail/0FBAC3POI4I9DIUV807LKL89RS"
+      },
+      {
+        "path": "film:amzn1.dv.gti.054317ba-ea10-4a93-938d-44c1a2feca25",
+        "title": "Assault on Precinct 13",
+        "url": "https://www.primevideo.com/-/nl/detail/0FGTOKC4ARU640GO1KNBAKK6JP"
+      },
+      {
+        "path": "film:amzn1.dv.gti.08a9f70b-7712-cd47-4e13-d0e9613e58dd",
+        "title": "Steve Jobs",
+        "url": "https://www.primevideo.com/-/nl/detail/0FO2OYQ95ERR6PTTLKS82GLRZ1"
+      },
+      {
+        "path": "film:amzn1.dv.gti.0d07796c-0e8a-450d-81ad-f50a05fed49c",
+        "title": "TÁR",
+        "url": "https://www.primevideo.com/-/nl/detail/0FXDMHLI191GBP74SGYY6OR2CC"
+      },
+      {
+        "path": "film:amzn1.dv.gti.16ba90ac-be06-61e8-ffbb-acd0dc30f45c",
+        "title": "La source",
+        "url": "https://www.primevideo.com/-/nl/detail/0GI1U5BD8O3NZ2WRFQITBIR2OS"
+      },
+      {
+        "path": "film:amzn1.dv.gti.1aba7a86-cba6-8742-866d-3a045aad7aec",
+        "title": "The Silencing",
+        "url": "https://www.primevideo.com/-/nl/detail/0GQKPT1F2HI5E4Y2BSKMELJKDO"
+      },
+      {
+        "path": "film:amzn1.dv.gti.30ba72b5-459e-8d23-0817-f7757d760598",
+        "title": "Jean-Paul Gaultier travaille",
+        "url": "https://www.primevideo.com/-/nl/detail/0I1GOQHHTYJDM94DQNB6N2B3Q0"
+      },
+      {
+        "path": "film:amzn1.dv.gti.42adc601-c00b-bc0b-824e-4a98858a175c",
+        "title": "The Remains of the Day",
+        "url": "https://www.primevideo.com/-/nl/detail/0J3PYNAWQT8EMT59OOHD0RXS2K"
+      },
+      {
+        "path": "film:amzn1.dv.gti.4ab666f0-e82e-77ae-ef39-29c269741034",
+        "title": "Hummingbird",
+        "url": "https://www.primevideo.com/-/nl/detail/0JKUCXK8F2CERSFO4H8KV797AS"
+      },
+      {
+        "path": "film:amzn1.dv.gti.60f3a560-dc95-46be-a93d-3898733a6f88",
+        "title": "Actual People",
+        "url": "https://www.primevideo.com/-/nl/detail/0KW8OZNQ5F5ZBIM0JRVE4O78NC"
+      },
+      {
+        "path": "film:amzn1.dv.gti.7739e307-ee99-4795-9ded-653b63b7c967",
+        "title": "L'Animal",
+        "url": "https://www.primevideo.com/-/nl/detail/0M7PQ4EQA4ARWCFX4KA72BHRON"
+      },
+      {
+        "path": "film:amzn1.dv.gti.7aa9f77b-51ba-85e5-ecc1-8ecc9b6e552b",
+        "title": "Shaft (1971)",
+        "url": "https://www.primevideo.com/-/nl/detail/0MF1HV9O0FQ3I41OE9K2FZ288B"
+      },
+      {
+        "path": "film:amzn1.dv.gti.7dbd0a26-d537-4e83-a94c-2025976b982e",
+        "title": "Velvet Goldmine",
+        "url": "https://www.primevideo.com/-/nl/detail/0MLLE3PH1X8RZRO8WJ1UMAGZ72"
+      },
+      {
+        "path": "film:amzn1.dv.gti.7ea9f751-ea2e-2790-a734-1955dfc78579",
+        "title": "Jesus Christ Superstar",
+        "url": "https://www.primevideo.com/-/nl/detail/0MNKEGCOCH7CNE3MRFSMUBZ4OP"
+      },
+      {
+        "path": "film:amzn1.dv.gti.80a9f7a9-2f20-04b9-88fa-3c5921706b85",
+        "title": "21 Grams",
+        "url": "https://www.primevideo.com/-/nl/detail/0MRTURJ7VIM85VAABJRWTB08SL"
+      },
+      {
+        "path": "film:amzn1.dv.gti.84a9f6d3-cb47-5dfd-13c5-ff82fbca68f3",
+        "title": "Argo (2012) (Extended Cut)",
+        "url": "https://www.primevideo.com/-/nl/detail/0N0CRBLJ4YQA2MKZHISFHIO8VN"
+      },
+      {
+        "path": "film:amzn1.dv.gti.84a9f791-3eb4-41dd-95ba-2764da40118f",
+        "title": "Easter Parade",
+        "url": "https://www.primevideo.com/-/nl/detail/0N0CRCPYD6W3H6OEX9M3RRZ9FZ"
+      },
+      {
+        "path": "film:amzn1.dv.gti.8b17352d-68b7-4f78-a234-2d119a7fc2b4",
+        "title": "Miss Kobayashi's Dragon Maid S Short Animation Series",
+        "url": "https://www.primevideo.com/-/nl/detail/0NE1UWQVICTA2C3USD7VFDLH2S"
+      },
+      {
+        "path": "film:amzn1.dv.gti.982abdfa-6978-4e6f-ba49-c06d4360ddce",
+        "title": "Hôtel des Invalides",
+        "url": "https://www.primevideo.com/-/nl/detail/0O5X5LQWCSTXYFJ1G68SJOP2OE"
+      },
+      {
+        "path": "film:amzn1.dv.gti.a65a4005-779e-48ef-b655-ed48350919cd",
+        "title": "Evolution",
+        "url": "https://www.primevideo.com/-/nl/detail/0P05K9S9ECVORB0SF8UGZA5GP9"
+      },
+      {
+        "path": "film:amzn1.dv.gti.a85e28f9-ad8f-42c4-b4c3-9d3e253ac27a",
+        "title": "La montagne",
+        "url": "https://www.primevideo.com/-/nl/detail/0P4G6R6UJ1PFVXCDFEKF4RR2WQ"
+      },
+      {
+        "path": "film:amzn1.dv.gti.b05c3e5b-1f3f-4b82-b904-18a433db1e64",
+        "title": "Tempêtes solaires : une menace redoutable",
+        "url": "https://www.primevideo.com/-/nl/detail/0PLHF9FNFUJI99Y9AIPAJBPI04"
+      },
+      {
+        "path": "film:amzn1.dv.gti.b8bc1689-8370-9180-96a8-f5b7453ff1c4",
+        "title": "Subwave",
+        "url": "https://www.primevideo.com/-/nl/detail/0Q3BYKOBIVTYODEI2ZYCO4UMKK"
+      },
+      {
+        "path": "film:amzn1.dv.gti.bbb46054-773c-4908-ad3b-c53843111bf3",
+        "title": "Moonbound",
+        "url": "https://www.primevideo.com/-/nl/detail/0Q9NTT7YDAAFH0KKSAZ4S0JWMR"
+      }
+    ],
+    "extraInSnapshot": [
+      {
+        "path": "film:amzn1.dv.gti.13dd666a-fa6e-4a96-a69c-e8178cb211d0",
+        "title": "The Neon Demon",
+        "url": "https://www.primevideo.com/-/nl/detail/0GBY3K5FB1JG3ZHYBJWEFQJZRK"
+      },
+      {
+        "path": "film:amzn1.dv.gti.1862c114-9a62-4769-af9b-fe1a3a5a597c",
+        "title": "A Grave Keeper, a Cat, and a Mage",
+        "url": "https://www.primevideo.com/-/nl/detail/0GLKYZUCH6K8SGPWNSFUO8HAWS"
+      },
+      {
+        "path": "film:amzn1.dv.gti.1dee6086-11dd-4c5a-9fae-1838fc91a7c6",
+        "title": "Don't be a Dick",
+        "url": "https://www.primevideo.com/-/nl/detail/0GXEG7SG9X4T3HXEM7G37M4F5Y"
+      },
+      {
+        "path": "film:amzn1.dv.gti.1b590406-7a2e-401f-a738-fe881785e39f",
+        "title": "Un projet à savourer. Trafalgar Law, le Chirurgien de la mort !",
+        "url": "https://www.primevideo.com/-/nl/detail/0GRW8D56F2LACCO06B8GW6OQSF"
+      },
+      {
+        "path": "film:amzn1.dv.gti.205ac669-7b69-4d4f-8cb6-d610122e41d0",
+        "title": "It was just an accident (Un simple accident)",
+        "url": "https://www.primevideo.com/-/nl/detail/0H2KE369B86QL5HW9OBU2E7SGG"
+      },
+      {
+        "path": "film:amzn1.dv.gti.2e924b82-e63d-4ba8-943b-c339acfeb8a5",
+        "title": "The Grim Sleeper: Mind of a Monster",
+        "url": "https://www.primevideo.com/-/nl/detail/0HWV779JV6XHZDZ3G13KWGWJ39"
+      },
+      {
+        "path": "film:amzn1.dv.gti.2ab8d50b-3a95-9cb4-6f4d-bf453d6f680a",
+        "title": "Wild Strawberries",
+        "url": "https://www.primevideo.com/-/nl/detail/0HONUEUBXCI2NFHUAQ38H4KPVU"
+      },
+      {
+        "path": "film:amzn1.dv.gti.33baac9f-e767-4c8d-8162-9aa5cfd9d7d7",
+        "title": "Diva",
+        "url": "https://www.primevideo.com/-/nl/detail/0I7UXMCXDOLBY6ELUDDDY9WS7R"
+      },
+      {
+        "path": "film:amzn1.dv.gti.4dfc37fd-8e09-461c-a3e7-dda075fbe068",
+        "title": "La fin du monde",
+        "url": "https://www.primevideo.com/-/nl/detail/0JRTGO7SLK2MWF60SVOM5XYH60"
+      },
+      {
+        "path": "film:amzn1.dv.gti.50a9f70b-d994-046a-d11d-a4b3366e23f4",
+        "title": "Problem Child",
+        "url": "https://www.primevideo.com/-/nl/detail/0JXIZMNIUKRICUT1EY3BC4IYNO"
+      },
+      {
+        "path": "film:amzn1.dv.gti.66b83235-e6be-8837-294a-d5a11f539977",
+        "title": "Cars 3",
+        "url": "https://www.primevideo.com/-/nl/detail/0L8J8FPM5LQB9JR1MJ32TTRYPJ"
+      },
+      {
+        "path": "film:amzn1.dv.gti.4ffc300d-f0e4-480a-b3ca-d21f527ae80a",
+        "title": "Dampyr",
+        "url": "https://www.primevideo.com/-/nl/detail/0JW2WMU8CTU7L1Y3UU0H7UDC0A"
+      },
+      {
+        "path": "film:amzn1.dv.gti.66b6a295-4bcb-14a1-2fbf-d466fd3ef947",
+        "title": "Everest, De Jonge Yeti",
+        "url": "https://www.primevideo.com/-/nl/detail/0L8IRLCY2Q498C13AR00B90DHJ"
+      },
+      {
+        "path": "film:amzn1.dv.gti.76a9f7b3-cdc0-bdd0-6a22-e27e4197ddfd",
+        "title": "Psycho",
+        "url": "https://www.primevideo.com/-/nl/detail/0M6ILA9VIEWJKZQ3I1XHJ323NH"
+      },
+      {
+        "path": "film:amzn1.dv.gti.8d90e4e4-2752-493b-aa33-3d9877fdc4ef",
+        "title": "Sugar Baby",
+        "url": "https://www.primevideo.com/-/nl/detail/0NJBS5P3D2KJ2C6XJ87TCHJF8V"
+      },
+      {
+        "path": "film:amzn1.dv.gti.8ab9317b-25ae-30d2-9e3c-46eaf9c98a32",
+        "title": "Riphagen",
+        "url": "https://www.primevideo.com/-/nl/detail/0ND9OIZQI9ZA9VQ3B6OTCMZEIA"
+      },
+      {
+        "path": "film:amzn1.dv.gti.936a691c-eaa3-4eed-850e-dac8d7c8f3b5",
+        "title": "Bit",
+        "url": "https://www.primevideo.com/-/nl/detail/0NVSLTNJ1Q8RV8C9RF204YLS51"
+      },
+      {
+        "path": "film:amzn1.dv.gti.951d0079-34d3-40ff-acc3-e9a15ee53d44",
+        "title": "Rebels on Pointe",
+        "url": "https://www.primevideo.com/-/nl/detail/0NZEUWNWSLM0W8WZ6DWZ7OAHXG"
+      },
+      {
+        "path": "film:amzn1.dv.gti.991f4e52-d8b8-4393-b439-e47f9d7de0ff",
+        "title": "Deaf President Now!",
+        "url": "https://www.primevideo.com/-/nl/detail/0O7YGCYVNBUPS0LRVDJB2TRZEN"
+      },
+      {
+        "path": "film:amzn1.dv.gti.b33002b3-b0b6-4506-a90a-66a3071e2f5a",
+        "title": "Love Jones (1997)",
+        "url": "https://www.primevideo.com/-/nl/detail/0PRICG4L217AW88468WX7DIWRE"
+      },
+      {
+        "path": "film:amzn1.dv.gti.bca9f65a-c613-d51d-cec3-35742026e8c1",
+        "title": "Red Sands",
+        "url": "https://www.primevideo.com/-/nl/detail/0QBPFLHISFJEMLRIEWW9C4CUDD"
+      },
+      {
+        "path": "film:amzn1.dv.gti.c8f8c92f-1803-406f-b9e1-ee470ade7f24",
+        "title": "Souvenirs de la Lune",
+        "url": "https://www.primevideo.com/-/nl/detail/0R1XRUOBX0L9MQUEGGSV4X5YJO"
+      },
+      {
+        "path": "film:amzn1.dv.gti.d37e46e7-887c-47bb-9fb0-f0eeb277a6a4",
+        "title": "Fatal Attraction",
+        "url": "https://www.primevideo.com/-/nl/detail/0ROD1NJYV8A69A0VQ6SFM5KBZ8"
+      },
+      {
+        "path": "film:amzn1.dv.gti.eea9f777-58a0-f5c7-a260-1a662aebb633",
+        "title": "9",
+        "url": "https://www.primevideo.com/-/nl/detail/0TA9R1SACWH8ZRUYNC898Z5MWJ"
+      },
+      {
+        "path": "film:amzn1.dv.gti.e81cc58d-ea0b-4449-953f-e34ee4423298",
+        "title": "Een beetje van wat je leuk vindt",
+        "url": "https://www.primevideo.com/-/nl/detail/0SWB2PUCTGLP0UWZRFLSQQA3KO"
+      }
+    ],
+    "changed": [
+      {
+        "path": "film:amzn1.dv.gti.b0005216-9927-4d36-860f-81111a006697",
+        "title": "Don't Speak",
+        "url": "https://www.primevideo.com/-/nl/detail/0FSHBFNJLEBB624FNOJTL98ZMU",
+        "diffs": [
+          {
+            "field": "url",
+            "snapshot": "https://www.primevideo.com/-/nl/detail/0PKPVG2ZU323GSPCKYZ3BMUB9Z",
+            "fresh": "https://www.primevideo.com/-/nl/detail/0FSHBFNJLEBB624FNOJTL98ZMU"
+          }
+        ]
+      },
+      {
+        "path": "film:amzn1.dv.gti.ddfd4aa5-ce17-401a-972f-248be7bff294",
+        "title": "Romance",
+        "url": "https://www.primevideo.com/-/nl/detail/0MT81F7PSDEPW64RWUG5QAFDL3",
+        "diffs": [
+          {
+            "field": "url",
+            "snapshot": "https://www.primevideo.com/-/nl/detail/0SAQDKSNDLG4O47AQ1OKXHNOUS",
+            "fresh": "https://www.primevideo.com/-/nl/detail/0MT81F7PSDEPW64RWUG5QAFDL3"
+          }
+        ]
+      },
+      {
+        "path": "series:anna",
+        "title": "Anna",
+        "url": "https://www.primevideo.com/-/nl/detail/0LIPJQU9XDY9NWC7L9V4V5MOY3",
+        "diffs": [
+          {
+            "field": "url",
+            "snapshot": "https://www.primevideo.com/-/nl/detail/0OYWX2YZIRZ00BTZEEHSF29UU9",
+            "fresh": "https://www.primevideo.com/-/nl/detail/0LIPJQU9XDY9NWC7L9V4V5MOY3"
+          },
+          {
+            "field": "image",
+            "snapshot": "https://m.media-amazon.com/images/S/pv-target-images/320760c5ea2483744f910cd617ba1d0213dc89069fa01a9e4cf78b427590bbb1.png",
+            "fresh": "https://m.media-amazon.com/images/S/pv-target-images/fce6453615bca87bb0ad6ca7428dc251ff6ef509f355d37bb2afdd61290e842c.jpg"
+          },
+          {
+            "field": "synopsis",
+            "snapshot": "Het verhaal van een vrouw die door een kleine leugen een totaal ander leven gaat leiden.",
+            "fresh": "Après \"Il Miracolo\", la nouvelle série de Niccolò Ammaniti. L'incroyable voyage d'une jeune fille dans un monde plongé dans le chaos."
+          },
+          {
+            "field": "publishedAt",
+            "snapshot": "2022-01-01",
+            "fresh": "2021-01-01"
+          },
+          {
+            "field": "genres",
+            "snapshot": "drama,thriller",
+            "fresh": "avontuur,drama,sciencefiction,thriller"
+          }
+        ]
+      },
+      {
+        "path": "series:bandish-bandits-4k-uhd",
+        "title": "Bandish Bandits (4K UHD)",
+        "url": "https://www.primevideo.com/-/nl/detail/0JK5IGRF2B76NN76AAU4I3B4FM",
+        "diffs": [
+          {
+            "field": "url",
+            "snapshot": "https://www.primevideo.com/-/nl/detail/0PUSB083C59982JHZMXUFYU3JJ",
+            "fresh": "https://www.primevideo.com/-/nl/detail/0JK5IGRF2B76NN76AAU4I3B4FM"
+          },
+          {
+            "field": "image",
+            "snapshot": "https://m.media-amazon.com/images/S/pv-target-images/20638340d375eae9735c1ed31323623041c6c015303dca9e287cf7845366dba4.jpg",
+            "fresh": "https://m.media-amazon.com/images/S/pv-target-images/7eeaf2deac353a5f47d8e86379019208bf095cb66d077da677c54d85c6cfbd09.jpg"
+          },
+          {
+            "field": "synopsis",
+            "snapshot": "Radhe is a singing prodigy determined to follow in the classical footsteps of his grandfather. Tamanna is a YouTube pop sensation desperate to become India's first international popstar. Radhe's world is turned upside down when he falls in love with Tamanna. Torn between helping her achieve superstardom and staying true to his own music, he tries to juggle both and risks losing everything he has.",
+            "fresh": "Radhe et sa famille doivent s'adapter à une compétition télévisée tout en affrontant la formidable Tamanna, qui s'est renforcée après ses modestes débuts en tant que chanteuse auxiliaire."
+          },
+          {
+            "field": "publishedAt",
+            "snapshot": "2020-01-01",
+            "fresh": "2024-01-01"
+          }
+        ]
+      },
+      {
+        "path": "series:booba",
+        "title": "Booba",
+        "url": "https://www.primevideo.com/-/nl/detail/0OWOQMM26RF75WQJMCUBQC1FDO",
+        "diffs": [
+          {
+            "field": "url",
+            "snapshot": "https://www.primevideo.com/-/nl/detail/0P4ZUXB9TMOVUY4IEOW1JTOU0F",
+            "fresh": "https://www.primevideo.com/-/nl/detail/0OWOQMM26RF75WQJMCUBQC1FDO"
+          },
+          {
+            "field": "image",
+            "snapshot": "https://m.media-amazon.com/images/S/pv-target-images/a41dd86f0c7059444a69ae27ab26e34b1e84097bad26e99e3c58a03b35f6966f.jpg",
+            "fresh": "https://m.media-amazon.com/images/S/pv-target-images/28b7b7d11b2cc2f2299133e5ce459b1f5583b368bed6824e9b7cb0d8acc89f18.jpg"
+          },
+          {
+            "field": "publishedAt",
+            "snapshot": "2025-01-01",
+            "fresh": "2021-01-01"
+          }
+        ]
+      },
+      {
+        "path": "series:bosch-legacy",
+        "title": "Bosch: Legacy",
+        "url": "https://www.primevideo.com/-/nl/detail/0HZJLDTIR64GJGF1PZCYGHHQ38",
+        "diffs": [
+          {
+            "field": "url",
+            "snapshot": "https://www.primevideo.com/-/nl/detail/0OKLTS8BQLJG2B44ALO0FYAQ8R",
+            "fresh": "https://www.primevideo.com/-/nl/detail/0HZJLDTIR64GJGF1PZCYGHHQ38"
+          },
+          {
+            "field": "image",
+            "snapshot": "https://m.media-amazon.com/images/S/pv-target-images/c8554af18b49b0aea0ca85381dba75cf469ef8a260646075a30046bb6699649c.png",
+            "fresh": "https://m.media-amazon.com/images/S/pv-target-images/1b61b89089c28f8f56022a353bb0576fbb773da0f748c92ccbd08eef5dc8a864.jpg"
+          },
+          {
+            "field": "synopsis",
+            "snapshot": "Het onderzoek naar de moord op Kurt Dockweiler brengt geheimen aan het licht die de levens van onze drie hoofdpersonen dreigen te ruïneren. De verdwijning van een gezin dwingt Harry Bosch ertoe de grenzen van het recht op te zoeken. Honey 'Money' Chandler gaat een spannende verkiezingsstrijd aan om Officier van Justitie van Los Angeles te worden. Maddie raakt verwikkeld in een reeks overvallen.",
+            "fresh": "Harry Bosch, gepensioneerd rechercheur Moordzaken die privédetective werd, vecht om zaken af ​​te werken zonder de autoriteit die zijn vorige baan bood. Advocaat Honey 'Money' Chandler, die een moordpoging heeft overleefd, worstelt om haar vertrouwen in het rechtssysteem te behouden. Maddie Bosch ontdekt de mogelijke uitdagingen van een beginnend patrouilleagent in de straten van Los Angeles."
+          },
+          {
+            "field": "publishedAt",
+            "snapshot": "2025-01-01",
+            "fresh": "2022-01-01"
+          },
+          {
+            "field": "genres",
+            "snapshot": "drama,thriller",
+            "fresh": "drama"
+          }
+        ]
+      },
+      {
+        "path": "series:covert-affairs",
+        "title": "Covert Affairs",
+        "url": "https://www.primevideo.com/-/nl/detail/0K63QZ7EWP7P80ZN8KWHBRZK1R",
+        "diffs": [
+          {
+            "field": "url",
+            "snapshot": "https://www.primevideo.com/-/nl/detail/0I9UNGG0X8FG3GUU0DBGXPO8TP",
+            "fresh": "https://www.primevideo.com/-/nl/detail/0K63QZ7EWP7P80ZN8KWHBRZK1R"
+          },
+          {
+            "field": "image",
+            "snapshot": "https://m.media-amazon.com/images/S/pv-target-images/01c71f41a312c4b04ad4f9bf7c952346e304ec2bcc241a79b9ee212cb0550259.jpg",
+            "fresh": "https://m.media-amazon.com/images/S/pv-target-images/1a7d90dfb0d18a8a7d3cb1d532bd080f72648f3d184870112c22c41424a482fe.jpg"
+          },
+          {
+            "field": "synopsis",
+            "snapshot": "Annie Walker (Piper Perabo) is een jonge CIA-stagiaire die in het heiligdom van het Bureau terechtkomt als ze onverwachts wordt gepromoot tot agent.",
+            "fresh": "In het derde seizoen van de internationale spionageserie volgen we Annie nadat haar missie in Stockholm de nodige levens heeft gekost en ze terugkeert naar de enige persoon die er altijd voor haar is geweest -- Auggie."
+          },
+          {
+            "field": "publishedAt",
+            "snapshot": "2011-01-01",
+            "fresh": "2013-01-01"
+          }
+        ]
+      },
+      {
+        "path": "series:duikelblad",
+        "title": "DUIKELBLAD",
+        "url": "https://www.primevideo.com/-/nl/detail/0LCGGS4DC2774GC8V3DVJNXA7B",
+        "diffs": [
+          {
+            "field": "url",
+            "snapshot": "https://www.primevideo.com/-/nl/detail/0M4X5PMBHAPF9G1VNG2W3T77M5",
+            "fresh": "https://www.primevideo.com/-/nl/detail/0LCGGS4DC2774GC8V3DVJNXA7B"
+          },
+          {
+            "field": "image",
+            "snapshot": "https://m.media-amazon.com/images/S/pv-target-images/19b2840236d1f0b527957c0f35a57d68f6181f15846a7f5399edaa26d41a4d7f.jpg",
+            "fresh": "https://m.media-amazon.com/images/S/pv-target-images/fb13e728a852a279d80f30c116ba3812ba70556b61d652e8722dc75ce974d17c.jpg"
+          },
+          {
+            "field": "synopsis",
+            "snapshot": "Duikelblad is een serie met peuters als doelgroep, en speelt zich af in een fantasieland, waar een kleine blauwe vos genaamd Mos elke dag speelt en avonturen beleeft, omringd door zijn liefdevolle vrienden. De leerzame verhaaltjes stimuleren het spelende kind de wereld om zich heen te begrijpen.",
+            "fresh": "Duikelblad is een serie voor peuters en speelt zich af in een grappig land waar een kleine, blauwe vos die Mos heet iedere dag speelt en avonturen beleeft. Achter iedere bocht in de weg liggen vriendschap en liefde op hem te wachten. De ervaring van kinderen wordt verrijkt door verhalen die spelen aanmoedigen, en de lol van de wereld om je heen leren kennen en begrijpen."
+          },
+          {
+            "field": "publishedAt",
+            "snapshot": "2014-01-01",
+            "fresh": "2018-01-01"
+          }
+        ]
+      },
+      {
+        "path": "series:new-york-crime-organise",
+        "title": "New York : Crime Organisé",
+        "url": "https://www.primevideo.com/-/nl/detail/0MBPSFXTF8G6DTNC14ZWJAE4GJ",
+        "diffs": [
+          {
+            "field": "url",
+            "snapshot": "https://www.primevideo.com/-/nl/detail/0P70OIIT8LB4AJIDARXGYPAOTU",
+            "fresh": "https://www.primevideo.com/-/nl/detail/0MBPSFXTF8G6DTNC14ZWJAE4GJ"
+          },
+          {
+            "field": "image",
+            "snapshot": "https://m.media-amazon.com/images/S/pv-target-images/434d4c3341ae2afdecd96c7efc646d3645116477307d20a2c96311b16fd173bc.jpg",
+            "fresh": "https://m.media-amazon.com/images/S/pv-target-images/9bd21b657e527e0193df0040dcdb90b3a26190c7f00755dbde2b0bb6e3af75b4.jpg"
+          },
+          {
+            "field": "synopsis",
+            "snapshot": "Les détectives d'élite du Bureau de Lutte contre le Crime Organisé reviennent pour démanteler les syndicats illégaux les plus dangereux",
+            "fresh": "Le légendaire Christopher Meloni est de retour dans le rôle du détective Elliot Stabler pour une nouvelle saison intense qui plonge dans les bas-fonds criminels de New York. Avec l'aide de son équipe, Stabler met tout en œuvre pour tenter d'arrêter les criminels les plus notoires et les plus dangereux de la ville."
+          },
+          {
+            "field": "publishedAt",
+            "snapshot": "2022-01-01",
+            "fresh": "2021-01-01"
+          }
+        ]
+      },
+      {
+        "path": "series:supa-strikas",
+        "title": "Supa Strikas",
+        "url": "https://www.primevideo.com/-/nl/detail/0OANOGGJ5069RZG86NNNJHLU5J",
+        "diffs": [
+          {
+            "field": "url",
+            "snapshot": "https://www.primevideo.com/-/nl/detail/0K1I0894LP1IPRF7NXWV5VIEZD",
+            "fresh": "https://www.primevideo.com/-/nl/detail/0OANOGGJ5069RZG86NNNJHLU5J"
+          },
+          {
+            "field": "image",
+            "snapshot": "https://m.media-amazon.com/images/S/pv-target-images/5440321b829f4233ed94f02d5a406ba22da23460a8a796cf65d5128594961b5e.jpg",
+            "fresh": "https://m.media-amazon.com/images/S/pv-target-images/0c3e97ca4c4c8f229a536f0a6aba2ba84494dbfdf5d641f401895a1579a81243.jpg"
+          },
+          {
+            "field": "synopsis",
+            "snapshot": "Suivez Shakes, Rasta et le reste des Supa Strikas dans leur quête pour devenir la plus grande équipe de football du monde! Dans leur tentative de remporter le trophée de la Super League, Supa Strikas doit s'aventurer à travers le monde du football. L'équipe Supa Strikas explore les racines du jeu, rencontre ses plus grands joueurs et affronte ses entraîneurs et joueurs les plus rusés!",
+            "fresh": "Suivez Shakes, Rasta et le reste des Supa Strikas dans leur quête pour devenir la plus grande équipe de football du monde ! Dans leur tentative de remporter le trophée de la Super League, Supa Strikas doit s'aventurer à travers le monde du football. L'équipe Supa Strikas explore les racines du jeu, rencontre ses plus grands joueurs et affronte ses entraîneurs et joueurs les plus rusés!"
+          },
+          {
+            "field": "publishedAt",
+            "snapshot": "2009-01-01",
+            "fresh": "2020-01-01"
+          }
+        ]
+      },
+      {
+        "path": "series:the-head",
+        "title": "The Head",
+        "url": "https://www.primevideo.com/-/nl/detail/0S6VIQ58L0H3H0JODTN1PCZ0O2",
+        "diffs": [
+          {
+            "field": "url",
+            "snapshot": "https://www.primevideo.com/-/nl/detail/0I9VZ0GAEK99H5UMDR2LAX6LTD",
+            "fresh": "https://www.primevideo.com/-/nl/detail/0S6VIQ58L0H3H0JODTN1PCZ0O2"
+          },
+          {
+            "field": "image",
+            "snapshot": "https://m.media-amazon.com/images/S/pv-target-images/e44f12221a67285ed3d681ee15ce60861939a98c6acf5fb220ead7f6343b5856.jpg",
+            "fresh": "https://m.media-amazon.com/images/S/pv-target-images/d095d5f0c941cbaa6e0e37ad39a618c53a3e17719a96d0eb8e70a1cb51fedd47.jpg"
+          },
+          {
+            "field": "publishedAt",
+            "snapshot": "2022-01-01",
+            "fresh": "2020-01-01"
+          }
+        ]
+      },
+      {
+        "path": "series:the-prince-of-tennis-ii",
+        "title": "The Prince of Tennis II",
+        "url": "https://www.primevideo.com/-/nl/detail/0LJXW1Y6PYKGQZ0E4YO9G5XDDQ",
+        "diffs": [
+          {
+            "field": "url",
+            "snapshot": "https://www.primevideo.com/-/nl/detail/0KCVXDPZKQOFLBP632AUIF6IMA",
+            "fresh": "https://www.primevideo.com/-/nl/detail/0LJXW1Y6PYKGQZ0E4YO9G5XDDQ"
+          },
+          {
+            "field": "image",
+            "snapshot": "https://m.media-amazon.com/images/S/pv-target-images/f5779d629cefe0b0b3c4523c877c57c7d01c061586c3eff486b44be0d0c91801.jpg",
+            "fresh": "https://m.media-amazon.com/images/S/pv-target-images/12b02a54b45c2d8b7d64849a36e0ca80975ad320d051ba4eb652c332187aa74b.jpg"
+          },
+          {
+            "field": "synopsis",
+            "snapshot": "La finale de la Coupe du monde contre l'Espagne approche à grands pas, mais tout le monde ne figurera pas dans la composition de l'équipe. Pour déterminer qui représentera le Japon, l'entraîneur Mifune organise un match de sélection finale. Alors que d'anciennes rivalités refont surface, les joueurs doivent prouver qu'ils ont l'étoffe nécessaire pour devenir des athlètes de premier plan.",
+            "fresh": "Après avoir battu la France, Ryoma et l'équipe du Japon se qualifient pour les demi-finales. Leur prochain adversaire est la meilleure équipe du monde : l'Allemagne. Non seulement elle est dirigée par le joueur de tennis professionnel Volk, mais le Japonais Tezuka a également rejoint ses rangs. Ryoma et ses amis parviendront-ils à s'imposer ?"
+          },
+          {
+            "field": "publishedAt",
+            "snapshot": "2026-01-01",
+            "fresh": "2024-01-01"
+          }
+        ]
+      },
+      {
+        "path": "series:the-real-housewives-of-new-york-city",
+        "title": "The real housewives of New York City",
+        "url": "https://www.primevideo.com/-/nl/detail/0FBF5CIOMSY05STW3P3R1S7K3S",
+        "diffs": [
+          {
+            "field": "url",
+            "snapshot": "https://www.primevideo.com/-/nl/detail/0UAALOE4TD92CCA3CRPR61IYXY",
+            "fresh": "https://www.primevideo.com/-/nl/detail/0FBF5CIOMSY05STW3P3R1S7K3S"
+          },
+          {
+            "field": "image",
+            "snapshot": "https://m.media-amazon.com/images/S/pv-target-images/3626aa1fb3ee3e0ef6a0bfd31c555644a6a4d8acd9de95c416a01e950bdf2a70.jpg",
+            "fresh": "https://m.media-amazon.com/images/S/pv-target-images/67d1046d83b902aa2bdc15aaf4ae44fca9943b1fa8cb00d5f7d87e46986b68c8.jpg"
+          },
+          {
+            "field": "synopsis",
+            "snapshot": "Les femmes les plus glamour de la Big Apple font régner le drame.",
+            "fresh": "\"Les Real Housewives de New York\" revient dans la Grosse Pomme pour une deuxième saison d'accrochages avec nos housewives préférées de Manhattan. Alex, Bethenny, Jill, Luann et Ramona, ainsi que la nouvelle arrivante, Kelly Bensimon, continuent de jongler entre leurs carrières et leurs vies de famille avec des agendas chargés où se côtoient galas de charité, tourbillon social dans les Hamptons."
+          },
+          {
+            "field": "publishedAt",
+            "snapshot": "2026-01-01",
+            "fresh": "2009-01-01"
+          }
+        ]
+      },
+      {
+        "path": "series:transparent",
+        "title": "Transparent",
+        "url": "https://www.primevideo.com/-/nl/detail/0JC81MKW4OTQOTDRS5HUW1W6IE",
+        "diffs": [
+          {
+            "field": "url",
+            "snapshot": "https://www.primevideo.com/-/nl/detail/0H8JCKB284XC2NWAGH7UX0UYH8",
+            "fresh": "https://www.primevideo.com/-/nl/detail/0JC81MKW4OTQOTDRS5HUW1W6IE"
+          },
+          {
+            "field": "image",
+            "snapshot": "https://m.media-amazon.com/images/S/pv-target-images/beb4c9ffa5c85febe358b0b4984b442d9ed4c17026b0f95bc0ddf9fd7e37885a.jpg",
+            "fresh": "https://m.media-amazon.com/images/S/pv-target-images/a2e1310827afcfc24ed2e779417835e23f71bdaadc28178708034da54d10ddd4.jpg"
+          },
+          {
+            "field": "synopsis",
+            "snapshot": "Als het hoofd van de familie Pfefferman een dramatische bekentenis doet, komen de geheimen van alle familieleden naar buiten en iedereen gaat een verschillende richting uit in hun zoektocht naar wie ze zullen worden. Met Jeffrey Tambor, Judith Light, Amy Landecker, Jay Duplass en Gaby Hoffmann.",
+            "fresh": "TRANSPARENT is terug met een grote, witte bruiloft - maar is het echt \"en ze leefden nog lang en gelukkig\" voor iedereen? Al naar gelang hun geheimen naar buiten komen, stuntelen de Pfeffermans verder, maar houden stand en groeien verder naar hun ware zelf toe."
+          },
+          {
+            "field": "publishedAt",
+            "snapshot": "2014-01-01",
+            "fresh": "2015-01-01"
+          }
+        ]
+      },
+      {
+        "path": "series:un-extrano-enemigo",
+        "title": "Un extraño enemigo",
+        "url": "https://www.primevideo.com/-/nl/detail/0JFAE6ZEL3UEOKVPJKSOK9HDVX",
+        "diffs": [
+          {
+            "field": "url",
+            "snapshot": "https://www.primevideo.com/-/nl/detail/0P14F7L6M0LICRRAHQEMGWXWGN",
+            "fresh": "https://www.primevideo.com/-/nl/detail/0JFAE6ZEL3UEOKVPJKSOK9HDVX"
+          },
+          {
+            "field": "image",
+            "snapshot": "https://m.media-amazon.com/images/S/pv-target-images/2466892d0df15d5681fef7b1f4a5091d0e136c8687e41fef54b7aedcbd97c0e2.jpg",
+            "fresh": "https://m.media-amazon.com/images/S/pv-target-images/24fb7695a38084b520ecd7320de5b874fdfadc3d50f5efe49b8b0e88ba313952.jpg"
+          },
+          {
+            "field": "synopsis",
+            "snapshot": "Fernando Barrientos, de nieuwe vice-minister van Binnenlandse Zaken, zal een familietragedie moeten overwinnen terwijl hij zijn plaats in het nieuwe kabinet verdedigt. Maar door het verraad en de meedogenloze agenda van president Echeverría zal Barrientos officieus breken met het systeem en een machtige speler worden aan de donkerste kant van de politieke en criminele onderwereld van het land.",
+            "fresh": "Fernando Barrientos, hoofd van het Nationale Veiligheidsdirectoraat, Mexico's geheime politie, wil de hoogste positie in het land bereiken. Daarvoor moet hij manipuleren, verraden en moorden, en dat wil hij best doen. Zijn pad ligt echter vol obstakels. Niemand, zelfs zijn gezin niet, is immuun voor de chaos op zijn weg naar totale macht."
+          },
+          {
+            "field": "publishedAt",
+            "snapshot": "2022-01-01",
+            "fresh": "2018-01-01"
+          }
+        ]
+      },
+      {
+        "path": "series:victoria",
+        "title": "Victoria",
+        "url": "https://www.primevideo.com/-/nl/detail/0I5ZFRJIXOERK7XW5HLGTV6FD1",
+        "diffs": [
+          {
+            "field": "url",
+            "snapshot": "https://www.primevideo.com/-/nl/detail/0NDWCJYLUXWERBIC7MIUJQOBET",
+            "fresh": "https://www.primevideo.com/-/nl/detail/0I5ZFRJIXOERK7XW5HLGTV6FD1"
+          },
+          {
+            "field": "publishedAt",
+            "snapshot": "2017-01-01",
+            "fresh": "2016-01-01"
+          }
+        ]
+      },
+      {
+        "path": "series:when-calls-the-heart",
+        "title": "When Calls The Heart",
+        "url": "https://www.primevideo.com/-/nl/detail/0R28WKE4CIACCA9E7RP29UZ6D0",
+        "diffs": [
+          {
+            "field": "url",
+            "snapshot": "https://www.primevideo.com/-/nl/detail/0H6D8L0R8URHADZLGSY1KIB564",
+            "fresh": "https://www.primevideo.com/-/nl/detail/0R28WKE4CIACCA9E7RP29UZ6D0"
+          },
+          {
+            "field": "image",
+            "snapshot": "https://m.media-amazon.com/images/S/pv-target-images/543de01009039009c050c127f2be35024023c3711572edbc6d9d2cdb77f027a9.jpg",
+            "fresh": "https://m.media-amazon.com/images/S/pv-target-images/650be4708a7feba54dd4d4618a92c75c4babe3df37380758cd7764855c6f72f8.jpg"
+          },
+          {
+            "field": "synopsis",
+            "snapshot": "In deze Lionsgate Original Series verlaat Elizabeth Thatcher, een ontwikkelde jonge lerares in 1910, haar comfortabele leven in de stad om les te geven in een afgelegen grensdorp.",
+            "fresh": "In seizoen twee volgen we de inwoners van Coal Valley en hun liefdespad, in de onzekere tijd na het onderzoek naar de mijnramp."
+          },
+          {
+            "field": "publishedAt",
+            "snapshot": "2014-01-01",
+            "fresh": "2015-01-01"
+          }
+        ]
+      }
+    ]
+  }
+}

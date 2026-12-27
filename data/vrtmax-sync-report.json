@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-12-26T15:40:07.709Z",
+  "snapshotAt": "2026-12-26T15:34:30.080Z",
+  "listed": 1155,
+  "snapshotCount": 1154,
+  "freshCount": 1155,
+  "missingInSnapshot": 1,
+  "extraInSnapshot": 0,
+  "changed": 0,
+  "outOfSync": 1,
+  "errors": [],
+  "samples": {
+    "missingInSnapshot": [
+      {
+        "path": "/vrtmax/a-z/draken--het-geschenk-van-de-nachtfurie/",
+        "title": "Draken: Het geschenk van de nachtfurie",
+        "url": "https://www.vrt.be/vrtmax/a-z/draken--het-geschenk-van-de-nachtfurie/"
+      }
+    ],
+    "extraInSnapshot": [],
+    "changed": []
+  }
+}

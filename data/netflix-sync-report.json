@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-12-26T18:18:39.069Z",
+  "snapshotAt": "2026-12-26T17:22:02.033Z",
+  "listed": 6259,
+  "snapshotCount": 6259,
+  "freshCount": 6259,
+  "missingInSnapshot": 0,
+  "extraInSnapshot": 0,
+  "changed": 5,
+  "outOfSync": 5,
+  "errors": [
+    "74 Netflix-genrepagina's vragen een login en zijn overgeslagen."
+  ],
+  "samples": {
+    "missingInSnapshot": [],
+    "extraInSnapshot": [],
+    "changed": [
+      {
+        "path": "80198635",
+        "title": "The Letdown",
+        "url": "https://www.netflix.com/be/title/80198635",
+        "diffs": [
+          {
+            "field": "publishedAt",
+            "snapshot": "",
+            "fresh": "2019-01-01"
+          }
+        ]
+      },
+      {
+        "path": "81409551",
+        "title": "Napoli spara!",
+        "url": "https://www.netflix.com/be/title/81409551",
+        "diffs": [
+          {
+            "field": "publishedAt",
+            "snapshot": "",
+            "fresh": "1977-01-01"
+          }
+        ]
+      },
+      {
+        "path": "81612937",
+        "title": "Replacing Chef Chico",
+        "url": "https://www.netflix.com/be/title/81612937",
+        "diffs": [
+          {
+            "field": "publishedAt",
+            "snapshot": "",
+            "fresh": "2023-01-01"
+          }
+        ]
+      },
+      {
+        "path": "81711199",
+        "title": "GTMAX",
+        "url": "https://www.netflix.com/be/title/81711199",
+        "diffs": [
+          {
+            "field": "publishedAt",
+            "snapshot": "2024-01-01",
+            "fresh": ""
+          }
+        ]
+      },
+      {
+        "path": "81770985",
+        "title": "A Deadly Affair: The Pamela Smart Story",
+        "url": "https://www.netflix.com/be/title/81770985",
+        "diffs": [
+          {
+            "field": "image",
+            "snapshot": "/dnm/api/v6/HNFRnomk78VMaptsfvNUgeCgI0o/AAAABa5xX_PxGOaKiNI0snkRxjQ5K_YK7xAi6ZV32DvDXwftO834aBXHjI3gWs61DkQMcrdtiwIf4WZGTWmB9vVPV-Mwqkg3omvhMaT5dVEEaCWl8T7iD4beD6WBCPAe11C-rTcmwA.jpg",
+            "fresh": "/dnm/api/v6/HNFRnomk78VMaptsfvNUgeCgI0o/AAAABVzMNXMX9ar0jEaMFKNvKl3GLssnh1D7eCsa2yTom5KtC5oyAh-BSIMXANx-hQGOS1Pe8aVjo7EQZfoZPZ-figFUVsSyjkDB5oT34KuZ9fd5i1AjBZIRxROXamokpU_KD2-lLds_hCF0HHW8crr0uJ01eCCkKx35FBU_WMYNaTrHpWJ4d_24ciaHRwJw9_XRv0GUW9zNULAge6M.jpg"
+          }
+        ]
+      }
+    ]
+  }
+}
