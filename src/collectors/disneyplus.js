@@ -1,44 +1,134 @@
-import { dumpDom } from "../lib/chrome.js";
-import { fetchJsonTmdb, tmdbEnabled } from "./tmdb.js";
-import { decodeEntities, slugify } from "../lib/text.js";
-import { guessGenres, guessType } from "../lib/classify.js";
+import { resolve } from "node:path";
+import { readJson, writeJson } from "../lib/http.js";
+import {
+  fetchProgramDetails,
+  listCatalogPrograms,
+  listingFingerprint,
+  mapLimit,
+  programToItem,
+  programUrl,
+} from "../lib/disneyplus-api.js";
 
-export async function collectDisney(chromePath) {
-  if (tmdbEnabled()) {
-    const items = await fetchJsonTmdb("disneyplus");
-    if (items.length) {
-      return { provider: "disneyplus", status: "ok", items, errors: [] };
-    }
-  }
+const root = resolve(import.meta.dirname, "../..");
+const snapshotPath = resolve(root, "data/cache/disneyplus-catalog.json");
 
-  try {
-    const html = await dumpDom("https://www.disneyplus.com/nl-be", { chromePath, budgetMs: 14000 });
-    const alts = [...html.matchAll(/alt="([^"]{2,80})"/g)]
-      .map((m) => decodeEntities(m[1]).trim())
-      .filter((title) => title && !/logo|background|disney\+|^\d+\+$|icon|computer|console|mobile|tablet|devices|onetrust|powered by/i.test(title));
-    const unique = [...new Set(alts)].slice(0, 30);
-    const items = unique.map((title) => ({
-      title,
-      type: guessType(title),
-      providers: ["disneyplus"],
-      url: `https://www.disneyplus.com/nl-be/search?q=${encodeURIComponent(title)}`,
-      image: null,
-      synopsis: "",
-      publishedAt: null,
-      genres: guessGenres(title),
-      isFree: false,
-      source: "disneyplus",
-      slugHint: slugify(title),
-    }));
+export async function collectDisney(_chromePath, { mode } = {}) {
+  const snapshot = (await readJson(snapshotPath, null)) || { programs: {}, skippedPages: {} };
+  const requested = mode || process.env.KIJKWAAR_DISNEYPLUS_MODE || "";
+  const hasSnapshot = Object.keys(snapshot.programs || {}).length > 0;
+  const runMode = requested === "full" || requested === "incremental" ? requested : hasSnapshot ? "incremental" : "full";
+
+  const listed = await listCatalogPrograms();
+  if (!listed.programs.length) {
     return {
       provider: "disneyplus",
-      status: items.length ? "limited" : "unsupported",
-      items,
-      errors: items.length
-        ? ["Disney+ toont publiek vooral top 10. Volledige catalogus via TMDB als TMDB_API_KEY gezet is."]
-        : ["Disney+-catalogus niet beschikbaar."],
+      status: "error",
+      items: [],
+      errors: listed.errors.length ? listed.errors : ["Disney+ gaf geen catalogustitels terug."],
     };
-  } catch (error) {
-    return { provider: "disneyplus", status: "unsupported", items: [], errors: [error.message] };
   }
+
+  const previous = snapshot.programs || {};
+  const previousSkipped = snapshot.skippedPages || {};
+  const nextPrograms = {};
+  const nextSkipped = {};
+  const errors = [...listed.errors];
+  let fetched = 0;
+  let reused = 0;
+  let skipped = 0;
+
+  await mapLimit(listed.programs, 5, async (listedProgram) => {
+    const fingerprint = listingFingerprint(listedProgram);
+    const prior = previous[listedProgram.path];
+    const priorSkip = previousSkipped[listedProgram.path];
+    const canReuseProgram =
+      runMode === "incremental" && prior && prior.fingerprint === fingerprint && prior.title && prior.url;
+    const canReuseSkip = runMode === "incremental" && priorSkip && priorSkip.fingerprint === fingerprint;
+
+    if (canReuseProgram) {
+      nextPrograms[listedProgram.path] = { ...prior, fingerprint };
+      reused += 1;
+      return;
+    }
+    if (canReuseSkip) {
+      nextSkipped[listedProgram.path] = { ...priorSkip, fingerprint };
+      skipped += 1;
+      return;
+    }
+
+    try {
+      const details = await fetchProgramDetails(listedProgram.id);
+      if (details?.skip) {
+        nextSkipped[listedProgram.path] = {
+          path: listedProgram.path,
+          fingerprint,
+          reason: details.reason || "overgeslagen",
+        };
+        skipped += 1;
+        return;
+      }
+      nextPrograms[listedProgram.path] = mergeProgram(listedProgram, details, fingerprint);
+      fetched += 1;
+    } catch (error) {
+      errors.push(`${listedProgram.path}: ${error.message}`);
+      if (prior?.title) nextPrograms[listedProgram.path] = mergeProgram(listedProgram, prior, fingerprint);
+    }
+  });
+
+  const programs = Object.values(nextPrograms).sort((a, b) => a.title.localeCompare(b.title, "nl"));
+  await writeJson(snapshotPath, {
+    generatedAt: new Date().toISOString(),
+    mode: runMode,
+    listed: listed.programs.length,
+    fetched,
+    reused,
+    skipped,
+    programs: nextPrograms,
+    skippedPages: nextSkipped,
+  });
+
+  console.log(
+    `Disney+ ${runMode}: ${programs.length} titels, ${fetched} nieuw of gewijzigd, ${reused} hergebruikt, ${skipped} overgeslagen`,
+  );
+
+  return {
+    provider: "disneyplus",
+    status: programs.length ? "ok" : "error",
+    items: programs.filter((program) => program.title && program.url).map(programToItem),
+    errors,
+  };
+}
+
+export async function scrapeDisneyCatalog() {
+  const listed = await listCatalogPrograms();
+  const programs = {};
+  const errors = [...listed.errors];
+  await mapLimit(listed.programs, 5, async (listedProgram) => {
+    try {
+      const details = await fetchProgramDetails(listedProgram.id);
+      if (details?.skip) return;
+      programs[listedProgram.path] = mergeProgram(listedProgram, details, listingFingerprint(listedProgram));
+    } catch (error) {
+      errors.push(`${listedProgram.path}: ${error.message}`);
+    }
+  });
+  return { programs, errors, listed: listed.programs.length };
+}
+
+function mergeProgram(listed, details, fingerprint) {
+  const title = details?.title || listed.title || listed.id;
+  return {
+    id: listed.id,
+    path: listed.path,
+    title,
+    url: details?.url || programUrl(listed.id),
+    image: details?.image || null,
+    synopsis: details?.synopsis || "",
+    publishedAt: details?.publishedAt || null,
+    type: details?.type || "series",
+    genres: details?.genres || [],
+    isFree: false,
+    fingerprint,
+    fetchedAt: new Date().toISOString(),
+  };
 }

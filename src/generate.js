@@ -954,7 +954,7 @@ function layout({
   <main id="inhoud">${body}</main>
   <footer>
     <p>KijkWaar is geen streamingdienst, maar een gids. <a href="https://forms.gle/SXZs9Y3co3t6tc2a7" target="_blank" rel="noopener noreferrer">Feedback</a> · <a href="https://github.com/ferdau/kijkwaar" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-    <p>Open source. Posters en beschikbaarheid kunnen van TMDB/JustWatch komen.</p>
+    <p>Open source. Catalogus, posters en beschikbaarheid komen van de publieke pagina's van elke dienst.</p>
   </footer>
   <script>window.KIJKWAAR_BASE=${JSON.stringify(base)};window.KIJKWAAR_PROVIDERS=${JSON.stringify(providers)};window.KIJKWAAR_STATUS=${JSON.stringify(statusById)};</script>
   <script src="${base}js/site.js"></script>

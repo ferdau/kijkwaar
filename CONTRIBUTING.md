@@ -9,14 +9,13 @@ Lees eerst de [README](README.md) voor installatie, bronnen en grenzen. Merkrege
 ```bash
 git clone https://github.com/ferdau/kijkwaar.git kijkwaar
 cd kijkwaar
-cp .env.example .env
 npm run daily
 npm run serve
 ```
 
-Node.js 20+ is verplicht. Chrome is nodig voor VRT MAX, VTM GO en Streamz.
+Node.js 20+ is verplicht. Chrome is alleen nodig voor ontbrekende VRT-posters. De streamingcatalogi lezen de publieke pagina's van elke dienst, zonder sleutel.
 
-Zet nooit een TMDB-sleutel, `.env` of andere geheimen in een commit, issue of screenshot.
+Zet nooit geheimen in een commit, issue of screenshot.
 
 ## Wat we graag binnenkrijgen
 
@@ -29,12 +28,12 @@ Zet nooit een TMDB-sleutel, `.env` of andere geheimen in een commit, issue of sc
 ## Wat we niet aanvaarden
 
 - Inloggen op Netflix, Streamz, VRT MAX of een andere dienst om meer titels te krijgen
-- Interne of niet-publieke API's, tokens uit apps, of omzeilen van een betaalmuur
+- Tokens uit apps, of omzeilen van een betaalmuur
 - Video downloaden, streamen of proxy'en
 - Scrapers die een site zo hard raken dat het misbruik wordt
 - Sleutels, cookies of persoonlijke paden in de repo
 
-VRT vraagt schriftelijke toestemming voor hun interne API's. Voor VRT MAX blijven we bij de publieke pagina's.
+Voor VRT MAX gebruiken we de catalogus-API die de publieke site zelf aanroept, zonder login en zonder streams. Voor VTM GO gebruiken we de publieke sitemap en de titelpagina's, eveneens zonder login en zonder streams. Voor Play gebruiken we de publieke programmalijst, de sitemap en de titelpagina's, zonder login en zonder streams. Streamz, Netflix, Disney+, Prime Video, HBO Max en Apple TV komen eveneens uit hun eigen publieke catalogus. TMDB en JustWatch gebruiken we niet.
 
 ## Een YouTube-kanaal toevoegen
 
@@ -96,12 +95,14 @@ De Apple-charts voor België, inclusief comedy, vullen extra Vlaamse reeksen aan
 Handige commando's:
 
 ```bash
-npm run ingest    # alleen catalogus
-npm run build     # alleen HTML, catalogus moet al bestaan
-npm run daily     # beide
+npm run ingest         # alleen catalogus, streamingbronnen incrementeel als er een snapshot is
+npm run catalog:full   # volledige opbouw van de streamingcatalogi plus de rest van de catalogus
+npm run catalog:check  # maandelijkse controle: hoeveel streamingtitels out-of-sync zijn
+npm run build          # alleen HTML, catalogus moet al bestaan
+npm run daily          # ingest + build
 ```
 
-`dist/` blijft lokaal. `data/catalog.json` en `data/cache/` mag je committen als je een lokaal geteste sync live wil zetten. Een push die `data/catalog.json` wijzigt, laat GitHub de site bouwen zonder de catalogus opnieuw op te halen. De nachtelijke Actions-refresh blijft de dagelijkse sync doen. Zet geen `.env` of TMDB-sleutels in die data.
+`dist/` blijft lokaal. `data/catalog.json` en `data/cache/` mag je committen als je een lokaal geteste sync live wil zetten. Een push die `data/catalog.json` wijzigt, laat GitHub de site bouwen zonder de catalogus opnieuw op te halen. De nachtelijke Actions-refresh blijft de dagelijkse sync doen.
 
 ## Een wijziging voorstellen
 
@@ -116,8 +117,4 @@ In een bugrapport zetten we graag:
 - de URL of titel
 - welke dienst of zender
 - wat je zag en wat je verwachtte
-- of Chrome en een TMDB-sleutel aanwezig waren
-
-## TMDB
-
-Als je TMDB gebruikt, vermeld in de UI dat de data van TMDB komt en niet door TMDB goedgekeurd is. Beschikbaarheid kan JustWatch vermelden. Die attributie staat al in de footer; haal ze niet weg zolang TMDB in de ingest zit.
+- of Chrome aanwezig was voor ontbrekende VRT-posters

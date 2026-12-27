@@ -1,135 +1,137 @@
-import { dumpDom } from "../lib/chrome.js";
-import { decodeEntities, normalizeTitle, slugify } from "../lib/text.js";
-import { guessGenres, guessType } from "../lib/classify.js";
-import { fetchJsonTmdb, tmdbEnabled } from "./tmdb.js";
+import { resolve } from "node:path";
+import { readJson, writeJson } from "../lib/http.js";
+import {
+  fetchProgramDetails,
+  listCatalogPrograms,
+  listingFingerprint,
+  mapLimit,
+  programToItem,
+  programUrl,
+} from "../lib/streamz-api.js";
 
-const PLUS_PAGE = "https://www.streamz.be/streamz/storefront/main/detail/f339e1b3-0a2e-4660-9592-b7e185621ff7";
+const root = resolve(import.meta.dirname, "../..");
+const snapshotPath = resolve(root, "data/cache/streamz-catalog.json");
 
-export async function collectStreamz(chromePath) {
-  const errors = [];
-  let items = [];
+export async function collectStreamz(_chromePath, { mode } = {}) {
+  const snapshot = (await readJson(snapshotPath, null)) || { programs: {} };
+  const requested = mode || process.env.KIJKWAAR_STREAMZ_MODE || "";
+  const hasSnapshot = Object.keys(snapshot.programs || {}).length > 0;
+  const runMode = requested === "full" || requested === "incremental" ? requested : hasSnapshot ? "incremental" : "full";
 
-  if (tmdbEnabled()) {
-    items = await fetchJsonTmdb("streamz");
-  }
-
-  if (!items.length) {
-    try {
-      items = await collectHomepage(chromePath);
-    } catch (error) {
-      errors.push(error.message);
-    }
-  }
-
-  try {
-    const plusItems = await collectPlus(chromePath);
-    items = applyPlus(items, plusItems);
-    if (!plusItems.length) errors.push("Geen Streamz Premium+-titels gevonden op de publieke pagina.");
-  } catch (error) {
-    errors.push(`${PLUS_PAGE}: ${error.message}`);
-  }
-
-  if (!items.length) {
+  const listed = await listCatalogPrograms();
+  if (!listed.programs.length) {
     return {
       provider: "streamz",
-      status: "unsupported",
+      status: "error",
       items: [],
-      errors: errors.length ? errors : ["Streamz-catalogus is niet publiek beschikbaar zonder login."],
+      errors: listed.errors.length ? listed.errors : ["Streamz gaf geen catalogustitels terug."],
     };
   }
+
+  const previous = snapshot.programs || {};
+  const nextPrograms = {};
+  const errors = [...listed.errors];
+  let fetched = 0;
+  let reused = 0;
+
+  await mapLimit(listed.programs, 6, async (listedProgram) => {
+    const fingerprint = listingFingerprint(listedProgram);
+    const prior = previous[listedProgram.path] || findById(previous, listedProgram.path);
+    const canReuse =
+      runMode === "incremental" &&
+      prior &&
+      prior.fingerprint === fingerprint &&
+      prior.title &&
+      prior.url;
+
+    if (canReuse) {
+      nextPrograms[prior.path || listedProgram.path] = {
+        ...prior,
+        premiumPlus: Boolean(listedProgram.premiumPlus),
+        comingSoon: Boolean(listedProgram.comingSoon),
+        fingerprint,
+      };
+      reused += 1;
+      return;
+    }
+
+    try {
+      const details = await fetchProgramDetails(listedProgram.path, listedProgram);
+      const merged = mergeProgram(listedProgram, details, fingerprint);
+      nextPrograms[merged.path] = merged;
+      fetched += 1;
+    } catch (error) {
+      errors.push(`${listedProgram.path}: ${error.message}`);
+      const merged = mergeProgram(listedProgram, prior, fingerprint);
+      nextPrograms[merged.path] = merged;
+    }
+  });
+
+  const programs = Object.values(nextPrograms)
+    .filter((program) => program.title && program.url)
+    .sort((a, b) => a.title.localeCompare(b.title, "nl"));
+
+  await writeJson(snapshotPath, {
+    generatedAt: new Date().toISOString(),
+    mode: runMode,
+    listed: listed.programs.length,
+    fetched,
+    reused,
+    programs: nextPrograms,
+  });
+
+  const plusCount = programs.filter((program) => program.premiumPlus).length;
+  console.log(
+    `Streamz ${runMode}: ${programs.length} titels (${programs.length - plusCount} Streamz, ${plusCount} Premium+), ${fetched} nieuw of gewijzigd, ${reused} hergebruikt`,
+  );
 
   return {
     provider: "streamz",
-    status: "limited",
-    items,
-    errors: [
-      "Streamz toont publiek alleen een selectie. De volledige catalogus vraagt een login.",
-      ...errors,
-    ],
+    status: programs.length >= 500 ? "ok" : programs.length ? "limited" : "error",
+    items: programs.map(programToItem),
+    errors,
   };
 }
 
-async function collectHomepage(chromePath) {
-  const html = await dumpDom("https://www.streamz.be/", { chromePath, budgetMs: 12000 });
-  const items = [];
-  const seen = new Set();
-  const re = /aria-label="([^"]{2,90}), ga naar de pagina op Streamz"/gi;
-  let match;
-  while ((match = re.exec(html))) {
-    const title = decodeEntities(match[1]).trim();
-    const key = title.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    const slice = html.slice(Math.max(0, match.index - 400), match.index + 400);
-    const href = slice.match(/href="(https:\/\/www\.streamz\.be[^"]+|\/[^"]+)"/);
-    const img = slice.match(/alt="[^"]+"[^>]*src="([^"]+)"|src="([^"]+)"[^>]*alt="/);
-    items.push(toItem({
-      title,
-      url: href
-        ? href[1].startsWith("http")
-          ? href[1]
-          : `https://www.streamz.be${href[1]}`
-        : "https://www.streamz.be/",
-      image: img ? img[1] || img[2] : null,
-      provider: "streamz",
-    }));
-  }
-  return items;
-}
-
-async function collectPlus(chromePath) {
-  const html = await dumpDom(PLUS_PAGE, { chromePath, budgetMs: 12000 });
-  const items = [];
-  const seen = new Set();
-  const re = /href="(\/streamz\/[^"]+~[^"]+)"[\s\S]{0,400}?figcaption[^>]*>([^<]{2,120})</gi;
-  let match;
-  while ((match = re.exec(html))) {
-    const title = decodeEntities(match[2]).trim();
-    const key = normalizeTitle(title);
-    if (!title || seen.has(key)) continue;
-    seen.add(key);
-    const slice = html.slice(match.index, match.index + 900);
-    const img = slice.match(/https:\/\/images[^"' ]+/);
-    items.push(toItem({
-      title,
-      url: `https://www.streamz.be${match[1]}`,
-      image: img ? decodeEntities(img[0]) : null,
-      provider: "streamzplus",
-      hint: "film",
-    }));
-  }
-  return items;
-}
-
-function applyPlus(items, plusItems) {
-  const plusByKey = new Map(plusItems.map((item) => [normalizeTitle(item.title), item]));
-  const merged = items.map((item) => {
-    const plus = plusByKey.get(normalizeTitle(item.title));
-    if (!plus) return item;
-    plusByKey.delete(normalizeTitle(item.title));
-    return {
-      ...item,
-      providers: ["streamzplus"],
-      url: item.url && item.url !== "https://www.streamz.be/" ? item.url : plus.url,
-      image: item.image || plus.image,
-      isFree: false,
-    };
+export async function scrapeStreamzCatalog() {
+  const listed = await listCatalogPrograms();
+  const programs = {};
+  const errors = [...listed.errors];
+  await mapLimit(listed.programs, 6, async (listedProgram) => {
+    try {
+      const details = await fetchProgramDetails(listedProgram.path, listedProgram);
+      const merged = mergeProgram(listedProgram, details, listingFingerprint(listedProgram));
+      programs[merged.path] = merged;
+    } catch (error) {
+      errors.push(`${listedProgram.path}: ${error.message}`);
+      const merged = mergeProgram(listedProgram, null, listingFingerprint(listedProgram));
+      programs[merged.path] = merged;
+    }
   });
-  return [...merged, ...plusByKey.values()];
+  return { programs, errors, listed: listed.programs.length };
 }
 
-function toItem({ title, url, image, provider, hint = "" }) {
+function findById(programs, path) {
+  const id = String(path || "").split("~")[1];
+  if (!id) return null;
+  return Object.values(programs).find((program) => String(program.path || "").endsWith(`~${id}`)) || null;
+}
+
+function mergeProgram(listed, details, fingerprint) {
+  const title = details?.title || listed?.title || listed?.path;
+  const path = details?.path || listed?.path;
   return {
+    path,
     title,
-    type: hint === "film" ? "film" : guessType(title),
-    providers: [provider],
-    url,
-    image,
-    synopsis: "",
-    publishedAt: null,
-    genres: guessGenres(title, hint ? [hint] : []),
-    isFree: false,
-    source: "streamz",
-    slugHint: slugify(title),
+    url: details?.url || listed?.url || programUrl(path),
+    image: details?.image || listed?.image || null,
+    synopsis: details?.synopsis || "",
+    publishedAt: details?.publishedAt || null,
+    type: details?.type || (listed?.typeHint === "film" ? "film" : "series"),
+    genres: details?.genres || [],
+    premiumPlus: Boolean(details?.premiumPlus || listed?.premiumPlus),
+    comingSoon: Boolean(details?.comingSoon || listed?.comingSoon),
+    fingerprint,
+    fetchedAt: new Date().toISOString(),
   };
 }

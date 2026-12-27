@@ -61,8 +61,6 @@ jobs:
         if: steps.mode.outputs.refresh == 'true'
         env:
           CHROME_PATH: /usr/bin/google-chrome
-          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
         run: npm run daily
       - name: Site bouwen met bewaarde catalogus
         if: steps.mode.outputs.refresh != 'true'

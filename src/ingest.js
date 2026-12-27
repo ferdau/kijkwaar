@@ -1,13 +1,14 @@
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
+import { collectAppleTv } from "./collectors/appletv.js";
 import { collectDisney } from "./collectors/disneyplus.js";
 import { collectEpg } from "./collectors/epg.js";
+import { collectHboMax } from "./collectors/hbomax.js";
 import { collectNetflix } from "./collectors/netflix.js";
 import { collectPlay } from "./collectors/play.js";
 import { collectPodcasts } from "./collectors/podcasts.js";
+import { collectPrime } from "./collectors/prime.js";
 import { collectStreamz } from "./collectors/streamz.js";
-import { fetchJsonTmdb, tmdbEnabled } from "./collectors/tmdb.js";
-import { unsupportedProviders } from "./collectors/unsupported.js";
 import { collectVrtMax, pickVrtMaxWatchUrl, vrtMaxSearchUrl } from "./collectors/vrtmax.js";
 import { collectVtmGo } from "./collectors/vtmgo.js";
 import { collectYoutube } from "./collectors/youtube.js";
@@ -39,78 +40,69 @@ async function main() {
   const ingestStarted = Date.now();
   let podcastShows = previous.podcastShows || [];
 
-  reports.push(await timePhase(phases, "youtube", "YouTube", () => safe("youtube", () => collectYoutube(sources.youtube))));
-  const podcastReport = await timePhase(phases, "podcast", "Podcasts", () => safe("podcast", () => collectPodcasts(sources.podcasts)));
-  reports.push(podcastReport);
+  const chrome = chromeOk ? chromePath : null;
+  const [
+    youtubeReport,
+    podcastReport,
+    playReport,
+    tvReport,
+    vrtReport,
+    vtmReport,
+    streamzReport,
+    netflixReport,
+    disneyReport,
+    primeReport,
+    hboReport,
+    appleReport,
+  ] = await Promise.all([
+    timePhase(phases, "youtube", "YouTube", () => safe("youtube", () => collectYoutube(sources.youtube))),
+    timePhase(phases, "podcast", "Podcasts", () => safe("podcast", () => collectPodcasts(sources.podcasts))),
+    timePhase(phases, "play", "Play", () => safe("play", () => collectPlay())),
+    timePhase(phases, "tv", "Tv-gids", () => safe("tv", () => collectEpg(sources.epgUrl, sources.primetimeChannels))),
+    timePhase(phases, "vrtmax", "VRT MAX", () => safe("vrtmax", () => collectVrtMax())),
+    timePhase(phases, "vtmgo", "VTM GO", () => safe("vtmgo", () => collectVtmGo())),
+    timePhase(phases, "streamz", "Streamz", () => safe("streamz", () => collectStreamz(chrome))),
+    timePhase(phases, "netflix", "Netflix", () => safe("netflix", () => collectNetflix(chrome))),
+    timePhase(phases, "disneyplus", "Disney+", () => safe("disneyplus", () => collectDisney(chrome))),
+    timePhase(phases, "prime", "Prime Video", () => safe("prime", () => collectPrime(chrome))),
+    timePhase(phases, "hbomax", "HBO Max", () => safe("hbomax", () => collectHboMax(chrome))),
+    timePhase(phases, "appletv", "Apple TV", () => safe("appletv", () => collectAppleTv(chrome))),
+  ]);
+
+  reports.push(youtubeReport, podcastReport);
   if (podcastReport.shows?.length) podcastShows = podcastReport.shows;
-  reports.push(await timePhase(phases, "play", "Play", () => safe("play", () => collectPlay())));
-  reports.push(await timePhase(phases, "tv", "Tv-gids", () => safe("tv", () => collectEpg(sources.epgUrl, sources.primetimeChannels))));
+  reports.push(playReport, tvReport, vrtReport);
+  const vtmItems = vtmReport.items || [];
+  const freeItems = vtmItems.filter((item) => (item.providers || []).includes("vtmgo"));
+  const plusItems = vtmItems.filter((item) => (item.providers || []).includes("vtmgoplus"));
+  reports.push({ ...vtmReport, items: freeItems });
+  reports.push({
+    provider: "vtmgoplus",
+    status: plusItems.length ? "ok" : vtmReport.status === "unsupported" ? "unsupported" : "limited",
+    items: plusItems,
+    errors: plusItems.length ? [] : ["Geen VTM GO+-titels gevonden op de publieke titelpagina's."],
+  });
+  const cinemaItems = vtmItems.filter((item) => (item.providers || []).includes("vtmcinema"));
+  reports.push({
+    provider: "vtmcinema",
+    status: cinemaItems.length ? "ok" : vtmReport.status === "unsupported" ? "unsupported" : "limited",
+    items: cinemaItems,
+    errors: cinemaItems.length ? [] : ["Geen VTM Cinema-titels gevonden op de publieke titelpagina's."],
+  });
 
-  if (chromeOk) {
-    reports.push(await timePhase(phases, "vrtmax", "VRT MAX", () => safe("vrtmax", () => collectVrtMax(chromePath))));
-    const vtmReport = await timePhase(phases, "vtmgo", "VTM GO", () => safe("vtmgo", () => collectVtmGo(chromePath)));
-    const vtmItems = vtmReport.items || [];
-    const freeItems = vtmItems.filter((item) => (item.providers || []).includes("vtmgo"));
-    const plusItems = vtmItems.filter((item) => (item.providers || []).includes("vtmgoplus"));
-    reports.push({ ...vtmReport, items: freeItems });
-    reports.push({
-      provider: "vtmgoplus",
-      status: plusItems.length ? "ok" : vtmReport.status === "unsupported" ? "unsupported" : "limited",
-      items: plusItems,
-      errors: plusItems.length ? [] : ["Geen VTM GO+-titels gevonden op de publieke titelpagina's."],
-    });
-    const cinemaItems = vtmItems.filter((item) => (item.providers || []).includes("vtmcinema"));
-    reports.push({
-      provider: "vtmcinema",
-      status: cinemaItems.length ? "ok" : vtmReport.status === "unsupported" ? "unsupported" : "limited",
-      items: cinemaItems,
-      errors: cinemaItems.length ? [] : ["Geen VTM Cinema-titels gevonden op de publieke titelpagina's."],
-    });
-    const streamzReport = await timePhase(phases, "streamz", "Streamz", () => safe("streamz", () => collectStreamz(chromePath)));
-    const streamzItems = streamzReport.items || [];
-    reports.push({
-      ...streamzReport,
-      items: streamzItems.filter((item) => (item.providers || []).includes("streamz")),
-    });
-    const streamzPlusItems = streamzItems.filter((item) => (item.providers || []).includes("streamzplus"));
-    reports.push({
-      provider: "streamzplus",
-      status: streamzPlusItems.length ? "limited" : streamzReport.status === "unsupported" ? "unsupported" : "limited",
-      items: streamzPlusItems,
-      errors: streamzPlusItems.length
-        ? ["Streamz Premium+ toont de publieke blockbusterlijst, niet de volledige catalogus."]
-        : ["Geen Streamz Premium+-titels gevonden op de publieke pagina."],
-    });
-    reports.push(await timePhase(phases, "netflix", "Netflix", () => safe("netflix", () => collectNetflix(chromePath))));
-    reports.push(await timePhase(phases, "disneyplus", "Disney+", () => safe("disneyplus", () => collectDisney(chromePath))));
-  } else {
-    for (const provider of ["vrtmax", "vtmgo", "vtmgoplus", "vtmcinema", "streamz", "streamzplus", "netflix", "disneyplus"]) {
-      reports.push({
-        provider,
-        status: "unsupported",
-        items: [],
-        errors: ["Google Chrome ontbreekt, dus JavaScript-catalogi kunnen niet gelezen worden."],
-      });
-    }
-  }
-
-  if (tmdbEnabled()) {
-    for (const [provider, label] of [
-      ["prime", "Prime Video"],
-      ["hbomax", "HBO Max"],
-      ["appletv", "Apple TV"],
-    ]) {
-      const items = await timePhase(phases, provider, label, () => fetchJsonTmdb(provider).catch(() => []));
-      reports.push({
-        provider,
-        status: items.length ? "ok" : "unsupported",
-        items,
-        errors: items.length ? [] : ["TMDB gaf geen titels terug voor deze dienst."],
-      });
-    }
-  } else {
-    reports.push(...unsupportedProviders());
-  }
+  const streamzItems = streamzReport.items || [];
+  reports.push({
+    ...streamzReport,
+    items: streamzItems.filter((item) => (item.providers || []).includes("streamz")),
+  });
+  const streamzPlusItems = streamzItems.filter((item) => (item.providers || []).includes("streamzplus"));
+  reports.push({
+    provider: "streamzplus",
+    status: streamzPlusItems.length ? "ok" : streamzReport.status === "error" ? "error" : "limited",
+    items: streamzPlusItems,
+    errors: streamzPlusItems.length ? [] : ["Geen Streamz Premium+-titels gevonden op de publieke catalogus."],
+  });
+  reports.push(netflixReport, disneyReport, primeReport, hboReport, appleReport);
 
   const now = new Date().toISOString();
   const merged = new Map();
@@ -122,9 +114,19 @@ async function main() {
       const prior = merged.get(key);
       const existing = prior || previousMatch(previousByKey, key, item);
       const firstSeenAt = existing?.firstSeenAt || now;
-      const providers = new Set([...(existing?.providers || []), ...(item.providers || [])]);
-      const genres = new Set([...(prior?.genres || []), ...(item.genres || [])]);
+      const inheritedProviders = prior
+        ? existing?.providers || []
+        : (existing?.providers || []).filter((id) => !isCatalogProvider(id));
+      const providers = new Set([...inheritedProviders, ...(item.providers || [])]);
+      const playFree = (item.providers || []).includes("play") ? item.isFree !== false : existing?.playFree;
+      const genres = mergeGenres(prior, item);
       const links = { ...(existing?.links || {}) };
+      if (!prior) {
+        for (const id of CATALOG_PROVIDERS) delete links[id];
+        for (const [id, url] of Object.entries(links)) {
+          if (/themoviedb\.org/i.test(url || "")) delete links[id];
+        }
+      }
       if ((item.providers || []).includes("vtmgoplus") && !(item.providers || []).includes("vtmgo")) {
         providers.delete("vtmgo");
         if (links.vtmgo && !item.url) links.vtmgoplus = links.vtmgo;
@@ -169,12 +171,13 @@ async function main() {
         type: preferType(existing?.type, item.type),
         providers: [...providers],
         links,
-        image: item.image || existing?.image || null,
-        synopsis: item.synopsis || existing?.synopsis || "",
-        publishedAt: latest(existing?.publishedAt, item.publishedAt),
+        image: pickMergedImage(existing, item),
+        synopsis: pickMergedSynopsis(existing, item),
+        publishedAt: pickMergedPublishedAt(existing, item),
         firstSeenAt,
         genres: [...genres],
-        isFree: freeAfterMerge(existing, item, providers),
+        isFree: freeAfterMerge(existing, item, providers, playFree),
+        playFree,
         channel: item.channel || existing?.channel || null,
         guest: item.guest || existing?.guest || null,
         topic: item.topic || existing?.topic || null,
@@ -183,12 +186,20 @@ async function main() {
         nextAt: item.nextAt || existing?.nextAt || null,
         videoId: item.videoId || existing?.videoId || null,
         airings: dedupeAirings(airings),
-        sources: [...new Set([...(existing?.sources || []), item.source].filter(Boolean))],
+        sources: [...new Set([...(existing?.sources || []).filter((source) => source !== "tmdb"), item.source].filter(Boolean))],
       });
     }
   }
 
   for (const title of merged.values()) {
+    delete title.playFree;
+    title.sources = (title.sources || []).filter((source) => source !== "tmdb");
+    if (title.image && /image\.tmdb\.org/i.test(title.image)) title.image = null;
+    const links = { ...(title.links || {}) };
+    for (const [id, url] of Object.entries(links)) {
+      if (/themoviedb\.org/i.test(url || "")) delete links[id];
+    }
+    title.links = links;
     const current = title.links?.vrtmax;
     if (!current || !/themoviedb\.org/i.test(current)) continue;
     title.links = { ...title.links, vrtmax: vrtMaxSearchUrl(title.title) };
@@ -235,7 +246,6 @@ async function main() {
   await writeJson(resolve(root, "data/ingest-report.json"), {
     generatedAt: now,
     chromeOk,
-    tmdb: tmdbEnabled(),
     providers: catalog.providers,
     timings,
   });
@@ -246,12 +256,18 @@ async function main() {
   }
 }
 
-function freeAfterMerge(existing, item, providers) {
+function freeAfterMerge(existing, item, providers, playFree) {
+  const playCountsAsFree = providers.has("play") && playFree !== false;
   const exclusivePlus = (providers.has("vtmgoplus") && !providers.has("vtmgo"))
-    || (providers.has("streamzplus") && !providers.has("streamz") && !providers.has("vtmgo") && !providers.has("play"));
+    || (providers.has("streamzplus") && !providers.has("streamz") && !providers.has("vtmgo") && !playCountsAsFree);
   const exclusiveCinema = providers.has("vtmcinema") && !providers.has("vtmgo");
   if (exclusivePlus || exclusiveCinema) {
-    return ["vrtmax", "play", "tv", "youtube", "podcast"].some((id) => providers.has(id));
+    return ["vrtmax", "tv", "youtube", "podcast"].some((id) => providers.has(id)) || playCountsAsFree;
+  }
+  if ((item.providers || []).includes("play") && item.isFree === false) {
+    const freeElsewhere = ["vrtmax", "vtmgo", "tv", "youtube", "podcast"].some((id) => providers.has(id));
+    if (freeElsewhere) return true;
+    return Boolean(existing?.isFree && (existing?.providers || []).some((id) => id !== "play"));
   }
   return Boolean(existing?.isFree || item.isFree);
 }
@@ -318,6 +334,80 @@ function latest(a, b) {
   if (!a) return b || null;
   if (!b) return a;
   return a > b ? a : b;
+}
+
+const CATALOG_PROVIDERS = [
+  "vrtmax",
+  "vtmgo",
+  "vtmgoplus",
+  "vtmcinema",
+  "play",
+  "streamz",
+  "streamzplus",
+  "netflix",
+  "disneyplus",
+  "prime",
+  "hbomax",
+  "appletv",
+];
+
+function isVtmProvider(id) {
+  return id === "vtmgo" || id === "vtmgoplus" || id === "vtmcinema";
+}
+
+function isCatalogProvider(id) {
+  return CATALOG_PROVIDERS.includes(id);
+}
+
+function hasVtmProvider(title) {
+  return (title?.providers || []).some(isVtmProvider);
+}
+
+function pickMergedImage(existing, item) {
+  if ((item.providers || []).includes("vrtmax") && item.image) return item.image;
+  if ((existing?.providers || []).includes("vrtmax") && existing?.image) return existing.image;
+  if (hasVtmProvider(item) && item.image) return item.image;
+  if (hasVtmProvider(existing) && existing?.image) return existing.image;
+  if ((item.providers || []).includes("play") && item.image) return item.image;
+  if ((existing?.providers || []).includes("play") && existing?.image) return existing.image;
+  const fallback = item.image || existing?.image || null;
+  return fallback && /image\.tmdb\.org/i.test(fallback) ? item.image || null : fallback;
+}
+
+function pickMergedSynopsis(existing, item) {
+  if ((item.providers || []).includes("vrtmax") && item.synopsis) return item.synopsis;
+  if ((existing?.providers || []).includes("vrtmax") && existing?.synopsis) return existing.synopsis;
+  if (hasVtmProvider(item) && item.synopsis) return item.synopsis;
+  if (hasVtmProvider(existing) && existing?.synopsis) return existing.synopsis;
+  if ((item.providers || []).includes("play") && item.synopsis) return item.synopsis;
+  if ((existing?.providers || []).includes("play") && existing?.synopsis) return existing.synopsis;
+  return item.synopsis || existing?.synopsis || "";
+}
+
+function mergeGenres(prior, item) {
+  const itemIsVrt = (item.providers || []).includes("vrtmax");
+  const priorIsVrt = (prior?.providers || []).includes("vrtmax");
+  if (itemIsVrt) return new Set([...(priorIsVrt ? prior.genres || [] : []), ...(item.genres || [])]);
+  if (priorIsVrt) return new Set(prior.genres || []);
+  const itemIsVtm = hasVtmProvider(item);
+  const priorIsVtm = hasVtmProvider(prior);
+  if (itemIsVtm) return new Set([...(priorIsVtm ? prior.genres || [] : []), ...(item.genres || [])]);
+  if (priorIsVtm) return new Set(prior.genres || []);
+  const itemIsPlay = (item.providers || []).includes("play");
+  const priorIsPlay = (prior?.providers || []).includes("play");
+  if (itemIsPlay) return new Set([...(priorIsPlay ? prior.genres || [] : []), ...(item.genres || [])]);
+  if (priorIsPlay) return new Set(prior.genres || []);
+  return new Set([...(prior?.genres || []), ...(item.genres || [])]);
+}
+
+function pickMergedPublishedAt(existing, item) {
+  if ((item.providers || []).includes("vrtmax")) return item.publishedAt || null;
+  if ((existing?.providers || []).includes("vrtmax")) return existing.publishedAt || null;
+  if (hasVtmProvider(item)) return item.publishedAt || null;
+  if (hasVtmProvider(existing)) return existing.publishedAt || null;
+  if ((item.providers || []).includes("play")) return item.publishedAt || null;
+  if ((existing?.providers || []).includes("play")) return existing.publishedAt || null;
+  return latest(existing?.publishedAt, item.publishedAt);
 }
 
 function dedupeAirings(airings) {

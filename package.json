@@ -9,6 +9,8 @@
     "ingest": "node src/ingest.js",
     "build": "node src/generate.js",
     "daily": "node src/ingest.js && node src/generate.js",
+    "catalog:full": "KIJKWAAR_VRTMAX_MODE=full KIJKWAAR_VTMGO_MODE=full KIJKWAAR_PLAY_MODE=full KIJKWAAR_STREAMZ_MODE=full KIJKWAAR_NETFLIX_MODE=full KIJKWAAR_DISNEYPLUS_MODE=full KIJKWAAR_PRIME_MODE=full KIJKWAAR_HBOMAX_MODE=full KIJKWAAR_APPLETV_MODE=full node src/ingest.js && node src/generate.js",
+    "catalog:check": "node src/vrtmax-check.js && node src/vtmgo-check.js && node src/play-check.js && node src/streamz-check.js && node src/netflix-check.js && node src/disneyplus-check.js && node src/prime-check.js && node src/hbomax-check.js && node src/appletv-check.js",
     "serve": "node src/serve.js",
     "start": "npm run daily && npm run serve"
   },

@@ -2,7 +2,6 @@ import { resolve } from "node:path";
 import { dumpDom } from "./chrome.js";
 import { fetchText, readJson, writeJson, sleep } from "./http.js";
 import { decodeEntities, slugify } from "./text.js";
-import { tmdbEnabled, tmdbGet } from "../collectors/tmdb.js";
 
 const root = resolve(import.meta.dirname, "../..");
 const cachePath = resolve(root, "data/cache/synopses.json");
@@ -40,18 +39,6 @@ async function lookupSynopsis(title, titles, cache, chromePath, markDirty) {
   for (const page of providerPages(title)) {
     const synopsis = await fromCache(cache, `page:${page.url}`, () => lookupPage(page, title, chromePath), markDirty);
     if (synopsis) return synopsis;
-  }
-
-  if (tmdbEnabled()) {
-    const direct = tmdbRef(title);
-    if (direct) {
-      const byId = await fromCache(cache, `tmdbid:${direct.media}:${direct.id}`, () => lookupTmdbId(direct.media, direct.id), markDirty);
-      if (byId) return byId;
-    }
-    for (const query of queryTitles(title)) {
-      const tmdb = await fromCache(cache, `tmdb:${title.type}:${normalize(query)}`, () => lookupTmdb(title, query), markDirty);
-      if (tmdb) return tmdb;
-    }
   }
 
   for (const query of queryTitles(title)) {
@@ -92,71 +79,6 @@ async function lookupPage(page, title, chromePath) {
     }
   }
   return "";
-}
-
-async function lookupTmdb(title, query) {
-  const paths = title.type === "film" ? ["/search/movie", "/search/multi"] : ["/search/tv", "/search/multi"];
-  let best = null;
-  for (const language of ["nl-BE", "en-US"]) {
-    for (const path of paths) {
-      const data = await tmdbGet(path, { query, language, include_adult: "false" });
-      const hit = pickTmdb(title, data?.results || []);
-      if (hit) {
-        best = hit;
-        break;
-      }
-    }
-    if (best) break;
-  }
-  if (!best) return "";
-  const media = best.media_type === "movie" || (best.media_type !== "tv" && title.type === "film") ? "movie" : "tv";
-  return lookupTmdbId(media, best.id, best.overview);
-}
-
-async function lookupTmdbId(media, id, overview = "") {
-  let text = usableSynopsis(overview);
-  if (text) return text;
-  const dutch = await tmdbGet(`/${media}/${id}`, { language: "nl-BE" });
-  text = usableSynopsis(dutch?.overview);
-  if (text) return text;
-  const english = await tmdbGet(`/${media}/${id}`, { language: "en-US" });
-  return usableSynopsis(english?.overview);
-}
-
-function tmdbRef(title) {
-  for (const url of Object.values(title.links || {})) {
-    const match = String(url).match(/themoviedb\.org\/(movie|tv)\/(\d+)/i);
-    if (match) return { media: match[1], id: match[2] };
-  }
-  return null;
-}
-
-function pickTmdb(title, results) {
-  const needles = [...new Set([normalize(cleanTitle(title.title)), normalize(seriesName(title.title))].filter(Boolean))];
-  const scored = results
-    .filter((row) => row.media_type !== "person")
-    .map((row) => ({
-      row,
-      score: Math.max(
-        0,
-        ...needles.flatMap((needle) => [
-          titleScore(needle, normalize(row.title || "")),
-          titleScore(needle, normalize(row.name || "")),
-          titleScore(needle, normalize(row.original_title || "")),
-          titleScore(needle, normalize(row.original_name || "")),
-        ]),
-      ),
-      belgian: (row.origin_country || []).includes("BE") ? 1 : 0,
-    }))
-    .filter((item) => item.score >= 3)
-    .sort((a, b) => b.score - a.score || b.belgian - a.belgian);
-  if (!scored.length) return null;
-  const exact = scored.filter((item) => item.score >= 3);
-  const pool = exact.length ? exact : scored;
-  const belgian = pool.find((item) => item.belgian);
-  if (belgian) return belgian.row;
-  if (exact.length > 1 && localProvider(title)) return null;
-  return pool[0].row;
 }
 
 async function lookupWikipedia(title) {
@@ -205,7 +127,7 @@ function providerPages(title) {
 
 function playUrl(title) {
   const linked = title.links?.play;
-  if (linked && /^https:\/\/www\.play\.tv\/[a-z0-9-]+\/?$/i.test(linked)) return linked.replace(/\/$/, "");
+  if (linked && /^https:\/\/www\.play\.tv\/[a-z0-9~-]+\/?$/i.test(linked)) return linked.replace(/\/$/, "");
   return "";
 }
 
@@ -226,10 +148,6 @@ function streamzUrlFor(title) {
 
 function vrtSlugCandidates(title) {
   return [...new Set([title.slug, slugify(seriesName(title.title)), slugify(title.title)].filter(Boolean))];
-}
-
-function localProvider(title) {
-  return (title.providers || []).some((id) => ["play", "vtmgo", "vtmgoplus", "vtmcinema", "vrtmax", "streamz", "streamzplus"].includes(id));
 }
 
 function pageMatches(title, url, html, trusted) {
@@ -324,6 +242,10 @@ function walkJson(value, candidates) {
   if (typeof value !== "object") return;
   if (typeof value.description === "string") candidates.push(value.description);
   for (const item of Object.values(value)) walkJson(item, candidates);
+}
+
+function hasVtmProvider(title) {
+  return (title.providers || []).some((id) => id === "vtmgo" || id === "vtmgoplus" || id === "vtmcinema");
 }
 
 function siblingSynopsis(title, titles) {

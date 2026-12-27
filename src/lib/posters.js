@@ -3,10 +3,7 @@ import { resolve } from "node:path";
 import { dumpDom } from "./chrome.js";
 import { fetchText, readJson, writeJson, sleep } from "./http.js";
 import { decodeEntities, slugify } from "./text.js";
-import { tmdbEnabled, tmdbGet } from "../collectors/tmdb.js";
-
 const root = resolve(import.meta.dirname, "../..");
-const tmdbCachePath = resolve(root, "data/cache/tmdb-posters.json");
 const vrtCachePath = resolve(root, "data/cache/vrt-posters.json");
 const wikiCachePath = resolve(root, "data/cache/wiki-posters.json");
 const playCachePath = resolve(root, "data/cache/play-posters.json");
@@ -52,8 +49,6 @@ export async function enrichPosters(titles, { chromePath } = {}) {
   dropGenericImages(titles);
   dropMismatchedSharedImages(titles);
   reuseCatalogImages(titles);
-  if (tmdbEnabled()) await fillFromTmdb(titles);
-  reuseCatalogImages(titles);
   await fillFromPlay(titles);
   reuseCatalogImages(titles);
   await fillFromNjam(titles);
@@ -72,7 +67,7 @@ export async function enrichPosters(titles, { chromePath } = {}) {
 function dropGenericImages(titles) {
   for (const title of titles) {
     if (!["series", "film"].includes(title.type)) continue;
-    if (title.image && GENERIC_IMAGE.test(title.image)) title.image = null;
+    if (title.image && (GENERIC_IMAGE.test(title.image) || /image\.tmdb\.org/i.test(title.image))) title.image = null;
   }
 }
 
@@ -133,42 +128,6 @@ function reuseCatalogImages(titles) {
   }
 }
 
-async function fillFromTmdb(titles) {
-  const cache = (await readJson(tmdbCachePath, {})) || {};
-  let dirty = false;
-  for (const title of titles) {
-    if (title.image || !["series", "film"].includes(title.type) || SKIP_LOOKUP.test(title.title)) continue;
-    const key = `${title.type}:${normalize(cleanTitle(title.title))}`;
-    if (!(key in cache) || cache[key] == null) {
-      const found = await lookupPoster(title);
-      if (found === undefined) continue;
-      cache[key] = found;
-      dirty = true;
-      await sleep(40);
-    }
-    if (cache[key]) title.image = cache[key];
-  }
-  if (dirty) await writeJson(tmdbCachePath, cache);
-}
-
-async function lookupPoster(title) {
-  const queries = searchQueries(title.title);
-  const paths = title.type === "film" ? ["/search/movie", "/search/multi", "/search/tv"] : ["/search/tv", "/search/multi", "/search/movie"];
-  let sawResponse = false;
-  for (const query of queries) {
-    for (const language of ["nl-BE", "en-US"]) {
-      for (const path of paths) {
-        const data = await tmdbGet(path, { query, language, include_adult: "false" });
-        if (!data) continue;
-        sawResponse = true;
-        const hit = bestPoster(query, data.results || []);
-        if (hit) return `https://image.tmdb.org/t/p/w342${hit.poster_path}`;
-      }
-    }
-  }
-  return sawResponse ? null : undefined;
-}
-
 async function fillFromPlay(titles) {
   const cache = (await readJson(playCachePath, {})) || {};
   let dirty = false;
@@ -194,7 +153,7 @@ async function fillFromPlay(titles) {
 function playUrls(title) {
   const urls = [];
   const linked = title.links?.play;
-  if (linked && /^https:\/\/www\.play\.tv\/[a-z0-9-]+\/?$/i.test(linked)) urls.push(linked.replace(/\/$/, ""));
+  if (linked && /^https:\/\/www\.play\.tv\/[a-z0-9~-]+\/?$/i.test(linked)) urls.push(linked.replace(/\/$/, ""));
   const playChannel = (title.airings || []).some((airing) => /^Play[4-7]$/i.test(airing.channel || "")) || (title.providers || []).includes("play");
   if (playChannel) {
     for (const slug of playSlugs(title.title)) urls.push(`https://www.play.tv/${slug}`);
@@ -413,23 +372,6 @@ function cleanTitle(title) {
     .trim();
 }
 
-function bestPoster(query, results) {
-  const needle = normalize(query);
-  return [...results]
-    .filter((row) => row.poster_path && row.media_type !== "person")
-    .map((row) => ({
-      row,
-      score: Math.max(
-        matchScore(needle, normalize(row.title || "")),
-        matchScore(needle, normalize(row.name || "")),
-        matchScore(needle, normalize(row.original_title || "")),
-        matchScore(needle, normalize(row.original_name || "")),
-      ),
-    }))
-    .sort((a, b) => b.score - a.score || belgianBoost(b.row) - belgianBoost(a.row))
-    .find((item) => item.score >= 2)?.row;
-}
-
 function normalize(value) {
   return String(value)
     .toLowerCase()
@@ -441,10 +383,6 @@ function normalize(value) {
     .replace(/\b([a-z])\s+(?=[a-z]\b)/g, "$1")
     .replace(/\s+/g, " ")
     .trim();
-}
-
-function belgianBoost(row) {
-  return (row.origin_country || []).includes("BE") ? 1 : 0;
 }
 
 function matchScore(needle, hay) {
