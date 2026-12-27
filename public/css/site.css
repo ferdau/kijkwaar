@@ -97,8 +97,7 @@ h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.05; margin: 0 0 12px; }
 }
 .view-toggle[aria-pressed="true"] { color: var(--papier); border-color: var(--amber); }
 .genre-filters {
-  display: flex; gap: 8px; overflow-x: auto; padding: 0 28px 16px;
-  scroll-padding-inline: 28px;
+  display: flex; flex-wrap: wrap; gap: 8px; padding: 0 28px 16px;
 }
 .genre-filter {
   flex: 0 0 auto; border: 1px solid var(--line); background: transparent; color: var(--muted);
@@ -322,7 +321,7 @@ footer a:hover, footer a:focus { color: var(--papier); }
   .top .zoek-wrap.is-open .zoek-paneel { width: min(320px, calc(100vw - 96px)); }
   .page-head, .note, .services, .title-page, .section-index, .page-search, .admin { padding-left: 16px; padding-right: 16px; }
   .admin-sources { grid-template-columns: 1fr; }
-  .genre-filters { padding-left: 16px; padding-right: 16px; scroll-padding-inline: 16px; }
+  .genre-filters { padding-left: 16px; padding-right: 16px; }
   .page-head-row { flex-wrap: wrap; }
   .categorie-zoek.is-open { flex: 1 1 100%; }
   .categorie-zoek.is-open .zoek-paneel { width: min(320px, calc(100vw - 96px)); }
