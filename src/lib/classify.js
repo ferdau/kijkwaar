@@ -6,7 +6,7 @@ const FILM_HINTS = [
 ];
 
 const DOCU_HINTS = ["docu", "documentaire", "documentary"];
-const KIDS_HINTS = ["ketnet", "kids", "plop", "k3", "bumba", "samson", "nijntje", "paw patrol"];
+const KIDS_HINTS = ["kids", "plop", "k3", "bumba", "samson", "nijntje", "paw patrol"];
 const REALITY_HINTS = ["reality", "love island", "temptation", "expeditie", "boer zkt", "blind getrouwd"];
 const CRIME_HINTS = ["true crime", "moord", "crime", "vermist"];
 const SPORT_HINTS = ["sport", "voetbal", "wieler", "darts", "formule 1", "sporza"];

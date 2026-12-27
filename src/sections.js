@@ -68,7 +68,7 @@ function pick(id, titles, now, today, start) {
     case "komedie":
       return byGenre(titles, "komedie");
     case "kinderen":
-      return titles.filter((title) => isWatchTitle(title) && (title.genres?.includes("kinderen") || title.channel === "Ketnet"));
+      return titles.filter((title) => isWatchTitle(title) && title.genres?.includes("kinderen"));
     case "nieuws":
       return byGenre(titles, "nieuws");
     case "sport":

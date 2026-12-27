@@ -46,7 +46,6 @@ const LOCAL_GENRES = {
   talkshows: "talkshow",
   kinderen: "kinderen",
   kids: "kinderen",
-  ketnet: "kinderen",
   koken: "",
   komedie: "komedie",
   misdaad: "misdaad",

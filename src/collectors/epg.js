@@ -1,7 +1,10 @@
 import { gunzipSync } from "node:zlib";
 import { fetchBuffer } from "../lib/http.js";
-import { decodeEntities, slugify } from "../lib/text.js";
+import { decodeEntities, normalizeTitle, slugify } from "../lib/text.js";
 import { guessGenres, guessType } from "../lib/classify.js";
+import { catalogGenres } from "../lib/genres.js";
+
+const AUDIO_DESCRIPTION_SUFFIX = /\s*(?:\((?:(?:open|met)\s+)?audiodescriptie\)|(?:[-–:]\s*)?(?:open|met)\s+audiodescriptie)$/i;
 
 export async function collectEpg(epgUrl, channels) {
   const buffer = await fetchBuffer(epgUrl);
@@ -40,6 +43,17 @@ export async function collectEpg(epgUrl, channels) {
       source: "epg",
       slugHint: slugify(title),
     });
+  }
+
+  // The guide can label audio-described broadcasts on Ketnet as Kids even when the original is not.
+  const kidsTitles = new Set(items
+    .filter(({ title, genres }) => !AUDIO_DESCRIPTION_SUFFIX.test(title) && catalogGenres(genres).includes("kinderen"))
+    .map(({ title }) => normalizeTitle(title)));
+  for (const item of items) {
+    if (item.channel !== "Ketnet") continue;
+    const originalTitle = item.title.replace(AUDIO_DESCRIPTION_SUFFIX, "");
+    if (originalTitle === item.title || kidsTitles.has(normalizeTitle(originalTitle))) continue;
+    item.genres = item.genres.filter((genre) => !catalogGenres([genre]).includes("kinderen"));
   }
 
   return {
