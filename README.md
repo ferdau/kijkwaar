@@ -17,7 +17,10 @@ De site staat op [ferdau.github.io/kijkwaar](https://ferdau.github.io/kijkwaar/)
 - Filter op jouw diensten: bij je eerste bezoek staan alle beschikbare diensten aan. Je keuzes blijven bewaard in je browser
 - Homepage zonder de rijen Nieuw in de laatste 24 uur, Nieuw deze week, Podcasts, Vanavond om 20 uur, Gratis kijken en Online. Die blijven bereikbaar via hun eigen pagina
 - Vanavond op tv toont de volledige strook: per zender de bewaarde primetimeprogramma's, inclusief Canvas, Play5, VTM 2 en de andere gevolgde zenders
+- De uitlichting bovenaan, “Vanavond op …”, gebruikt een landscapebeeld als dat voor die titel bestaat
 - Aparte pagina's voor series, films, online, podcasts en Shorts. Die types blijven gescheiden
+- Film- en serieposters staan in 5:7. Bij films en series krijgt een portraitbeeld voorrang op landscape of andere formaten. Disney+ en Apple TV zijn fallbackbronnen: een beeld van een andere dienst gaat voor
+- Op een detailpagina blijft een portraitbeeld in 5:7. Als het beeld landscape is, toont de pagina het in 16:9
 - Per dienst een pagina “Nieuw deze week op …”, onder meer Netflix, Streamz en Disney+. Die pagina toont de titels van die dienst, ook als de dienst uit staat bij Mijn diensten. Het overzicht staat op `nieuw.html`. Onderaan de homepage staan de links naar die weekpagina’s
 - Films en series laden een compacte lijst en tonen pas titels nadat het filter op jouw diensten is toegepast. Tijdens het laden zie je geen ongefilterde catalogus
 - Films en series kan je filteren op genre. Elke dienst levert genres uit haar eigen publieke catalogus, aangevuld met wat we al uit de titel of de tv-gids halen. Als de catalogus de data heeft, staan er ook chips voor Recent toegevoegd en Recent uitgebracht. Die tonen telkens de 50 meest recente titels binnen jouw diensten, nieuwste eerst
@@ -36,7 +39,7 @@ bronnen  →  npm run ingest  →  data/catalog.json  →  npm run build  →  d
                                                               npm run serve
 ```
 
-1. **Ingest** (`src/ingest.js`) leest elke bron, voegt titels samen en vult ontbrekende posters en omschrijvingen aan.
+1. **Ingest** (`src/ingest.js`) leest elke bron, voegt titels samen en vult ontbrekende posters en omschrijvingen aan. Voor films en series kiest die samenvoeging een portraitbeeld als een van de bronnen dat heeft.
 2. **Catalogus** (`data/catalog.json`) is de enige databron voor de site. Tijdens ontwikkeling kan je die catalogus en `data/cache/` committen, zodat de live site jouw lokale sync gebruikt.
 3. **Build** (`src/generate.js`) schrijft statische HTML naar `dist/`: homepage, titelpagina's, secties, podcasts, zoeken, weekpagina's per dienst, `sitemap.xml`, `robots.txt`, plus `films.json` en `series.json` voor de film- en seriepagina's.
 4. **Serve** (`src/serve.js`) zet `dist/` lokaal klaar op poort 4173.
@@ -74,7 +77,7 @@ Open [http://localhost:4173](http://localhost:4173). De publieke statuspagina st
 
 De catalogus heeft twee flows. Op deze laptop mag `npm run catalog:full` de streamingcatalogi volledig opbouwen. Daarna houdt `npm run daily`, ook in de nachtelijke Actions-job, die bronnen incrementeel bij: alleen nieuwe of gewijzigde titels worden opnieuw gelezen. Eén keer per maand kan je `npm run catalog:check` draaien. Die scrape wijzigt de snapshots niet, maar schrijft per dienst een sync-rapport in `data/` met het aantal ontbrekende, extra en gewijzigde titels.
 
-De eerste ingest duurt langer: elke dienst leest haar publieke catalogus, en ontbrekende VRT-posters worden per programmapagina opgezocht. Resultaten komen in `data/cache/` en versnellen de volgende run. De ingest haalt de bronnen parallel op en logt de duur van elke fase. Die tijden, bronfouten en titels zonder afbeelding of omschrijving staan op `admin.html`.
+De eerste ingest duurt langer: elke dienst leest haar publieke catalogus, ontbrekende VRT-posters worden per programmapagina opgezocht, en posterformaten worden gemeten zodat films en series een portraitbeeld kunnen kiezen. Resultaten komen in `data/cache/` en versnellen de volgende run. De ingest haalt de bronnen parallel op en logt de duur van elke fase. Die tijden, bronfouten en titels zonder afbeelding of omschrijving staan op `admin.html`.
 
 ## Elke nacht om 00:00
 
@@ -151,13 +154,13 @@ Per programma lezen we titel, start, einde, beschrijving en, als die er is, de E
 
 | Dienst | Methode | Wat we ophalen | Grenzen |
 | --- | --- | --- | --- |
-| **VRT MAX** | Publieke catalogus-API van de VRT MAX-site, zonder login. Eerst de lijsten per zender, type en genre, daarna titel, tekst, jaar en afbeelding per programmapagina | Volledige programmacatalogus, VRT MAX-link, synopsis, genres en afbeelding van `images.vrt.be` | Geen TMDB. Geen streams. Chrome is voor deze bron niet nodig |
-| **VTM GO** | Publieke sitemap van `vtmgo.be`, daarna titel, tekst, jaar, genres, afbeelding en toegang per titelpagina | Volledige catalogus, VTM GO-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Chrome is voor deze bron niet nodig. Cinema-huurfilms horen niet bij VTM GO |
+| **VRT MAX** | Publieke catalogus-API van de VRT MAX-site, zonder login. Eerst de lijsten per zender, type en genre, daarna titel, tekst, jaar en afbeelding per programmapagina. Portraitposters komen uit die lijsten | Volledige programmacatalogus, VRT MAX-link, synopsis, genres en portraitafbeelding als die er is | Geen TMDB. Geen streams. Chrome is voor deze bron niet nodig |
+| **VTM GO** | Publieke sitemap van `vtmgo.be`, daarna titel, tekst, jaar, genres, afbeelding en toegang per titelpagina. Portraitposters komen uit de publieke storefronts, zoekpagina en genrecollecties | Volledige catalogus, VTM GO-link, synopsis, genres en portraitafbeelding als die er is | Geen TMDB. Geen streams. Chrome is voor deze bron niet nodig. Cinema-huurfilms horen niet bij VTM GO |
 | **VTM GO+** | Zelfde VTM GO-sitemap. De tekst op de publieke titelpagina | Exclusieve titels alleen bij VTM GO+. Titels met extra GO+-afleveringen blijven ook bij VTM GO | Betalend. Wie VTM GO+ aanvinkt, ziet ook de gratis VTM GO-titels |
 | **VTM Cinema** | Zelfde VTM GO-sitemap, daarna de tekst `Kijk exclusief met Cinema` op de titelpagina | Films om te huren of te kopen | Betalend per film. Staat los van VTM GO en VTM GO+. Standaard uit in de dienstenkiezer |
 | **Play** | Publieke programmalijst van `play.tv/programmas`, aangevuld met de sitemap, daarna titel, tekst, genres en afbeelding per titelpagina | Volledige catalogus, Play-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Chrome is voor deze bron niet nodig. Play Kinepolis-films horen bij een aparte dienst |
 | **Play Kinepolis** | Zelfde Play-lijst en sitemap. Pad `kp-`, merk Play Kinepolis en de titelpagina. Huurprijs uit de publieke JSON-LD | Films om te huren of te kopen, Play Kinepolis-link, synopsis, genres, afbeelding en prijs | Betalend per film. Staat los van Play. Films met `noindex` of die niet langer beschikbaar zijn, vallen weg |
-| **Streamz** | Publieke sitemap, genrecollecties en storefronts van `streamz.be`, daarna titel, tekst, genres en afbeelding per titelpagina | Publieke Streamz-catalogus, Streamz-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Basic en Premium delen dezelfde catalogus. Login-only rijen blijven buiten |
+| **Streamz** | Publieke sitemap, genrecollecties en storefronts van `streamz.be`, daarna titel, tekst, genres en afbeelding per titelpagina. Portraitposters komen uit die lijsten | Publieke Streamz-catalogus, Streamz-link, synopsis, genres en portraitafbeelding als die er is | Geen TMDB. Geen streams. Basic en Premium delen dezelfde catalogus. Login-only rijen blijven buiten |
 | **Streamz Premium+** | Zelfde Streamz-catalogus. De Premium+-lijst en de titelpagina bepalen exclusieve titels | Publieke Premium+-titels | Betalend. Wie Streamz Premium+ aanvinkt, ziet ook de gewone Streamz-titels |
 | **Netflix BE** | Publieke Belgische genrepagina's van `netflix.com/be`, daarna titel, tekst, genres en afbeelding per titelpagina | Publieke Netflix-subset, Netflix-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Zoeken, de ledenbibliotheek en genrepagina's achter login blijven buiten |
 | **Disney+ BE** | Publieke sitemap van `disneyplus.com`, alleen `nl-be`-titels, daarna elke titelpagina | Volledige publieke Disney+-catalogus, Disney+-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. De lijst leest wereldwijde deelsitemaps |
@@ -196,12 +199,13 @@ Per reeks lezen we de recentste afleveringen, artwork, gast of onderwerp uit de 
 
 ### Posters
 
-1. Afbeelding uit de bron zelf (EPG-icoon, VRT MAX, VTM GO, Play, Streamz, Netflix, Disney+, Prime Video, HBO Max, Apple TV, YouTube-thumbnail, podcast-artwork)
+1. Afbeelding uit de bron zelf (EPG-icoon, VRT MAX, VTM GO, Play, Streamz, Netflix, Disney+, Prime Video, HBO Max, Apple TV, YouTube-thumbnail, podcast-artwork). Bij VRT MAX, VTM GO en Streamz krijgt een portraitbeeld uit de publieke lijsten voorrang op het landscapebeeld van de titelpagina. Disney+ levert het originele landscapebeeld van de titelpagina, zonder geforceerde 0.71-uitsnede. Disney+ en Apple TV blijven fallback: als een andere dienst een beeld heeft, krijgt dat voorrang. Apple TV-beelden kunnen het Apple TV-logo tonen
 2. Hergebruik van een zuster-titel in de catalogus, bijvoorbeeld `Het weer (laat)` bij `Het weer`, of `F.C.` bij `FC`
 3. Publieke Play-titelpagina, ook via de programmanaam als de catalogus nog geen Play-link heeft
 4. Publieke njam-programmapagina voor kookprogramma's die op Play te zien zijn
 5. Publieke VRT MAX-programmapagina via Chrome, voor titels van VRT 1, Canvas en Ketnet
 6. Wikipedia-samenvatting als die een bruikbare afbeelding heeft
+7. Voor films en series: een portraitbeeld van Wikipedia als het huidige beeld landscape is
 
 ### Omschrijvingen
 
@@ -256,4 +260,4 @@ De code valt onder de [MIT-licentie](LICENSE).
 
 Catalogusdata blijft eigendom van de respectieve aanbieders. KijkWaar linkt ernaar.
 
-Catalogusdata komt van de publieke pagina's van elke dienst.
+Catalogusdata komt van de publieke pagina's van elke dienst. Als een titel geen bruikbare poster of omschrijving heeft, of als een film of serie alleen een landscapebeeld heeft, kunnen we de Nederlandstalige Wikipedia gebruiken. Afbeeldingen komen dan van Wikimedia Commons. Wikipedia-tekst valt onder CC BY-SA. Wikimedia-bestanden hebben elk hun eigen licentie.
