@@ -408,11 +408,11 @@ function primeGenres(genres = []) {
 }
 
 function listingImage(images = {}) {
-  return cleanUrl(images.packshot?.url) || cleanUrl(images.cover?.url) || cleanUrl(images.hero?.url) || cleanUrl(images.poster?.url);
+  return cleanUrl(images.packshot?.url) || cleanUrl(images.poster?.url) || cleanUrl(images.cover?.url) || cleanUrl(images.hero?.url);
 }
 
 function detailImage(images = {}) {
-  return cleanUrl(images.packshot) || cleanUrl(images.covershot) || cleanUrl(images.titleshot) || cleanUrl(images.heroshot);
+  return cleanUrl(images.packshot) || cleanUrl(images.poster) || cleanUrl(images.covershot) || cleanUrl(images.titleshot) || cleanUrl(images.heroshot);
 }
 
 function publishedAtFromYear(year) {

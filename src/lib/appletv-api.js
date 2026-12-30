@@ -106,7 +106,7 @@ export async function fetchProgramDetails(path, listed = {}) {
     path: parsed.path,
     title: cleanText(meta.title) || listed.title || parsed.slug,
     url: programUrl(parsed.path),
-    image: artworkUrl(meta.images?.coverArt2X3?.url) || listed.image || artworkUrl(meta.images?.coverArt16X9?.url),
+    image: artworkUrl(meta.images?.coverArt2X3?.url) || artworkUrl(listed.image) || artworkUrl(meta.images?.coverArt16X9?.url),
     synopsis: cleanText(meta.description || meta.longNote || meta.heroDescription || listed.synopsis || ""),
     publishedAt: publishedAtFrom(meta.releaseDate) || listed.publishedAt || null,
     type: parsed.kind === "movie" || meta.type === "Movie" ? "film" : "series",

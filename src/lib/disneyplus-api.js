@@ -144,7 +144,7 @@ export function programToItem(program) {
     type: program.type === "film" ? "film" : "series",
     providers: ["disneyplus"],
     url: program.url,
-    image: program.image || null,
+    image: posterUrl(program.image) || program.image || null,
     synopsis: program.synopsis || "",
     publishedAt: program.publishedAt || null,
     genres: catalogGenres(program.genres || []),
@@ -254,13 +254,16 @@ function disneyGenres(values) {
   return catalogGenres(raw);
 }
 
-function posterUrl(value) {
+export function posterUrl(value) {
   const raw = cleanUrl(value);
   if (!raw) return null;
   if (!/disney\.images\.edge\.bamgrid\.com/i.test(raw)) return raw;
   try {
     const url = new URL(raw);
-    url.searchParams.set("aspectRatio", "0.71");
+    // Disney og:image is landscape. Forcing 0.71 pads the artwork into a broken portrait.
+    if (url.searchParams.get("aspectRatio") === "0.71") {
+      url.searchParams.set("aspectRatio", "1.78");
+    }
     url.searchParams.set("format", url.searchParams.get("format") || "webp");
     url.searchParams.set("width", "600");
     return url.toString();

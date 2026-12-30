@@ -1,5 +1,6 @@
 import { fetchText, sleep } from "./http.js";
 import { catalogGenres } from "./genres.js";
+import { looksPortraitUrl } from "./image-sizes.js";
 import { decodeEntities, slugify } from "./text.js";
 
 const SITEMAP = "https://www.play.tv/sitemap.xml";
@@ -347,9 +348,12 @@ function listingImage(images = {}) {
 }
 
 function pickImage(html, listedImage, metaImage) {
+  const listed = cleanUrl(listedImage);
+  const portrait = portraitFromHtml(html);
+  if (listed && looksPortraitUrl(listed)) return listed;
   return (
-    cleanUrl(listedImage) ||
-    portraitFromHtml(html) ||
+    portrait ||
+    listed ||
     cleanUrl(metaImage) ||
     cleanUrl(html.match(/property="og:image" content="([^"]+)"/i)?.[1])
   );

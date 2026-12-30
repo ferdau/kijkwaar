@@ -2,12 +2,50 @@ import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { dumpDom } from "./chrome.js";
 import { fetchText, readJson, writeJson, sleep } from "./http.js";
+import { posterUrl } from "./disneyplus-api.js";
+import {
+  fallbackPosterRank,
+  imageOrientation,
+  isFallbackPoster,
+  loadImageSizeCache,
+  looksLandscapeUrl,
+  looksPortraitUrl,
+  mapLimit,
+  preferPortraitUrl,
+  saveImageSizeCache,
+} from "./image-sizes.js";
 import { decodeEntities, slugify } from "./text.js";
 const root = resolve(import.meta.dirname, "../..");
 const vrtCachePath = resolve(root, "data/cache/vrt-posters.json");
 const wikiCachePath = resolve(root, "data/cache/wiki-posters.json");
 const playCachePath = resolve(root, "data/cache/play-posters.json");
 const njamCachePath = resolve(root, "data/cache/njam-posters.json");
+const SOURCE_CACHES = [
+  { file: "netflix-catalog.json", providers: ["netflix"] },
+  { file: "hbomax-catalog.json", providers: ["hbomax"] },
+  { file: "play-catalog.json", providers: ["play", "playkinepolis"] },
+  { file: "prime-catalog.json", providers: ["prime"] },
+  { file: "vrtmax-catalog.json", providers: ["vrtmax"] },
+  { file: "vtmgo-catalog.json", providers: ["vtmgo", "vtmgoplus", "vtmcinema"] },
+  { file: "streamz-catalog.json", providers: ["streamz", "streamzplus"] },
+  { file: "disneyplus-catalog.json", providers: ["disneyplus"] },
+  { file: "appletv-catalog.json", providers: ["appletv"] },
+];
+const PORTRAIT_PROVIDER_ORDER = [
+  "netflix",
+  "hbomax",
+  "play",
+  "playkinepolis",
+  "prime",
+  "vrtmax",
+  "vtmgo",
+  "vtmgoplus",
+  "vtmcinema",
+  "streamz",
+  "streamzplus",
+  "disneyplus",
+  "appletv",
+];
 
 const TITLE_ALIASES = {
   "vrt nws journaal": ["Het Journaal", "VRT NWS journaal", "het-journaal"],
@@ -46,7 +84,9 @@ const GENERIC_IMAGE = /vrt-max-logo|ytimg\.com|placeholder|android-chrome/i;
 
 export async function enrichPosters(titles, { chromePath } = {}) {
   await mkdir(resolve(root, "data/cache"), { recursive: true });
+  await loadImageSizeCache();
   dropGenericImages(titles);
+  normalizeDisneyImages(titles);
   dropMismatchedSharedImages(titles);
   reuseCatalogImages(titles);
   await fillFromPlay(titles);
@@ -59,6 +99,10 @@ export async function enrichPosters(titles, { chromePath } = {}) {
   reuseCatalogImages(titles);
   await fillFromWikipedia(titles);
   reuseCatalogImages(titles);
+  await preferPortraitImages(titles);
+  await fillPortraitFromWikipedia(titles);
+  reuseCatalogImages(titles);
+  await saveImageSizeCache();
   const missing = titles.filter((title) => !title.image && ["series", "film"].includes(title.type)).length;
   console.log(`Posters: nog ${missing} series/films zonder afbeelding`);
   return titles;
@@ -68,6 +112,13 @@ function dropGenericImages(titles) {
   for (const title of titles) {
     if (!["series", "film"].includes(title.type)) continue;
     if (title.image && GENERIC_IMAGE.test(title.image)) title.image = null;
+  }
+}
+
+function normalizeDisneyImages(titles) {
+  for (const title of titles) {
+    if (!title.image) continue;
+    title.image = posterUrl(title.image) || title.image;
   }
 }
 
@@ -114,7 +165,10 @@ function reuseCatalogImages(titles) {
   for (const title of titles) {
     if (!title.image || !["series", "film"].includes(title.type) || GENERIC_IMAGE.test(title.image)) continue;
     for (const key of imageKeys(title.title)) {
-      if (!byKey.has(key)) byKey.set(key, title.image);
+      const current = byKey.get(key);
+      if (!current || (isFallbackPoster(current) && !isFallbackPoster(title.image))) {
+        byKey.set(key, title.image);
+      }
     }
   }
   for (const title of titles) {
@@ -183,8 +237,11 @@ async function lookupPlayImage(url, title) {
     const html = await fetchText(url);
     const pageTitle = decodeEntities(html.match(/<title>([^<]+)/)?.[1] || "");
     if (title && pageTitle && matchScore(normalize(cleanTitle(title)), normalize(pageTitle.replace(/\s+online kijken$/i, ""))) < 2) return null;
+    const portrait = [...html.matchAll(/https:\/\/(?:images|assets)\.play\.tv\/[^"'\\\s]+/g)]
+      .map((match) => decodeEntities(match[0]))
+      .find((url) => /1050x1500|cleancover|keyart1050/i.test(url));
     const og = html.match(/property="og:image" content="([^"]+)"/)?.[1];
-    const found = decodeEntities(og || "");
+    const found = decodeEntities(portrait || og || "");
     if (!found || GENERIC_IMAGE.test(found) || !found.includes("images.play.tv")) return null;
     return found;
   } catch {
@@ -286,6 +343,133 @@ async function fillFromWikipedia(titles) {
     if (cache[key]) title.image = cache[key];
   }
   if (dirty) await writeJson(wikiCachePath, cache);
+}
+
+async function preferPortraitImages(titles) {
+  const index = await loadSourceImageIndex();
+  const pending = titles.filter((title) => ["series", "film"].includes(title.type));
+  let upgraded = 0;
+  await mapLimit(pending, 16, async (title) => {
+    const candidates = portraitCandidates(title, index);
+    if (!candidates.length) return;
+    const preferred = candidates.filter((url) => !isFallbackPoster(url));
+    const disney = candidates.filter((url) => fallbackPosterRank(url) === 1);
+    const apple = candidates.filter((url) => fallbackPosterRank(url) === 2);
+    const pool = preferred.length ? preferred : disney.length ? disney : apple;
+    if (
+      title.image &&
+      !isFallbackPoster(title.image) &&
+      (looksPortraitUrl(title.image) || (await imageOrientation(title.image)) === "portrait")
+    ) {
+      return;
+    }
+    const picked = pool.length ? await preferPortraitUrl(pool, preferred.includes(title.image) ? title.image : pool[0]) : title.image;
+    if (picked && picked !== title.image) {
+      title.image = picked;
+      upgraded += 1;
+    }
+  });
+  console.log(`Posters: ${upgraded} films/series kregen een portraitbeeld`);
+}
+
+async function fillPortraitFromWikipedia(titles) {
+  const cache = (await readJson(wikiCachePath, {})) || {};
+  const pending = [];
+  await mapLimit(
+    titles.filter((title) => ["series", "film"].includes(title.type) && !SKIP_LOOKUP.test(title.title)),
+    16,
+    async (title) => {
+      if (title.image && (looksPortraitUrl(title.image) || (await imageOrientation(title.image)) === "portrait")) return;
+      pending.push(title);
+    },
+  );
+  const missing = new Map();
+  for (const title of pending) {
+    const key = normalize(cleanTitle(title.title));
+    if (key && !(key in cache) && !missing.has(key)) missing.set(key, title.title);
+  }
+  let dirty = missing.size > 0;
+  let lookups = 0;
+  await mapLimit([...missing.entries()], 4, async ([key, title]) => {
+    cache[key] = await lookupWikipedia(title);
+    lookups += 1;
+    if (lookups % 40 === 0) await writeJson(wikiCachePath, cache);
+    await sleep(40);
+  });
+  let upgraded = 0;
+  await mapLimit(pending, 16, async (title) => {
+    const image = cache[normalize(cleanTitle(title.title))];
+    if (!image) return;
+    if ((await imageOrientation(image)) !== "portrait") return;
+    title.image = image;
+    upgraded += 1;
+  });
+  if (dirty) await writeJson(wikiCachePath, cache);
+  if (upgraded) console.log(`Posters: ${upgraded} landscapebeelden vervangen door een Wikipedia-portrait`);
+}
+
+async function loadSourceImageIndex() {
+  const byUrl = new Map();
+  for (const source of SOURCE_CACHES) {
+    const snapshot = (await readJson(resolve(root, "data/cache", source.file), {})) || {};
+    const programs = snapshot.programs || snapshot;
+    for (const program of Object.values(programs)) {
+      const image = posterUrl(program?.image) || program?.image;
+      if (!image) continue;
+      for (const key of imageIndexKeys(program.url)) {
+        const current = byUrl.get(key);
+        if (!current) {
+          byUrl.set(key, image);
+          continue;
+        }
+        if (fallbackPosterRank(image) < fallbackPosterRank(current)) {
+          byUrl.set(key, image);
+          continue;
+        }
+        if (fallbackPosterRank(image) > fallbackPosterRank(current)) continue;
+        if (looksPortraitUrl(image) && !looksPortraitUrl(current)) byUrl.set(key, image);
+      }
+    }
+  }
+  return byUrl;
+}
+
+function portraitCandidates(title, index) {
+  const urls = [];
+  if (title.image) urls.push(title.image);
+  const links = title.links || {};
+  for (const provider of PORTRAIT_PROVIDER_ORDER) {
+    const link = links[provider];
+    if (!link) continue;
+    for (const key of imageIndexKeys(link)) {
+      const image = index.get(key);
+      if (image) urls.push(image);
+    }
+  }
+  return [...new Set(urls.filter((url) => url && !GENERIC_IMAGE.test(url)))].sort((left, right) => {
+    const rank = fallbackPosterRank(left) - fallbackPosterRank(right);
+    if (rank) return rank;
+    const leftLand = looksLandscapeUrl(left) ? 1 : 0;
+    const rightLand = looksLandscapeUrl(right) ? 1 : 0;
+    return leftLand - rightLand;
+  });
+}
+
+function imageIndexKeys(url) {
+  const raw = String(url || "").trim();
+  if (!raw) return [];
+  const keys = new Set([raw, raw.replace(/\/$/, "")]);
+  try {
+    const parsed = new URL(raw);
+    keys.add(`${parsed.origin}${parsed.pathname}`.replace(/\/$/, ""));
+    const netflixId = parsed.pathname.match(/\/title\/(\d+)/)?.[1];
+    if (netflixId) keys.add(`netflix:${netflixId}`);
+    const dpgId = parsed.pathname.match(/~([a-z0-9-]+)$/i)?.[1];
+    if (dpgId) keys.add(`dpg:${dpgId}`);
+  } catch {
+    // Ongeldige URL overslaan.
+  }
+  return [...keys];
 }
 
 async function lookupWikipedia(title) {

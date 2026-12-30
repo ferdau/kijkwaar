@@ -5,6 +5,7 @@ import {
   listCatalogPrograms,
   listingFingerprint,
   mapLimit,
+  posterUrl,
   programToItem,
   programUrl,
 } from "../lib/disneyplus-api.js";
@@ -46,7 +47,7 @@ export async function collectDisney(_chromePath, { mode } = {}) {
     const canReuseSkip = runMode === "incremental" && priorSkip && priorSkip.fingerprint === fingerprint;
 
     if (canReuseProgram) {
-      nextPrograms[listedProgram.path] = { ...prior, fingerprint };
+      nextPrograms[listedProgram.path] = { ...prior, fingerprint, image: posterUrl(prior.image) || prior.image || null };
       reused += 1;
       return;
     }
@@ -122,7 +123,7 @@ function mergeProgram(listed, details, fingerprint) {
     path: listed.path,
     title,
     url: details?.url || programUrl(listed.id),
-    image: details?.image || null,
+    image: posterUrl(details?.image) || details?.image || null,
     synopsis: details?.synopsis || "",
     publishedAt: details?.publishedAt || null,
     type: details?.type || "series",

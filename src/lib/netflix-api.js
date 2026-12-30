@@ -1,6 +1,7 @@
 import { dumpDom } from "./chrome.js";
 import { catalogGenres } from "./genres.js";
 import { sleep } from "./http.js";
+import { looksPortraitUrl } from "./image-sizes.js";
 import { decodeEntities, slugify } from "./text.js";
 
 const UA = "KijkWaar/0.1 (+https://kijkwaar.be; catalogusgids; geen video-download)";
@@ -291,12 +292,22 @@ function walkLolomo(node, cache, programs, genreIds) {
 }
 
 function artworkFromEdge(node) {
+  const urls = [];
   for (const [key, value] of Object.entries(node)) {
     if (!key.startsWith("artwork")) continue;
     const url = cleanUrl(value?.url);
-    if (url) return url;
+    if (url) urls.push(url);
   }
-  return null;
+  return urls.find((url) => /HNFRnomk/i.test(url)) || urls[0] || null;
+}
+
+function boxartFromHtml(html) {
+  const raw = String(html || "");
+  const match =
+    raw.match(/https:\/\/occ-[^"'\\\s]+\/dnm\/api\/v6\/HNFRnomk[^"'\\\s]+/i) ||
+    raw.match(/https:\\\/\\\/occ-[^"']+HNFRnomk[^"']+/i);
+  if (!match) return null;
+  return cleanUrl(match[0].replace(/\\\//g, "/").replace(/\\u002F/g, "/"));
 }
 
 function parseTitlePage(html, id, listed) {
@@ -319,12 +330,17 @@ function parseTitlePage(html, id, listed) {
       ? "film"
       : "series";
   const year = latestYear(html) || yearFromJsonLd(jsonLd);
+  const imageChoices = [
+    cleanUrl(listed.image),
+    boxartFromHtml(html),
+    cleanUrl(jsonLd?.image),
+    cleanUrl(html.match(/property="og:image" content="([^"]+)"/i)?.[1]),
+  ].filter(Boolean);
   const image =
-    cleanUrl(listed.image) ||
+    imageChoices.find((url) => looksPortraitUrl(url)) ||
+    imageChoices[0] ||
     cleanUrl(gql.artwork?.heroImage?.url) ||
-    cleanUrl(gql.artwork?.billboard?.small) ||
-    cleanUrl(jsonLd?.image) ||
-    cleanUrl(html.match(/property="og:image" content="([^"]+)"/i)?.[1]);
+    cleanUrl(gql.artwork?.billboard?.small);
 
   return {
     skip: false,

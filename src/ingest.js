@@ -16,6 +16,7 @@ import { chromeAvailable } from "./lib/chrome.js";
 import { readJson, writeJson } from "./lib/http.js";
 import { brusselsDate, normalizeTitle, slugify } from "./lib/text.js";
 import { loadEnv } from "./lib/env.js";
+import { fallbackPosterRank, looksLandscapeUrl, looksPortraitUrl } from "./lib/image-sizes.js";
 import { enrichPosters } from "./lib/posters.js";
 import { enrichGenres } from "./lib/genres.js";
 import { enrichSynopses } from "./lib/synopses.js";
@@ -393,6 +394,24 @@ function hasPlayProvider(title) {
 }
 
 function pickMergedImage(existing, item) {
+  const preferred = pickPreferredProviderImage(existing, item);
+  const filmOrSeries = ["film", "series"].includes(item?.type) || ["film", "series"].includes(existing?.type);
+  if (!filmOrSeries) return preferred;
+  const options = [...new Set([existing?.image, item?.image, preferred].filter(Boolean))];
+  return pickCatalogImage(options, preferred || existing?.image || item?.image || null);
+}
+
+function pickCatalogImage(options, fallback) {
+  if (!options.length) return fallback;
+  const bestRank = Math.min(...options.map((url) => fallbackPosterRank(url)));
+  const pool = options.filter((url) => fallbackPosterRank(url) === bestRank);
+  const portrait = pool.find((url) => looksPortraitUrl(url));
+  if (portrait) return portrait;
+  const usable = pool.find((url) => !looksLandscapeUrl(url));
+  return usable || pool[0] || fallback;
+}
+
+function pickPreferredProviderImage(existing, item) {
   if ((item.providers || []).includes("vrtmax") && item.image) return item.image;
   if ((existing?.providers || []).includes("vrtmax") && existing?.image) return existing.image;
   if (hasVtmProvider(item) && item.image) return item.image;
