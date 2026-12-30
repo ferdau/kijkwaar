@@ -155,7 +155,7 @@ Per programma lezen we titel, start, einde, beschrijving en, als die er is, de E
 | Dienst | Methode | Wat we ophalen | Grenzen |
 | --- | --- | --- | --- |
 | **VRT MAX** | Publieke catalogus-API van de VRT MAX-site, zonder login. Eerst de lijsten per zender, type en genre, daarna titel, tekst, jaar en afbeelding per programmapagina. Portraitposters komen uit die lijsten | Volledige programmacatalogus, VRT MAX-link, synopsis, genres en portraitafbeelding als die er is | Geen TMDB. Geen streams. Chrome is voor deze bron niet nodig |
-| **VTM GO** | Publieke sitemap van `vtmgo.be`, daarna titel, tekst, jaar, genres, afbeelding en toegang per titelpagina. Portraitposters komen uit de publieke storefronts, zoekpagina en genrecollecties | Volledige catalogus, VTM GO-link, synopsis, genres en portraitafbeelding als die er is | Geen TMDB. Geen streams. Chrome is voor deze bron niet nodig. Cinema-huurfilms horen niet bij VTM GO |
+| **VTM GO** | Publieke sitemap van `vtmgo.be`, daarna titel, tekst, jaar, genres, afbeelding en toegang per titelpagina. Portraitposters komen uit de publieke storefronts, zoekpagina en genrecollecties | Volledige catalogus, VTM GO-link, synopsis, genres en portraitafbeelding als die er is | Geen TMDB. Geen streams. Chrome is voor deze bron niet nodig. Cinema-huurfilms en titels met `Kijk exclusief met Streamz` horen niet bij VTM GO |
 | **VTM GO+** | Zelfde VTM GO-sitemap. De tekst op de publieke titelpagina | Exclusieve titels alleen bij VTM GO+. Titels met extra GO+-afleveringen blijven ook bij VTM GO | Betalend. Wie VTM GO+ aanvinkt, ziet ook de gratis VTM GO-titels |
 | **VTM Cinema** | Zelfde VTM GO-sitemap, daarna de tekst `Kijk exclusief met Cinema` op de titelpagina | Films om te huren of te kopen | Betalend per film. Staat los van VTM GO en VTM GO+. Standaard uit in de dienstenkiezer |
 | **Play** | Publieke programmalijst van `play.tv/programmas`, aangevuld met de sitemap, daarna titel, tekst, genres en afbeelding per titelpagina | Volledige catalogus, Play-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Chrome is voor deze bron niet nodig. Play Kinepolis-films horen bij een aparte dienst |
@@ -244,6 +244,7 @@ dist/                    gegenereerde site, lokaal
 
 - VTM GO+ volgt de publieke banner en titelpagina, niet de volledige betaalde catalogus
 - VTM Cinema volgt de publieke Cinema-kaarten en titelpagina. Een film met `Kijk exclusief met Cinema` telt niet als gratis VTM GO
+- Een VTM GO-titelpagina met `Kijk exclusief met Streamz` telt niet als VTM GO. Die titel blijft bij Streamz
 - Play Kinepolis volgt de publieke Play-titelpagina. Een film met merk Play Kinepolis telt niet als gratis Play. Niet langer beschikbare films blijven soms op Play staan, maar komen niet in de catalogus
 - Op de homepage, de Films-pagina en de titelpagina staat de huurprijs als klein label rechtsonder op de poster, als er geen gratis stream is
 - Streamz toont de publieke catalogus zonder login. Basic en Premium hebben dezelfde titels; Premium+ heeft daarnaast exclusieve titels

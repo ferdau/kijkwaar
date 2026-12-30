@@ -1057,7 +1057,7 @@ const SERVICE_GUIDE = {
       ["Omschrijvingen", "Beschrijving van de titelpagina."],
       ["Genres", "Genrevelden van de titelpagina."],
       ["Link", "Rechtstreekse titelpagina op vtmgo.be."],
-      ["Andere data", "Type, productiejaar, en of de titel ook op VTM GO+ of Cinema staat."],
+      ["Andere data", "Type, productiejaar, en of de titel ook op VTM GO+ of Cinema staat. Titels met Kijk exclusief met Streamz horen niet bij VTM GO."],
     ],
   },
   vtmgoplus: {

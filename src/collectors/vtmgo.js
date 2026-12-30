@@ -80,7 +80,9 @@ export async function collectVtmGo({ mode } = {}) {
   return {
     provider: "vtmgo",
     status: programs.length ? "ok" : "error",
-    items: programs.filter((program) => program.title && program.access).map(programToItem),
+    items: programs
+      .filter((program) => program.title && program.access && program.access !== "streamz")
+      .map(programToItem),
     errors,
   };
 }

@@ -74,7 +74,7 @@ export async function fetchProgramDetails(path) {
 }
 
 export function listingFingerprint(program) {
-  return [program.path, program.url].join("|");
+  return [program.path, program.url, "access-v2"].join("|");
 }
 
 export async function listPortraitImages() {
@@ -109,7 +109,8 @@ export function programToItem(program) {
   const cinema = access === "cinema";
   const exclusive = access === "exclusive";
   const meer = access === "meer";
-  const providers = cinema ? ["vtmcinema"] : exclusive ? ["vtmgoplus"] : meer ? ["vtmgo", "vtmgoplus"] : ["vtmgo"];
+  const streamz = access === "streamz";
+  const providers = streamz ? [] : cinema ? ["vtmcinema"] : exclusive ? ["vtmgoplus"] : meer ? ["vtmgo", "vtmgoplus"] : ["vtmgo"];
   return {
     title: program.title,
     type: program.type === "film" ? "film" : "series",
@@ -119,7 +120,7 @@ export function programToItem(program) {
     synopsis: program.synopsis || "",
     publishedAt: program.publishedAt || null,
     genres: catalogGenres(program.genres || []),
-    isFree: !exclusive && !cinema,
+    isFree: !exclusive && !cinema && !streamz,
     source: cinema ? "vtmcinema" : "vtmgo",
     slugHint: slugify(program.title),
     vtmgoPath: program.path,
@@ -252,6 +253,7 @@ function readGenres(html) {
 
 function readAccess(text) {
   if (text.includes("Kijk exclusief met Cinema")) return "cinema";
+  if (text.includes("Kijk exclusief met Streamz")) return "streamz";
   if (text.includes("Kijk exclusief met VTM GO+")) return "exclusive";
   if (text.includes("Kijk meer met VTM GO+") || /Kijk nu al[\s\S]{0,40}VTM GO\+/i.test(text)) return "meer";
   if (text.includes("Inbegrepen in VTM GO+")) return "meer";
