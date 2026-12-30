@@ -7,6 +7,7 @@ import { brusselsDate, brusselsHour, daysAgo, escapeHtml, formatDate, formatWhen
 import { isInactiveShow } from "./lib/cadence.js";
 import { formatDuration } from "./lib/timing.js";
 import { GENRE_LABELS, catalogGenres } from "./lib/genres.js";
+import { looksLandscapeUrl, looksPortraitUrl } from "./lib/image-sizes.js";
 
 const root = resolve(import.meta.dirname, "..");
 const dist = resolve(root, "dist");
@@ -14,6 +15,19 @@ const RECENT_ADDED_DAYS = 30;
 const RECENT_RELEASED_LIMIT = 50;
 let recencyContext = { now: new Date(), start: null };
 const recentlyReleasedSlugs = new Set();
+const HERO_SOURCE_CACHES = [
+  "vrtmax-catalog.json",
+  "vtmgo-catalog.json",
+  "streamz-catalog.json",
+  "play-catalog.json",
+  "disneyplus-catalog.json",
+  "netflix-catalog.json",
+  "prime-catalog.json",
+  "hbomax-catalog.json",
+  "appletv-catalog.json",
+];
+let imageSizeCache = {};
+let landscapeImageIndex = new Map();
 
 const PROVIDER_LABELS = {
   vrtmax: "VRT MAX",
@@ -51,6 +65,8 @@ async function main() {
   const sources = await readJson(resolve(root, "config/sources.json"));
   const report = (await readJson(resolve(root, "data/ingest-report.json"), {})) || {};
   const sections = buildSections(catalog, sectionDefs);
+  imageSizeCache = (await readJson(resolve(root, "data/cache/image-sizes.json"), {})) || {};
+  landscapeImageIndex = await loadLandscapeImageIndex();
   const statusById = Object.fromEntries((catalog.providers || []).map((item) => [item.id, item]));
   const youtubeIds = Object.fromEntries((sources.youtube || []).map((channel) => [channel.name, channel.id || slugify(channel.name)]));
 
@@ -395,8 +411,10 @@ function heroHtml(title, base) {
   if (!title) {
     return `<section class="hero"><div class="hero-copy"><p class="kicker">KijkWaar</p><h1>Vanavond begint hier.</h1></div></section>`;
   }
-  return `<section class="hero" data-providers="${title.providers.join(",")}">
-    <div class="hero-media">${posterBlock(title, "hero", true)}</div>
+  const heroImage = landscapeHeroImage(title) || title.image;
+  const heroFormat = heroImage && isLandscapeImage(heroImage) ? "landscape" : "portrait";
+  return `<section class="hero" data-providers="${title.providers.join(",")}" data-hero-format="${heroFormat}">
+    <div class="hero-media">${posterBlock({ ...title, image: heroImage }, "hero", true)}</div>
     <div class="hero-copy">
       <p class="kicker">${heroKicker(title)}</p>
       <h1>${escapeHtml(title.title)}</h1>
@@ -423,15 +441,20 @@ function tonightRowHtml(section, base) {
     name: channel.name,
     tier: channel.tier,
     weight: channel.weight,
-    programs: channel.programs.map((title) => ({
-      slug: title.slug,
-      title: title.title,
-      image: title.image,
-      providers: title.providers,
-      type: title.type,
-      synopsis: title.synopsis || "",
-      meta: metaLine(title),
-    })),
+    programs: channel.programs.map((title) => {
+      const heroImage = landscapeHeroImage(title) || title.image || "";
+      return {
+        slug: title.slug,
+        title: title.title,
+        image: title.image,
+        heroImage,
+        heroLandscape: Boolean(heroImage && isLandscapeImage(heroImage)),
+        providers: title.providers,
+        type: title.type,
+        synopsis: title.synopsis || "",
+        meta: metaLine(title),
+      };
+    }),
   }));
   return `<section class="row" data-section="vanavond">
     <div class="row-head">
@@ -653,6 +676,81 @@ function channelCard(channel, base) {
   </article>`;
 }
 
+async function loadLandscapeImageIndex() {
+  const byUrl = new Map();
+  for (const file of HERO_SOURCE_CACHES) {
+    const snapshot = (await readJson(resolve(root, "data/cache", file), {})) || {};
+    const programs = snapshot.programs || snapshot;
+    for (const program of Object.values(programs)) {
+      const images = [program.landscapeImage, program.image].filter(Boolean);
+      if (!images.length) continue;
+      for (const key of imageIndexKeys(program.url)) {
+        if (!byUrl.has(key)) byUrl.set(key, []);
+        byUrl.get(key).push(...images);
+      }
+    }
+  }
+  return byUrl;
+}
+
+function landscapeHeroImage(title) {
+  const candidates = [];
+  if (title?.image) candidates.push(title.image);
+  for (const link of Object.values(title?.links || {})) {
+    for (const key of imageIndexKeys(link)) {
+      candidates.push(...(landscapeImageIndex.get(key) || []));
+    }
+  }
+  const landscape = [...new Set(candidates.filter(Boolean))].find((url) => isLandscapeImage(url));
+  if (landscape) return landscape;
+  return disneyLandscapeUrl(title?.image) || [...new Set(candidates.filter(Boolean))].map(disneyLandscapeUrl).find(Boolean) || null;
+}
+
+function isLandscapeImage(url) {
+  const size = imageSizeCache[url];
+  if (size?.width && size?.height) return size.width > size.height;
+  if (looksLandscapeUrl(url)) return true;
+  if (looksPortraitUrl(url)) return false;
+  return playStyleIsLandscape(url);
+}
+
+function playStyleIsLandscape(url) {
+  if (!/images\.play\.tv|assets\.play\.tv/i.test(url || "")) return false;
+  const style = String(url).match(/[?&]style=([^&]+)/i)?.[1];
+  if (!style) return false;
+  try {
+    const decoded = Buffer.from(decodeURIComponent(style), "base64").toString("utf8");
+    const width = Number(decoded.match(/"width"\s*:\s*(\d+)/)?.[1]);
+    const height = Number(decoded.match(/"height"\s*:\s*(\d+)/)?.[1]);
+    return Boolean(width && height && width > height);
+  } catch {
+    return false;
+  }
+}
+
+function disneyLandscapeUrl(url) {
+  const value = String(url || "");
+  if (!/disney\.images\.edge\.bamgrid\.com/i.test(value) || !/aspectRatio=0\.71/i.test(value)) return null;
+  return value.replace(/aspectRatio=0\.71/i, "aspectRatio=1.78");
+}
+
+function imageIndexKeys(url) {
+  const raw = String(url || "").trim();
+  if (!raw) return [];
+  const keys = new Set([raw, raw.replace(/\/$/, "")]);
+  try {
+    const parsed = new URL(raw);
+    keys.add(`${parsed.origin}${parsed.pathname}`.replace(/\/$/, ""));
+    const netflixId = parsed.pathname.match(/\/title\/(\d+)/)?.[1];
+    if (netflixId) keys.add(`netflix:${netflixId}`);
+    const dpgId = parsed.pathname.match(/~([a-z0-9-]+)$/i)?.[1];
+    if (dpgId) keys.add(`dpg:${dpgId}`);
+  } catch {
+    // Ongeldige URL overslaan.
+  }
+  return [...keys];
+}
+
 function poster(title, kind = "card") {
   if (title.image) {
     return `<img src="${escapeHtml(title.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(title.title.slice(0, 42))}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`;
@@ -789,7 +887,8 @@ function titleHtml(title, base) {
     extra.push(hideChannelHtml(title.channel));
   }
   if ((title.type === "youtube" || title.type === "short") && title.publishedAt) extra.push(`<p>Geplaatst: ${escapeHtml(formatDate(title.publishedAt))}</p>`);
-  return `<article class="title-page" data-providers="${title.providers.join(",")}" data-type="${escapeHtml(title.type)}">
+  const titleFormat = title.image && isLandscapeImage(title.image) ? "landscape" : "portrait";
+  return `<article class="title-page" data-providers="${title.providers.join(",")}" data-type="${escapeHtml(title.type)}" data-image-format="${titleFormat}">
     <div class="title-poster">${posterBlock(title, "hero", true)}</div>
     <div>
       <p class="kicker">${escapeHtml(title.type)}</p>
@@ -1267,7 +1366,7 @@ function sourceNotesHtml(catalog, providers = []) {
   const statusById = Object.fromEntries((catalog.providers || []).map((item) => [item.id, item]));
   const ids = (providers.length ? providers.map((item) => item.id) : Object.keys(PROVIDER_LABELS));
   return `<h2>Diensten</h2>
-      <p class="admin-lead">Elke dienst levert eerst haar eigen catalogus. Daarna vullen we ontbrekende beelden, genres en omschrijvingen aan. Titels met dezelfde naam worden samengevoegd. Voor titels op VRT MAX blijven beeld, tekst, genres en releasedatum van VRT MAX leidend. Daarna gaan VTM GO-gegevens voor, daarna Play.</p>
+      <p class="admin-lead">Elke dienst levert eerst haar eigen catalogus. Daarna vullen we ontbrekende beelden, genres en omschrijvingen aan. Titels met dezelfde naam worden samengevoegd. Voor titels op VRT MAX blijven beeld, tekst, genres en releasedatum van VRT MAX leidend. Daarna gaan VTM GO-gegevens voor, daarna Play. Als een titel geen bruikbare poster of omschrijving heeft, of als een film of serie alleen een landscapebeeld heeft, kunnen we de Nederlandstalige Wikipedia gebruiken. Afbeeldingen komen dan van Wikimedia Commons.</p>
       <div class="admin-sources">
         ${ids.map((id) => sourceNoteHtml(id, statusById[id], catalog, providers)).join("")}
       </div>`;
@@ -1405,7 +1504,7 @@ function layout({
   <main id="inhoud"${serviceFilter ? "" : ` data-service-filter="off"`}>${body}</main>
   <footer>
     <p>KijkWaar is geen streamingdienst, maar een gids. <a href="${base}nieuw.html">Nieuw deze week</a> · <a href="https://forms.gle/SXZs9Y3co3t6tc2a7" target="_blank" rel="noopener noreferrer">Feedback</a> · <a href="https://github.com/ferdau/kijkwaar" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-    <p>Open source. Catalogus, posters en beschikbaarheid komen van de publieke pagina's van elke dienst.</p>
+    <p>Open source. Catalogus, posters en beschikbaarheid komen van de publieke pagina's van elke dienst. Ontbrekende posters en omschrijvingen kunnen van Wikipedia komen, met afbeeldingen van Wikimedia Commons.</p>
     <p>Bezoeken tellen we anoniem met Cloudflare, zonder cookies.</p>
   </footer>
   <script>window.KIJKWAAR_BASE=${JSON.stringify(base)};window.KIJKWAAR_PROVIDERS=${JSON.stringify(providers)};window.KIJKWAAR_STATUS=${JSON.stringify(statusById)};</script>

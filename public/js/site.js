@@ -7,42 +7,7 @@ window.kijkwaarFallback = function kijkwaarFallback(img) {
   fallback.className = "poster-fallback";
   fallback.textContent = img.getAttribute("data-fallback") || "";
   img.replaceWith(fallback);
-  const page = fallback.closest(".title-page, .hero");
-  if (page) delete page.dataset.imageFormat;
 };
-
-function imageFormat(width, height) {
-  if (!width || !height) return "";
-  const ratio = width / height;
-  if (ratio >= 1.15) return "landscape";
-  if (ratio <= 0.87) return "portrait";
-  return "square";
-}
-
-function applyPosterFormat(container, img) {
-  const format = imageFormat(img.naturalWidth, img.naturalHeight);
-  if (!format) return;
-  container.dataset.imageFormat = format;
-  img.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
-}
-
-function watchPosterFormat(container, img) {
-  if (!container || !img) return;
-  const apply = () => applyPosterFormat(container, img);
-  if (img.complete && img.naturalWidth) apply();
-  else img.addEventListener("load", apply, { once: true });
-}
-
-function setupHeroPoster() {
-  const hero = document.querySelector(".hero");
-  watchPosterFormat(hero, hero?.querySelector(".hero-media img"));
-}
-
-function setupTitlePoster() {
-  const page = document.querySelector(".title-page");
-  watchPosterFormat(page, page?.querySelector(".title-poster img"));
-  setupHeroPoster();
-}
 
 function escapeHtml(value = "") {
   return String(value)
@@ -143,23 +108,23 @@ function setupTonight() {
 
   const hero = document.querySelector(".hero");
   const primeHeroes = picked.filter((title) => title.image && ["VRT 1", "VTM", "Play4"].includes(title.channel));
-  const heroPick = primeHeroes[Math.floor(Math.random() * primeHeroes.length)] || picked.find((title) => title.image);
+  const heroPick = primeHeroes[Math.floor(Math.random() * primeHeroes.length)] || picked.find((title) => title.heroImage || title.image);
   if (hero && heroPick) {
     const media = hero.querySelector(".hero-media");
     const kicker = hero.querySelector(".kicker");
     const heading = hero.querySelector("h1");
     const copy = hero.querySelector(".hero-copy p:not(.kicker)");
     const watch = hero.querySelector(".hero-actions .btn");
+    const heroImage = heroPick.heroImage || heroPick.image;
     if (media) {
-      media.innerHTML = `<img src="${escapeHtml(heroPick.image)}" alt="" referrerpolicy="no-referrer" data-fallback="${escapeHtml(heroPick.title)}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`;
+      media.innerHTML = `<img src="${escapeHtml(heroImage)}" alt="" referrerpolicy="no-referrer" data-fallback="${escapeHtml(heroPick.title)}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`;
     }
     if (kicker) kicker.textContent = `Vanavond op ${heroPick.channel}`;
     if (heading) heading.textContent = heroPick.title;
     if (copy) copy.textContent = heroPick.synopsis || "Bekijk waar deze titel te zien is.";
     if (watch) watch.setAttribute("href", `${base}titel/${heroPick.slug}.html`);
     hero.setAttribute("data-providers", (heroPick.providers || []).join(","));
-    delete hero.dataset.imageFormat;
-    setupHeroPoster();
+    hero.setAttribute("data-hero-format", heroPick.heroLandscape ? "landscape" : "portrait");
   }
 }
 
@@ -529,7 +494,7 @@ function searchSection(title, note, cards, extraClass = "") {
   return `<section class="zoek-sectie${extraClass}">
     <div class="row-head"><h2>${escapeHtml(title)}</h2></div>
     ${note ? `<p class="zoek-sectie-note">${escapeHtml(note)}</p>` : ""}
-    <div class="grid grid-mixed">${cards.join("")}</div>
+    <div class="grid grid-poster">${cards.join("")}</div>
   </section>`;
 }
 
@@ -718,7 +683,6 @@ async function setupCatalogSearch(field) {
 
 async function startSite() {
   setupTonight();
-  setupTitlePoster();
   setupServicesForm();
   setupHiddenChannels();
   setupViewToggles();
