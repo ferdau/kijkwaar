@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-27T09:04:21.818Z",
+  "generatedAt": "2026-12-30T11:21:29.465Z",
   "mode": "incremental",
-  "listed": 888,
-  "fetched": 0,
-  "reused": 888,
+  "listed": 889,
+  "fetched": 24,
+  "reused": 865,
   "programs": {
     "12-years-a-slave~edb19c46-8c9c-44f4-90c1-6a7cc678d1fa": {
       "path": "12-years-a-slave~edb19c46-8c9c-44f4-90c1-6a7cc678d1fa",
@@ -272,26 +272,6 @@
       "comingSoon": false,
       "fingerprint": "a-working-man~c312f138-1273-4290-bb55-bd61156ebdd2|A Working Man|279298072||plus|now",
       "fetchedAt": "2026-12-26T16:17:03.236Z"
-    },
-    "abby-hatcher~1b2fd4ae-c0d1-49ec-b326-7149a6030376": {
-      "path": "abby-hatcher~1b2fd4ae-c0d1-49ec-b326-7149a6030376",
-      "title": "Abby Hatcher",
-      "url": "https://www.streamz.be/streamz/abby-hatcher~1b2fd4ae-c0d1-49ec-b326-7149a6030376",
-      "image": "https://images1.persgroep.net/rcs/ENmTA6FK0wSgpFQm0_MvTrFlUu8/diocontent/281435203/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Een lief meisje helpt haar Fuzzly-vrienden in het hotel van haar familie om gevoelens te verkennen, ongelukjes op te lossen en hun speciale eigenaardigheden te omarmen.",
-      "publishedAt": "2019-01-01",
-      "type": "film",
-      "genres": [
-        "komedie",
-        "animatie",
-        "familie",
-        "avontuur",
-        "fantasie"
-      ],
-      "premiumPlus": false,
-      "comingSoon": true,
-      "fingerprint": "abby-hatcher~1b2fd4ae-c0d1-49ec-b326-7149a6030376|Abby Hatcher|281435203||streamz|soon",
-      "fetchedAt": "2026-12-26T16:17:03.382Z"
     },
     "about-a-boy~63e6d6e5-adf8-4065-9051-5699f6ddf09f": {
       "path": "about-a-boy~63e6d6e5-adf8-4065-9051-5699f6ddf09f",
@@ -1577,20 +1557,6 @@
       "fingerprint": "bevergem~28921d08-2a2f-4362-8e3f-d25a04e98344|Bevergem|262421931|series|streamz|now",
       "fetchedAt": "2026-12-26T16:17:08.351Z"
     },
-    "big-trip-3-race-om-de-wereld~ca8daf2f-fbfa-4788-b4c9-375aa8ddb532": {
-      "path": "big-trip-3-race-om-de-wereld~ca8daf2f-fbfa-4788-b4c9-375aa8ddb532",
-      "title": "Big Trip 3: Race Om De Wereld",
-      "url": "https://www.streamz.be/streamz/big-trip-3-race-om-de-wereld~ca8daf2f-fbfa-4788-b4c9-375aa8ddb532",
-      "image": "https://images0.persgroep.net/rcs/IH8Uz1HyDuHoKZ0iFntkAa_kdJ8/diocontent/268951681/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Beer Mik-Mik wil na 2 avonturen rust met zijn familie, maar belandt opnieuw in een wereldwijde race. Samen met zijn vrienden beleeft hij grappige en spannende momenten, ontmoet nieuwe dieren en overwint obstakels. Zal hij eindelijk rust vinden?",
-      "publishedAt": "2024-01-01",
-      "type": "film",
-      "genres": [],
-      "premiumPlus": false,
-      "comingSoon": false,
-      "fingerprint": "big-trip-3-race-om-de-wereld~ca8daf2f-fbfa-4788-b4c9-375aa8ddb532|Big Trip 3: Race Om De Wereld|268951681||streamz|now",
-      "fetchedAt": "2026-12-26T16:17:08.402Z"
-    },
     "billie-eilish-hit-me-hard-and-soft~185d4168-d97b-4a61-bbf7-a898bbead3b9": {
       "path": "billie-eilish-hit-me-hard-and-soft~185d4168-d97b-4a61-bbf7-a898bbead3b9",
       "title": "Billie Eilish: Hit Me Hard and Soft",
@@ -1747,23 +1713,6 @@
       "comingSoon": false,
       "fingerprint": "black-sails~9531136e-7a2e-45f5-a04d-521f0d6d8072|Black Sails|275659636||streamz|now",
       "fetchedAt": "2026-12-26T16:17:09.314Z"
-    },
-    "blaze-en-de-monsterwielen~a48be308-49f0-42bd-8790-73de7e5e41ff": {
-      "path": "blaze-en-de-monsterwielen~a48be308-49f0-42bd-8790-73de7e5e41ff",
-      "title": "Blaze en de Monsterwielen",
-      "url": "https://www.streamz.be/streamz/blaze-en-de-monsterwielen~a48be308-49f0-42bd-8790-73de7e5e41ff",
-      "image": "https://images4.persgroep.net/rcs/YNuKykkIXhU8_pT-228ih_8s8YU/diocontent/238876661/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "De rode monstertruck Blaze en zijn slimme jonge chauffeur leven in een wereld vol monstertrucks waarbij ze problemen met wetenschap oplossen.",
-      "publishedAt": "2017-01-01",
-      "type": "series",
-      "genres": [
-        "actie",
-        "kinderen"
-      ],
-      "premiumPlus": false,
-      "comingSoon": true,
-      "fingerprint": "blaze-en-de-monsterwielen~a48be308-49f0-42bd-8790-73de7e5e41ff|Blaze en de Monsterwielen|238876661||streamz|soon",
-      "fetchedAt": "2026-12-26T16:17:08.953Z"
     },
     "blink-twice~6b1f9863-4315-4768-8f5e-78879fd74463": {
       "path": "blink-twice~6b1f9863-4315-4768-8f5e-78879fd74463",
@@ -2306,22 +2255,6 @@
       "comingSoon": false,
       "fingerprint": "charlottes-web~46f53894-0db8-4af8-b074-d5d3103de36b|Charlotte's Web|279179426|film|streamz|now",
       "fetchedAt": "2026-12-26T16:17:10.503Z"
-    },
-    "chasing-beauty~4c17d9df-eef8-4ed3-9ae9-7fb09a7644b1": {
-      "path": "chasing-beauty~4c17d9df-eef8-4ed3-9ae9-7fb09a7644b1",
-      "title": "Chasing Beauty",
-      "url": "https://www.streamz.be/streamz/chasing-beauty~4c17d9df-eef8-4ed3-9ae9-7fb09a7644b1",
-      "image": "https://images0.persgroep.net/rcs/urhN50UoYpNNSWe6GI0l9DPx3cs/diocontent/281540109/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Chasing Beauty volgt vrouwen en mannen die ervoor kiezen om moeder natuur een handje te helpen. Ze zijn ontevreden over een bepaald aspect van hun lichaam. Zullen de plastische of cosmetische ingrepen hen helpen om zich beter te voelen? En wat als je de klok wil terugdraaien?",
-      "publishedAt": "2026-01-01",
-      "type": "series",
-      "genres": [
-        "documentaire"
-      ],
-      "premiumPlus": false,
-      "comingSoon": false,
-      "fingerprint": "chasing-beauty~4c17d9df-eef8-4ed3-9ae9-7fb09a7644b1|Chasing Beauty|281540109|series|streamz|now",
-      "fetchedAt": "2026-12-26T16:17:10.524Z"
     },
     "chloe~830ea6ac-8bce-487a-8f5d-f8b6706b7448": {
       "path": "chloe~830ea6ac-8bce-487a-8f5d-f8b6706b7448",
@@ -3299,22 +3232,6 @@
       "fingerprint": "de-kasteelmoord~564f6dbe-f320-4318-98f8-e3e6104fb51c|De Kasteelmoord|227326518||streamz|now",
       "fetchedAt": "2026-12-26T16:17:13.415Z"
     },
-    "de-kleine-chef-show~ae9e4393-a0fb-4ef8-87fd-bc6f21281bd8": {
-      "path": "de-kleine-chef-show~ae9e4393-a0fb-4ef8-87fd-bc6f21281bd8",
-      "title": "De Kleine Chef Show",
-      "url": "https://www.streamz.be/streamz/de-kleine-chef-show~ae9e4393-a0fb-4ef8-87fd-bc6f21281bd8",
-      "image": "https://images4.persgroep.net/rcs/optuOyeMJNvuV2oLxXC-yqxW6gE/diocontent/281228028/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "De avonturen van een klein groen personage dat piepkleine plantaardige gerechten maakt.",
-      "publishedAt": "2022-01-01",
-      "type": "film",
-      "genres": [
-        "animatie"
-      ],
-      "premiumPlus": false,
-      "comingSoon": true,
-      "fingerprint": "de-kleine-chef-show~ae9e4393-a0fb-4ef8-87fd-bc6f21281bd8|De Kleine Chef Show|281228028||streamz|soon",
-      "fetchedAt": "2026-12-26T16:17:13.522Z"
-    },
     "de-kotmadam~76a4b345-2955-4e81-9efa-13567ccc0551": {
       "path": "de-kotmadam~76a4b345-2955-4e81-9efa-13567ccc0551",
       "title": "De Kotmadam",
@@ -3416,23 +3333,19 @@
       "fingerprint": "de-parelvissers~93cd57c3-dde0-41ad-9e4c-2ef959f71553|De Parelvissers|239290203|series|streamz|now",
       "fetchedAt": "2026-12-26T16:17:13.778Z"
     },
-    "de-pinguins-van-madagascar~a9b126f6-c460-41e6-8725-b2db94e5720e": {
-      "path": "de-pinguins-van-madagascar~a9b126f6-c460-41e6-8725-b2db94e5720e",
-      "title": "De Pinguïns van Madagascar",
-      "url": "https://www.streamz.be/streamz/de-pinguins-van-madagascar~a9b126f6-c460-41e6-8725-b2db94e5720e",
-      "image": "https://images0.persgroep.net/rcs/LIgHEAvQE6i6Suuc5Lv_MZwEDxk/diocontent/281232676/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Voor het oog van de bezoekers zijn Skipper, Kowalski, Rico en Private gewoon schattige pinguïns. Zodra niemand kijkt, runnen deze geheime commando's de Central Park Zoo. Hun grootste uitdaging? De luidruchtige maki-koning Julien in toom houden.",
-      "publishedAt": "2009-01-01",
+    "big-trip-3-race-om-de-wereld~ca8daf2f-fbfa-4788-b4c9-375aa8ddb532": {
+      "path": "big-trip-3-race-om-de-wereld~ca8daf2f-fbfa-4788-b4c9-375aa8ddb532",
+      "title": "Big Trip 3: Race Om De Wereld",
+      "url": "https://www.streamz.be/streamz/big-trip-3-race-om-de-wereld~ca8daf2f-fbfa-4788-b4c9-375aa8ddb532",
+      "image": "https://images0.persgroep.net/rcs/IH8Uz1HyDuHoKZ0iFntkAa_kdJ8/diocontent/268951681/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Beer Mik-Mik wil na 2 avonturen rust met zijn familie, maar belandt opnieuw in een wereldwijde race. Samen met zijn vrienden beleeft hij grappige en spannende momenten, ontmoet nieuwe dieren en overwint obstakels. Zal hij eindelijk rust vinden?",
+      "publishedAt": "2024-01-01",
       "type": "film",
-      "genres": [
-        "animatie",
-        "avontuur",
-        "actie"
-      ],
+      "genres": [],
       "premiumPlus": false,
-      "comingSoon": true,
-      "fingerprint": "de-pinguins-van-madagascar~a9b126f6-c460-41e6-8725-b2db94e5720e|De Pinguïns van Madagascar|281232676||streamz|soon",
-      "fetchedAt": "2026-12-26T16:17:13.819Z"
+      "comingSoon": false,
+      "fingerprint": "big-trip-3-race-om-de-wereld~ca8daf2f-fbfa-4788-b4c9-375aa8ddb532|Big Trip 3: Race Om De Wereld|268951681|film|streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.146Z"
     },
     "de-ronde~b6534b07-4604-4b0c-95e7-abd71fa66577": {
       "path": "de-ronde~b6534b07-4604-4b0c-95e7-abd71fa66577",
@@ -3451,25 +3364,6 @@
       "comingSoon": false,
       "fingerprint": "de-ronde~b6534b07-4604-4b0c-95e7-abd71fa66577|De Ronde|247723145|series|streamz|now",
       "fetchedAt": "2026-12-26T16:17:14.162Z"
-    },
-    "de-smurfen-de-film~d503ea93-ecc2-42e4-adca-5bbcbca8936f": {
-      "path": "de-smurfen-de-film~d503ea93-ecc2-42e4-adca-5bbcbca8936f",
-      "title": "De Smurfen, de Film",
-      "url": "https://www.streamz.be/streamz/de-smurfen-de-film~d503ea93-ecc2-42e4-adca-5bbcbca8936f",
-      "image": "https://images1.persgroep.net/rcs/yHwpleSwpV4Jwz9YI-sxI9YzXwE/diocontent/264740422/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Wanneer Papa Smurf wordt ontvoerd door de kwaadaardige tovenaars Razamel en Gargamel, leidt Smurfin de Smurfen naar de echte wereld om hem te redden. Met nieuwe vrienden moeten ze ontdekken wat hun lot bepaalt om het universum te redden.",
-      "publishedAt": "2025-01-01",
-      "type": "film",
-      "genres": [
-        "animatie",
-        "avontuur",
-        "kinderen",
-        "muziek"
-      ],
-      "premiumPlus": true,
-      "comingSoon": false,
-      "fingerprint": "de-smurfen-de-film~d503ea93-ecc2-42e4-adca-5bbcbca8936f|De Smurfen, de Film|264740422||plus|now",
-      "fetchedAt": "2026-12-26T16:17:13.959Z"
     },
     "de-sneeuwman-geheimen-van-een-kindermoordenaar~0d82cfd6-d6ab-4db8-b2fb-8de868457f54": {
       "path": "de-sneeuwman-geheimen-van-een-kindermoordenaar~0d82cfd6-d6ab-4db8-b2fb-8de868457f54",
@@ -3537,6 +3431,22 @@
       "comingSoon": false,
       "fingerprint": "de-twaalf~d93d9a3f-1f9d-4d42-9951-e66100831407|De Twaalf|277258932|series|streamz|now",
       "fetchedAt": "2026-12-26T16:17:14.166Z"
+    },
+    "chasing-beauty~4c17d9df-eef8-4ed3-9ae9-7fb09a7644b1": {
+      "path": "chasing-beauty~4c17d9df-eef8-4ed3-9ae9-7fb09a7644b1",
+      "title": "Chasing Beauty",
+      "url": "https://www.streamz.be/streamz/chasing-beauty~4c17d9df-eef8-4ed3-9ae9-7fb09a7644b1",
+      "image": "https://images4.persgroep.net/rcs/atu_7YxqLtDtx5ErQie3dg9-KtA/diocontent/281696729/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Chasing Beauty volgt vrouwen en mannen die ervoor kiezen om moeder natuur een handje te helpen. Ze zijn ontevreden over een bepaald aspect van hun lichaam. Zullen de plastische of cosmetische ingrepen hen helpen om zich beter te voelen? En wat als je de klok wil terugdraaien?",
+      "publishedAt": "2026-01-01",
+      "type": "series",
+      "genres": [
+        "documentaire"
+      ],
+      "premiumPlus": false,
+      "comingSoon": false,
+      "fingerprint": "chasing-beauty~4c17d9df-eef8-4ed3-9ae9-7fb09a7644b1|Chasing Beauty|281696729|series|streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.166Z"
     },
     "de-verhulstjes~cff9b6b2-5898-47ba-9d12-04bada44ffb9": {
       "path": "de-verhulstjes~cff9b6b2-5898-47ba-9d12-04bada44ffb9",
@@ -3740,22 +3650,22 @@
       "fingerprint": "dexter-new-blood~8389ffe6-a47d-436f-a2a7-7ec3e1542f40|Dexter: New Blood|209623057||streamz|now",
       "fetchedAt": "2026-12-26T16:17:14.994Z"
     },
-    "dexter-resurrection~606ec0d4-259a-4a88-b44c-63ffd25f2e32": {
-      "path": "dexter-resurrection~606ec0d4-259a-4a88-b44c-63ffd25f2e32",
-      "title": "Dexter: Resurrection",
-      "url": "https://www.streamz.be/streamz/dexter-resurrection~606ec0d4-259a-4a88-b44c-63ffd25f2e32",
-      "image": "https://images0.persgroep.net/rcs/ioceewUlP88G4W981g5TUgWNnxg/diocontent/279592111/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Na een schotwond ontwaakt Dexter uit coma en ontdekt dat zijn zoon vermist is. Hij zoekt in NYC naar zijn zoon, maar Batista duikt op. Vader en zoon moeten samen hun duisternis onder ogen zien om te ontsnappen.",
-      "publishedAt": "2026-01-01",
+    "blaze-en-de-monsterwielen~a48be308-49f0-42bd-8790-73de7e5e41ff": {
+      "path": "blaze-en-de-monsterwielen~a48be308-49f0-42bd-8790-73de7e5e41ff",
+      "title": "Blaze en de Monsterwielen",
+      "url": "https://www.streamz.be/streamz/blaze-en-de-monsterwielen~a48be308-49f0-42bd-8790-73de7e5e41ff",
+      "image": "https://images4.persgroep.net/rcs/YNuKykkIXhU8_pT-228ih_8s8YU/diocontent/238876661/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "De rode monstertruck Blaze en zijn slimme jonge chauffeur leven in een wereld vol monstertrucks waarbij ze problemen met wetenschap oplossen.",
+      "publishedAt": "2025-01-01",
       "type": "series",
       "genres": [
-        "misdaad",
-        "drama"
+        "actie",
+        "kinderen"
       ],
       "premiumPlus": false,
       "comingSoon": false,
-      "fingerprint": "dexter-resurrection~606ec0d4-259a-4a88-b44c-63ffd25f2e32|Dexter: Resurrection|279592111||streamz|now",
-      "fetchedAt": "2026-12-26T16:17:15.142Z"
+      "fingerprint": "blaze-en-de-monsterwielen~a48be308-49f0-42bd-8790-73de7e5e41ff|Blaze en de Monsterwielen|238876661||streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.174Z"
     },
     "dexter~a1e402a0-c8ce-4435-bbdf-f3d3fef565a8": {
       "path": "dexter~a1e402a0-c8ce-4435-bbdf-f3d3fef565a8",
@@ -4092,21 +4002,25 @@
       "fingerprint": "dust~c22736a8-8670-4083-abc6-dc3882d4a8fc|Dust|277057047|film|streamz|now",
       "fetchedAt": "2026-12-26T16:17:15.946Z"
     },
-    "dutchie-shore~5422a9e9-5b2a-4193-97a4-e792db6b9bc1": {
-      "path": "dutchie-shore~5422a9e9-5b2a-4193-97a4-e792db6b9bc1",
-      "title": "Dutchie Shore",
-      "url": "https://www.streamz.be/streamz/dutchie-shore~5422a9e9-5b2a-4193-97a4-e792db6b9bc1",
-      "image": "https://images4.persgroep.net/rcs/tno4XmgMYMKCX1rmi6o20doEZw4/diocontent/281559733/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Een zomer vol feestjes, onverwachte romances en confrontaties wacht in Málaga. Tien uitgesproken persoonlijkheden moeten hard werken om hun avondjes uit te verdienen. Ondertussen ontdekken ze wie ze kunnen vertrouwen en wie voor drama zorgt.",
-      "publishedAt": "2026-01-01",
-      "type": "film",
+    "abby-hatcher~1b2fd4ae-c0d1-49ec-b326-7149a6030376": {
+      "path": "abby-hatcher~1b2fd4ae-c0d1-49ec-b326-7149a6030376",
+      "title": "Abby Hatcher",
+      "url": "https://www.streamz.be/streamz/abby-hatcher~1b2fd4ae-c0d1-49ec-b326-7149a6030376",
+      "image": "https://images1.persgroep.net/rcs/ENmTA6FK0wSgpFQm0_MvTrFlUu8/diocontent/281435203/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Een lief meisje helpt haar Fuzzly-vrienden in het hotel van haar familie om gevoelens te verkennen, ongelukjes op te lossen en hun speciale eigenaardigheden te omarmen.",
+      "publishedAt": "2019-01-01",
+      "type": "series",
       "genres": [
-        "reality"
+        "komedie",
+        "animatie",
+        "familie",
+        "avontuur",
+        "fantasie"
       ],
       "premiumPlus": false,
-      "comingSoon": true,
-      "fingerprint": "dutchie-shore~5422a9e9-5b2a-4193-97a4-e792db6b9bc1|Dutchie Shore|281559733||streamz|soon",
-      "fetchedAt": "2026-12-26T16:17:16.006Z"
+      "comingSoon": false,
+      "fingerprint": "abby-hatcher~1b2fd4ae-c0d1-49ec-b326-7149a6030376|Abby Hatcher|281435203||streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.210Z"
     },
     "dutton-ranch~98d88959-125b-45c8-8b43-03451e5f7e39": {
       "path": "dutton-ranch~98d88959-125b-45c8-8b43-03451e5f7e39",
@@ -5413,6 +5327,23 @@
       "comingSoon": false,
       "fingerprint": "het-bestaat~224d65b3-c2a9-42ab-ae20-907d9ce783e6|Het Bestaat|278028728||streamz|now",
       "fetchedAt": "2026-12-26T16:17:20.215Z"
+    },
+    "dexter-resurrection~606ec0d4-259a-4a88-b44c-63ffd25f2e32": {
+      "path": "dexter-resurrection~606ec0d4-259a-4a88-b44c-63ffd25f2e32",
+      "title": "Dexter: Resurrection",
+      "url": "https://www.streamz.be/streamz/dexter-resurrection~606ec0d4-259a-4a88-b44c-63ffd25f2e32",
+      "image": "https://images2.persgroep.net/rcs/HXewua4w_76dxIHVujFEbrAqyRo/diocontent/281676379/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Na een schotwond ontwaakt Dexter uit coma en ontdekt dat zijn zoon vermist is. Hij zoekt in NYC naar zijn zoon, maar Batista duikt op. Vader en zoon moeten samen hun duisternis onder ogen zien om te ontsnappen.",
+      "publishedAt": "2026-01-01",
+      "type": "series",
+      "genres": [
+        "misdaad",
+        "drama"
+      ],
+      "premiumPlus": false,
+      "comingSoon": false,
+      "fingerprint": "dexter-resurrection~606ec0d4-259a-4a88-b44c-63ffd25f2e32|Dexter: Resurrection|281676379||streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.354Z"
     },
     "het-eiland~e66eb418-a4e6-47bb-b08b-8cb232e59ddc": {
       "path": "het-eiland~e66eb418-a4e6-47bb-b08b-8cb232e59ddc",
@@ -7098,24 +7029,21 @@
       "fingerprint": "kung-fu-games~0b3fc925-9017-482f-9ba2-78a982719a97|Kung Fu Games|272996837||plus|now",
       "fetchedAt": "2026-12-26T16:17:24.693Z"
     },
-    "kung-fu-panda-verhalen-vol-superheid~5fd95aaa-43f2-48ea-8dfe-8ff362a7cbe2": {
-      "path": "kung-fu-panda-verhalen-vol-superheid~5fd95aaa-43f2-48ea-8dfe-8ff362a7cbe2",
-      "title": "Kung Fu Panda: Verhalen vol superheid",
-      "url": "https://www.streamz.be/streamz/kung-fu-panda-verhalen-vol-superheid~5fd95aaa-43f2-48ea-8dfe-8ff362a7cbe2",
-      "image": "https://images4.persgroep.net/rcs/jtuJO-z-0mHfExu-rp_cru7-CAs/diocontent/281201843/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Po is nu de Drakenkrijger en traint samen met Shifu en de Vurige Vijf. Ze beleven grappige avonturen en beschermen de vallei tegen nieuwe schurken.",
-      "publishedAt": "2012-01-01",
-      "type": "film",
+    "dutchie-shore~5422a9e9-5b2a-4193-97a4-e792db6b9bc1": {
+      "path": "dutchie-shore~5422a9e9-5b2a-4193-97a4-e792db6b9bc1",
+      "title": "Dutchie Shore",
+      "url": "https://www.streamz.be/streamz/dutchie-shore~5422a9e9-5b2a-4193-97a4-e792db6b9bc1",
+      "image": "https://images4.persgroep.net/rcs/tno4XmgMYMKCX1rmi6o20doEZw4/diocontent/281559733/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Zon, seks en Spaanse fiesta's. De heetste vakantie met de wildste verhalen.",
+      "publishedAt": "2026-01-01",
+      "type": "series",
       "genres": [
-        "komedie",
-        "animatie",
-        "avontuur",
-        "actie"
+        "reality"
       ],
       "premiumPlus": false,
-      "comingSoon": true,
-      "fingerprint": "kung-fu-panda-verhalen-vol-superheid~5fd95aaa-43f2-48ea-8dfe-8ff362a7cbe2|Kung Fu Panda: Verhalen vol superheid|281201843||streamz|soon",
-      "fetchedAt": "2026-12-26T16:17:24.646Z"
+      "comingSoon": false,
+      "fingerprint": "dutchie-shore~5422a9e9-5b2a-4193-97a4-e792db6b9bc1|Dutchie Shore|281559733|series|streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.357Z"
     },
     "lady-scorpions~f8ee66b3-3a99-4cf4-9c6b-39b886e5bbbd": {
       "path": "lady-scorpions~f8ee66b3-3a99-4cf4-9c6b-39b886e5bbbd",
@@ -8080,21 +8008,21 @@
       "fingerprint": "mega-toby~1ef4176c-7617-4057-bcdd-ad40d8c293e2|Mega Toby|248010741||streamz|now",
       "fetchedAt": "2026-12-26T16:17:27.618Z"
     },
-    "megan~7da0e23d-61ec-4741-a3f3-a9ee7c7637ad": {
-      "path": "megan~7da0e23d-61ec-4741-a3f3-a9ee7c7637ad",
-      "title": "Megan",
-      "url": "https://www.streamz.be/streamz/megan~7da0e23d-61ec-4741-a3f3-a9ee7c7637ad",
-      "image": "https://images2.persgroep.net/rcs/b7Zk70KkD3ATNp00QUgZb99l7R0/diocontent/267909437/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "In 'Megan, een bewogen jaar' zien we hoe de influencer Megan 'Temptation Island' Desaever pendelt tussen Oostende en Dubai en dealt met haar succes en de tegenvallers op amoureus, financieel en familiaal vlak.",
+    "het-bewogen-sportjaar-2026-eindejaars~0ac1e537-47fc-499c-a429-eb451f78081c": {
+      "path": "het-bewogen-sportjaar-2026-eindejaars~0ac1e537-47fc-499c-a429-eb451f78081c",
+      "title": "Het Bewogen (sport)jaar 2026 - Eindejaars",
+      "url": "https://www.streamz.be/streamz/het-bewogen-sportjaar-2026-eindejaars~0ac1e537-47fc-499c-a429-eb451f78081c",
+      "image": "https://images4.persgroep.net/rcs/vnl458wk0mndkg3LR5Sq0VdiX7U/diocontent/281562381/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Het bewogen (sport)jaar 2026 blikt met een scherpe mix van stand-up en humor terug op het sportjaar. Grote toernooien, koersverhalen, opvallende randzaken en gênante missers passeren de revue in een eindejaarsconference voor elke sportliefhebber.",
       "publishedAt": "2026-01-01",
-      "type": "series",
+      "type": "film",
       "genres": [
-        "reality"
+        "komedie"
       ],
       "premiumPlus": false,
       "comingSoon": false,
-      "fingerprint": "megan~7da0e23d-61ec-4741-a3f3-a9ee7c7637ad|Megan|267909437||streamz|now",
-      "fetchedAt": "2026-12-26T16:17:27.739Z"
+      "fingerprint": "het-bewogen-sportjaar-2026-eindejaars~0ac1e537-47fc-499c-a429-eb451f78081c|Het Bewogen (sport)jaar 2026 - Eindejaars|281562381||streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.363Z"
     },
     "memory~f9bb2e21-e4d6-44ab-821e-1e85591c7315": {
       "path": "memory~f9bb2e21-e4d6-44ab-821e-1e85591c7315",
@@ -9182,39 +9110,37 @@
       "fingerprint": "one-mile-chapter-two~031a5189-cbdf-4da3-b968-1ecf2a386950|One Mile: Chapter Two|277787716||plus|now",
       "fetchedAt": "2026-12-26T16:17:30.227Z"
     },
-    "onopgelost-campus-antwerpen~6c451bb3-7005-4175-a1ca-c9a841ee3f0f": {
-      "path": "onopgelost-campus-antwerpen~6c451bb3-7005-4175-a1ca-c9a841ee3f0f",
-      "title": "Onopgelost: Campus Antwerpen",
-      "url": "https://www.streamz.be/streamz/onopgelost-campus-antwerpen~6c451bb3-7005-4175-a1ca-c9a841ee3f0f",
-      "image": "https://images1.persgroep.net/rcs/ESR2qPvcf8iTHoNKQrLt2Cyeyu0/diocontent/281393449/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Professor Frederik Plantyn onderzoekt samen met zijn studenten onopgeloste moordzaken. Wanneer het verminkte lichaam van een vermiste vrouw opduikt, leidt hun onderzoek hen naar de duistere kant van de samenleving en begint een race tegen de klok.",
+    "de-uitvaart-van-2026-eindejaars~40695e9e-7579-4bf0-a103-d3c1f06efe66": {
+      "path": "de-uitvaart-van-2026-eindejaars~40695e9e-7579-4bf0-a103-d3c1f06efe66",
+      "title": "De uitvaart van 2026 - Eindejaars",
+      "url": "https://www.streamz.be/streamz/de-uitvaart-van-2026-eindejaars~40695e9e-7579-4bf0-a103-d3c1f06efe66",
+      "image": "https://images2.persgroep.net/rcs/ahJDKp7xG1KZNEky6BdRIqZoXEk/diocontent/281565628/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "De uitvaart van 2026 is een satirische eindejaarsshow waarin het jaar 2026 geen klassieke conference krijgt, maar een volledige begrafenisplechtigheid met urne, rituelen en muzikale intermezzo's.",
       "publishedAt": "2026-01-01",
       "type": "film",
       "genres": [
-        "misdaad",
-        "drama"
-      ],
-      "premiumPlus": false,
-      "comingSoon": true,
-      "fingerprint": "onopgelost-campus-antwerpen~6c451bb3-7005-4175-a1ca-c9a841ee3f0f|Onopgelost: Campus Antwerpen|281393449||streamz|soon",
-      "fetchedAt": "2026-12-26T16:17:30.217Z"
-    },
-    "onopgelost~e17a7caa-f4fd-4af6-8061-d3f8a27d5e89": {
-      "path": "onopgelost~e17a7caa-f4fd-4af6-8061-d3f8a27d5e89",
-      "title": "Onopgelost",
-      "url": "https://www.streamz.be/streamz/onopgelost~e17a7caa-f4fd-4af6-8061-d3f8a27d5e89",
-      "image": "https://images0.persgroep.net/rcs/PbqaQk7UaO3H9nddNaklZ7ILCiU/diocontent/251554768/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Mia van der Linden is prof criminologie die een kleine groep studenten uitkiest om cold cases op te lossen. De stille Ninthe, knappe Jochem, bitchy Vera, nuchtere Charlie en Melvin met een fotografisch geheugen worden door Mia uitgedaagd om met oude bewijzen een nieuwe ingang in de cases te vinden.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad",
-        "drama"
+        "komedie"
       ],
       "premiumPlus": false,
       "comingSoon": false,
-      "fingerprint": "onopgelost~e17a7caa-f4fd-4af6-8061-d3f8a27d5e89|Onopgelost|251554768||streamz|now",
-      "fetchedAt": "2026-12-26T16:17:30.291Z"
+      "fingerprint": "de-uitvaart-van-2026-eindejaars~40695e9e-7579-4bf0-a103-d3c1f06efe66|De uitvaart van 2026 - Eindejaars|281565628||streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.364Z"
+    },
+    "de-kleine-chef-show~ae9e4393-a0fb-4ef8-87fd-bc6f21281bd8": {
+      "path": "de-kleine-chef-show~ae9e4393-a0fb-4ef8-87fd-bc6f21281bd8",
+      "title": "De Kleine Chef Show",
+      "url": "https://www.streamz.be/streamz/de-kleine-chef-show~ae9e4393-a0fb-4ef8-87fd-bc6f21281bd8",
+      "image": "https://images4.persgroep.net/rcs/optuOyeMJNvuV2oLxXC-yqxW6gE/diocontent/281228028/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "De avonturen van een klein groen personage dat piepkleine plantaardige gerechten maakt.",
+      "publishedAt": "2022-01-01",
+      "type": "series",
+      "genres": [
+        "animatie"
+      ],
+      "premiumPlus": false,
+      "comingSoon": false,
+      "fingerprint": "de-kleine-chef-show~ae9e4393-a0fb-4ef8-87fd-bc6f21281bd8|De Kleine Chef Show|281228028||streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.430Z"
     },
     "onzen-tour~ca21bb94-b4fe-4ced-8e5a-9f22900f77d7": {
       "path": "onzen-tour~ca21bb94-b4fe-4ced-8e5a-9f22900f77d7",
@@ -9307,55 +9233,58 @@
       "fingerprint": "out-come-the-wolves~4c63490e-3624-492b-8073-7a8637f5b21e|Out Come the Wolves|270439483||streamz|now",
       "fetchedAt": "2026-12-26T16:17:30.464Z"
     },
-    "out-of-the-furnace~ee4ca96a-2e38-4be6-8ffd-865d51f50564": {
-      "path": "out-of-the-furnace~ee4ca96a-2e38-4be6-8ffd-865d51f50564",
-      "title": "Out of the Furnace",
-      "url": "https://www.streamz.be/streamz/out-of-the-furnace~ee4ca96a-2e38-4be6-8ffd-865d51f50564",
-      "image": "https://images4.persgroep.net/rcs/f66CMQaKyIpKvEL3SiRpKWrPr0g/diocontent/277568022/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Russell en zijn jongere broer Rodney groeiden op in een klein industriestadje. Ze droomden van ontsnappen en elders een beter leven opbouwen, maar het lot besliste anders.",
-      "publishedAt": "2013-01-01",
-      "type": "film",
-      "genres": [
-        "drama",
-        "thriller"
-      ],
-      "premiumPlus": false,
-      "comingSoon": false,
-      "fingerprint": "out-of-the-furnace~ee4ca96a-2e38-4be6-8ffd-865d51f50564|Out of the Furnace|277568022|film|streamz|now",
-      "fetchedAt": "2026-12-26T16:17:30.545Z"
-    },
-    "outlander-blood-of-my-blood~faf5d319-3499-4980-aee0-df0110b48202": {
-      "path": "outlander-blood-of-my-blood~faf5d319-3499-4980-aee0-df0110b48202",
-      "title": "Outlander: Blood of My Blood",
-      "url": "https://www.streamz.be/streamz/outlander-blood-of-my-blood~faf5d319-3499-4980-aee0-df0110b48202",
-      "image": "https://images0.persgroep.net/rcs/KKA3lKgPUUc9JZiD_7zZ6G7KmKM/diocontent/278082081/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Deze prequel volgt het liefdesverhaal van Jamie Frasers ouders, Ellen MacKenzie en Brian Fraser. Het laat zien hoe ver iemand durft te gaan uit liefde in een tijd waarin huwelijken vaak strategisch waren voor politieke of financiële redenen.",
+    "onopgelost-campus-antwerpen~6c451bb3-7005-4175-a1ca-c9a841ee3f0f": {
+      "path": "onopgelost-campus-antwerpen~6c451bb3-7005-4175-a1ca-c9a841ee3f0f",
+      "title": "Onopgelost: Campus Antwerpen",
+      "url": "https://www.streamz.be/streamz/onopgelost-campus-antwerpen~6c451bb3-7005-4175-a1ca-c9a841ee3f0f",
+      "image": "https://images1.persgroep.net/rcs/ESR2qPvcf8iTHoNKQrLt2Cyeyu0/diocontent/281393449/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Professor Frederik Plantyn onderzoekt samen met zijn studenten onopgeloste moordzaken. Wanneer het verminkte lichaam van een vermiste vrouw opduikt, leidt hun onderzoek hen naar de duistere kant van de samenleving en begint een race tegen de klok.",
       "publishedAt": "2026-01-01",
       "type": "series",
       "genres": [
+        "misdaad",
         "drama"
       ],
       "premiumPlus": false,
       "comingSoon": false,
-      "fingerprint": "outlander-blood-of-my-blood~faf5d319-3499-4980-aee0-df0110b48202|Outlander: Blood of My Blood|278082081||streamz|now",
-      "fetchedAt": "2026-12-26T16:17:30.497Z"
+      "fingerprint": "onopgelost-campus-antwerpen~6c451bb3-7005-4175-a1ca-c9a841ee3f0f|Onopgelost: Campus Antwerpen|281393449|series|streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.583Z"
     },
-    "over-de-oceaan~e3396072-93c0-43e9-ac52-38bd4bd0346d": {
-      "path": "over-de-oceaan~e3396072-93c0-43e9-ac52-38bd4bd0346d",
-      "title": "Over De Oceaan",
-      "url": "https://www.streamz.be/streamz/over-de-oceaan~e3396072-93c0-43e9-ac52-38bd4bd0346d",
-      "image": "https://images4.persgroep.net/rcs/0f3JR3dwXkmY1C7bN6k1r2qkWaM/diocontent/278795665/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "In Over De Oceaan zeilen zes bekende avonturiers de oceaan over met een zeiljacht. Een maand en 5.000 kilometer lang zijn ze op de zee, de wind en zichzelf aangewezen.",
-      "publishedAt": "2026-01-01",
+    "kung-fu-panda-verhalen-vol-superheid~5fd95aaa-43f2-48ea-8dfe-8ff362a7cbe2": {
+      "path": "kung-fu-panda-verhalen-vol-superheid~5fd95aaa-43f2-48ea-8dfe-8ff362a7cbe2",
+      "title": "Kung Fu Panda: Verhalen vol superheid",
+      "url": "https://www.streamz.be/streamz/kung-fu-panda-verhalen-vol-superheid~5fd95aaa-43f2-48ea-8dfe-8ff362a7cbe2",
+      "image": "https://images4.persgroep.net/rcs/jtuJO-z-0mHfExu-rp_cru7-CAs/diocontent/281201843/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Po is nu de Drakenkrijger en traint samen met Shifu en de Vurige Vijf. Ze beleven grappige avonturen en beschermen de vallei tegen nieuwe schurken.",
+      "publishedAt": "2012-01-01",
       "type": "series",
       "genres": [
+        "komedie",
+        "animatie",
         "avontuur",
-        "reality"
+        "actie"
       ],
       "premiumPlus": false,
       "comingSoon": false,
-      "fingerprint": "over-de-oceaan~e3396072-93c0-43e9-ac52-38bd4bd0346d|Over De Oceaan|278795665||streamz|now",
-      "fetchedAt": "2026-12-26T16:17:30.686Z"
+      "fingerprint": "kung-fu-panda-verhalen-vol-superheid~5fd95aaa-43f2-48ea-8dfe-8ff362a7cbe2|Kung Fu Panda: Verhalen vol superheid|281201843||streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.593Z"
+    },
+    "onopgelost~e17a7caa-f4fd-4af6-8061-d3f8a27d5e89": {
+      "path": "onopgelost~e17a7caa-f4fd-4af6-8061-d3f8a27d5e89",
+      "title": "Onopgelost",
+      "url": "https://www.streamz.be/streamz/onopgelost~e17a7caa-f4fd-4af6-8061-d3f8a27d5e89",
+      "image": "https://images0.persgroep.net/rcs/PbqaQk7UaO3H9nddNaklZ7ILCiU/diocontent/251554768/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Mia van der Linden is prof criminologie die een kleine groep studenten uitkiest om cold cases op te lossen. De stille Ninthe, knappe Jochem, bitchy Vera, nuchtere Charlie en Melvin met een fotografisch geheugen worden door Mia uitgedaagd om met oude bewijzen een nieuwe ingang in de cases te vinden.",
+      "publishedAt": "2024-01-01",
+      "type": "series",
+      "genres": [
+        "misdaad",
+        "drama"
+      ],
+      "premiumPlus": false,
+      "comingSoon": false,
+      "fingerprint": "onopgelost~e17a7caa-f4fd-4af6-8061-d3f8a27d5e89|Onopgelost|251554768|series|streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.594Z"
     },
     "paddington-in-peru~1d16669a-44cc-4a7a-b81a-6dba729026f3": {
       "path": "paddington-in-peru~1d16669a-44cc-4a7a-b81a-6dba729026f3",
@@ -9529,6 +9458,24 @@
       "comingSoon": false,
       "fingerprint": "paw-patrol~9739ce58-73e7-4ffc-9ac8-1f6def15658f|PAW Patrol|221405973||streamz|now",
       "fetchedAt": "2026-12-26T16:17:30.967Z"
+    },
+    "de-pinguins-van-madagascar~a9b126f6-c460-41e6-8725-b2db94e5720e": {
+      "path": "de-pinguins-van-madagascar~a9b126f6-c460-41e6-8725-b2db94e5720e",
+      "title": "De Pinguïns van Madagascar",
+      "url": "https://www.streamz.be/streamz/de-pinguins-van-madagascar~a9b126f6-c460-41e6-8725-b2db94e5720e",
+      "image": "https://images0.persgroep.net/rcs/LIgHEAvQE6i6Suuc5Lv_MZwEDxk/diocontent/281232676/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Voor het oog van de bezoekers zijn Skipper, Kowalski, Rico en Private gewoon schattige pinguïns. Zodra niemand kijkt, runnen deze geheime commando's de Central Park Zoo. Hun grootste uitdaging? De luidruchtige maki-koning Julien in toom houden.",
+      "publishedAt": "2009-01-01",
+      "type": "series",
+      "genres": [
+        "animatie",
+        "avontuur",
+        "actie"
+      ],
+      "premiumPlus": false,
+      "comingSoon": false,
+      "fingerprint": "de-pinguins-van-madagascar~a9b126f6-c460-41e6-8725-b2db94e5720e|De Pinguïns van Madagascar|281232676||streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.607Z"
     },
     "pay-it-forward~8af5ba05-30f1-4868-bce9-45187c7e181c": {
       "path": "pay-it-forward~8af5ba05-30f1-4868-bce9-45187c7e181c",
@@ -11064,24 +11011,22 @@
       "fingerprint": "rosa-de-kleine-bloemenfee~79803b74-6e54-4a89-a53e-0997eea1ed30|Rosa, de Kleine Bloemenfee|246043541||streamz|now",
       "fetchedAt": "2026-12-26T16:17:35.274Z"
     },
-    "rubble-crew~6baa4b72-adb1-4922-a06c-3d2a0eba2e36": {
-      "path": "rubble-crew~6baa4b72-adb1-4922-a06c-3d2a0eba2e36",
-      "title": "Rubble & Crew",
-      "url": "https://www.streamz.be/streamz/rubble-crew~6baa4b72-adb1-4922-a06c-3d2a0eba2e36",
-      "image": "https://images2.persgroep.net/rcs/RGrLISoD4hWzpTFso6571jvg4Bs/diocontent/269661001/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Rubble gaat op spannende avonturen met een hele nieuwe groep pups. De pups maken gebruik van indrukwekkende bouwvoertuigen om dingen te bouwen en te repareren in het stadje Bouwerdam.",
-      "publishedAt": "2025-01-01",
+    "out-of-the-furnace~ee4ca96a-2e38-4be6-8ffd-865d51f50564": {
+      "path": "out-of-the-furnace~ee4ca96a-2e38-4be6-8ffd-865d51f50564",
+      "title": "Out of the Furnace",
+      "url": "https://www.streamz.be/streamz/out-of-the-furnace~ee4ca96a-2e38-4be6-8ffd-865d51f50564",
+      "image": "https://images4.persgroep.net/rcs/f66CMQaKyIpKvEL3SiRpKWrPr0g/diocontent/277568022/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Russell en zijn jongere broer Rodney groeiden op in een klein industriestadje. Ze droomden van ontsnappen en elders een beter leven opbouwen, maar het lot besliste anders.",
+      "publishedAt": "2013-01-01",
       "type": "film",
       "genres": [
-        "komedie",
-        "animatie",
-        "avontuur",
-        "kinderen"
+        "drama",
+        "thriller"
       ],
       "premiumPlus": false,
-      "comingSoon": true,
-      "fingerprint": "rubble-crew~6baa4b72-adb1-4922-a06c-3d2a0eba2e36|Rubble & Crew|269661001||streamz|soon",
-      "fetchedAt": "2026-12-26T16:17:35.332Z"
+      "comingSoon": false,
+      "fingerprint": "out-of-the-furnace~ee4ca96a-2e38-4be6-8ffd-865d51f50564|Out of the Furnace|277568022||streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.624Z"
     },
     "rust~4ec54d60-5628-4e10-be0c-d109cbf5b578": {
       "path": "rust~4ec54d60-5628-4e10-be0c-d109cbf5b578",
@@ -11100,25 +11045,21 @@
       "fingerprint": "rust~4ec54d60-5628-4e10-be0c-d109cbf5b578|Rust|272120906||streamz|now",
       "fetchedAt": "2026-12-26T16:17:35.405Z"
     },
-    "rusty-rivets~ed27944c-2ac3-4a60-b7b0-722543d5e375": {
-      "path": "rusty-rivets~ed27944c-2ac3-4a60-b7b0-722543d5e375",
-      "title": "Rusty Rivets",
-      "url": "https://www.streamz.be/streamz/rusty-rivets~ed27944c-2ac3-4a60-b7b0-722543d5e375",
-      "image": "https://images3.persgroep.net/rcs/ZXVI6JtLHxMVHuXOv8HtREiMvzw/diocontent/281562794/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Wanneer er een belangrijke klus geklaard moet worden, weet de tienjarige Rusty Rivets altijd raad! Samen met zijn beste vriendin Ruby bedenkt hij de gekste en coolste uitvindingen door oude onderdelen en voorwerpen een nieuw leven te geven.",
-      "publishedAt": "2016-01-01",
-      "type": "film",
+    "outlander-blood-of-my-blood~faf5d319-3499-4980-aee0-df0110b48202": {
+      "path": "outlander-blood-of-my-blood~faf5d319-3499-4980-aee0-df0110b48202",
+      "title": "Outlander: Blood of My Blood",
+      "url": "https://www.streamz.be/streamz/outlander-blood-of-my-blood~faf5d319-3499-4980-aee0-df0110b48202",
+      "image": "https://images4.persgroep.net/rcs/xQbym9onmRytevRs9uJhz0w14Xs/diocontent/281676395/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Deze prequel volgt het liefdesverhaal van Jamie Frasers ouders, Ellen MacKenzie en Brian Fraser. Het laat zien hoe ver iemand durft te gaan uit liefde in een tijd waarin huwelijken vaak strategisch waren voor politieke of financiële redenen.",
+      "publishedAt": "2026-01-01",
+      "type": "series",
       "genres": [
-        "komedie",
-        "familie",
-        "drama",
-        "kinderen",
-        "sciencefiction"
+        "drama"
       ],
       "premiumPlus": false,
-      "comingSoon": true,
-      "fingerprint": "rusty-rivets~ed27944c-2ac3-4a60-b7b0-722543d5e375|Rusty Rivets|281562794||streamz|soon",
-      "fetchedAt": "2026-12-26T16:17:35.406Z"
+      "comingSoon": false,
+      "fingerprint": "outlander-blood-of-my-blood~faf5d319-3499-4980-aee0-df0110b48202|Outlander: Blood of My Blood|281676395||streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.745Z"
     },
     "safe-harbor~0f2a7b68-6edc-447a-8e6c-ac902656c1bd": {
       "path": "safe-harbor~0f2a7b68-6edc-447a-8e6c-ac902656c1bd",
@@ -11890,25 +11831,6 @@
       "fingerprint": "skunk~8c1dd41d-015e-4a2e-8154-66d3fbdc16d2|Skunk|267982330|film|streamz|now",
       "fetchedAt": "2026-12-26T16:17:37.588Z"
     },
-    "smurfs~d8e27b90-ee8e-462c-a060-633e7fb6f94c": {
-      "path": "smurfs~d8e27b90-ee8e-462c-a060-633e7fb6f94c",
-      "title": "Smurfs",
-      "url": "https://www.streamz.be/streamz/smurfs~d8e27b90-ee8e-462c-a060-633e7fb6f94c",
-      "image": "https://images0.persgroep.net/rcs/cHaRpjzLbj0PQP6bnfziTp3WPSo/diocontent/264733145/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Wanneer Papa Smurf wordt ontvoerd door de kwaadaardige tovenaars Razamel en Gargamel, leidt Smurfin de Smurfen naar de echte wereld om hem te redden. Met nieuwe vrienden moeten ze ontdekken wat hun lot bepaalt om het universum te redden.",
-      "publishedAt": "2025-01-01",
-      "type": "film",
-      "genres": [
-        "animatie",
-        "avontuur",
-        "kinderen",
-        "muziek"
-      ],
-      "premiumPlus": true,
-      "comingSoon": false,
-      "fingerprint": "smurfs~d8e27b90-ee8e-462c-a060-633e7fb6f94c|Smurfs|264733145||plus|now",
-      "fetchedAt": "2026-12-26T16:17:37.559Z"
-    },
     "source-code~b2c240db-3a35-40fd-878b-dee1b989e83d": {
       "path": "source-code~b2c240db-3a35-40fd-878b-dee1b989e83d",
       "title": "Source Code",
@@ -11995,22 +11917,22 @@
       "fingerprint": "spongebob-op-piratenpad~ee66f09f-3001-42a4-b977-934ec97f4f11|SpongeBob op Piratenpad|275621983||plus|now",
       "fetchedAt": "2026-12-26T16:17:37.754Z"
     },
-    "spongebob-squarepants~931c3159-f056-4dfe-8f6d-7081e7f4e369": {
-      "path": "spongebob-squarepants~931c3159-f056-4dfe-8f6d-7081e7f4e369",
-      "title": "SpongeBob SquarePants",
-      "url": "https://www.streamz.be/streamz/spongebob-squarepants~931c3159-f056-4dfe-8f6d-7081e7f4e369",
-      "image": "https://images3.persgroep.net/rcs/uAs95yNNt4_r35hkgAnyundyqxY/diocontent/238890963/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "SpongeBob SquarePants is een gele zeespons die diep in de oceaan leeft in het onderwaterstadje Bikinibroek. Samen met zijn maatje Patrick de roze zeester beleeft SpongeBob de gekste en spannendste avonturen.",
-      "publishedAt": "2024-01-01",
-      "type": "film",
+    "paw-patrol~9739ce58-73e7-4ffc-9ac8-1f6def15658f/seizoen-1": {
+      "path": "paw-patrol~9739ce58-73e7-4ffc-9ac8-1f6def15658f/seizoen-1",
+      "title": "PAW Patrol",
+      "url": "https://www.streamz.be/streamz/paw-patrol~9739ce58-73e7-4ffc-9ac8-1f6def15658f/seizoen-1",
+      "image": "https://images4.persgroep.net/rcs/QSx8JzbprGVNTJ58uopdOKGJeGg/diocontent/238418664/_alter?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "PAW Patrol is een avontuurlijke serie over een reddingsteam bestaande uit zeven heldhaftige puppy's: Chase, Everest, Marshall, Rocky, Rubble, Skye en Zuma.",
+      "publishedAt": "2026-01-01",
+      "type": "series",
       "genres": [
-        "drama",
+        "actie",
         "kinderen"
       ],
       "premiumPlus": false,
-      "comingSoon": true,
-      "fingerprint": "spongebob-squarepants~931c3159-f056-4dfe-8f6d-7081e7f4e369|SpongeBob SquarePants|238890963||streamz|soon",
-      "fetchedAt": "2026-12-26T16:17:38.135Z"
+      "comingSoon": false,
+      "fingerprint": "paw-patrol~9739ce58-73e7-4ffc-9ac8-1f6def15658f/seizoen-1|PAW Patrol (Sz1)|238418664||streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.834Z"
     },
     "spring~1195e4aa-d579-451a-9121-4bf8248c6106": {
       "path": "spring~1195e4aa-d579-451a-9121-4bf8248c6106",
@@ -12839,22 +12761,25 @@
       "fingerprint": "the-f-ward~2b58c3ef-b953-4c0c-b7db-1022aa244d6e|The F Ward|275622192||streamz|now",
       "fetchedAt": "2026-12-26T16:17:40.604Z"
     },
-    "the-fire-that-took-her~d08818cc-940a-4b96-86a8-ed0bc919fb85": {
-      "path": "the-fire-that-took-her~d08818cc-940a-4b96-86a8-ed0bc919fb85",
-      "title": "The Fire That Took Her",
-      "url": "https://www.streamz.be/streamz/the-fire-that-took-her~d08818cc-940a-4b96-86a8-ed0bc919fb85",
-      "image": "https://images0.persgroep.net/rcs/-c7-wFXsbsbcQ-bc-x6QP9UKxj4/diocontent/270393074/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Een indringende documentaire over Judy Malinowski, die een brute aanval overleefde en als eerste ooit in haar eigen moordzaak getuigde in haar strijd voor gerechtigheid.",
-      "publishedAt": "2022-01-01",
-      "type": "film",
+    "rusty-rivets~ed27944c-2ac3-4a60-b7b0-722543d5e375": {
+      "path": "rusty-rivets~ed27944c-2ac3-4a60-b7b0-722543d5e375",
+      "title": "Rusty Rivets",
+      "url": "https://www.streamz.be/streamz/rusty-rivets~ed27944c-2ac3-4a60-b7b0-722543d5e375",
+      "image": "https://images3.persgroep.net/rcs/ZXVI6JtLHxMVHuXOv8HtREiMvzw/diocontent/281562794/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Wanneer er een belangrijke klus geklaard moet worden, weet de tienjarige Rusty Rivets altijd raad! Samen met zijn beste vriendin Ruby bedenkt hij de gekste en coolste uitvindingen door oude onderdelen en voorwerpen een nieuw leven te geven.",
+      "publishedAt": "2016-01-01",
+      "type": "series",
       "genres": [
-        "misdaad",
-        "documentaire"
+        "komedie",
+        "familie",
+        "drama",
+        "kinderen",
+        "sciencefiction"
       ],
       "premiumPlus": false,
       "comingSoon": false,
-      "fingerprint": "the-fire-that-took-her~d08818cc-940a-4b96-86a8-ed0bc919fb85|The Fire That Took Her|270393074|film|streamz|now",
-      "fetchedAt": "2026-12-26T16:17:40.600Z"
+      "fingerprint": "rusty-rivets~ed27944c-2ac3-4a60-b7b0-722543d5e375|Rusty Rivets|281562794||streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.885Z"
     },
     "the-friend~386ebe6d-a500-45f9-b0d5-8f8695f57428": {
       "path": "the-friend~386ebe6d-a500-45f9-b0d5-8f8695f57428",
@@ -13576,21 +13501,22 @@
       "fingerprint": "the-stand~fd35057a-bc11-4e12-a8c1-61db05836cf7|The Stand|272634262||streamz|now",
       "fetchedAt": "2026-12-26T16:17:42.753Z"
     },
-    "the-strangers-chapter-3~fd8858d4-5241-4692-b41b-cd6879c59299": {
-      "path": "the-strangers-chapter-3~fd8858d4-5241-4692-b41b-cd6879c59299",
-      "title": "The Strangers: Chapter 3",
-      "url": "https://www.streamz.be/streamz/the-strangers-chapter-3~fd8858d4-5241-4692-b41b-cd6879c59299",
-      "image": "https://images0.persgroep.net/rcs/cMFG6HE4afvo3reT7Xd8Zluoun0/diocontent/280432521/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "In het meest meedogenloze hoofdstuk komt Maya oog in oog te staan met de gemaskerde moordenaars en ontdekt ze dat de enige uitweg uit de nachtmerrie erin ligt.",
-      "publishedAt": "2026-01-01",
-      "type": "film",
+    "spongebob-squarepants~931c3159-f056-4dfe-8f6d-7081e7f4e369": {
+      "path": "spongebob-squarepants~931c3159-f056-4dfe-8f6d-7081e7f4e369",
+      "title": "SpongeBob SquarePants",
+      "url": "https://www.streamz.be/streamz/spongebob-squarepants~931c3159-f056-4dfe-8f6d-7081e7f4e369",
+      "image": "https://images3.persgroep.net/rcs/uAs95yNNt4_r35hkgAnyundyqxY/diocontent/238890963/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "SpongeBob SquarePants is een gele zeespons die diep in de oceaan leeft in het onderwaterstadje Bikinibroek. Samen met zijn maatje Patrick de roze zeester beleeft SpongeBob de gekste en spannendste avonturen.",
+      "publishedAt": "2024-01-01",
+      "type": "series",
       "genres": [
-        "horror"
+        "drama",
+        "kinderen"
       ],
       "premiumPlus": false,
-      "comingSoon": true,
-      "fingerprint": "the-strangers-chapter-3~fd8858d4-5241-4692-b41b-cd6879c59299|The Strangers: Chapter 3|280432521||streamz|soon",
-      "fetchedAt": "2026-12-26T16:17:42.864Z"
+      "comingSoon": false,
+      "fingerprint": "spongebob-squarepants~931c3159-f056-4dfe-8f6d-7081e7f4e369|SpongeBob SquarePants|238890963||streamz|now",
+      "fetchedAt": "2026-12-30T11:21:28.930Z"
     },
     "the-undeclared-war~43bd6323-adb5-4e99-af0d-8aa4b85d369d": {
       "path": "the-undeclared-war~43bd6323-adb5-4e99-af0d-8aa4b85d369d",
@@ -13956,22 +13882,21 @@
       "fingerprint": "trust~d3466741-d816-45a7-88c2-9862d4105cd5|Trust|270372947||plus|now",
       "fetchedAt": "2026-12-26T16:17:43.613Z"
     },
-    "tulsa-king~f7e5da62-9209-4c83-95d2-0b58126de24c": {
-      "path": "tulsa-king~f7e5da62-9209-4c83-95d2-0b58126de24c",
-      "title": "Tulsa King",
-      "url": "https://www.streamz.be/streamz/tulsa-king~f7e5da62-9209-4c83-95d2-0b58126de24c",
-      "image": "https://images3.persgroep.net/rcs/Di4J7ZdlK6OI3jVlU0ZEjq3utc0/diocontent/281540108/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Nadat hij uit de gevangenis komt, wordt maffiabaas Dwight 'The General' Manfredi verbannen naar Tulsa in Oklahoma. Daar bouwt hij een nieuw misdaadimperium op met enkele nieuwe, bijzondere bondgenoten. Met Sylvester Stallone in de hoofdrol.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
+    "the-strangers-chapter-3~fd8858d4-5241-4692-b41b-cd6879c59299": {
+      "path": "the-strangers-chapter-3~fd8858d4-5241-4692-b41b-cd6879c59299",
+      "title": "The Strangers: Chapter 3",
+      "url": "https://www.streamz.be/streamz/the-strangers-chapter-3~fd8858d4-5241-4692-b41b-cd6879c59299",
+      "image": "https://images0.persgroep.net/rcs/cMFG6HE4afvo3reT7Xd8Zluoun0/diocontent/280432521/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "In het meest meedogenloze hoofdstuk komt Maya oog in oog te staan met de gemaskerde moordenaars en ontdekt ze dat de enige uitweg uit de nachtmerrie erin ligt.",
+      "publishedAt": "2026-01-01",
+      "type": "film",
       "genres": [
-        "misdaad",
-        "drama"
+        "horror"
       ],
-      "premiumPlus": false,
+      "premiumPlus": true,
       "comingSoon": false,
-      "fingerprint": "tulsa-king~f7e5da62-9209-4c83-95d2-0b58126de24c|Tulsa King|281540108|series|streamz|now",
-      "fetchedAt": "2026-12-26T16:17:43.718Z"
+      "fingerprint": "the-strangers-chapter-3~fd8858d4-5241-4692-b41b-cd6879c59299|The Strangers: Chapter 3|280432521||plus|now",
+      "fetchedAt": "2026-12-30T11:21:29.031Z"
     },
     "twisted~0bc129b0-8714-4275-9d01-5a9fec9fd2cb": {
       "path": "twisted~0bc129b0-8714-4275-9d01-5a9fec9fd2cb",
@@ -15045,6 +14970,92 @@
       "comingSoon": false,
       "fingerprint": "zot~957eb54f-e8c3-48dc-a2e0-972ff91d2c24|Zot!|268529582|series|streamz|now",
       "fetchedAt": "2026-12-26T16:17:46.609Z"
+    },
+    "over-de-oceaan~e3396072-93c0-43e9-ac52-38bd4bd0346d": {
+      "path": "over-de-oceaan~e3396072-93c0-43e9-ac52-38bd4bd0346d",
+      "title": "Over De Oceaan",
+      "url": "https://www.streamz.be/streamz/over-de-oceaan~e3396072-93c0-43e9-ac52-38bd4bd0346d",
+      "image": "https://images4.persgroep.net/rcs/om3aHnxYyVYQ81oRK2qIUWz-teA/diocontent/280651846/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "In Over De Oceaan zeilen zes bekende avonturiers de oceaan over met een zeiljacht. Een maand en 5.000 kilometer lang zijn ze op de zee, de wind en zichzelf aangewezen.",
+      "publishedAt": "2026-01-01",
+      "type": "series",
+      "genres": [
+        "avontuur",
+        "reality"
+      ],
+      "premiumPlus": false,
+      "comingSoon": false,
+      "fingerprint": "over-de-oceaan~e3396072-93c0-43e9-ac52-38bd4bd0346d|Over De Oceaan|280651846||streamz|now",
+      "fetchedAt": "2026-12-30T11:21:29.039Z"
+    },
+    "rubble-crew~6baa4b72-adb1-4922-a06c-3d2a0eba2e36": {
+      "path": "rubble-crew~6baa4b72-adb1-4922-a06c-3d2a0eba2e36",
+      "title": "Rubble & Crew",
+      "url": "https://www.streamz.be/streamz/rubble-crew~6baa4b72-adb1-4922-a06c-3d2a0eba2e36",
+      "image": "https://images2.persgroep.net/rcs/RGrLISoD4hWzpTFso6571jvg4Bs/diocontent/269661001/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Rubble gaat op spannende avonturen met een hele nieuwe groep pups. De pups maken gebruik van indrukwekkende bouwvoertuigen om dingen te bouwen en te repareren in het stadje Bouwerdam.",
+      "publishedAt": "2025-01-01",
+      "type": "series",
+      "genres": [
+        "komedie",
+        "animatie",
+        "avontuur",
+        "kinderen"
+      ],
+      "premiumPlus": false,
+      "comingSoon": false,
+      "fingerprint": "rubble-crew~6baa4b72-adb1-4922-a06c-3d2a0eba2e36|Rubble & Crew|269661001||streamz|now",
+      "fetchedAt": "2026-12-30T11:21:29.093Z"
+    },
+    "tulsa-king~f7e5da62-9209-4c83-95d2-0b58126de24c": {
+      "path": "tulsa-king~f7e5da62-9209-4c83-95d2-0b58126de24c",
+      "title": "Tulsa King",
+      "url": "https://www.streamz.be/streamz/tulsa-king~f7e5da62-9209-4c83-95d2-0b58126de24c",
+      "image": "https://images3.persgroep.net/rcs/Di4J7ZdlK6OI3jVlU0ZEjq3utc0/diocontent/281540108/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Nadat hij uit de gevangenis komt, wordt maffiabaas Dwight 'The General' Manfredi verbannen naar Tulsa in Oklahoma. Daar bouwt hij een nieuw misdaadimperium op met enkele nieuwe, bijzondere bondgenoten. Met Sylvester Stallone in de hoofdrol.",
+      "publishedAt": "2024-01-01",
+      "type": "series",
+      "genres": [
+        "misdaad",
+        "drama"
+      ],
+      "premiumPlus": false,
+      "comingSoon": false,
+      "fingerprint": "tulsa-king~f7e5da62-9209-4c83-95d2-0b58126de24c|Tulsa King|281540108||streamz|now",
+      "fetchedAt": "2026-12-30T11:21:29.216Z"
+    },
+    "the-fire-that-took-her~d08818cc-940a-4b96-86a8-ed0bc919fb85": {
+      "path": "the-fire-that-took-her~d08818cc-940a-4b96-86a8-ed0bc919fb85",
+      "title": "The Fire That Took Her",
+      "url": "https://www.streamz.be/streamz/the-fire-that-took-her~d08818cc-940a-4b96-86a8-ed0bc919fb85",
+      "image": "https://images0.persgroep.net/rcs/-c7-wFXsbsbcQ-bc-x6QP9UKxj4/diocontent/270393074/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Een indringende documentaire over Judy Malinowski, die een brute aanval overleefde en als eerste ooit in haar eigen moordzaak getuigde in haar strijd voor gerechtigheid.",
+      "publishedAt": "2022-01-01",
+      "type": "film",
+      "genres": [
+        "misdaad",
+        "documentaire"
+      ],
+      "premiumPlus": false,
+      "comingSoon": false,
+      "fingerprint": "the-fire-that-took-her~d08818cc-940a-4b96-86a8-ed0bc919fb85|The Fire That Took Her|270393074||streamz|now",
+      "fetchedAt": "2026-12-30T11:21:29.246Z"
+    },
+    "megan~7da0e23d-61ec-4741-a3f3-a9ee7c7637ad": {
+      "path": "megan~7da0e23d-61ec-4741-a3f3-a9ee7c7637ad",
+      "title": "Megan",
+      "url": "https://www.streamz.be/streamz/megan~7da0e23d-61ec-4741-a3f3-a9ee7c7637ad",
+      "image": "https://images2.persgroep.net/rcs/b7Zk70KkD3ATNp00QUgZb99l7R0/diocontent/267909437/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "In 'Megan, een bewogen jaar' zien we hoe de influencer Megan 'Temptation Island' Desaever pendelt tussen Oostende en Dubai en dealt met haar succes en de tegenvallers op amoureus, financieel en familiaal vlak.",
+      "publishedAt": "2026-01-01",
+      "type": "series",
+      "genres": [
+        "reality"
+      ],
+      "premiumPlus": false,
+      "comingSoon": true,
+      "fingerprint": "megan~7da0e23d-61ec-4741-a3f3-a9ee7c7637ad|Megan|267909437||streamz|soon",
+      "fetchedAt": "2026-12-30T11:21:29.465Z"
     }
   }
 }

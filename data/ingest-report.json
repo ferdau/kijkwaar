@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T09:12:41.079Z",
+  "generatedAt": "2026-12-30T11:29:21.241Z",
   "chromeOk": true,
   "providers": [
     {
@@ -11,87 +11,99 @@
     {
       "id": "podcast",
       "status": "ok",
-      "itemCount": 690,
+      "itemCount": 691,
       "errors": []
     },
     {
       "id": "play",
       "status": "ok",
-      "itemCount": 774,
+      "itemCount": 778,
       "errors": []
     },
     {
       "id": "playkinepolis",
       "status": "ok",
-      "itemCount": 1203,
+      "itemCount": 1206,
       "errors": []
     },
     {
       "id": "tv",
       "status": "ok",
-      "itemCount": 2110,
+      "itemCount": 2089,
       "errors": []
     },
     {
       "id": "vrtmax",
       "status": "ok",
-      "itemCount": 1157,
+      "itemCount": 1166,
       "errors": []
     },
     {
       "id": "vtmgo",
       "status": "ok",
-      "itemCount": 1403,
+      "itemCount": 1420,
       "errors": []
     },
     {
       "id": "vtmgoplus",
       "status": "ok",
-      "itemCount": 720,
+      "itemCount": 710,
       "errors": []
     },
     {
       "id": "vtmcinema",
       "status": "ok",
-      "itemCount": 1414,
+      "itemCount": 1416,
       "errors": []
     },
     {
       "id": "streamz",
       "status": "ok",
-      "itemCount": 785,
+      "itemCount": 787,
       "errors": []
     },
     {
       "id": "streamzplus",
       "status": "ok",
-      "itemCount": 103,
+      "itemCount": 102,
       "errors": []
     },
     {
       "id": "netflix",
       "status": "ok",
-      "itemCount": 6209,
+      "itemCount": 6263,
       "errors": [
-        "77 Netflix-genrepagina's vragen een login en zijn overgeslagen."
+        "73 Netflix-genrepagina's vragen een login en zijn overgeslagen.",
+        "81738522: Chrome dump failed for https://www.netflix.com/be/title/81738522 (0): [13832:12211540:1230/122526.751320:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[13832:12211540:1230/122526.752215:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCr",
+        "81742123: Chrome dump failed for https://www.netflix.com/be/title/81742123 (0): [13856:12211908:1230/122527.534379:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[13856:12211908:1230/122527.535130:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCr",
+        "81742901: Chrome dump failed for https://www.netflix.com/be/title/81742901 (0): [13862:12212077:1230/122527.335691:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[13862:12212077:1230/122527.336108:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCr",
+        "81750553: Chrome dump failed for https://www.netflix.com/be/title/81750553 (0): [13880:12212295:1230/122527.670786:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[13880:12212295:1230/122527.671529:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCr",
+        "81739139: Chrome timeout for https://www.netflix.com/be/title/81739139",
+        "81745063: Chrome timeout for https://www.netflix.com/be/title/81745063",
+        "81751986: Chrome dump failed for https://www.netflix.com/be/title/81751986 (0): [14421:12216547:1230/122710.294271:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[14421:12216547:1230/122710.294726:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCr",
+        "81750640: Chrome dump failed for https://www.netflix.com/be/title/81750640 (0): [14535:12217795:1230/122719.944015:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[14535:12217795:1230/122719.944655:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCr",
+        "81754670: Chrome dump failed for https://www.netflix.com/be/title/81754670 (0): [14450:12217016:1230/122717.474069:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[14450:12217016:1230/122717.474958:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCr",
+        "81758844: Chrome dump failed for https://www.netflix.com/be/title/81758844 (0): [14512:12217462:1230/122718.547989:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[14512:12217462:1230/122718.548409:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCr",
+        "81757969: Chrome dump failed for https://www.netflix.com/be/title/81757969 (0): [14615:12218381:1230/122728.663447:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[14615:12218381:1230/122728.663856:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCr",
+        "81759233: Chrome dump failed for https://www.netflix.com/be/title/81759233 (0): [14638:12218769:1230/122731.183561:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[14638:12218769:1230/122731.183973:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCr"
       ]
     },
     {
       "id": "disneyplus",
       "status": "ok",
-      "itemCount": 3824,
+      "itemCount": 3812,
       "errors": []
     },
     {
       "id": "prime",
       "status": "ok",
-      "itemCount": 10543,
+      "itemCount": 10456,
       "errors": []
     },
     {
       "id": "hbomax",
       "status": "ok",
-      "itemCount": 1637,
+      "itemCount": 1533,
       "errors": []
     },
     {
@@ -102,82 +114,82 @@
     }
   ],
   "timings": {
-    "totalMs": 839645,
+    "totalMs": 802131,
     "phases": [
-      {
-        "id": "vtmgo",
-        "label": "VTM GO",
-        "ms": 546
-      },
       {
         "id": "tv",
         "label": "Tv-gids",
-        "ms": 707
+        "ms": 712
+      },
+      {
+        "id": "vtmgo",
+        "label": "VTM GO",
+        "ms": 5425
       },
       {
         "id": "hbomax",
         "label": "HBO Max",
-        "ms": 3774
+        "ms": 9628
       },
       {
         "id": "streamz",
         "label": "Streamz",
-        "ms": 11395
+        "ms": 14373
       },
       {
         "id": "appletv",
         "label": "Apple TV",
-        "ms": 18623
+        "ms": 23350
       },
       {
         "id": "youtube",
         "label": "YouTube",
-        "ms": 29205
-      },
-      {
-        "id": "play",
-        "label": "Play",
-        "ms": 38673
+        "ms": 33630
       },
       {
         "id": "vrtmax",
         "label": "VRT MAX",
-        "ms": 39143
+        "ms": 35382
+      },
+      {
+        "id": "play",
+        "label": "Play",
+        "ms": 39809
       },
       {
         "id": "podcast",
         "label": "Podcasts",
-        "ms": 136087
-      },
-      {
-        "id": "netflix",
-        "label": "Netflix",
-        "ms": 140390
+        "ms": 121389
       },
       {
         "id": "disneyplus",
         "label": "Disney+",
-        "ms": 288652
+        "ms": 241338
       },
       {
         "id": "prime",
         "label": "Prime Video",
-        "ms": 510647
+        "ms": 473610
+      },
+      {
+        "id": "netflix",
+        "label": "Netflix",
+        "ms": 486140
       },
       {
         "id": "posters",
         "label": "Posters",
-        "ms": 241299
+        "ms": 247004
       },
       {
         "id": "genres",
         "label": "Genres",
-        "ms": 181
+        "ms": 57
       },
       {
         "id": "synopses",
         "label": "Omschrijvingen",
-        "ms": 86799
+        "ms": 68658
       }
     ]
   }

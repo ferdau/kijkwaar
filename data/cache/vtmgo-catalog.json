@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-27T09:04:10.946Z",
+  "generatedAt": "2026-12-30T11:21:20.491Z",
   "mode": "incremental",
-  "listed": 3465,
-  "fetched": 0,
-  "reused": 3465,
+  "listed": 3474,
+  "fetched": 33,
+  "reused": 3441,
   "programs": {
     "plop-in-de-wolken~003fbcd1-af14-47a9-a72e-362810f5165a": {
       "path": "plop-in-de-wolken~003fbcd1-af14-47a9-a72e-362810f5165a",
@@ -1334,22 +1334,6 @@
       "fingerprint": "k3-het-droombed~05f85aed-0485-48f2-9622-eaa3d12eaabb|https://www.vtmgo.be/vtmgo/k3-het-droombed~05f85aed-0485-48f2-9622-eaa3d12eaabb",
       "fetchedAt": "2026-12-26T15:30:42.083Z"
     },
-    "christmas-in-evergreen-bells-are-ringing~05fbff69-d273-43fb-b13a-7dcbb4c84c4c": {
-      "path": "christmas-in-evergreen-bells-are-ringing~05fbff69-d273-43fb-b13a-7dcbb4c84c4c",
-      "title": "Christmas in Evergreen: Bells Are Ringing",
-      "url": "https://www.vtmgo.be/vtmgo/christmas-in-evergreen-bells-are-ringing~05fbff69-d273-43fb-b13a-7dcbb4c84c4c",
-      "image": "https://images2.persgroep.net/rcs/H138xl0kfs5OnAd-yYVlOkrtGiM/diocontent/280734261/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Terwijl Michelles trouwdag nadert, helpt Hannah mee om het nieuwe Evergreen-museum op tijd te openen. Tegelijk twijfelt ze over haar relatie met Elliot en hun gezamenlijke toekomst.",
-      "publishedAt": "2020-01-01",
-      "type": "film",
-      "genres": [
-        "romantiek",
-        "drama"
-      ],
-      "access": "exclusive",
-      "fingerprint": "christmas-in-evergreen-bells-are-ringing~05fbff69-d273-43fb-b13a-7dcbb4c84c4c|https://www.vtmgo.be/vtmgo/christmas-in-evergreen-bells-are-ringing~05fbff69-d273-43fb-b13a-7dcbb4c84c4c",
-      "fetchedAt": "2026-12-26T15:30:42.016Z"
-    },
     "welcome-to-christmas~0615478e-bb63-4865-9376-33a88db29c4c": {
       "path": "welcome-to-christmas~0615478e-bb63-4865-9376-33a88db29c4c",
       "title": "Welcome to Christmas",
@@ -1623,22 +1607,6 @@
       "access": "cinema",
       "fingerprint": "corgi~07cf4c59-2040-46ad-bd60-772a86c951a4|https://www.vtmgo.be/vtmgo/corgi~07cf4c59-2040-46ad-bd60-772a86c951a4",
       "fetchedAt": "2026-12-26T15:30:42.602Z"
-    },
-    "lock-out~07e1371c-7a22-47d8-9807-c5ff9ea259d0": {
-      "path": "lock-out~07e1371c-7a22-47d8-9807-c5ff9ea259d0",
-      "title": "Lock Out",
-      "url": "https://www.vtmgo.be/vtmgo/lock-out~07e1371c-7a22-47d8-9807-c5ff9ea259d0",
-      "image": "https://images0.persgroep.net/rcs/5Qd--hPFNNdGP-2M6N9VpV0IGWg/diocontent/263688486/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "2079. MS One is een experimentele gevangenis in de ruimte, waar 's werelds gevaarlijkste criminelen in een kunstmatige slaap gehouden worden. Tijdens een bezoek van Emilie, de dochter van de Amerikaanse president, breekt er een gewelddadige opstand uit. Wanneer de president hoort dat zijn dochter gegijzeld wordt, stuurt hij agent Snow op reddingsmissie.",
-      "publishedAt": "2012-01-01",
-      "type": "film",
-      "genres": [
-        "actie",
-        "thriller"
-      ],
-      "access": "free",
-      "fingerprint": "lock-out~07e1371c-7a22-47d8-9807-c5ff9ea259d0|https://www.vtmgo.be/vtmgo/lock-out~07e1371c-7a22-47d8-9807-c5ff9ea259d0",
-      "fetchedAt": "2026-12-26T15:30:42.582Z"
     },
     "made-in-bondi~07fdbb48-b577-4058-9aa2-818fd1aaaf74": {
       "path": "made-in-bondi~07fdbb48-b577-4058-9aa2-818fd1aaaf74",
@@ -2101,22 +2069,6 @@
       "access": "free",
       "fingerprint": "bert-gabriels-live-vanuit-de-wetstraat~0a4cf4ad-908a-4dad-aca6-3830f76c421a|https://www.vtmgo.be/vtmgo/bert-gabriels-live-vanuit-de-wetstraat~0a4cf4ad-908a-4dad-aca6-3830f76c421a",
       "fetchedAt": "2026-12-26T15:30:43.555Z"
-    },
-    "the-thin-red-line~0a50e05c-0f13-4ce5-821c-4d89d811f16c": {
-      "path": "the-thin-red-line~0a50e05c-0f13-4ce5-821c-4d89d811f16c",
-      "title": "The Thin Red Line",
-      "url": "https://www.vtmgo.be/vtmgo/the-thin-red-line~0a50e05c-0f13-4ce5-821c-4d89d811f16c",
-      "image": "https://images1.persgroep.net/rcs/nUg-dpc3wcDfy-AL-IY5IPg5w4U/diocontent/258273953/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Het Amerikaanse leger stuurt tijdens WO II een divisie mariniers naar Guadalcanal. Ze moeten het eiland koste wat het kost veroveren, maar moeten in de eerste plaats vechten om te overleven. Al snel beseffen de militairen dat ze enkel een kans maken als ze een hechte groep vormen.",
-      "publishedAt": "1998-01-01",
-      "type": "film",
-      "genres": [
-        "oorlog",
-        "avontuur"
-      ],
-      "access": "free",
-      "fingerprint": "the-thin-red-line~0a50e05c-0f13-4ce5-821c-4d89d811f16c|https://www.vtmgo.be/vtmgo/the-thin-red-line~0a50e05c-0f13-4ce5-821c-4d89d811f16c",
-      "fetchedAt": "2026-12-26T15:30:43.536Z"
     },
     "de-collegas-20~0a52f4c4-6876-4710-93ea-fded02235163": {
       "path": "de-collegas-20~0a52f4c4-6876-4710-93ea-fded02235163",
@@ -3002,22 +2954,6 @@
       "fingerprint": "the-nanny-diaries~0dec816f-97f6-431a-ae8b-fff15ec1aae3|https://www.vtmgo.be/vtmgo/the-nanny-diaries~0dec816f-97f6-431a-ae8b-fff15ec1aae3",
       "fetchedAt": "2026-12-26T15:30:45.194Z"
     },
-    "spring-breakers~0e10efbf-ded9-44af-89f5-3dfa5f891739": {
-      "path": "spring-breakers~0e10efbf-ded9-44af-89f5-3dfa5f891739",
-      "title": "Spring Breakers",
-      "url": "https://www.vtmgo.be/vtmgo/spring-breakers~0e10efbf-ded9-44af-89f5-3dfa5f891739",
-      "image": "https://images2.persgroep.net/rcs/TFZ0Xaptg4B4h0MNGW8gAZLhzEw/diocontent/227845365/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Vier sexy studentes beroven een fastfoodtent om hun 'spring break'-vakantie in Florida te financieren. Daar gooien ze alle remmen los en geven zich helemaal over aan drank en drugs. Maar tijdens een wilde fuif in een hotelkamer lopen de meisjes tegen de lamp: ze worden gearresteerd en opgesloten. Tot hun grote verrassing wordt hun borgsom betaald door Alien, een lokale gangster.",
-      "publishedAt": "2013-01-01",
-      "type": "film",
-      "genres": [
-        "misdaad",
-        "drama"
-      ],
-      "access": "free",
-      "fingerprint": "spring-breakers~0e10efbf-ded9-44af-89f5-3dfa5f891739|https://www.vtmgo.be/vtmgo/spring-breakers~0e10efbf-ded9-44af-89f5-3dfa5f891739",
-      "fetchedAt": "2026-12-26T15:30:45.186Z"
-    },
     "spider-man~0e18582e-e71d-4fa0-ad66-a480726f5f7b": {
       "path": "spider-man~0e18582e-e71d-4fa0-ad66-a480726f5f7b",
       "title": "Spider-Man",
@@ -3632,6 +3568,22 @@
       "access": "free",
       "fingerprint": "freddy-de-vadder-freddy-gaat-naar-de-bakker~10eb9408-aa17-44d8-a924-af719110f27b|https://www.vtmgo.be/vtmgo/freddy-de-vadder-freddy-gaat-naar-de-bakker~10eb9408-aa17-44d8-a924-af719110f27b",
       "fetchedAt": "2026-12-26T15:30:46.523Z"
+    },
+    "hitch~0d0f50dc-0628-4d09-8ea3-422fd627539f": {
+      "path": "hitch~0d0f50dc-0628-4d09-8ea3-422fd627539f",
+      "title": "Hitch",
+      "url": "https://www.vtmgo.be/vtmgo/hitch~0d0f50dc-0628-4d09-8ea3-422fd627539f",
+      "image": "https://images2.persgroep.net/rcs/k9elmouqUO4y3E_tuvqtjIQBW18/diocontent/245360562/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Alex Hitchens is een professioneel relatieadviseur. Hij leert mannen zichzelf te zijn en begeleidt hen bij hun zoektocht naar de ware liefde. Terwijl 'Hitch' de onhandige Albert Brennaman helpt het hart te veroveren van de rijke en machtige Allegra Cole, wordt hij zelf met liefdesproblemen geconfronteerd. Hij heeft een oogje op journaliste Sara Melas, maar die moet niets van hem weten.",
+      "publishedAt": "2005-01-01",
+      "type": "film",
+      "genres": [
+        "komedie",
+        "romantiek"
+      ],
+      "access": "free",
+      "fingerprint": "hitch~0d0f50dc-0628-4d09-8ea3-422fd627539f|https://www.vtmgo.be/vtmgo/hitch~0d0f50dc-0628-4d09-8ea3-422fd627539f",
+      "fetchedAt": "2026-12-30T11:21:16.255Z"
     },
     "dangerous-games-roblox-and-the-metaverse-exposed~1116a3e9-ce5e-4f1f-b304-2cde5b502792": {
       "path": "dangerous-games-roblox-and-the-metaverse-exposed~1116a3e9-ce5e-4f1f-b304-2cde5b502792",
@@ -4351,6 +4303,22 @@
       "access": "free",
       "fingerprint": "tidings-for-the-season~14e3222a-6e81-4b34-8df7-bcf2600b6814|https://www.vtmgo.be/vtmgo/tidings-for-the-season~14e3222a-6e81-4b34-8df7-bcf2600b6814",
       "fetchedAt": "2026-12-26T15:30:47.778Z"
+    },
+    "cloudy-with-a-chance-of-christmas~068333ac-d36b-4f62-8d65-3dd4e91f6f7a": {
+      "path": "cloudy-with-a-chance-of-christmas~068333ac-d36b-4f62-8d65-3dd4e91f6f7a",
+      "title": "Cloudy with a Chance of Christmas",
+      "url": "https://www.vtmgo.be/vtmgo/cloudy-with-a-chance-of-christmas~068333ac-d36b-4f62-8d65-3dd4e91f6f7a",
+      "image": "https://images4.persgroep.net/rcs/hmxPwYv7ZE9cNFxwqQNSA-AHE7k/diocontent/281609463/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Weervrouw Bridget keert terug naar het sfeervolle Leavenworth voor een speciale kerstuitzending. Daar moet ze samenwerken met presentator Drake, maar hun onderlinge rivaliteit zorgt voor de nodige spanningen.",
+      "publishedAt": "2022-01-01",
+      "type": "film",
+      "genres": [
+        "komedie",
+        "romantiek"
+      ],
+      "access": "free",
+      "fingerprint": "cloudy-with-a-chance-of-christmas~068333ac-d36b-4f62-8d65-3dd4e91f6f7a|https://www.vtmgo.be/vtmgo/cloudy-with-a-chance-of-christmas~068333ac-d36b-4f62-8d65-3dd4e91f6f7a",
+      "fetchedAt": "2026-12-30T11:21:16.263Z"
     },
     "stolen-girl~150b2c09-8e0b-4f36-93ed-137531699d54": {
       "path": "stolen-girl~150b2c09-8e0b-4f36-93ed-137531699d54",
@@ -5645,6 +5613,21 @@
       "access": "cinema",
       "fingerprint": "hotel-transsylvanie-op-zijn-kop~1b0b27f2-b03c-4d3b-be4f-369bf0c6a3ee|https://www.vtmgo.be/vtmgo/hotel-transsylvanie-op-zijn-kop~1b0b27f2-b03c-4d3b-be4f-369bf0c6a3ee",
       "fetchedAt": "2026-12-26T15:30:50.092Z"
+    },
+    "keeping-up-appearances-special-christmas-1994-angel-gabriel-blue~14fa006f-db09-4eb1-98a3-a2259107044b": {
+      "path": "keeping-up-appearances-special-christmas-1994-angel-gabriel-blue~14fa006f-db09-4eb1-98a3-a2259107044b",
+      "title": "Keeping Up Appearances: Special: Christmas 1994: Angel Gabriel Blue",
+      "url": "https://www.vtmgo.be/vtmgo/keeping-up-appearances-special-christmas-1994-angel-gabriel-blue~14fa006f-db09-4eb1-98a3-a2259107044b",
+      "image": "https://images1.persgroep.net/rcs/pqujexYlHCAnwBLKQhUwkJ4y5_k/diocontent/211130459/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Richard ontdekt dat hij een schimmelinfectie heeft terwijl Hyacinth bezig is met haar droomkeuken. Hyacinth is geschokt door Richards toestand en dringt erop aan dat aan vrienden en familie ter ore komt dat het jicht is, een van de meer aristocratische aandoeningen.",
+      "publishedAt": "1994-01-01",
+      "type": "film",
+      "genres": [
+        "komedie"
+      ],
+      "access": "free",
+      "fingerprint": "keeping-up-appearances-special-christmas-1994-angel-gabriel-blue~14fa006f-db09-4eb1-98a3-a2259107044b|https://www.vtmgo.be/vtmgo/keeping-up-appearances-special-christmas-1994-angel-gabriel-blue~14fa006f-db09-4eb1-98a3-a2259107044b",
+      "fetchedAt": "2026-12-30T11:21:16.461Z"
     },
     "47-ronin~1b46001e-456c-44ee-b65c-58c698d923ea": {
       "path": "47-ronin~1b46001e-456c-44ee-b65c-58c698d923ea",
@@ -9062,21 +9045,6 @@
       "fingerprint": "holiday-touchdown-a-bills-love-story~2b8fb07c-c44e-4c78-93b2-149a4e86ace6|https://www.vtmgo.be/vtmgo/holiday-touchdown-a-bills-love-story~2b8fb07c-c44e-4c78-93b2-149a4e86ace6",
       "fetchedAt": "2026-12-26T15:30:56.065Z"
     },
-    "christmas-getaway~2b9102c5-9a7b-4872-89e3-70e48d4e78e3": {
-      "path": "christmas-getaway~2b9102c5-9a7b-4872-89e3-70e48d4e78e3",
-      "title": "Christmas Getaway",
-      "url": "https://www.vtmgo.be/vtmgo/christmas-getaway~2b9102c5-9a7b-4872-89e3-70e48d4e78e3",
-      "image": "https://images2.persgroep.net/rcs/E7xS-qBztE9cKD_0WagSJGUoq6c/diocontent/238047662/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Emory Blake, schrijfster van reisverhalen, wil in alle rust de kerstperiode doorbrengen en ze besluit een vakantiehuisje te huren. Tot haar grote verbazing is er door een foutje van de verhuurder een dubbele boeking gebeurd en moet ze haar vakantie noodgedwongen doorbrengen met een weduwnaar en zijn dochtertje.",
-      "publishedAt": "2017-01-01",
-      "type": "film",
-      "genres": [
-        "romantiek"
-      ],
-      "access": "exclusive",
-      "fingerprint": "christmas-getaway~2b9102c5-9a7b-4872-89e3-70e48d4e78e3|https://www.vtmgo.be/vtmgo/christmas-getaway~2b9102c5-9a7b-4872-89e3-70e48d4e78e3",
-      "fetchedAt": "2026-12-26T15:30:56.143Z"
-    },
     "beroep-onder-de-loep~2b944cac-29e1-41cb-8423-932388b203b7": {
       "path": "beroep-onder-de-loep~2b944cac-29e1-41cb-8423-932388b203b7",
       "title": "Beroep Onder De Loep",
@@ -9420,22 +9388,6 @@
       "access": "cinema",
       "fingerprint": "night-school~2ca6a2d9-3723-4156-acbd-af0cb7b2e621|https://www.vtmgo.be/vtmgo/night-school~2ca6a2d9-3723-4156-acbd-af0cb7b2e621",
       "fetchedAt": "2026-12-26T15:30:56.716Z"
-    },
-    "out-of-sight~2cd24024-a9aa-4f34-84de-4edbda4ecbc7": {
-      "path": "out-of-sight~2cd24024-a9aa-4f34-84de-4edbda4ecbc7",
-      "title": "Out of Sight",
-      "url": "https://www.vtmgo.be/vtmgo/out-of-sight~2cd24024-a9aa-4f34-84de-4edbda4ecbc7",
-      "image": "https://images3.persgroep.net/rcs/MtjOjciI3cpQy-3KjeqVspE0NHw/diocontent/236670051/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Een bankroof van de beruchte ex-bajesklant Jack Foley verloopt niet volgens plan en hij belandt terug achter de tralies. Foley slaagt erin opnieuw te ontsnappen, maar buiten de gevangenismuren wordt hij niet alleen opgewacht door zijn kompaan Buddy Bragg. Ook FBI-agente Karen Sisco is op de hoogte van zijn plannen en probeert die te dwarsbomen.",
-      "publishedAt": "1998-01-01",
-      "type": "film",
-      "genres": [
-        "misdaad",
-        "komedie"
-      ],
-      "access": "free",
-      "fingerprint": "out-of-sight~2cd24024-a9aa-4f34-84de-4edbda4ecbc7|https://www.vtmgo.be/vtmgo/out-of-sight~2cd24024-a9aa-4f34-84de-4edbda4ecbc7",
-      "fetchedAt": "2026-12-26T15:30:56.683Z"
     },
     "please-dont-feed-the-children~2ce68059-f99e-43a4-84fa-4b2d25138304": {
       "path": "please-dont-feed-the-children~2ce68059-f99e-43a4-84fa-4b2d25138304",
@@ -11282,6 +11234,21 @@
       "fingerprint": "a-dogs-journey~35ea1742-a5c2-4bb9-b43f-c7cd56af18da|https://www.vtmgo.be/vtmgo/a-dogs-journey~35ea1742-a5c2-4bb9-b43f-c7cd56af18da",
       "fetchedAt": "2026-12-26T15:31:00.023Z"
     },
+    "keeping-up-appearances-christmas-special-1995-the-pageant~110c562c-11f7-4c79-a277-05f7924085b7": {
+      "path": "keeping-up-appearances-christmas-special-1995-the-pageant~110c562c-11f7-4c79-a277-05f7924085b7",
+      "title": "Keeping Up Appearances - Christmas Special 1995: The Pageant",
+      "url": "https://www.vtmgo.be/vtmgo/keeping-up-appearances-christmas-special-1995-the-pageant~110c562c-11f7-4c79-a277-05f7924085b7",
+      "image": "https://images2.persgroep.net/rcs/iRvOvL4zQQSMv9-C0BVug4wri_s/diocontent/251679184/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Hyacinth organiseert een optocht gebaseerd op de Engelse Burgeroorlog, met haarzelf als koningin Henrietta Maria en Richard als Charles I. Wanneer geen van de vrijwilligers komt opdagen, vraagt Hyacinth Daisy, Onslow, Rose, Bruce en Violet om mee te doen.",
+      "publishedAt": "1995-01-01",
+      "type": "film",
+      "genres": [
+        "komedie"
+      ],
+      "access": "free",
+      "fingerprint": "keeping-up-appearances-christmas-special-1995-the-pageant~110c562c-11f7-4c79-a277-05f7924085b7|https://www.vtmgo.be/vtmgo/keeping-up-appearances-christmas-special-1995-the-pageant~110c562c-11f7-4c79-a277-05f7924085b7",
+      "fetchedAt": "2026-12-30T11:21:16.518Z"
+    },
     "home-and-away~360de256-3828-47f9-89b9-c8f82d5a4199": {
       "path": "home-and-away~360de256-3828-47f9-89b9-c8f82d5a4199",
       "title": "Home and Away",
@@ -11792,6 +11759,22 @@
       "access": "cinema",
       "fingerprint": "monsters-vs-aliens~3919db8c-9f39-4f95-aeac-7a683f344942|https://www.vtmgo.be/vtmgo/monsters-vs-aliens~3919db8c-9f39-4f95-aeac-7a683f344942",
       "fetchedAt": "2026-12-26T15:31:00.974Z"
+    },
+    "in-the-line-of-fire~0a3a69fd-329d-4087-834b-7806dcc8850e": {
+      "path": "in-the-line-of-fire~0a3a69fd-329d-4087-834b-7806dcc8850e",
+      "title": "In the Line of Fire",
+      "url": "https://www.vtmgo.be/vtmgo/in-the-line-of-fire~0a3a69fd-329d-4087-834b-7806dcc8850e",
+      "image": "https://images0.persgroep.net/rcs/U9fGscYURCB_j1-WPqc42rd3_gY/diocontent/261241309/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Geheim agent Frank Horrigan heeft het zichzelf nooit vergeven dat hij in 1963 in Dallas de moord op president Kennedy niet heeft kunnen verhinderen. 30 jaar later, aan de vooravond van zijn pensioen, dreigt de geschiedenis zich te herhalen. Een zekere Mitch Leary, een psychopaat en ex-CIA-agent, laat Horrigan weten dat hij de huidige president zal vermoorden.",
+      "publishedAt": "1993-01-01",
+      "type": "film",
+      "genres": [
+        "thriller",
+        "drama"
+      ],
+      "access": "free",
+      "fingerprint": "in-the-line-of-fire~0a3a69fd-329d-4087-834b-7806dcc8850e|https://www.vtmgo.be/vtmgo/in-the-line-of-fire~0a3a69fd-329d-4087-834b-7806dcc8850e",
+      "fetchedAt": "2026-12-30T11:21:16.533Z"
     },
     "hop~394b285c-fe90-42bb-bf62-a3f1128cf23d": {
       "path": "hop~394b285c-fe90-42bb-bf62-a3f1128cf23d",
@@ -13504,6 +13487,21 @@
       "access": "cinema",
       "fingerprint": "a-minecraft-movie~406242b6-a06f-43ae-974b-826d3fd5befe|https://www.vtmgo.be/vtmgo/a-minecraft-movie~406242b6-a06f-43ae-974b-826d3fd5befe",
       "fetchedAt": "2026-12-26T15:31:03.954Z"
+    },
+    "het-bewogen-sportjaar-2026-eindejaars~0ac1e537-47fc-499c-a429-eb451f78081c": {
+      "path": "het-bewogen-sportjaar-2026-eindejaars~0ac1e537-47fc-499c-a429-eb451f78081c",
+      "title": "Het Bewogen (sport)jaar 2026 - Eindejaars",
+      "url": "https://www.vtmgo.be/vtmgo/het-bewogen-sportjaar-2026-eindejaars~0ac1e537-47fc-499c-a429-eb451f78081c",
+      "image": "https://images4.persgroep.net/rcs/vnl458wk0mndkg3LR5Sq0VdiX7U/diocontent/281562381/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Het bewogen (sport)jaar 2026 blikt met een scherpe mix van stand-up en humor terug op het sportjaar. Grote toernooien, koersverhalen, opvallende randzaken en gênante missers passeren de revue in een eindejaarsconference voor elke sportliefhebber.",
+      "publishedAt": "2026-01-01",
+      "type": "film",
+      "genres": [
+        "komedie"
+      ],
+      "access": "free",
+      "fingerprint": "het-bewogen-sportjaar-2026-eindejaars~0ac1e537-47fc-499c-a429-eb451f78081c|https://www.vtmgo.be/vtmgo/het-bewogen-sportjaar-2026-eindejaars~0ac1e537-47fc-499c-a429-eb451f78081c",
+      "fetchedAt": "2026-12-30T11:21:16.543Z"
     },
     "alloo-met-jambers~407d5d00-bb2b-4dad-90ff-a41490956607": {
       "path": "alloo-met-jambers~407d5d00-bb2b-4dad-90ff-a41490956607",
@@ -15262,6 +15260,25 @@
       "access": "free",
       "fingerprint": "loic-tussen-2-vuren~48cd724d-b954-4c41-8d95-56500a9cf91b|https://www.vtmgo.be/vtmgo/loic-tussen-2-vuren~48cd724d-b954-4c41-8d95-56500a9cf91b",
       "fetchedAt": "2026-12-26T15:31:07.201Z"
+    },
+    "abby-hatcher~1b2fd4ae-c0d1-49ec-b326-7149a6030376": {
+      "path": "abby-hatcher~1b2fd4ae-c0d1-49ec-b326-7149a6030376",
+      "title": "Abby Hatcher",
+      "url": "https://www.vtmgo.be/vtmgo/abby-hatcher~1b2fd4ae-c0d1-49ec-b326-7149a6030376",
+      "image": "https://images1.persgroep.net/rcs/ENmTA6FK0wSgpFQm0_MvTrFlUu8/diocontent/281435203/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Een lief meisje helpt haar Fuzzly-vrienden in het hotel van haar familie om gevoelens te verkennen, ongelukjes op te lossen en hun speciale eigenaardigheden te omarmen.",
+      "publishedAt": "2019-01-01",
+      "type": "series",
+      "genres": [
+        "familie",
+        "fantasie",
+        "animatie",
+        "komedie",
+        "avontuur"
+      ],
+      "access": "free",
+      "fingerprint": "abby-hatcher~1b2fd4ae-c0d1-49ec-b326-7149a6030376|https://www.vtmgo.be/vtmgo/abby-hatcher~1b2fd4ae-c0d1-49ec-b326-7149a6030376",
+      "fetchedAt": "2026-12-30T11:21:16.545Z"
     },
     "between-the-temples~48d6c611-fa57-4e5f-a8d4-c6a4c608e496": {
       "path": "between-the-temples~48d6c611-fa57-4e5f-a8d4-c6a4c608e496",
@@ -17661,6 +17678,22 @@
       "fingerprint": "the-good-the-bad-and-the-ugly~540d26d4-a90e-42fb-ab04-c4aa76ea7056|https://www.vtmgo.be/vtmgo/the-good-the-bad-and-the-ugly~540d26d4-a90e-42fb-ab04-c4aa76ea7056",
       "fetchedAt": "2026-12-26T15:31:11.505Z"
     },
+    "the-age-of-adaline~3928836f-7135-4308-80ec-ce67836c6bc3": {
+      "path": "the-age-of-adaline~3928836f-7135-4308-80ec-ce67836c6bc3",
+      "title": "The Age of Adaline",
+      "url": "https://www.vtmgo.be/vtmgo/the-age-of-adaline~3928836f-7135-4308-80ec-ce67836c6bc3",
+      "image": "https://images1.persgroep.net/rcs/NOmz8zV8gBB2fVubp8hNsOXoxEI/diocontent/246344000/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Adaline Bowman werd geboren in 1908. Sinds een mysterieus auto-ongeval in de jaren 30 blijft ze eeuwig jong, waardoor ze er al acht decennia lang 29 jaar uitziet. Maar daardoor leeft Adaline wel een eenzaam bestaan: ze wil namelijk niet dat iemand haar geheim doorgrondt. Tot ze de charismatische Ellis Jones ontmoet.",
+      "publishedAt": "2015-01-01",
+      "type": "film",
+      "genres": [
+        "romantiek",
+        "drama"
+      ],
+      "access": "free",
+      "fingerprint": "the-age-of-adaline~3928836f-7135-4308-80ec-ce67836c6bc3|https://www.vtmgo.be/vtmgo/the-age-of-adaline~3928836f-7135-4308-80ec-ce67836c6bc3",
+      "fetchedAt": "2026-12-30T11:21:16.699Z"
+    },
     "koppels-in-crisis~54230367-5880-4f6f-931b-9331c5c42e4b": {
       "path": "koppels-in-crisis~54230367-5880-4f6f-931b-9331c5c42e4b",
       "title": "Koppels in Crisis",
@@ -18272,23 +18305,20 @@
       "fingerprint": "henk-rijckaert-influencer~578d6555-940f-42c7-81c6-60ec2098fdec|https://www.vtmgo.be/vtmgo/henk-rijckaert-influencer~578d6555-940f-42c7-81c6-60ec2098fdec",
       "fetchedAt": "2026-12-26T15:31:12.570Z"
     },
-    "chateau-christmas~57abc065-07a0-4847-abe4-0de50fabeb01": {
-      "path": "chateau-christmas~57abc065-07a0-4847-abe4-0de50fabeb01",
-      "title": "Chateau Christmas",
-      "url": "https://www.vtmgo.be/vtmgo/chateau-christmas~57abc065-07a0-4847-abe4-0de50fabeb01",
-      "image": "https://images4.persgroep.net/rcs/ZzdemDc02Q8dPaquBwCVq6VEj_s/diocontent/280703489/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "De wereldberoemde pianiste Margot keert tijdens de feestdagen terug naar Château Newhaus om tijd door te brengen met haar familie. Daar ontmoet ze een oude liefde, die haar helpt haar passie voor muziek terug te vinden.",
-      "publishedAt": "2020-01-01",
-      "type": "film",
+    "dutchie-shore~5422a9e9-5b2a-4193-97a4-e792db6b9bc1": {
+      "path": "dutchie-shore~5422a9e9-5b2a-4193-97a4-e792db6b9bc1",
+      "title": "Dutchie Shore",
+      "url": "https://www.vtmgo.be/vtmgo/dutchie-shore~5422a9e9-5b2a-4193-97a4-e792db6b9bc1",
+      "image": "https://images4.persgroep.net/rcs/tno4XmgMYMKCX1rmi6o20doEZw4/diocontent/281559733/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Zon, seks en Spaanse fiesta's. De heetste vakantie met de wildste verhalen.",
+      "publishedAt": "2026-01-01",
+      "type": "series",
       "genres": [
-        "komedie",
-        "muziek",
-        "romantiek",
-        "drama"
+        "reality"
       ],
-      "access": "exclusive",
-      "fingerprint": "chateau-christmas~57abc065-07a0-4847-abe4-0de50fabeb01|https://www.vtmgo.be/vtmgo/chateau-christmas~57abc065-07a0-4847-abe4-0de50fabeb01",
-      "fetchedAt": "2026-12-26T15:31:12.635Z"
+      "access": "free",
+      "fingerprint": "dutchie-shore~5422a9e9-5b2a-4193-97a4-e792db6b9bc1|https://www.vtmgo.be/vtmgo/dutchie-shore~5422a9e9-5b2a-4193-97a4-e792db6b9bc1",
+      "fetchedAt": "2026-12-30T11:21:16.726Z"
     },
     "mini-zlatan-en-oom-bestie~57af2383-8c87-47a0-a09c-37e6daf08687": {
       "path": "mini-zlatan-en-oom-bestie~57af2383-8c87-47a0-a09c-37e6daf08687",
@@ -18784,6 +18814,21 @@
       "fingerprint": "mile-22~597149b6-1248-48af-be69-bf098400f65f|https://www.vtmgo.be/vtmgo/mile-22~597149b6-1248-48af-be69-bf098400f65f",
       "fetchedAt": "2026-12-26T15:31:13.547Z"
     },
+    "a-christmas-post~48d4fe44-1c85-4079-b827-535a5e5781fe": {
+      "path": "a-christmas-post~48d4fe44-1c85-4079-b827-535a5e5781fe",
+      "title": "A Christmas Post",
+      "url": "https://www.vtmgo.be/vtmgo/a-christmas-post~48d4fe44-1c85-4079-b827-535a5e5781fe",
+      "image": "https://images0.persgroep.net/rcs/E5Bvqqclnyd23huVFOVcqDCYdGo/diocontent/281610344/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Wanneer projectontwikkelaar Noah het historische postkantoor van Oak Creek wil slopen, botst hij met historica Tessa. Oude brieven aan de Kerstman brengen hen dichter bij elkaar en doen de liefde opbloeien.",
+      "publishedAt": "2024-01-01",
+      "type": "film",
+      "genres": [
+        "romantiek"
+      ],
+      "access": "free",
+      "fingerprint": "a-christmas-post~48d4fe44-1c85-4079-b827-535a5e5781fe|https://www.vtmgo.be/vtmgo/a-christmas-post~48d4fe44-1c85-4079-b827-535a5e5781fe",
+      "fetchedAt": "2026-12-30T11:21:16.781Z"
+    },
     "game-of-talents~5990b916-cdd7-46df-9c12-9b7bc560048e": {
       "path": "game-of-talents~5990b916-cdd7-46df-9c12-9b7bc560048e",
       "title": "Game of Talents",
@@ -19111,6 +19156,21 @@
       "access": "free",
       "fingerprint": "loic-een-restaurant-na-180-dagen~5b37842c-d548-49b7-947e-0656f7f1ca5b|https://www.vtmgo.be/vtmgo/loic-een-restaurant-na-180-dagen~5b37842c-d548-49b7-947e-0656f7f1ca5b",
       "fetchedAt": "2026-12-26T15:31:14.209Z"
+    },
+    "rocky-mountain-christmas~36081e5f-de13-4c27-bd52-3d021361c1ac": {
+      "path": "rocky-mountain-christmas~36081e5f-de13-4c27-bd52-3d021361c1ac",
+      "title": "Rocky Mountain Christmas",
+      "url": "https://www.vtmgo.be/vtmgo/rocky-mountain-christmas~36081e5f-de13-4c27-bd52-3d021361c1ac",
+      "image": "https://images0.persgroep.net/rcs/dmlCd0e4hGaudoMbydespI1VZ2s/diocontent/179930490/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Om te bekomen van een recente relatiebreuk en om even te ontsnappen aan haar hectische leven in New York trekt Sarah naar de ranch van haar oom Roy. Ze maakt er kennis met Hollywoodacteur Graham, die zich aan het voorbereiden is op zijn nieuwste film. De twee brengen veel tijd samen door en al gauw groeit er iets moois.",
+      "publishedAt": "2017-01-01",
+      "type": "film",
+      "genres": [
+        "romantiek"
+      ],
+      "access": "free",
+      "fingerprint": "rocky-mountain-christmas~36081e5f-de13-4c27-bd52-3d021361c1ac|https://www.vtmgo.be/vtmgo/rocky-mountain-christmas~36081e5f-de13-4c27-bd52-3d021361c1ac",
+      "fetchedAt": "2026-12-30T11:21:16.783Z"
     },
     "shes-making-a-list~5b5424f4-5304-42d0-b94d-755282b319bc": {
       "path": "shes-making-a-list~5b5424f4-5304-42d0-b94d-755282b319bc",
@@ -20150,6 +20210,21 @@
       "fingerprint": "samson-gert-afscheidsshow~5fd4e410-a7c3-496e-9b91-036aaa7beaea|https://www.vtmgo.be/vtmgo/samson-gert-afscheidsshow~5fd4e410-a7c3-496e-9b91-036aaa7beaea",
       "fetchedAt": "2026-12-26T15:31:16.154Z"
     },
+    "de-uitvaart-van-2026-eindejaars~40695e9e-7579-4bf0-a103-d3c1f06efe66": {
+      "path": "de-uitvaart-van-2026-eindejaars~40695e9e-7579-4bf0-a103-d3c1f06efe66",
+      "title": "De uitvaart van 2026 - Eindejaars",
+      "url": "https://www.vtmgo.be/vtmgo/de-uitvaart-van-2026-eindejaars~40695e9e-7579-4bf0-a103-d3c1f06efe66",
+      "image": "https://images2.persgroep.net/rcs/ahJDKp7xG1KZNEky6BdRIqZoXEk/diocontent/281565628/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "De uitvaart van 2026 is een satirische eindejaarsshow waarin het jaar 2026 geen klassieke conference krijgt, maar een volledige begrafenisplechtigheid met urne, rituelen en muzikale intermezzo's.",
+      "publishedAt": "2026-01-01",
+      "type": "film",
+      "genres": [
+        "komedie"
+      ],
+      "access": "free",
+      "fingerprint": "de-uitvaart-van-2026-eindejaars~40695e9e-7579-4bf0-a103-d3c1f06efe66|https://www.vtmgo.be/vtmgo/de-uitvaart-van-2026-eindejaars~40695e9e-7579-4bf0-a103-d3c1f06efe66",
+      "fetchedAt": "2026-12-30T11:21:16.853Z"
+    },
     "arthur-de-minimoys~5fd97688-9dfa-459d-9d94-afcacb28b2b7": {
       "path": "arthur-de-minimoys~5fd97688-9dfa-459d-9d94-afcacb28b2b7",
       "title": "Arthur & De Minimoys",
@@ -20778,6 +20853,22 @@
       "access": "cinema",
       "fingerprint": "hop~62c64d3b-c991-49fa-a7fd-46fbe382fa21|https://www.vtmgo.be/vtmgo/hop~62c64d3b-c991-49fa-a7fd-46fbe382fa21",
       "fetchedAt": "2026-12-26T15:31:17.282Z"
+    },
+    "armageddon~5791fce7-ab36-40ce-a834-4c517c7c5f2c": {
+      "path": "armageddon~5791fce7-ab36-40ce-a834-4c517c7c5f2c",
+      "title": "Armageddon",
+      "url": "https://www.vtmgo.be/vtmgo/armageddon~5791fce7-ab36-40ce-a834-4c517c7c5f2c",
+      "image": "https://images1.persgroep.net/rcs/QJGv_BUU6RoAZ3eByHONrtSLU8c/diocontent/243677747/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Wanneer de NASA ontdekt dat een gigantische asteroïde binnen de achttien dagen op de aarde zal neerstorten, wil ze de ruimterots met een kernlading opblazen. Om de springstof aan te brengen moet een gat in de asteroïde worden geboord. Dat is een kolfje naar de hand van olieboorexpert Harry Stamper. Hij en zijn ploeg krijgen meteen een spoedopleiding tot astronaut.",
+      "publishedAt": "1998-01-01",
+      "type": "film",
+      "genres": [
+        "actie",
+        "drama"
+      ],
+      "access": "free",
+      "fingerprint": "armageddon~5791fce7-ab36-40ce-a834-4c517c7c5f2c|https://www.vtmgo.be/vtmgo/armageddon~5791fce7-ab36-40ce-a834-4c517c7c5f2c",
+      "fetchedAt": "2026-12-30T11:21:16.887Z"
     },
     "christmas-above-the-clouds~62d9ab51-03c4-4b2e-908c-d9592926d1be": {
       "path": "christmas-above-the-clouds~62d9ab51-03c4-4b2e-908c-d9592926d1be",
@@ -22672,6 +22763,19 @@
       "fingerprint": "welcome-to-the-la-podcast~6b893e3f-5d8c-44c6-8abd-6fe6e713edde|https://www.vtmgo.be/vtmgo/welcome-to-the-la-podcast~6b893e3f-5d8c-44c6-8abd-6fe6e713edde",
       "fetchedAt": "2026-12-26T15:31:20.622Z"
     },
+    "te-land-ter-zee-en-in-de-lucht-nieuwjaarsspecial-2026~59830467-90ff-4417-9fe8-fcd4128e0d99": {
+      "path": "te-land-ter-zee-en-in-de-lucht-nieuwjaarsspecial-2026~59830467-90ff-4417-9fe8-fcd4128e0d99",
+      "title": "Te Land, Ter Zee en in de Lucht Nieuwjaarsspecial 2026",
+      "url": "https://www.vtmgo.be/vtmgo/te-land-ter-zee-en-in-de-lucht-nieuwjaarsspecial-2026~59830467-90ff-4417-9fe8-fcd4128e0d99",
+      "image": "https://images0.persgroep.net/rcs/KHdewBuXMSeqIUpHYyoUuTUzIZM/diocontent/268178255/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Twintig teams van bekende Nederlanders wagen zich op een splinternieuwe, besneeuwde helling. Met hun zelfgebouwde karts trotseren ze ijsschotsen en slalompalen. Crashes, hilarische momenten en verrassingen kleuren de race. Wie wint?",
+      "publishedAt": "2026-01-01",
+      "type": "film",
+      "genres": [],
+      "access": "free",
+      "fingerprint": "te-land-ter-zee-en-in-de-lucht-nieuwjaarsspecial-2026~59830467-90ff-4417-9fe8-fcd4128e0d99|https://www.vtmgo.be/vtmgo/te-land-ter-zee-en-in-de-lucht-nieuwjaarsspecial-2026~59830467-90ff-4417-9fe8-fcd4128e0d99",
+      "fetchedAt": "2026-12-30T11:21:16.919Z"
+    },
     "practical-pistol-shooting~6bbdcd93-8cf6-472d-b086-44d43226ea86": {
       "path": "practical-pistol-shooting~6bbdcd93-8cf6-472d-b086-44d43226ea86",
       "title": "Practical Pistol Shooting",
@@ -22766,6 +22870,24 @@
       "access": "cinema",
       "fingerprint": "ghost-rockers-voor-altijd~6c321ef7-d157-4d2d-8a02-dca44b728a33|https://www.vtmgo.be/vtmgo/ghost-rockers-voor-altijd~6c321ef7-d157-4d2d-8a02-dca44b728a33",
       "fetchedAt": "2026-12-26T15:31:20.872Z"
+    },
+    "kung-fu-panda-verhalen-vol-superheid~5fd95aaa-43f2-48ea-8dfe-8ff362a7cbe2": {
+      "path": "kung-fu-panda-verhalen-vol-superheid~5fd95aaa-43f2-48ea-8dfe-8ff362a7cbe2",
+      "title": "Kung Fu Panda: Verhalen vol superheid",
+      "url": "https://www.vtmgo.be/vtmgo/kung-fu-panda-verhalen-vol-superheid~5fd95aaa-43f2-48ea-8dfe-8ff362a7cbe2",
+      "image": "https://images4.persgroep.net/rcs/jtuJO-z-0mHfExu-rp_cru7-CAs/diocontent/281201843/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Po is nu de Drakenkrijger en traint samen met Shifu en de Vurige Vijf. Ze beleven grappige avonturen en beschermen de vallei tegen nieuwe schurken.",
+      "publishedAt": "2012-01-01",
+      "type": "series",
+      "genres": [
+        "actie",
+        "animatie",
+        "komedie",
+        "avontuur"
+      ],
+      "access": "free",
+      "fingerprint": "kung-fu-panda-verhalen-vol-superheid~5fd95aaa-43f2-48ea-8dfe-8ff362a7cbe2|https://www.vtmgo.be/vtmgo/kung-fu-panda-verhalen-vol-superheid~5fd95aaa-43f2-48ea-8dfe-8ff362a7cbe2",
+      "fetchedAt": "2026-12-30T11:21:16.973Z"
     },
     "rundskop~6c50d71f-8ce0-4ee3-9907-5946635c509c": {
       "path": "rundskop~6c50d71f-8ce0-4ee3-9907-5946635c509c",
@@ -23021,22 +23143,6 @@
       "access": "free",
       "fingerprint": "niveau-4~6dd2bf47-1d05-4f20-b462-008d7cf17394|https://www.vtmgo.be/vtmgo/niveau-4~6dd2bf47-1d05-4f20-b462-008d7cf17394",
       "fetchedAt": "2026-12-26T15:31:21.240Z"
-    },
-    "mingle-all-the-way~6deaf01f-d476-4540-8941-5185714048ff": {
-      "path": "mingle-all-the-way~6deaf01f-d476-4540-8941-5185714048ff",
-      "title": "Mingle All the Way",
-      "url": "https://www.vtmgo.be/vtmgo/mingle-all-the-way~6deaf01f-d476-4540-8941-5185714048ff",
-      "image": "https://images2.persgroep.net/rcs/WVtWo5TW_byqjOjkEw5l3C1gxnE/diocontent/280734258/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Molly wil bewijzen dat haar nieuwe app om mensen te koppelen voor evenementen een succes is. Wanneer ze echter aan Jeff wordt gekoppeld, ontdekken ze dat hun eerdere ontmoetingen allesbehalve geslaagd waren.",
-      "publishedAt": "2018-01-01",
-      "type": "film",
-      "genres": [
-        "romantiek",
-        "drama"
-      ],
-      "access": "exclusive",
-      "fingerprint": "mingle-all-the-way~6deaf01f-d476-4540-8941-5185714048ff|https://www.vtmgo.be/vtmgo/mingle-all-the-way~6deaf01f-d476-4540-8941-5185714048ff",
-      "fetchedAt": "2026-12-26T15:31:21.293Z"
     },
     "marktkramers~6df7bec0-226c-40a9-8669-ec7055822dc4": {
       "path": "marktkramers~6df7bec0-226c-40a9-8669-ec7055822dc4",
@@ -23661,6 +23767,21 @@
       "access": "exclusive",
       "fingerprint": "lady-truckers~707a277a-3384-4411-a1a5-3abff6667796|https://www.vtmgo.be/vtmgo/lady-truckers~707a277a-3384-4411-a1a5-3abff6667796",
       "fetchedAt": "2026-12-26T15:31:22.370Z"
+    },
+    "keeping-up-appearances-special-christmas-1991-the-father-christmas-suit~62d636da-d7f7-44bc-b5d1-4717ccbb1ad2": {
+      "path": "keeping-up-appearances-special-christmas-1991-the-father-christmas-suit~62d636da-d7f7-44bc-b5d1-4717ccbb1ad2",
+      "title": "Keeping Up Appearances: Special: Christmas 1991: The Father Christmas Suit",
+      "url": "https://www.vtmgo.be/vtmgo/keeping-up-appearances-special-christmas-1991-the-father-christmas-suit~62d636da-d7f7-44bc-b5d1-4717ccbb1ad2",
+      "image": "https://images1.persgroep.net/rcs/ge9Br0Po8fegy5Pm74z-KKbCTbs/diocontent/251679178/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Hyacinth is helemaal in kerststemming met haar 112 kerstkaarten. Ze heeft Richard ook verplicht zich te verkleden als kerstman om cadeautjes uit te delen aan de ouderen. Maar de reis naar de kerkzaal, gaat niet van een leien dakje.",
+      "publishedAt": "1991-01-01",
+      "type": "film",
+      "genres": [
+        "komedie"
+      ],
+      "access": "free",
+      "fingerprint": "keeping-up-appearances-special-christmas-1991-the-father-christmas-suit~62d636da-d7f7-44bc-b5d1-4717ccbb1ad2|https://www.vtmgo.be/vtmgo/keeping-up-appearances-special-christmas-1991-the-father-christmas-suit~62d636da-d7f7-44bc-b5d1-4717ccbb1ad2",
+      "fetchedAt": "2026-12-30T11:21:17.032Z"
     },
     "canary-black~709b36be-39db-423d-97a9-15200806cee7": {
       "path": "canary-black~709b36be-39db-423d-97a9-15200806cee7",
@@ -26634,19 +26755,6 @@
       "fingerprint": "verschoten-zoon~7ded636c-9118-4aef-968e-b69382467855|https://www.vtmgo.be/vtmgo/verschoten-zoon~7ded636c-9118-4aef-968e-b69382467855",
       "fetchedAt": "2026-12-26T15:31:27.682Z"
     },
-    "metejoor-in-het-sportpaleis~7e01d516-3f1a-426b-a60f-5953f523dfc1": {
-      "path": "metejoor-in-het-sportpaleis~7e01d516-3f1a-426b-a60f-5953f523dfc1",
-      "title": "Metejoor in het Sportpaleis",
-      "url": "https://www.vtmgo.be/vtmgo/metejoor-in-het-sportpaleis~7e01d516-3f1a-426b-a60f-5953f523dfc1",
-      "image": "https://images1.persgroep.net/rcs/xqpjcDVxAX33Hwe4BLV4N3ixkb8/diocontent/248185417/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Registratie van het concert van Joris 'Metejoor' Van Rossem in het Antwerps Sportpaleis in 2023. De zanger bracht voor zo'n 17.000 fans zijn grootste hits en enkele van zijn bekende duetten.",
-      "publishedAt": "2023-01-01",
-      "type": "film",
-      "genres": [],
-      "access": "exclusive",
-      "fingerprint": "metejoor-in-het-sportpaleis~7e01d516-3f1a-426b-a60f-5953f523dfc1|https://www.vtmgo.be/vtmgo/metejoor-in-het-sportpaleis~7e01d516-3f1a-426b-a60f-5953f523dfc1",
-      "fetchedAt": "2026-12-26T15:31:27.721Z"
-    },
     "annie~7e05c587-9394-46c3-8413-e40dc220058f": {
       "path": "annie~7e05c587-9394-46c3-8413-e40dc220058f",
       "title": "Annie",
@@ -28665,6 +28773,22 @@
       "fingerprint": "de-smurfen-2~8705cef8-3a52-4492-9c52-c5c75a0e8b4b|https://www.vtmgo.be/vtmgo/de-smurfen-2~8705cef8-3a52-4492-9c52-c5c75a0e8b4b",
       "fetchedAt": "2026-12-26T15:31:31.357Z"
     },
+    "7-seconds~5b4ac076-aef7-495c-9a3b-01edd9e4ff30": {
+      "path": "7-seconds~5b4ac076-aef7-495c-9a3b-01edd9e4ff30",
+      "title": "7 Seconds",
+      "url": "https://www.vtmgo.be/vtmgo/7-seconds~5b4ac076-aef7-495c-9a3b-01edd9e4ff30",
+      "image": "https://images4.persgroep.net/rcs/AH6wQCU9s0Sa_lfh9AxlduVAqso/diocontent/259594676/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Voormalig Special Forces-soldaat Jack Tuliver is de laatste jaren aan de slag als professionele dief op het Europese vasteland. Zijn nieuwste opdracht bestaat erin drie geldwagens te bestelen, die samen de opbrengsten van twintig casino's vervoeren. De overval neemt echter een verrassende wending wanneer een derde partij zich in de strijd mengt.",
+      "publishedAt": "2005-01-01",
+      "type": "film",
+      "genres": [
+        "actie",
+        "thriller"
+      ],
+      "access": "free",
+      "fingerprint": "7-seconds~5b4ac076-aef7-495c-9a3b-01edd9e4ff30|https://www.vtmgo.be/vtmgo/7-seconds~5b4ac076-aef7-495c-9a3b-01edd9e4ff30",
+      "fetchedAt": "2026-12-30T11:21:17.046Z"
+    },
     "costa-belgica~870cb3ee-46eb-4cd0-8f76-ecd8accd4308": {
       "path": "costa-belgica~870cb3ee-46eb-4cd0-8f76-ecd8accd4308",
       "title": "Costa Belgica",
@@ -29337,22 +29461,6 @@
       "access": "cinema",
       "fingerprint": "mega-mindy-en-de-snoepbaron~8a103262-490a-40c2-8c3e-3697adfc06b4|https://www.vtmgo.be/vtmgo/mega-mindy-en-de-snoepbaron~8a103262-490a-40c2-8c3e-3697adfc06b4",
       "fetchedAt": "2026-12-26T15:31:32.432Z"
-    },
-    "taxi-3~8a4793d8-b354-4b6b-a636-e6b03e776c01": {
-      "path": "taxi-3~8a4793d8-b354-4b6b-a636-e6b03e776c01",
-      "title": "Taxi 3",
-      "url": "https://www.vtmgo.be/vtmgo/taxi-3~8a4793d8-b354-4b6b-a636-e6b03e776c01",
-      "image": "https://images1.persgroep.net/rcs/vsHSWj5unnUzBRGoRmfpTLRQmks/diocontent/228860473/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Een bende Chinese bankrovers maakt Marseille onveilig. Telkens opnieuw kunnen de criminelen ontsnappen, omdat ze verkleed als kerstmannen te werk gaan. Om de bende te vatten, besluit Émilien een beroep te doen op taxichauffeur Daniel. Een spoor leidt hen naar het Franse skigebied Tignes.",
-      "publishedAt": "2003-01-01",
-      "type": "film",
-      "genres": [
-        "actie",
-        "komedie"
-      ],
-      "access": "free",
-      "fingerprint": "taxi-3~8a4793d8-b354-4b6b-a636-e6b03e776c01|https://www.vtmgo.be/vtmgo/taxi-3~8a4793d8-b354-4b6b-a636-e6b03e776c01",
-      "fetchedAt": "2026-12-26T15:31:32.503Z"
     },
     "moordzaken-eeuwige-twijfel-wesphael~8a84d013-e650-4131-ab49-7fcd0c15038f": {
       "path": "moordzaken-eeuwige-twijfel-wesphael~8a84d013-e650-4131-ab49-7fcd0c15038f",
@@ -30068,21 +30176,6 @@
       "access": "cinema",
       "fingerprint": "after~8da604da-12d9-4112-bb4c-bfc024e77302|https://www.vtmgo.be/vtmgo/after~8da604da-12d9-4112-bb4c-bfc024e77302",
       "fetchedAt": "2026-12-26T15:31:33.779Z"
-    },
-    "boxing-gladiators~8da64882-1b2a-46fb-97fb-9417e5f8fa72": {
-      "path": "boxing-gladiators~8da64882-1b2a-46fb-97fb-9417e5f8fa72",
-      "title": "Boxing Gladiators",
-      "url": "https://www.vtmgo.be/vtmgo/boxing-gladiators~8da64882-1b2a-46fb-97fb-9417e5f8fa72",
-      "image": "https://images3.persgroep.net/rcs/QMsIxeP1Kp8usoo86aqp-fyQgSY/diocontent/280405708/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Met Boxing Gladiators krijgt het boksen in Nederland een vast podium. Jonge talenten, maar ook ervaren vechters, nemen het op tegen nationale en internationale tegenstanders.",
-      "publishedAt": "2026-01-01",
-      "type": "film",
-      "genres": [
-        "sport"
-      ],
-      "access": "free",
-      "fingerprint": "boxing-gladiators~8da64882-1b2a-46fb-97fb-9417e5f8fa72|https://www.vtmgo.be/vtmgo/boxing-gladiators~8da64882-1b2a-46fb-97fb-9417e5f8fa72",
-      "fetchedAt": "2026-12-26T15:31:33.790Z"
     },
     "peter-rabbit~8dad2e7a-b25b-4be2-9f47-1bfba20ac3e9": {
       "path": "peter-rabbit~8dad2e7a-b25b-4be2-9f47-1bfba20ac3e9",
@@ -31157,6 +31250,22 @@
       "fingerprint": "spartacusrun~930e3df3-3d41-4b93-94bc-07e9d36a35f7|https://www.vtmgo.be/vtmgo/spartacusrun~930e3df3-3d41-4b93-94bc-07e9d36a35f7",
       "fetchedAt": "2026-12-26T15:31:35.581Z"
     },
+    "onopgelost-campus-antwerpen~6c451bb3-7005-4175-a1ca-c9a841ee3f0f": {
+      "path": "onopgelost-campus-antwerpen~6c451bb3-7005-4175-a1ca-c9a841ee3f0f",
+      "title": "Onopgelost: Campus Antwerpen",
+      "url": "https://www.vtmgo.be/vtmgo/onopgelost-campus-antwerpen~6c451bb3-7005-4175-a1ca-c9a841ee3f0f",
+      "image": "https://images1.persgroep.net/rcs/ESR2qPvcf8iTHoNKQrLt2Cyeyu0/diocontent/281393449/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Professor Frederik Plantyn onderzoekt samen met zijn studenten onopgeloste moordzaken. Wanneer het verminkte lichaam van een vermiste vrouw opduikt, leidt hun onderzoek hen naar de duistere kant van de samenleving en begint een race tegen de klok.",
+      "publishedAt": "2026-01-01",
+      "type": "series",
+      "genres": [
+        "misdaad",
+        "drama"
+      ],
+      "access": "free",
+      "fingerprint": "onopgelost-campus-antwerpen~6c451bb3-7005-4175-a1ca-c9a841ee3f0f|https://www.vtmgo.be/vtmgo/onopgelost-campus-antwerpen~6c451bb3-7005-4175-a1ca-c9a841ee3f0f",
+      "fetchedAt": "2026-12-30T11:21:17.077Z"
+    },
     "naked-gun-33-13~933513d1-ab57-4557-a2b3-1f97d683d6a1": {
       "path": "naked-gun-33-13~933513d1-ab57-4557-a2b3-1f97d683d6a1",
       "title": "Naked Gun 33 1/3",
@@ -31597,6 +31706,21 @@
       "access": "exclusive",
       "fingerprint": "engaged-by-christmas~94d9b3b8-1339-4ce9-b441-602f58dc473d|https://www.vtmgo.be/vtmgo/engaged-by-christmas~94d9b3b8-1339-4ce9-b441-602f58dc473d",
       "fetchedAt": "2026-12-26T15:31:36.352Z"
+    },
+    "keeping-up-appearances-special-christmas-1993-sea-fever~7096315a-f062-4288-b40b-c4a4a47e7590": {
+      "path": "keeping-up-appearances-special-christmas-1993-sea-fever~7096315a-f062-4288-b40b-c4a4a47e7590",
+      "title": "Keeping Up Appearances: Special: Christmas 1993: Sea Fever",
+      "url": "https://www.vtmgo.be/vtmgo/keeping-up-appearances-special-christmas-1993-sea-fever~7096315a-f062-4288-b40b-c4a4a47e7590",
+      "image": "https://images3.persgroep.net/rcs/OEGPANeK96KtS6GZxKU_qfg-koQ/diocontent/251679131/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Hyacinth bereidt zich voor op haar cruise op de luxueuze QE, maar het wordt al een hobbelige reis om in te schepen. Dan ontdekt ze tot haar afgrijzen dat ook Onslow en Daisy zich aan boord bevinden. Hyacinth smeedt plannen om hen kwijt te raken voordat de kapitein doorheeft dat ze familie zijn.",
+      "publishedAt": "1993-01-01",
+      "type": "film",
+      "genres": [
+        "komedie"
+      ],
+      "access": "free",
+      "fingerprint": "keeping-up-appearances-special-christmas-1993-sea-fever~7096315a-f062-4288-b40b-c4a4a47e7590|https://www.vtmgo.be/vtmgo/keeping-up-appearances-special-christmas-1993-sea-fever~7096315a-f062-4288-b40b-c4a4a47e7590",
+      "fetchedAt": "2026-12-30T11:21:17.178Z"
     },
     "vakantiehuis-for-life~9503d0dc-1dd0-4060-ab6f-a9d7b17bb9be": {
       "path": "vakantiehuis-for-life~9503d0dc-1dd0-4060-ab6f-a9d7b17bb9be",
@@ -32105,22 +32229,6 @@
       "access": "cinema",
       "fingerprint": "jackass-forever~9768a3e2-5108-4600-8d7b-31b5987645ad|https://www.vtmgo.be/vtmgo/jackass-forever~9768a3e2-5108-4600-8d7b-31b5987645ad",
       "fetchedAt": "2026-12-26T15:31:37.325Z"
-    },
-    "our-holiday-story~9778141f-2b7f-4b77-9b18-c58395647cf6": {
-      "path": "our-holiday-story~9778141f-2b7f-4b77-9b18-c58395647cf6",
-      "title": "Our Holiday Story",
-      "url": "https://www.vtmgo.be/vtmgo/our-holiday-story~9778141f-2b7f-4b77-9b18-c58395647cf6",
-      "image": "https://images4.persgroep.net/rcs/16OcLt1biYLwVWyV_Ri4lqjKE60/diocontent/280431496/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Dave en Nell vertellen hun dochter en haar vriend hoe het lot hen tijdens een magische kerst telkens samenbracht én uit elkaar hield. Zonder het te weten waren ze ook elkaars rivalen op het werk, terwijl ze samen een kerstfeest moesten organiseren.",
-      "publishedAt": "2024-01-01",
-      "type": "film",
-      "genres": [
-        "romantiek",
-        "drama"
-      ],
-      "access": "exclusive",
-      "fingerprint": "our-holiday-story~9778141f-2b7f-4b77-9b18-c58395647cf6|https://www.vtmgo.be/vtmgo/our-holiday-story~9778141f-2b7f-4b77-9b18-c58395647cf6",
-      "fetchedAt": "2026-12-26T15:31:37.439Z"
     },
     "bridget-joness-baby~97a3fbef-22e8-4b97-b028-a18699bbb91b": {
       "path": "bridget-joness-baby~97a3fbef-22e8-4b97-b028-a18699bbb91b",
@@ -33342,6 +33450,23 @@
       "access": "cinema",
       "fingerprint": "the-pink-panther-2006~9dfc3e34-0df2-429e-9286-d77c0687e0ad|https://www.vtmgo.be/vtmgo/the-pink-panther-2006~9dfc3e34-0df2-429e-9286-d77c0687e0ad",
       "fetchedAt": "2026-12-26T15:31:39.543Z"
+    },
+    "rubble-crew~6baa4b72-adb1-4922-a06c-3d2a0eba2e36": {
+      "path": "rubble-crew~6baa4b72-adb1-4922-a06c-3d2a0eba2e36",
+      "title": "Rubble & Crew",
+      "url": "https://www.vtmgo.be/vtmgo/rubble-crew~6baa4b72-adb1-4922-a06c-3d2a0eba2e36",
+      "image": "https://images2.persgroep.net/rcs/RGrLISoD4hWzpTFso6571jvg4Bs/diocontent/269661001/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Rubble gaat op spannende avonturen met een hele nieuwe groep pups. De pups maken gebruik van indrukwekkende bouwvoertuigen om dingen te bouwen en te repareren in het stadje Bouwerdam.",
+      "publishedAt": "2025-01-01",
+      "type": "series",
+      "genres": [
+        "animatie",
+        "komedie",
+        "avontuur"
+      ],
+      "access": "free",
+      "fingerprint": "rubble-crew~6baa4b72-adb1-4922-a06c-3d2a0eba2e36|https://www.vtmgo.be/vtmgo/rubble-crew~6baa4b72-adb1-4922-a06c-3d2a0eba2e36",
+      "fetchedAt": "2026-12-30T11:21:17.179Z"
     },
     "familiegeheimen-het-geheim-van-raven~9e5054d4-80fc-4d56-a8e3-2ec6d401dd85": {
       "path": "familiegeheimen-het-geheim-van-raven~9e5054d4-80fc-4d56-a8e3-2ec6d401dd85",
@@ -35333,21 +35458,6 @@
       "fingerprint": "k3-en-het-lied-van-de-zeemeermin~a6023982-f7c7-4bb1-9a60-be831aca06f4|https://www.vtmgo.be/vtmgo/k3-en-het-lied-van-de-zeemeermin~a6023982-f7c7-4bb1-9a60-be831aca06f4",
       "fetchedAt": "2026-12-26T15:31:43.026Z"
     },
-    "buddy-games-spring-awakening~a6131c70-ec72-4c37-98b0-7def6b52d24f": {
-      "path": "buddy-games-spring-awakening~a6131c70-ec72-4c37-98b0-7def6b52d24f",
-      "title": "Buddy Games : Spring Awakening",
-      "url": "https://www.vtmgo.be/vtmgo/buddy-games-spring-awakening~a6131c70-ec72-4c37-98b0-7def6b52d24f",
-      "image": "https://images3.persgroep.net/rcs/lYxWL_f96iTEMNfzuNgYlIsTTW0/diocontent/260291594/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Wanneer een van hun vrienden overlijdt, komen Bobfather en zijn oude makkers samen op de begrafenis. Ze stelen de urne en besluiten op roadtrip te gaan om hun vriend te herdenken op de plaats waar de Buddy Games ooit begonnen zijn.",
-      "publishedAt": "2023-01-01",
-      "type": "film",
-      "genres": [
-        "komedie"
-      ],
-      "access": "free",
-      "fingerprint": "buddy-games-spring-awakening~a6131c70-ec72-4c37-98b0-7def6b52d24f|https://www.vtmgo.be/vtmgo/buddy-games-spring-awakening~a6131c70-ec72-4c37-98b0-7def6b52d24f",
-      "fetchedAt": "2026-12-26T15:31:43.068Z"
-    },
     "mass-tourism-the-mykonos-mafia-the-greek-islands-under-threat~a618db29-422e-491c-9523-ab45cda1b06b": {
       "path": "mass-tourism-the-mykonos-mafia-the-greek-islands-under-threat~a618db29-422e-491c-9523-ab45cda1b06b",
       "title": "Mass Tourism & the Mykonos Mafia: The Greek Islands under threat",
@@ -36053,6 +36163,23 @@
       "access": "cinema",
       "fingerprint": "de-legende-van-samoerai-henk~a98eb8dc-91fb-4262-822d-61aa09c7c21f|https://www.vtmgo.be/vtmgo/de-legende-van-samoerai-henk~a98eb8dc-91fb-4262-822d-61aa09c7c21f",
       "fetchedAt": "2026-12-26T15:31:44.332Z"
+    },
+    "how-to-rob-a-bank~8709d32e-07e5-45a7-bb91-42929aafbfa7": {
+      "path": "how-to-rob-a-bank~8709d32e-07e5-45a7-bb91-42929aafbfa7",
+      "title": "How to Rob a Bank",
+      "url": "https://www.vtmgo.be/vtmgo/how-to-rob-a-bank~8709d32e-07e5-45a7-bb91-42929aafbfa7",
+      "image": "https://images2.persgroep.net/rcs/5_h4SjVDYa0QiJzR6VZvVopy4j8/diocontent/281627391/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Prins Adam keert na vijftien jaar terug naar Eternia. Skeletor heeft zijn thuiswereld onderworpen. Met Teela en Man-At-Arms neemt Adam zijn lot als He-Man aan. Samen strijden ze voor de vrijheid van Eternia.",
+      "publishedAt": "2026-01-01",
+      "type": "film",
+      "genres": [
+        "actie",
+        "fantasie",
+        "avontuur"
+      ],
+      "access": "cinema",
+      "fingerprint": "how-to-rob-a-bank~8709d32e-07e5-45a7-bb91-42929aafbfa7|https://www.vtmgo.be/vtmgo/how-to-rob-a-bank~8709d32e-07e5-45a7-bb91-42929aafbfa7",
+      "fetchedAt": "2026-12-30T11:21:17.217Z"
     },
     "terminator-salvation~a9b67021-7774-4394-a7ff-b03069a843fd": {
       "path": "terminator-salvation~a9b67021-7774-4394-a7ff-b03069a843fd",
@@ -36922,21 +37049,6 @@
       "fingerprint": "sin-city-the-real-las-vegas~ada82aff-e3cf-4ca9-918d-16dd6e1e1d29|https://www.vtmgo.be/vtmgo/sin-city-the-real-las-vegas~ada82aff-e3cf-4ca9-918d-16dd6e1e1d29",
       "fetchedAt": "2026-12-26T15:31:45.798Z"
     },
-    "fallen~adbadf5d-2370-4e4b-95cf-e3979d821ae3": {
-      "path": "fallen~adbadf5d-2370-4e4b-95cf-e3979d821ae3",
-      "title": "Fallen",
-      "url": "https://www.vtmgo.be/vtmgo/fallen~adbadf5d-2370-4e4b-95cf-e3979d821ae3",
-      "image": "https://images1.persgroep.net/rcs/fbslpAm9aOLpK9Yh4fgsENY7mUA/diocontent/248360420/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Rechercheur John Hobbes heeft eindelijk seriemoordenaar Edgar Reese te pakken, die hem vlak voor zijn executie nog iets toefluistert in een onbegrijpelijke taal. Na de te­recht­stel­ling van Reese gaat het moorden echter gewoon door en hoort Hobbes overal om hem heen mensen hetzelfde deuntje fluiten dat Reese tijdens zijn executie floot. Al gauw blijken er bovennatuurlijke krachten aan het werk te zijn.",
-      "publishedAt": "1998-01-01",
-      "type": "film",
-      "genres": [
-        "thriller"
-      ],
-      "access": "free",
-      "fingerprint": "fallen~adbadf5d-2370-4e4b-95cf-e3979d821ae3|https://www.vtmgo.be/vtmgo/fallen~adbadf5d-2370-4e4b-95cf-e3979d821ae3",
-      "fetchedAt": "2026-12-26T15:31:45.853Z"
-    },
     "bim~adbbc372-41d8-4944-b020-2cad9c36073c": {
       "path": "bim~adbbc372-41d8-4944-b020-2cad9c36073c",
       "title": "BIM",
@@ -37096,6 +37208,23 @@
       "access": "cinema",
       "fingerprint": "fuhrer-und-verfuhrer~ae9ced0e-df27-4e5a-8bce-2519045b3196|https://www.vtmgo.be/vtmgo/fuhrer-und-verfuhrer~ae9ced0e-df27-4e5a-8bce-2519045b3196",
       "fetchedAt": "2026-12-26T15:31:46.093Z"
+    },
+    "loving-christmas~94db6759-212b-43b0-a706-d9cceb20d9e5": {
+      "path": "loving-christmas~94db6759-212b-43b0-a706-d9cceb20d9e5",
+      "title": "Loving Christmas",
+      "url": "https://www.vtmgo.be/vtmgo/loving-christmas~94db6759-212b-43b0-a706-d9cceb20d9e5",
+      "image": "https://images2.persgroep.net/rcs/l54dmJYCina6ztNi70G2hzaQ44c/diocontent/252048903/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Ashley is dol op kerst en zorgt er ieder jaar weer voor dat in het dorp waar ze woont alles mooi versierd is en er leuke activiteiten plaatsvinden. De 'Christmas Queen' krijgt echter competitie wanneer de knappe Ben in het dorp komt wonen. Hoewel ze in eerste instantie jaloers is op hem, kiest Ashley er uiteindelijk toch voor om de krachten te bundelen.",
+      "publishedAt": "2021-01-01",
+      "type": "film",
+      "genres": [
+        "familie",
+        "komedie",
+        "romantiek"
+      ],
+      "access": "free",
+      "fingerprint": "loving-christmas~94db6759-212b-43b0-a706-d9cceb20d9e5|https://www.vtmgo.be/vtmgo/loving-christmas~94db6759-212b-43b0-a706-d9cceb20d9e5",
+      "fetchedAt": "2026-12-30T11:21:17.305Z"
     },
     "panda-plan~aea4d39b-a4af-42d0-a772-8d7168dab8cf": {
       "path": "panda-plan~aea4d39b-a4af-42d0-a772-8d7168dab8cf",
@@ -39258,22 +39387,6 @@
       "fingerprint": "datings-dangerous-secrets~b8071c60-641f-47bb-b732-0303d9a27f0f|https://www.vtmgo.be/vtmgo/datings-dangerous-secrets~b8071c60-641f-47bb-b732-0303d9a27f0f",
       "fetchedAt": "2026-12-26T15:31:49.834Z"
     },
-    "purple-rain~b8372f3a-5db1-4ea0-97d2-fa61d1526524": {
-      "path": "purple-rain~b8372f3a-5db1-4ea0-97d2-fa61d1526524",
-      "title": "Purple Rain",
-      "url": "https://www.vtmgo.be/vtmgo/purple-rain~b8372f3a-5db1-4ea0-97d2-fa61d1526524",
-      "image": "https://images2.persgroep.net/rcs/RiGHFkUA0T_EEnv-a1KLl8G0jXI/diocontent/243834035/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "The Kid is de getalenteerde leadzanger van de funkgroep The Revolution in Minneapolis. Hij kampt met allerlei problemen: ouders die voortdurend ruzie maken, een rivaal op professioneel vlak, een onstuimige romance met de knappe Apollonia en conflicten binnen de groep zelf. The Kid vlucht daarom weg in zijn muziek, die een weerspiegeling wordt van zijn leven.",
-      "publishedAt": "1984-01-01",
-      "type": "film",
-      "genres": [
-        "muziek",
-        "drama"
-      ],
-      "access": "free",
-      "fingerprint": "purple-rain~b8372f3a-5db1-4ea0-97d2-fa61d1526524|https://www.vtmgo.be/vtmgo/purple-rain~b8372f3a-5db1-4ea0-97d2-fa61d1526524",
-      "fetchedAt": "2026-12-26T15:31:49.836Z"
-    },
     "other~b84432f1-cf19-44c5-85dd-23f0db82b3f9": {
       "path": "other~b84432f1-cf19-44c5-85dd-23f0db82b3f9",
       "title": "Other",
@@ -39637,6 +39750,21 @@
       "access": "cinema",
       "fingerprint": "whitney-houston-i-wanna-dance-with-somebody~b96467a5-4fad-4fd3-aedb-2a5020546e07|https://www.vtmgo.be/vtmgo/whitney-houston-i-wanna-dance-with-somebody~b96467a5-4fad-4fd3-aedb-2a5020546e07",
       "fetchedAt": "2026-12-26T15:31:50.462Z"
+    },
+    "spongebob-squarepants~931c3159-f056-4dfe-8f6d-7081e7f4e369": {
+      "path": "spongebob-squarepants~931c3159-f056-4dfe-8f6d-7081e7f4e369",
+      "title": "SpongeBob SquarePants",
+      "url": "https://www.vtmgo.be/vtmgo/spongebob-squarepants~931c3159-f056-4dfe-8f6d-7081e7f4e369",
+      "image": "https://images3.persgroep.net/rcs/uAs95yNNt4_r35hkgAnyundyqxY/diocontent/238890963/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "SpongeBob SquarePants is een gele zeespons die diep in de oceaan leeft in het onderwaterstadje Bikinibroek. Samen met zijn maatje Patrick de roze zeester beleeft SpongeBob de gekste en spannendste avonturen.",
+      "publishedAt": "2024-01-01",
+      "type": "series",
+      "genres": [
+        "drama"
+      ],
+      "access": "free",
+      "fingerprint": "spongebob-squarepants~931c3159-f056-4dfe-8f6d-7081e7f4e369|https://www.vtmgo.be/vtmgo/spongebob-squarepants~931c3159-f056-4dfe-8f6d-7081e7f4e369",
+      "fetchedAt": "2026-12-30T11:21:17.326Z"
     },
     "the-most-precious-of-cargoes~b9721541-c596-4dc9-8ef0-6be4d7004de9": {
       "path": "the-most-precious-of-cargoes~b9721541-c596-4dc9-8ef0-6be4d7004de9",
@@ -40228,6 +40356,23 @@
       "access": "exclusive",
       "fingerprint": "groeten-uit~bc2562fa-849c-4ab9-91fc-4c052ac32708|https://www.vtmgo.be/vtmgo/groeten-uit~bc2562fa-849c-4ab9-91fc-4c052ac32708",
       "fetchedAt": "2026-12-26T15:31:51.450Z"
+    },
+    "de-pinguins-van-madagascar~a9b126f6-c460-41e6-8725-b2db94e5720e": {
+      "path": "de-pinguins-van-madagascar~a9b126f6-c460-41e6-8725-b2db94e5720e",
+      "title": "De Pinguïns van Madagascar",
+      "url": "https://www.vtmgo.be/vtmgo/de-pinguins-van-madagascar~a9b126f6-c460-41e6-8725-b2db94e5720e",
+      "image": "https://images0.persgroep.net/rcs/LIgHEAvQE6i6Suuc5Lv_MZwEDxk/diocontent/281232676/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Voor het oog van de bezoekers zijn Skipper, Kowalski, Rico en Private gewoon schattige pinguïns. Zodra niemand kijkt, runnen deze geheime commando's de Central Park Zoo. Hun grootste uitdaging? De luidruchtige maki-koning Julien in toom houden.",
+      "publishedAt": "2009-01-01",
+      "type": "series",
+      "genres": [
+        "actie",
+        "animatie",
+        "avontuur"
+      ],
+      "access": "free",
+      "fingerprint": "de-pinguins-van-madagascar~a9b126f6-c460-41e6-8725-b2db94e5720e|https://www.vtmgo.be/vtmgo/de-pinguins-van-madagascar~a9b126f6-c460-41e6-8725-b2db94e5720e",
+      "fetchedAt": "2026-12-30T11:21:17.463Z"
     },
     "twilight-2-new-moon~bc3ef84c-59bb-486b-afeb-48a83a41f7d2": {
       "path": "twilight-2-new-moon~bc3ef84c-59bb-486b-afeb-48a83a41f7d2",
@@ -41730,22 +41875,6 @@
       "access": "free",
       "fingerprint": "het-rapport-van-de-wetstraat~c4fb19ac-6f62-478d-81ad-83b12ce92112|https://www.vtmgo.be/vtmgo/het-rapport-van-de-wetstraat~c4fb19ac-6f62-478d-81ad-83b12ce92112",
       "fetchedAt": "2026-12-26T15:31:54.178Z"
-    },
-    "t4xi~c5009058-f6a0-49d5-95cc-5f5c47051246": {
-      "path": "t4xi~c5009058-f6a0-49d5-95cc-5f5c47051246",
-      "title": "T4xi",
-      "url": "https://www.vtmgo.be/vtmgo/t4xi~c5009058-f6a0-49d5-95cc-5f5c47051246",
-      "image": "https://images0.persgroep.net/rcs/dSWSgE71mOjVvSEqbii2noosQsI/diocontent/259472630/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "De Belgische gevangene Albert Vandenbosch wordt in afwachting van zijn proces tijdelijk aan de Franse politie uitgeleverd. Maar door de blunders van agent Émilien Coutant-Kerbaleck en zijn collega's kan de gevaarlijke crimineel ontsnappen. Émilien dreigt zijn politiepenning kwijt te raken als hij Vandenbosch niet snel weer kan inrekenen.",
-      "publishedAt": "2007-01-01",
-      "type": "film",
-      "genres": [
-        "actie",
-        "komedie"
-      ],
-      "access": "free",
-      "fingerprint": "t4xi~c5009058-f6a0-49d5-95cc-5f5c47051246|https://www.vtmgo.be/vtmgo/t4xi~c5009058-f6a0-49d5-95cc-5f5c47051246",
-      "fetchedAt": "2026-12-26T15:31:54.195Z"
     },
     "daddys-home~c50cc806-8bb2-49c3-b823-d8a7bf037ad1": {
       "path": "daddys-home~c50cc806-8bb2-49c3-b823-d8a7bf037ad1",
@@ -43275,22 +43404,6 @@
       "access": "free",
       "fingerprint": "ward-gaat-hard~cc43402a-65e6-4003-9707-4fd5091247f1|https://www.vtmgo.be/vtmgo/ward-gaat-hard~cc43402a-65e6-4003-9707-4fd5091247f1",
       "fetchedAt": "2026-12-26T15:31:56.801Z"
-    },
-    "christmas-at-graceland-home-for-the-holidays~cc4b98b5-4540-4854-9bb2-a81605d2e779": {
-      "path": "christmas-at-graceland-home-for-the-holidays~cc4b98b5-4540-4854-9bb2-a81605d2e779",
-      "title": "Christmas at Graceland: Home for the Holidays",
-      "url": "https://www.vtmgo.be/vtmgo/christmas-at-graceland-home-for-the-holidays~cc4b98b5-4540-4854-9bb2-a81605d2e779",
-      "image": "https://images4.persgroep.net/rcs/QJx6oW2pmLvWsO5J9mFkKaEWELc/diocontent/280703375/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Wereldreizigster Harper keert terug naar Memphis en gaat tijdens de feestdagen aan de slag als au pair bij de rijke weduwnaar Owen. Terwijl ze samen een evenement op Graceland voorbereiden, groeien ze naar elkaar toe.",
-      "publishedAt": "2019-01-01",
-      "type": "film",
-      "genres": [
-        "muziek",
-        "romantiek"
-      ],
-      "access": "exclusive",
-      "fingerprint": "christmas-at-graceland-home-for-the-holidays~cc4b98b5-4540-4854-9bb2-a81605d2e779|https://www.vtmgo.be/vtmgo/christmas-at-graceland-home-for-the-holidays~cc4b98b5-4540-4854-9bb2-a81605d2e779",
-      "fetchedAt": "2026-12-26T15:31:56.790Z"
     },
     "zwijgrecht~cc579a21-e444-4058-8bfa-3e231c0ba1ec": {
       "path": "zwijgrecht~cc579a21-e444-4058-8bfa-3e231c0ba1ec",
@@ -45349,23 +45462,6 @@
       "fingerprint": "magic-mike-xxl~d503a76f-fdc6-428f-918d-2143071f776a|https://www.vtmgo.be/vtmgo/magic-mike-xxl~d503a76f-fdc6-428f-918d-2143071f776a",
       "fetchedAt": "2026-12-26T15:32:00.465Z"
     },
-    "de-smurfen-de-film~d503ea93-ecc2-42e4-adca-5bbcbca8936f": {
-      "path": "de-smurfen-de-film~d503ea93-ecc2-42e4-adca-5bbcbca8936f",
-      "title": "De Smurfen, de Film",
-      "url": "https://www.vtmgo.be/vtmgo/de-smurfen-de-film~d503ea93-ecc2-42e4-adca-5bbcbca8936f",
-      "image": "https://images1.persgroep.net/rcs/yHwpleSwpV4Jwz9YI-sxI9YzXwE/diocontent/264740422/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Wanneer Papa Smurf wordt ontvoerd door de kwaadaardige tovenaars Razamel en Gargamel, leidt Smurfin de Smurfen naar de echte wereld om hem te redden. Met nieuwe vrienden moeten ze ontdekken wat hun lot bepaalt om het universum te redden.",
-      "publishedAt": "2025-01-01",
-      "type": "film",
-      "genres": [
-        "kinderen",
-        "animatie",
-        "avontuur"
-      ],
-      "access": "free",
-      "fingerprint": "de-smurfen-de-film~d503ea93-ecc2-42e4-adca-5bbcbca8936f|https://www.vtmgo.be/vtmgo/de-smurfen-de-film~d503ea93-ecc2-42e4-adca-5bbcbca8936f",
-      "fetchedAt": "2026-12-26T15:32:00.583Z"
-    },
     "spider-man-brand-new-day~d50508be-3e88-4267-ad47-880d141d0425": {
       "path": "spider-man-brand-new-day~d50508be-3e88-4267-ad47-880d141d0425",
       "title": "Spider-Man: Brand New Day",
@@ -46253,23 +46349,6 @@
       "fingerprint": "alloo-jambers-de-jambers-tapes~d8d951ff-93f0-4669-97b9-228f5cb4261a|https://www.vtmgo.be/vtmgo/alloo-jambers-de-jambers-tapes~d8d951ff-93f0-4669-97b9-228f5cb4261a",
       "fetchedAt": "2026-12-26T15:32:02.147Z"
     },
-    "smurfs~d8e27b90-ee8e-462c-a060-633e7fb6f94c": {
-      "path": "smurfs~d8e27b90-ee8e-462c-a060-633e7fb6f94c",
-      "title": "Smurfs",
-      "url": "https://www.vtmgo.be/vtmgo/smurfs~d8e27b90-ee8e-462c-a060-633e7fb6f94c",
-      "image": "https://images0.persgroep.net/rcs/cHaRpjzLbj0PQP6bnfziTp3WPSo/diocontent/264733145/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Wanneer Papa Smurf wordt ontvoerd door de kwaadaardige tovenaars Razamel en Gargamel, leidt Smurfin de Smurfen naar de echte wereld om hem te redden. Met nieuwe vrienden moeten ze ontdekken wat hun lot bepaalt om het universum te redden.",
-      "publishedAt": "2025-01-01",
-      "type": "film",
-      "genres": [
-        "kinderen",
-        "animatie",
-        "avontuur"
-      ],
-      "access": "free",
-      "fingerprint": "smurfs~d8e27b90-ee8e-462c-a060-633e7fb6f94c|https://www.vtmgo.be/vtmgo/smurfs~d8e27b90-ee8e-462c-a060-633e7fb6f94c",
-      "fetchedAt": "2026-12-26T15:32:02.157Z"
-    },
     "die-like-a-man~d8e690cd-3321-4d30-9c78-c125d47291cc": {
       "path": "die-like-a-man~d8e690cd-3321-4d30-9c78-c125d47291cc",
       "title": "Die Like a Man",
@@ -46896,6 +46975,21 @@
       "fingerprint": "the-bad-guys-2~dc0291b2-7efa-4aaa-8d9c-0b22cf0585c6|https://www.vtmgo.be/vtmgo/the-bad-guys-2~dc0291b2-7efa-4aaa-8d9c-0b22cf0585c6",
       "fetchedAt": "2026-12-26T15:32:03.294Z"
     },
+    "the-christmas-contest~b96aaea9-ed17-487b-89e3-65a85d8d4fca": {
+      "path": "the-christmas-contest~b96aaea9-ed17-487b-89e3-65a85d8d4fca",
+      "title": "The Christmas Contest",
+      "url": "https://www.vtmgo.be/vtmgo/the-christmas-contest~b96aaea9-ed17-487b-89e3-65a85d8d4fca",
+      "image": "https://images4.persgroep.net/rcs/xHiFilGBILwOoU91RjeR_OGf3wY/diocontent/250561525/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Exen Lara en Ben nemen allebei deel aan een kerstwedstrijd waarbij ze geld kunnen inzamelen voor een goed doel naar keuze. Allebei zetten ze alles op alles om de overwinning binnen te halen. Maar wat is uiteindelijk het belangrijkste in het leven: de overwinning of de liefde?",
+      "publishedAt": "2021-01-01",
+      "type": "film",
+      "genres": [
+        "romantiek"
+      ],
+      "access": "free",
+      "fingerprint": "the-christmas-contest~b96aaea9-ed17-487b-89e3-65a85d8d4fca|https://www.vtmgo.be/vtmgo/the-christmas-contest~b96aaea9-ed17-487b-89e3-65a85d8d4fca",
+      "fetchedAt": "2026-12-30T11:21:17.472Z"
+    },
     "dune-part-two~dc6e87d9-548c-4992-bed6-9531df042280": {
       "path": "dune-part-two~dc6e87d9-548c-4992-bed6-9531df042280",
       "title": "Dune: Part Two",
@@ -46949,21 +47043,6 @@
       "access": "cinema",
       "fingerprint": "stillwater~dcc358e1-a978-4e41-8e39-5db27f7745c8|https://www.vtmgo.be/vtmgo/stillwater~dcc358e1-a978-4e41-8e39-5db27f7745c8",
       "fetchedAt": "2026-12-26T15:32:03.342Z"
-    },
-    "a-christmas-to-remember~dce5e434-4fef-4bfc-a26e-1078eb7955bd": {
-      "path": "a-christmas-to-remember~dce5e434-4fef-4bfc-a26e-1078eb7955bd",
-      "title": "A Christmas to Remember",
-      "url": "https://www.vtmgo.be/vtmgo/a-christmas-to-remember~dce5e434-4fef-4bfc-a26e-1078eb7955bd",
-      "image": "https://images1.persgroep.net/rcs/lAaC_WOTAK6jCgvMBmcMz69J31M/diocontent/250562438/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "De beroemde tv-kok Jennifer Wade is net klaar met het opnemen van haar kerstspecial. Na deze stressvolle periode heeft ze tijd voor zichzelf nodig. Ze besluit de auto te nemen en Kerstmis te vieren bij haar beste vriendin in een klein en rustig bergdorp. Onderweg krijgt Jennifer echter een ongeluk en verliest ze haar geheugen. Een vriendelijke passant ontfermt zich over haar.",
-      "publishedAt": "2016-01-01",
-      "type": "film",
-      "genres": [
-        "romantiek"
-      ],
-      "access": "exclusive",
-      "fingerprint": "a-christmas-to-remember~dce5e434-4fef-4bfc-a26e-1078eb7955bd|https://www.vtmgo.be/vtmgo/a-christmas-to-remember~dce5e434-4fef-4bfc-a26e-1078eb7955bd",
-      "fetchedAt": "2026-12-26T15:32:03.511Z"
     },
     "incognito~dd012b4c-cca7-411f-a7cc-a96f7dd6e2ae": {
       "path": "incognito~dd012b4c-cca7-411f-a7cc-a96f7dd6e2ae",
@@ -48199,6 +48278,21 @@
       "fingerprint": "rambo-first-blood~e28a7ffe-a40d-479f-a72b-fdd268bf8212|https://www.vtmgo.be/vtmgo/rambo-first-blood~e28a7ffe-a40d-479f-a72b-fdd268bf8212",
       "fetchedAt": "2026-12-26T15:32:05.583Z"
     },
+    "de-kleine-chef-show~ae9e4393-a0fb-4ef8-87fd-bc6f21281bd8": {
+      "path": "de-kleine-chef-show~ae9e4393-a0fb-4ef8-87fd-bc6f21281bd8",
+      "title": "De Kleine Chef Show",
+      "url": "https://www.vtmgo.be/vtmgo/de-kleine-chef-show~ae9e4393-a0fb-4ef8-87fd-bc6f21281bd8",
+      "image": "https://images4.persgroep.net/rcs/optuOyeMJNvuV2oLxXC-yqxW6gE/diocontent/281228028/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "De avonturen van een klein groen personage dat piepkleine plantaardige gerechten maakt.",
+      "publishedAt": "2022-01-01",
+      "type": "series",
+      "genres": [
+        "animatie"
+      ],
+      "access": "free",
+      "fingerprint": "de-kleine-chef-show~ae9e4393-a0fb-4ef8-87fd-bc6f21281bd8|https://www.vtmgo.be/vtmgo/de-kleine-chef-show~ae9e4393-a0fb-4ef8-87fd-bc6f21281bd8",
+      "fetchedAt": "2026-12-30T11:21:17.480Z"
+    },
     "wakandy~e2911f0c-3b97-4360-9d8e-5b7afc22dc26": {
       "path": "wakandy~e2911f0c-3b97-4360-9d8e-5b7afc22dc26",
       "title": "Wakandy",
@@ -48229,22 +48323,6 @@
       "access": "free",
       "fingerprint": "de-joodse-raad~e29870c0-a133-4e89-9445-9360cc528ac0|https://www.vtmgo.be/vtmgo/de-joodse-raad~e29870c0-a133-4e89-9445-9360cc528ac0",
       "fetchedAt": "2026-12-26T15:32:05.584Z"
-    },
-    "de-zonen-van-van-as-de-cross~e29bbd0f-1c30-486a-b001-f4fdf6dd65bf": {
-      "path": "de-zonen-van-van-as-de-cross~e29bbd0f-1c30-486a-b001-f4fdf6dd65bf",
-      "title": "De Zonen van Van As - De Cross",
-      "url": "https://www.vtmgo.be/vtmgo/de-zonen-van-van-as-de-cross~e29bbd0f-1c30-486a-b001-f4fdf6dd65bf",
-      "image": "https://images3.persgroep.net/rcs/G3ZVQGqDlaXrL-VoF4fd9wzjRVg/diocontent/263120883/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Na zijn beroerte draagt Frans Van As zijn bedrijf over aan kleindochter Linde en haar man Dick. Hun succes wordt overschaduwd door een aangestoken brand vlak voor een prestigieuze cyclocrosswedstrijd waarvoor ze hoofdsponsor zijn. Frans vermoedt sabotage door een jaloerse concurrent.",
-      "publishedAt": "2022-01-01",
-      "type": "film",
-      "genres": [
-        "komedie",
-        "drama"
-      ],
-      "access": "free",
-      "fingerprint": "de-zonen-van-van-as-de-cross~e29bbd0f-1c30-486a-b001-f4fdf6dd65bf|https://www.vtmgo.be/vtmgo/de-zonen-van-van-as-de-cross~e29bbd0f-1c30-486a-b001-f4fdf6dd65bf",
-      "fetchedAt": "2026-12-26T15:32:05.585Z"
     },
     "de-club-van-sinterklaas-en-de-gestrande-stoomboot~e2a599c3-5e89-400e-a208-c22f8c93ca82": {
       "path": "de-club-van-sinterklaas-en-de-gestrande-stoomboot~e2a599c3-5e89-400e-a208-c22f8c93ca82",
@@ -50684,6 +50762,22 @@
       "fingerprint": "kayara~ed181794-897e-43f1-8ff5-25cf18b3b194|https://www.vtmgo.be/vtmgo/kayara~ed181794-897e-43f1-8ff5-25cf18b3b194",
       "fetchedAt": "2026-12-26T15:32:09.728Z"
     },
+    "hachiko-a-dogs-story~bc27f28e-804a-4a36-adec-d95aa8c1928f": {
+      "path": "hachiko-a-dogs-story~bc27f28e-804a-4a36-adec-d95aa8c1928f",
+      "title": "Hachiko A Dog's Story",
+      "url": "https://www.vtmgo.be/vtmgo/hachiko-a-dogs-story~bc27f28e-804a-4a36-adec-d95aa8c1928f",
+      "image": "https://images2.persgroep.net/rcs/3m0GcD9cHJ7V5Belap1-DMyfm18/diocontent/261587646/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Professor Parker Wilson treft een achtergelaten puppy aan in het station en neemt hem mee naar huis. Vanaf die dag zijn de twee onafscheidelijk en de hond wordt Parkers beste en trouwste vriend. Ze wandelen iedere dag samen naar het station en wanneer Parker 's avonds weer aankomt, zit Hachi hem al op te wachten. Tot Parker op een dag niet terugkeert.",
+      "publishedAt": "2009-01-01",
+      "type": "film",
+      "genres": [
+        "familie",
+        "drama"
+      ],
+      "access": "free",
+      "fingerprint": "hachiko-a-dogs-story~bc27f28e-804a-4a36-adec-d95aa8c1928f|https://www.vtmgo.be/vtmgo/hachiko-a-dogs-story~bc27f28e-804a-4a36-adec-d95aa8c1928f",
+      "fetchedAt": "2026-12-30T11:21:17.501Z"
+    },
     "sing-it-for-christmas~ed4664f9-be63-42b7-b156-21ee08bc2eaf": {
       "path": "sing-it-for-christmas~ed4664f9-be63-42b7-b156-21ee08bc2eaf",
       "title": "Sing it for Christmas",
@@ -52930,22 +53024,6 @@
       "fingerprint": "one-life~f87b941b-64c1-4103-8ced-2e5afa9620fe|https://www.vtmgo.be/vtmgo/one-life~f87b941b-64c1-4103-8ced-2e5afa9620fe",
       "fetchedAt": "2026-12-26T15:32:13.678Z"
     },
-    "the-christmas-house~f8adc6ba-c423-48b4-8b6c-c85ab0812d59": {
-      "path": "the-christmas-house~f8adc6ba-c423-48b4-8b6c-c85ab0812d59",
-      "title": "The Christmas House",
-      "url": "https://www.vtmgo.be/vtmgo/the-christmas-house~f8adc6ba-c423-48b4-8b6c-c85ab0812d59",
-      "image": "https://images2.persgroep.net/rcs/4QWOs9E2CmFudXQTAv-YNOCQeeI/diocontent/280671839/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Bill en Phylis roepen hun twee zonen naar huis voor de feestdagen om samen een moeilijke beslissing te nemen. Terwijl Brandon wacht op nieuws over een adoptie, vindt Mike onverwacht de liefde terug bij zijn jeugdliefde Andi.",
-      "publishedAt": "2020-01-01",
-      "type": "film",
-      "genres": [
-        "romantiek",
-        "drama"
-      ],
-      "access": "exclusive",
-      "fingerprint": "the-christmas-house~f8adc6ba-c423-48b4-8b6c-c85ab0812d59|https://www.vtmgo.be/vtmgo/the-christmas-house~f8adc6ba-c423-48b4-8b6c-c85ab0812d59",
-      "fetchedAt": "2026-12-26T15:32:13.690Z"
-    },
     "belgiums-next-top-model~f8caf4ef-5505-46ba-bbde-abbe2dd3dbf3": {
       "path": "belgiums-next-top-model~f8caf4ef-5505-46ba-bbde-abbe2dd3dbf3",
       "title": "Belgium's Next Top Model",
@@ -53508,21 +53586,6 @@
       "fingerprint": "subservience~fab8046d-8606-470e-aac6-8d355219e378|https://www.vtmgo.be/vtmgo/subservience~fab8046d-8606-470e-aac6-8d355219e378",
       "fetchedAt": "2026-12-26T15:32:14.592Z"
     },
-    "christmas-in-the-air~fadc11c2-7a0c-4af8-b876-08413c1d48b6": {
-      "path": "christmas-in-the-air~fadc11c2-7a0c-4af8-b876-08413c1d48b6",
-      "title": "Christmas in the Air",
-      "url": "https://www.vtmgo.be/vtmgo/christmas-in-the-air~fadc11c2-7a0c-4af8-b876-08413c1d48b6",
-      "image": "https://images2.persgroep.net/rcs/p1ODXI-6FcLlRCYIe8yqCEPDTW4/diocontent/180493129/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Eventplanner Lydia ontmoet de alleenstaande vader en speelgoeduitvinder Robert uit Chicago. Wanneer hij vlak voor kerst een nieuwe speelgoedlijn moet presenteren aan een groot warenhuis, bundelen ze hun krachten.",
-      "publishedAt": "2017-01-01",
-      "type": "film",
-      "genres": [
-        "romantiek"
-      ],
-      "access": "exclusive",
-      "fingerprint": "christmas-in-the-air~fadc11c2-7a0c-4af8-b876-08413c1d48b6|https://www.vtmgo.be/vtmgo/christmas-in-the-air~fadc11c2-7a0c-4af8-b876-08413c1d48b6",
-      "fetchedAt": "2026-12-26T15:32:14.586Z"
-    },
     "outlander-blood-of-my-blood~faf5d319-3499-4980-aee0-df0110b48202": {
       "path": "outlander-blood-of-my-blood~faf5d319-3499-4980-aee0-df0110b48202",
       "title": "Outlander: Blood of My Blood",
@@ -53800,22 +53863,6 @@
       "fingerprint": "mega-toby-redt-de-race~fc5aa06b-ec0b-452b-b7a0-8436ed10e4bc|https://www.vtmgo.be/vtmgo/mega-toby-redt-de-race~fc5aa06b-ec0b-452b-b7a0-8436ed10e4bc",
       "fetchedAt": "2026-12-26T15:32:15.085Z"
     },
-    "unleashed~fc62393d-0937-4038-a3e8-0b59d4fdc078": {
-      "path": "unleashed~fc62393d-0937-4038-a3e8-0b59d4fdc078",
-      "title": "Unleashed",
-      "url": "https://www.vtmgo.be/vtmgo/unleashed~fc62393d-0937-4038-a3e8-0b59d4fdc078",
-      "image": "https://images1.persgroep.net/rcs/d_tKQHCHaMAKZ-CsBjU1iaDdtyw/diocontent/238051335/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Danny werd op vierjarige leeftijd door de Britse gangsterbaas Bart van straat geplukt. Die behandelde hem al die jaren als een hond en leerde hem maar één ding: moorden. Wanneer Bart na een auto-ongeval in een coma belandt, wordt Danny opgevangen door de blinde pianostemmer Sam. Zo gaat er een nieuwe wereld voor hem open.",
-      "publishedAt": "2005-01-01",
-      "type": "film",
-      "genres": [
-        "actie",
-        "drama"
-      ],
-      "access": "free",
-      "fingerprint": "unleashed~fc62393d-0937-4038-a3e8-0b59d4fdc078|https://www.vtmgo.be/vtmgo/unleashed~fc62393d-0937-4038-a3e8-0b59d4fdc078",
-      "fetchedAt": "2026-12-26T15:32:15.175Z"
-    },
     "holland-belgie~fc637214-c8f6-4491-983f-d187b9ddf5a0": {
       "path": "holland-belgie~fc637214-c8f6-4491-983f-d187b9ddf5a0",
       "title": "Holland - België",
@@ -54044,6 +54091,22 @@
       "access": "free",
       "fingerprint": "samson-gert-winterpret~fd672fad-12b3-47a6-a027-869c597a02f9|https://www.vtmgo.be/vtmgo/samson-gert-winterpret~fd672fad-12b3-47a6-a027-869c597a02f9",
       "fetchedAt": "2026-12-26T15:32:15.540Z"
+    },
+    "the-holdovers~9e2ca4b7-2223-4138-8e4a-eea6b9dfe0c3": {
+      "path": "the-holdovers~9e2ca4b7-2223-4138-8e4a-eea6b9dfe0c3",
+      "title": "The Holdovers",
+      "url": "https://www.vtmgo.be/vtmgo/the-holdovers~9e2ca4b7-2223-4138-8e4a-eea6b9dfe0c3",
+      "image": "https://images0.persgroep.net/rcs/YVA0SokmvsCPJLm4dYjRhs2wmdQ/diocontent/281587554/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "In 1970 blijft leraar Paul Hunham tijdens de kerstvakantie op school. Hij moet leerlingen zonder thuis opvangen. Met de lastige Angus en kok Mary ontstaat een onverwachte band. Samen verwerken ze verlies en eenzaamheid.",
+      "publishedAt": "2023-01-01",
+      "type": "film",
+      "genres": [
+        "komedie",
+        "drama"
+      ],
+      "access": "free",
+      "fingerprint": "the-holdovers~9e2ca4b7-2223-4138-8e4a-eea6b9dfe0c3|https://www.vtmgo.be/vtmgo/the-holdovers~9e2ca4b7-2223-4138-8e4a-eea6b9dfe0c3",
+      "fetchedAt": "2026-12-30T11:21:17.504Z"
     },
     "maybe-i-do~fd89beb9-141a-4761-92c8-079492ee8e25": {
       "path": "maybe-i-do~fd89beb9-141a-4761-92c8-079492ee8e25",
@@ -54500,6 +54563,86 @@
       "access": "exclusive",
       "fingerprint": "ze-zeggen-dat-gelukkig-nieuwjaar~ffe0710f-aea4-444b-92c5-579abee30e2a|https://www.vtmgo.be/vtmgo/ze-zeggen-dat-gelukkig-nieuwjaar~ffe0710f-aea4-444b-92c5-579abee30e2a",
       "fetchedAt": "2026-12-26T15:32:16.325Z"
+    },
+    "ebenezer~dc1e871f-8901-405c-9254-97088477eba2": {
+      "path": "ebenezer~dc1e871f-8901-405c-9254-97088477eba2",
+      "title": "Ebenezer",
+      "url": "https://www.vtmgo.be/vtmgo/ebenezer~dc1e871f-8901-405c-9254-97088477eba2",
+      "image": "https://images0.persgroep.net/rcs/u6TQGwn1VZrTauN1nOYq6nznPBQ/diocontent/281627394/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Op kerstavond krijgt de verbitterde zakenman Ebenezer Scrooge bezoek van drie geesten. Ze confronteren hem met zijn verleden, heden en toekomst, waardoor hij voor een cruciale keuze staat: blijft hij wie hij is of durft hij te veranderen?",
+      "publishedAt": "2026-01-01",
+      "type": "film",
+      "genres": [
+        "fantasie",
+        "drama"
+      ],
+      "access": "cinema",
+      "fingerprint": "ebenezer~dc1e871f-8901-405c-9254-97088477eba2|https://www.vtmgo.be/vtmgo/ebenezer~dc1e871f-8901-405c-9254-97088477eba2",
+      "fetchedAt": "2026-12-30T11:21:17.607Z"
+    },
+    "a-christmas-masquerade~e28d77e2-58cf-4314-ad64-acd712d3f144": {
+      "path": "a-christmas-masquerade~e28d77e2-58cf-4314-ad64-acd712d3f144",
+      "title": "A Christmas Masquerade",
+      "url": "https://www.vtmgo.be/vtmgo/a-christmas-masquerade~e28d77e2-58cf-4314-ad64-acd712d3f144",
+      "image": "https://images4.persgroep.net/rcs/RJJWKxweblgc7CTCKeGgQfh0T00/diocontent/264701247/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Tijdens een gemaskerd kerstbal wordt Julieanne door een zakenman aanzien voor haar baas. Ze speelt het spel mee om hem als klant te winnen. Wanneer zijn ware motieven aan het licht komen, ontdekken ze dat er misschien wel liefde tussen hen is.",
+      "publishedAt": "2022-01-01",
+      "type": "film",
+      "genres": [
+        "komedie",
+        "romantiek"
+      ],
+      "access": "free",
+      "fingerprint": "a-christmas-masquerade~e28d77e2-58cf-4314-ad64-acd712d3f144|https://www.vtmgo.be/vtmgo/a-christmas-masquerade~e28d77e2-58cf-4314-ad64-acd712d3f144",
+      "fetchedAt": "2026-12-30T11:21:17.626Z"
+    },
+    "rusty-rivets~ed27944c-2ac3-4a60-b7b0-722543d5e375": {
+      "path": "rusty-rivets~ed27944c-2ac3-4a60-b7b0-722543d5e375",
+      "title": "Rusty Rivets",
+      "url": "https://www.vtmgo.be/vtmgo/rusty-rivets~ed27944c-2ac3-4a60-b7b0-722543d5e375",
+      "image": "https://images3.persgroep.net/rcs/ZXVI6JtLHxMVHuXOv8HtREiMvzw/diocontent/281562794/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Wanneer er een belangrijke klus geklaard moet worden, weet de tienjarige Rusty Rivets altijd raad! Samen met zijn beste vriendin Ruby bedenkt hij de gekste en coolste uitvindingen door oude onderdelen en voorwerpen een nieuw leven te geven.",
+      "publishedAt": "2016-01-01",
+      "type": "series",
+      "genres": [
+        "familie",
+        "sciencefiction",
+        "komedie",
+        "drama"
+      ],
+      "access": "free",
+      "fingerprint": "rusty-rivets~ed27944c-2ac3-4a60-b7b0-722543d5e375|https://www.vtmgo.be/vtmgo/rusty-rivets~ed27944c-2ac3-4a60-b7b0-722543d5e375",
+      "fetchedAt": "2026-12-30T11:21:17.822Z"
+    },
+    "the-strangers-chapter-3~fd8858d4-5241-4692-b41b-cd6879c59299": {
+      "path": "the-strangers-chapter-3~fd8858d4-5241-4692-b41b-cd6879c59299",
+      "title": "The Strangers: Chapter 3",
+      "url": "https://www.vtmgo.be/vtmgo/the-strangers-chapter-3~fd8858d4-5241-4692-b41b-cd6879c59299",
+      "image": "https://images0.persgroep.net/rcs/cMFG6HE4afvo3reT7Xd8Zluoun0/diocontent/280432521/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "In het meest meedogenloze hoofdstuk komt Maya oog in oog te staan met de gemaskerde moordenaars en ontdekt ze dat de enige uitweg uit de nachtmerrie erin ligt.",
+      "publishedAt": "2026-01-01",
+      "type": "film",
+      "genres": [
+        "horror"
+      ],
+      "access": "free",
+      "fingerprint": "the-strangers-chapter-3~fd8858d4-5241-4692-b41b-cd6879c59299|https://www.vtmgo.be/vtmgo/the-strangers-chapter-3~fd8858d4-5241-4692-b41b-cd6879c59299",
+      "fetchedAt": "2026-12-30T11:21:17.859Z"
+    },
+    "xena-warrior-princess~055cb5b2-b90f-4aac-9673-94b5264619cc": {
+      "path": "xena-warrior-princess~055cb5b2-b90f-4aac-9673-94b5264619cc",
+      "title": "Xena - Warrior Princess",
+      "url": "https://www.vtmgo.be/vtmgo/xena-warrior-princess~055cb5b2-b90f-4aac-9673-94b5264619cc",
+      "image": "https://images3.persgroep.net/rcs/0B5f0WngHZS4GfIjN8GzQSDnEUk/diocontent/259472475/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
+      "synopsis": "Lucy Lawless in haar doorbraakrol van de machtige krijger Xena, die haar krachten aanwendt om onschuldige mensen te beschermen tegen roofzuchtige bendes.",
+      "publishedAt": "2000-01-01",
+      "type": "series",
+      "genres": [
+        "avontuur"
+      ],
+      "access": "free",
+      "fingerprint": "xena-warrior-princess~055cb5b2-b90f-4aac-9673-94b5264619cc|https://www.vtmgo.be/vtmgo/xena-warrior-princess~055cb5b2-b90f-4aac-9673-94b5264619cc",
+      "fetchedAt": "2026-12-30T11:21:20.489Z"
     }
   }
 }

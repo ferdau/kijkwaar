@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-27T09:04:49.548Z",
+  "generatedAt": "2026-12-30T11:21:50.468Z",
   "mode": "incremental",
-  "listed": 1157,
-  "fetched": 0,
-  "reused": 1157,
+  "listed": 1166,
+  "fetched": 16,
+  "reused": 1150,
   "programs": {
     "/vrtmax/a-z/nieuwjaarsconcert/": {
       "path": "/vrtmax/a-z/nieuwjaarsconcert/",
@@ -213,102 +213,6 @@
       "fingerprint": "Hunters::Een interventie-eenheid wordt geconfronteerd met een golf van terrorisme die hen tot het uiterste drijft. Zij beschermen ons, maar wie beschermt hen?::https://images.vrt.be/orig/2026/12/10/1c005f26-005f-432c-92d7-d7772517d119.png?w=426::Series::::series",
       "fetchedAt": "2026-12-26T14:11:07.033Z"
     },
-    "/vrtmax/a-z/kaat---co/": {
-      "path": "/vrtmax/a-z/kaat---co/",
-      "title": "Kaat & co",
-      "url": "https://www.vrt.be/vrtmax/a-z/kaat---co/",
-      "image": "https://images.vrt.be/orig/2026/09/29/8dc4891c-470b-479c-b224-f8aa4e3b2bbe.jpg?gravity=54p%2C20p&w=426",
-      "synopsis": "Kaat Cremer, haar familie en vrienden beleven de gewone dingen des levens: verliefdheden, ruzies, moeizame relaties, puberkwalen, enzovoort.",
-      "publishedAt": null,
-      "meta": [
-        "Series",
-        "5 Seizoenen",
-        "VRT 1"
-      ],
-      "genres": [],
-      "contentTypes": [
-        "series"
-      ],
-      "brands": [
-        "een"
-      ],
-      "brand": "een",
-      "fingerprint": "Kaat & co::Kaat Cremer, haar familie en vrienden beleven de gewone dingen des levens: verliefdheden, ruzies, moeizame relaties, puberkwalen, enzovoort.::https://images.vrt.be/orig/2023/10/18/b60c5e5a-6da1-11ee-91d7-02b7b76bf47f.jpg?w=426::Series::::series",
-      "fetchedAt": "2026-12-26T14:11:07.030Z"
-    },
-    "/vrtmax/a-z/villa-politica/": {
-      "path": "/vrtmax/a-z/villa-politica/",
-      "title": "VRT NWS Villa politica",
-      "url": "https://www.vrt.be/vrtmax/a-z/villa-politica/",
-      "image": "https://images.vrt.be/orig/2026/08/31/8b8f3669-7928-4add-adf3-bb4b76114caa.jpg?gravity=50p%2C8p&w=426",
-      "synopsis": "Politieke verslaggeving vanuit het Vlaams en Federaal Parlement door Goedele Devroy.",
-      "publishedAt": null,
-      "meta": [
-        "Nieuws en actua",
-        "1 Seizoen",
-        "VRT 1"
-      ],
-      "genres": [
-        "nieuws-en-actua"
-      ],
-      "contentTypes": [],
-      "brands": [
-        "een",
-        "canvas"
-      ],
-      "brand": "een",
-      "fingerprint": "VRT NWS Villa politica::Politieke verslaggeving vanuit het Vlaams en Federaal Parlement door Goedele Devroy.::https://images.vrt.be/orig/2026/08/31/42ed7bec-6a12-4491-b282-279d08021d1c.jpg?w=426::Nieuws en actua::nieuws-en-actua::",
-      "fetchedAt": "2026-12-26T14:11:07.330Z"
-    },
-    "/vrtmax/a-z/haemers/": {
-      "path": "/vrtmax/a-z/haemers/",
-      "title": "Haemers",
-      "url": "https://www.vrt.be/vrtmax/a-z/haemers/",
-      "image": "https://images.vrt.be/orig/2026/11/23/dd96f3bd-fffd-4eac-8044-6280faa37b87.jpg?gravity=46p%2C48p&w=426",
-      "synopsis": "Patrick Haemers groeit in de jaren 80 en 90 uit tot staatsvijand nummer één. Maar daarachter schuilt een verhaal van een familie die ten onder gaat aan leugens en geweld.",
-      "publishedAt": null,
-      "meta": [
-        "Series",
-        "1 Seizoen",
-        "VRT 1"
-      ],
-      "genres": [],
-      "contentTypes": [
-        "series"
-      ],
-      "brands": [
-        "een"
-      ],
-      "brand": "een",
-      "fingerprint": "Haemers::Patrick Haemers groeit in de jaren 80 en 90 uit tot staatsvijand nummer één. Maar daarachter schuilt een verhaal van een familie die ten onder gaat aan leugens en geweld.::https://images.vrt.be/orig/2026/11/23/19f3b2c8-704d-4e43-9004-dfe0c0a9db56.jpg?w=426::Series::::series",
-      "fetchedAt": "2026-12-26T14:11:07.072Z"
-    },
-    "/vrtmax/a-z/verloren-land/": {
-      "path": "/vrtmax/a-z/verloren-land/",
-      "title": "Verloren land",
-      "url": "https://www.vrt.be/vrtmax/a-z/verloren-land/",
-      "image": "https://images.vrt.be/orig/2026/11/30/96c7793b-6939-41a2-95ab-1c4a852c9661.jpg?gravity=61p%2C17p&w=426",
-      "synopsis": "Bekende Vlamingen gaan op zoek naar een boeiend maar wat mysterieus gebleven aspect van hun familiegeschiedenis.",
-      "publishedAt": null,
-      "meta": [
-        "Docu",
-        "2 Seizoenen",
-        "VRT 1",
-        "Human interest"
-      ],
-      "genres": [
-        "human-interest"
-      ],
-      "contentTypes": [
-        "docu"
-      ],
-      "brands": [
-        "een"
-      ],
-      "brand": "een",
-      "fingerprint": "Verloren land::Bekende Vlamingen gaan op zoek naar een boeiend maar wat mysterieus gebleven aspect van hun familiegeschiedenis.::https://images.vrt.be/orig/2026/11/30/5739e78f-74a3-499c-bb22-ff5d154b02e9.jpg?w=426::Docu|Human interest::human-interest::docu",
-      "fetchedAt": "2026-12-26T14:11:07.078Z"
-    },
     "/vrtmax/a-z/sportweekend-met-vgt/": {
       "path": "/vrtmax/a-z/sportweekend-met-vgt/",
       "title": "Sportweekend met VGT",
@@ -429,6 +333,102 @@
       "brand": "een",
       "fingerprint": "De week van BRUZZ::Weekoverzicht van BRUZZ, het programma van de Vlaams-Brusselse Media.::https://images.vrt.be/orig/2024/01/15/ad35c947-b376-11ee-b483-02b7b76bf47f.jpg?w=426::Nieuws en actua::nieuws-en-actua::",
       "fetchedAt": "2026-12-26T14:11:07.217Z"
+    },
+    "/vrtmax/a-z/kaat---co/": {
+      "path": "/vrtmax/a-z/kaat---co/",
+      "title": "Kaat & co",
+      "url": "https://www.vrt.be/vrtmax/a-z/kaat---co/",
+      "image": "https://images.vrt.be/orig/2026/09/29/8dc4891c-470b-479c-b224-f8aa4e3b2bbe.jpg?gravity=54p%2C20p&w=426",
+      "synopsis": "Kaat Cremer, haar familie en vrienden beleven de gewone dingen des levens: verliefdheden, ruzies, moeizame relaties, puberkwalen, enzovoort.",
+      "publishedAt": null,
+      "meta": [
+        "Series",
+        "5 Seizoenen",
+        "VRT 1"
+      ],
+      "genres": [],
+      "contentTypes": [
+        "series"
+      ],
+      "brands": [
+        "een"
+      ],
+      "brand": "een",
+      "fingerprint": "Kaat & co::Kaat Cremer, haar familie en vrienden beleven de gewone dingen des levens: verliefdheden, ruzies, moeizame relaties, puberkwalen, enzovoort.::https://images.vrt.be/orig/2023/10/18/b60c5e5a-6da1-11ee-91d7-02b7b76bf47f.jpg?w=426::Series::::series",
+      "fetchedAt": "2026-12-26T14:11:07.030Z"
+    },
+    "/vrtmax/a-z/villa-politica/": {
+      "path": "/vrtmax/a-z/villa-politica/",
+      "title": "VRT NWS Villa politica",
+      "url": "https://www.vrt.be/vrtmax/a-z/villa-politica/",
+      "image": "https://images.vrt.be/orig/2026/08/31/8b8f3669-7928-4add-adf3-bb4b76114caa.jpg?gravity=50p%2C8p&w=426",
+      "synopsis": "Politieke verslaggeving vanuit het Vlaams en Federaal Parlement door Goedele Devroy.",
+      "publishedAt": null,
+      "meta": [
+        "Nieuws en actua",
+        "1 Seizoen",
+        "VRT 1"
+      ],
+      "genres": [
+        "nieuws-en-actua"
+      ],
+      "contentTypes": [],
+      "brands": [
+        "een",
+        "canvas"
+      ],
+      "brand": "een",
+      "fingerprint": "VRT NWS Villa politica::Politieke verslaggeving vanuit het Vlaams en Federaal Parlement door Goedele Devroy.::https://images.vrt.be/orig/2026/08/31/42ed7bec-6a12-4491-b282-279d08021d1c.jpg?w=426::Nieuws en actua::nieuws-en-actua::",
+      "fetchedAt": "2026-12-26T14:11:07.330Z"
+    },
+    "/vrtmax/a-z/haemers/": {
+      "path": "/vrtmax/a-z/haemers/",
+      "title": "Haemers",
+      "url": "https://www.vrt.be/vrtmax/a-z/haemers/",
+      "image": "https://images.vrt.be/orig/2026/11/23/dd96f3bd-fffd-4eac-8044-6280faa37b87.jpg?gravity=46p%2C48p&w=426",
+      "synopsis": "Patrick Haemers groeit in de jaren 80 en 90 uit tot staatsvijand nummer één. Maar daarachter schuilt een verhaal van een familie die ten onder gaat aan leugens en geweld.",
+      "publishedAt": null,
+      "meta": [
+        "Series",
+        "1 Seizoen",
+        "VRT 1"
+      ],
+      "genres": [],
+      "contentTypes": [
+        "series"
+      ],
+      "brands": [
+        "een"
+      ],
+      "brand": "een",
+      "fingerprint": "Haemers::Patrick Haemers groeit in de jaren 80 en 90 uit tot staatsvijand nummer één. Maar daarachter schuilt een verhaal van een familie die ten onder gaat aan leugens en geweld.::https://images.vrt.be/orig/2026/11/23/19f3b2c8-704d-4e43-9004-dfe0c0a9db56.jpg?w=426::Series::::series",
+      "fetchedAt": "2026-12-26T14:11:07.072Z"
+    },
+    "/vrtmax/a-z/verloren-land/": {
+      "path": "/vrtmax/a-z/verloren-land/",
+      "title": "Verloren land",
+      "url": "https://www.vrt.be/vrtmax/a-z/verloren-land/",
+      "image": "https://images.vrt.be/orig/2026/11/30/96c7793b-6939-41a2-95ab-1c4a852c9661.jpg?gravity=61p%2C17p&w=426",
+      "synopsis": "Bekende Vlamingen gaan op zoek naar een boeiend maar wat mysterieus gebleven aspect van hun familiegeschiedenis.",
+      "publishedAt": null,
+      "meta": [
+        "Docu",
+        "2 Seizoenen",
+        "VRT 1",
+        "Human interest"
+      ],
+      "genres": [
+        "human-interest"
+      ],
+      "contentTypes": [
+        "docu"
+      ],
+      "brands": [
+        "een"
+      ],
+      "brand": "een",
+      "fingerprint": "Verloren land::Bekende Vlamingen gaan op zoek naar een boeiend maar wat mysterieus gebleven aspect van hun familiegeschiedenis.::https://images.vrt.be/orig/2026/11/30/5739e78f-74a3-499c-bb22-ff5d154b02e9.jpg?w=426::Docu|Human interest::human-interest::docu",
+      "fetchedAt": "2026-12-26T14:11:07.078Z"
     },
     "/vrtmax/a-z/het-weer/": {
       "path": "/vrtmax/a-z/het-weer/",
@@ -6060,29 +6060,6 @@
       "fingerprint": "Tussen oorlog en leven::Rudi Vranckx neemt in deze reeks telkens twee bekende gezichten mee naar de oorlog.::https://images.vrt.be/orig/2022/01/28/1efb2423-8065-11ec-b07d-02b7b76bf47f.jpg?w=426::Docu|Nieuws en actua::nieuws-en-actua::docu",
       "fetchedAt": "2026-12-26T14:11:14.604Z"
     },
-    "/vrtmax/a-z/down-the-road/": {
-      "path": "/vrtmax/a-z/down-the-road/",
-      "title": "Down the road",
-      "url": "https://www.vrt.be/vrtmax/a-z/down-the-road/",
-      "image": "https://images.vrt.be/orig/2025/10/27/17cc44a1-32a7-4b42-b48a-2c1566dcafdf.jpg?gravity=48p%2C28p&w=426",
-      "synopsis": "Dieter Coppens gaat samen met zes mensen met het syndroom van Down en medebegeleidster Saar op reis naar Australië.",
-      "publishedAt": null,
-      "meta": [
-        "Human interest",
-        "7 Seizoenen",
-        "VRT 1"
-      ],
-      "genres": [
-        "human-interest"
-      ],
-      "contentTypes": [],
-      "brands": [
-        "een"
-      ],
-      "brand": "een",
-      "fingerprint": "Down the road::Dieter Coppens gaat samen met zes mensen met het syndroom van Down en medebegeleidster Saar op reis naar Australië.::https://images.vrt.be/orig/2025/10/27/01e34a75-87c1-40ec-962c-3ca2806ba647.jpg?w=426::Human interest::human-interest::",
-      "fetchedAt": "2026-12-26T14:11:14.657Z"
-    },
     "/vrtmax/a-z/wauters-vs--waes/": {
       "path": "/vrtmax/a-z/wauters-vs--waes/",
       "title": "Wauters vs. Waes",
@@ -6130,6 +6107,128 @@
       "brand": "een",
       "fingerprint": "De inzichten::Reeks met diepgaande gesprekken met inspirerende gasten over hun levensinzichten.::https://images.vrt.be/orig/2026/02/23/68b83f5e-30a8-42e5-af13-78af868a4035.jpg?w=426::Levensbeschouwing|Human interest::human-interest,levensbeschouwing::",
       "fetchedAt": "2026-12-26T14:11:14.696Z"
+    },
+    "/vrtmax/a-z/down-the-road/": {
+      "path": "/vrtmax/a-z/down-the-road/",
+      "title": "Down the road",
+      "url": "https://www.vrt.be/vrtmax/a-z/down-the-road/",
+      "image": "https://images.vrt.be/orig/2026/12/22/3823d7ec-109e-4e0c-8d72-888049192e6b.jpg?gravity=41p%2C15p&w=426",
+      "synopsis": "Dieter Coppens gaat samen Maarten, Jaimie en Simon op een avontuurlijke roadtrip door Italië, op zoek naar la dolce vita.",
+      "publishedAt": null,
+      "meta": [
+        "Human interest",
+        "7 Seizoenen",
+        "VRT 1"
+      ],
+      "genres": [
+        "human-interest"
+      ],
+      "contentTypes": [],
+      "brands": [
+        "een"
+      ],
+      "brand": "een",
+      "fingerprint": "Down the road::Dieter Coppens gaat samen Maarten, Jaimie en Simon op een avontuurlijke roadtrip door Italië, op zoek naar la dolce vita.::https://images.vrt.be/orig/2026/12/28/5bda5a54-4e5d-4cdb-9c85-adb89379fa96.jpg?w=426::Human interest::human-interest::",
+      "fetchedAt": "2026-12-30T11:21:49.790Z"
+    },
+    "/vrtmax/a-z/crash-test-dummies/": {
+      "path": "/vrtmax/a-z/crash-test-dummies/",
+      "title": "Crash test dummies",
+      "url": "https://www.vrt.be/vrtmax/a-z/crash-test-dummies/",
+      "image": "https://images.vrt.be/orig/2026/12/14/c4c0af02-15f8-4c99-a9e1-92437e81f4b5.jpg?gravity=51p%2C0p&w=426",
+      "synopsis": "Lieven Scheire en Imane Boudadi testen de verrassende wetenschap achter ons dagelijkse leven.",
+      "publishedAt": null,
+      "meta": [
+        "Entertainment",
+        "VRT 1",
+        "Wetenschap en natuur"
+      ],
+      "genres": [
+        "entertainment",
+        "wetenschap-en-natuur"
+      ],
+      "contentTypes": [],
+      "brands": [
+        "een"
+      ],
+      "brand": "een",
+      "fingerprint": "Crash test dummies::Lieven Scheire en Imane Boudadi testen de verrassende wetenschap achter ons dagelijkse leven.::::Entertainment|Wetenschap en natuur::entertainment,wetenschap-en-natuur::",
+      "fetchedAt": "2026-12-30T11:21:49.797Z"
+    },
+    "/vrtmax/a-z/saving-venice/": {
+      "path": "/vrtmax/a-z/saving-venice/",
+      "title": "Saving Venice",
+      "url": "https://www.vrt.be/vrtmax/a-z/saving-venice/",
+      "image": "https://images.vrt.be/orig/2023/01/04/a8bb700b-8c4d-11ed-b07d-02b7b76bf47f.jpg?gravity=51p%2C59p&w=426",
+      "synopsis": "Venetië is kwetsbaar voor overstromingen en heeft een systeem van waterbarrières klaar om de stad te beschermen.",
+      "publishedAt": null,
+      "meta": [
+        "Docu",
+        "2022",
+        "VRT CANVAS"
+      ],
+      "genres": [],
+      "contentTypes": [
+        "docu"
+      ],
+      "brands": [
+        "canvas"
+      ],
+      "brand": "canvas",
+      "fingerprint": "Saving Venice::Venetië is kwetsbaar voor overstromingen en heeft een systeem van waterbarrières klaar om de stad te beschermen.::https://images.vrt.be/orig/2023/01/04/a2ba6b7a-8c4d-11ed-b07d-02b7b76bf47f.jpg?w=426::Docu::::docu",
+      "fetchedAt": "2026-12-30T11:21:49.852Z"
+    },
+    "/vrtmax/a-z/caravaggio--the-vanished-masterpiece/": {
+      "path": "/vrtmax/a-z/caravaggio--the-vanished-masterpiece/",
+      "title": "Caravaggio: the vanished masterpiece",
+      "url": "https://www.vrt.be/vrtmax/a-z/caravaggio--the-vanished-masterpiece/",
+      "image": "https://images.vrt.be/orig/2025/12/15/e3b70966-f2c0-4866-8e7b-2ded9479cb67.jpg?w=426",
+      "synopsis": "Caravaggio's meesterwerk 'Maria Magdalena in Extase' verdween kort na de dood van de schilder. Twee kunsthistorici denken dat het nu 400 jaar later is opgedoken.",
+      "publishedAt": null,
+      "meta": [
+        "Docu",
+        "2024",
+        "VRT CANVAS",
+        "Cultuur"
+      ],
+      "genres": [
+        "cultuur"
+      ],
+      "contentTypes": [
+        "docu"
+      ],
+      "brands": [
+        "canvas"
+      ],
+      "brand": "canvas",
+      "fingerprint": "Caravaggio: the vanished masterpiece::Caravaggio's meesterwerk 'Maria Magdalena in Extase' verdween kort na de dood van de schilder. Twee kunsthistorici denken dat het nu 400 jaar later is opgedoken.::https://images.vrt.be/orig/2025/12/15/c60595c1-b3f5-4e11-858a-4e67b01696ed.jpg?w=426::Docu|Cultuur::cultuur::docu",
+      "fetchedAt": "2026-12-30T11:21:49.878Z"
+    },
+    "/vrtmax/a-z/imaqa--the-nanok-expedition/": {
+      "path": "/vrtmax/a-z/imaqa--the-nanok-expedition/",
+      "title": "Imaqa: the Nanok expedition",
+      "url": "https://www.vrt.be/vrtmax/a-z/imaqa--the-nanok-expedition/",
+      "image": "https://images.vrt.be/orig/2026/04/13/48410102-11e6-400c-b699-bda76593e87a.jpg?w=426",
+      "synopsis": "Twee gewone Brusselaars maken een expeditie van vijf maanden door Groenland. Onderweg verzamelen ze wetenschappelijke data.",
+      "publishedAt": null,
+      "meta": [
+        "Docu",
+        "1 Seizoen",
+        "VRT CANVAS",
+        "Wetenschap en natuur"
+      ],
+      "genres": [
+        "wetenschap-en-natuur"
+      ],
+      "contentTypes": [
+        "docu"
+      ],
+      "brands": [
+        "canvas"
+      ],
+      "brand": "canvas",
+      "fingerprint": "Imaqa: the Nanok expedition::Twee gewone Brusselaars maken een expeditie van vijf maanden door Groenland. Onderweg verzamelen ze wetenschappelijke data.::https://images.vrt.be/orig/2026/04/14/e4c79ae5-e133-446c-8100-58fff34275e3.jpg?w=426::Docu|Wetenschap en natuur::wetenschap-en-natuur::docu",
+      "fetchedAt": "2026-12-30T11:21:49.891Z"
     },
     "/vrtmax/a-z/carol/": {
       "path": "/vrtmax/a-z/carol/",
@@ -8015,30 +8114,6 @@
       "brand": "canvas",
       "fingerprint": "De laatste kans::Hoe richt je je leven in als je weet dat je nog maar één kans hebt? Negen mensen proberen onder tijdsdruk of obstakels een droom of levensdoel te bereiken.::https://images.vrt.be/orig/2026/11/24/ff132b12-d5d2-44ae-8cbb-8a3d064efead.jpg?w=426::Docu|Human interest::human-interest::docu",
       "fetchedAt": "2026-12-26T14:11:16.690Z"
-    },
-    "/vrtmax/a-z/anatomie-d-une-chute/": {
-      "path": "/vrtmax/a-z/anatomie-d-une-chute/",
-      "title": "Anatomie d'une chute",
-      "url": "https://www.vrt.be/vrtmax/a-z/anatomie-d-une-chute/",
-      "image": "https://images.vrt.be/orig/2026/11/24/31f8f8a8-c9fc-4566-92d5-ce72e40590e9.jpg?gravity=46p%2C46p&w=426",
-      "synopsis": "Op een dag wordt de vader van een gezin dood aangetroffen. Was het zelfmoord of moord?",
-      "publishedAt": null,
-      "meta": [
-        "Film",
-        "2023",
-        "VRT CANVAS",
-        "Films"
-      ],
-      "genres": [],
-      "contentTypes": [
-        "films"
-      ],
-      "brands": [
-        "canvas"
-      ],
-      "brand": "canvas",
-      "fingerprint": "Anatomie d'une chute::Op een dag wordt de vader van een gezin dood aangetroffen. Was het zelfmoord of moord?::https://images.vrt.be/orig/2026/11/27/58d465a5-184d-41f5-baa0-b0d31a9db75c.jpg?w=426::Films::::films",
-      "fetchedAt": "2026-12-26T14:11:16.747Z"
     },
     "/vrtmax/a-z/platform-7/": {
       "path": "/vrtmax/a-z/platform-7/",
@@ -10356,29 +10431,6 @@
       "brand": "canvas",
       "fingerprint": "Red Sonja::Om haar eenzaamheid en haar miserie te vergeten, vlucht Odette Willekens via haar pc naar een virtuele wereld. Odette creëert RED SONJA.::https://images.vrt.be/orig/2026/06/25/1aca9439-25b8-4bf0-b31f-d58b7ee04410.jpg?w=426::Series|Humor::humor::series",
       "fetchedAt": "2026-12-26T14:11:19.534Z"
-    },
-    "/vrtmax/a-z/the-tony-blair-story/": {
-      "path": "/vrtmax/a-z/the-tony-blair-story/",
-      "title": "The Tony Blair story",
-      "url": "https://www.vrt.be/vrtmax/a-z/the-tony-blair-story/",
-      "image": "https://images.vrt.be/orig/2026/06/23/a766c2ba-1c23-4827-a3df-c561fddd5424.jpg?gravity=45p%2C18p&w=426",
-      "synopsis": "Tony Blair was de meest bewonderde én meest gehate premier die Groot-Brittannië ooit kende.",
-      "publishedAt": null,
-      "meta": [
-        "Docu",
-        "1 Seizoen",
-        "VRT CANVAS"
-      ],
-      "genres": [],
-      "contentTypes": [
-        "docu"
-      ],
-      "brands": [
-        "canvas"
-      ],
-      "brand": "canvas",
-      "fingerprint": "The Tony Blair story::Tony Blair was de meest bewonderde én meest gehate premier die Groot-Brittannië ooit kende.::https://images.vrt.be/orig/2026/06/23/83aed6a6-bb5c-4c42-965f-2944893a77e5.jpg?w=426::Docu::::docu",
-      "fetchedAt": "2026-12-26T14:11:19.678Z"
     },
     "/vrtmax/a-z/10-things-i-hate-about-you/": {
       "path": "/vrtmax/a-z/10-things-i-hate-about-you/",
@@ -15567,6 +15619,131 @@
       "fingerprint": "Winteruur::Wim Helsen nodigt interessante gasten uit voor een gesprek over hun favoriete tekst.::https://images.vrt.be/orig/2023/10/25/7c958352-7313-11ee-91d7-02b7b76bf47f.jpg?w=426::Cultuur::cultuur::",
       "fetchedAt": "2026-12-26T14:11:26.071Z"
     },
+    "/vrtmax/a-z/eddie-cochran--don-t-forget-me/": {
+      "path": "/vrtmax/a-z/eddie-cochran--don-t-forget-me/",
+      "title": "Eddie Cochran: don't forget me",
+      "url": "https://www.vrt.be/vrtmax/a-z/eddie-cochran--don-t-forget-me/",
+      "image": "https://images.vrt.be/orig/2026/12/17/3f954f4f-0cbf-4b75-8768-9b4c00f4b583.jpg?gravity=66p%2C40p&w=426",
+      "synopsis": "Eddie Cochran stierf toen hij amper 21 jaar was. Nooit eerder getoond archiefmateriaal en getuigenissen laten zien wie hij was.",
+      "publishedAt": null,
+      "meta": [
+        "Docu",
+        "2026",
+        "VRT CANVAS",
+        "Muziek"
+      ],
+      "genres": [
+        "muziek"
+      ],
+      "contentTypes": [
+        "docu"
+      ],
+      "brands": [
+        "canvas"
+      ],
+      "brand": "canvas",
+      "fingerprint": "Eddie Cochran: don't forget me::Eddie Cochran stierf toen hij amper 21 jaar was. Nooit eerder getoond archiefmateriaal en getuigenissen laten zien wie hij was.::https://images.vrt.be/orig/2026/12/17/a56f3d2c-fd62-4916-b484-d62d2682c818.jpg?w=426::Docu|Muziek::muziek::docu",
+      "fetchedAt": "2026-12-30T11:21:49.931Z"
+    },
+    "/vrtmax/a-z/elon-musk-s-twitter-takeover/": {
+      "path": "/vrtmax/a-z/elon-musk-s-twitter-takeover/",
+      "title": "Elon Musk's Twitter takeover",
+      "url": "https://www.vrt.be/vrtmax/a-z/elon-musk-s-twitter-takeover/",
+      "image": "https://images.vrt.be/orig/2024/02/27/7b7db714-d56a-11ee-b483-02b7b76bf47f.jpg?gravity=50p%2C50p&w=426",
+      "synopsis": "Hoe werd een van de meest provocerende gebruikers van het sociale netwerk Twitter (X) ook de eigenaar?",
+      "publishedAt": null,
+      "meta": [
+        "Docu",
+        "1 Seizoen",
+        "VRT CANVAS"
+      ],
+      "genres": [],
+      "contentTypes": [
+        "docu"
+      ],
+      "brands": [
+        "canvas"
+      ],
+      "brand": "canvas",
+      "fingerprint": "Elon Musk's Twitter takeover::Hoe werd een van de meest provocerende gebruikers van het sociale netwerk Twitter (X) ook de eigenaar?::https://images.vrt.be/orig/2024/02/27/7bb5de15-d56a-11ee-b483-02b7b76bf47f.jpg?w=426::Docu::::docu",
+      "fetchedAt": "2026-12-30T11:21:49.974Z"
+    },
+    "/vrtmax/a-z/earth-abides/": {
+      "path": "/vrtmax/a-z/earth-abides/",
+      "title": "Earth abides",
+      "url": "https://www.vrt.be/vrtmax/a-z/earth-abides/",
+      "image": "https://images.vrt.be/orig/2026/12/16/ede7139b-af2d-4335-b6f0-5f5ffe35467d.jpg?gravity=55p%2C0p&w=426",
+      "synopsis": "De laatste overlevenden van een verwoestende pandemie proberen een nieuwe samenleving op te bouwen.",
+      "publishedAt": null,
+      "meta": [
+        "Series",
+        "1 Seizoen",
+        "VRT CANVAS"
+      ],
+      "genres": [],
+      "contentTypes": [
+        "series"
+      ],
+      "brands": [
+        "canvas"
+      ],
+      "brand": "canvas",
+      "fingerprint": "Earth abides::De laatste overlevenden van een verwoestende pandemie proberen een nieuwe samenleving op te bouwen.::https://images.vrt.be/orig/2026/12/16/f12da6f8-2f6e-40a2-9049-ba4b580d2152.jpg?w=426::Series::::series",
+      "fetchedAt": "2026-12-30T11:21:49.980Z"
+    },
+    "/vrtmax/a-z/dragon-girl/": {
+      "path": "/vrtmax/a-z/dragon-girl/",
+      "title": "Dragon girl",
+      "url": "https://www.vrt.be/vrtmax/a-z/dragon-girl/",
+      "image": "https://images.vrt.be/orig/2022/12/13/1cc78646-7ac4-11ed-b07d-02b7b76bf47f.jpg?gravity=45p%2C26p&w=426",
+      "synopsis": "Tijdens de kerstperiode verstopt Sara zich voor de politie. Tot er op een dag een groot beest vanuit de lucht neerstort in het huis waar ze zich verborgen heeft.",
+      "publishedAt": null,
+      "meta": [
+        "Film",
+        "2020",
+        "Ketnet",
+        "Films",
+        "Kinderen en jongeren"
+      ],
+      "genres": [
+        "voor-kinderen"
+      ],
+      "contentTypes": [
+        "films"
+      ],
+      "brands": [
+        "ketnet"
+      ],
+      "brand": "ketnet",
+      "fingerprint": "Dragon girl::Tijdens de kerstperiode verstopt Sara zich voor de politie. Tot er op een dag een groot beest vanuit de lucht neerstort in het huis waar ze zich verborgen heeft.::https://images.vrt.be/orig/2022/12/13/6dd13775-7acf-11ed-b07d-02b7b76bf47f.jpg?w=426::Films|Kinderen en jongeren::voor-kinderen::films",
+      "fetchedAt": "2026-12-30T11:21:49.998Z"
+    },
+    "/vrtmax/a-z/de-club-van-samson/": {
+      "path": "/vrtmax/a-z/de-club-van-samson/",
+      "title": "De club van Samson",
+      "url": "https://www.vrt.be/vrtmax/a-z/de-club-van-samson/",
+      "image": "https://images.vrt.be/orig/2026/12/23/d83b0704-a628-4bcd-8322-d9a8c65cec51.jpg?w=426",
+      "synopsis": "Samson en zijn vrienden richten een geheime club op in een oude molen. Maar kan de club écht geheim blijven?",
+      "publishedAt": null,
+      "meta": [
+        "Series",
+        "1 Seizoen",
+        "Ketnet",
+        "Kinderen en jongeren"
+      ],
+      "genres": [
+        "voor-kinderen"
+      ],
+      "contentTypes": [
+        "series"
+      ],
+      "brands": [
+        "ketnet"
+      ],
+      "brand": "ketnet",
+      "fingerprint": "De club van Samson::Samson en zijn vrienden richten een geheime club op in een oude molen. Maar kan de club écht geheim blijven?::https://images.vrt.be/orig/2026/12/23/52226408-ac60-4986-a407-2e4f2a7caa9f.jpg?w=426::Series|Kinderen en jongeren::voor-kinderen::series",
+      "fetchedAt": "2026-12-30T11:21:50.065Z"
+    },
     "/vrtmax/a-z/draken--het-geschenk-van-de-nachtfurie/": {
       "path": "/vrtmax/a-z/draken--het-geschenk-van-de-nachtfurie/",
       "title": "Draken: Het geschenk van de nachtfurie",
@@ -15838,33 +16015,6 @@
       "fingerprint": "Teddy's Kerstfeest::Tijdens een bezoek aan een kerstmarkt ziet Marianne bij een kraampje een teddybeer tot leven komen. Kan ze Teddy voor zich winnen?::https://images.vrt.be/orig/2024/12/17/d0dd5aa3-2987-4b46-a213-75eca5dc5514.jpg?w=426::Films|Kinderen en jongeren::voor-kinderen::films",
       "fetchedAt": "2026-12-26T14:11:26.300Z"
     },
-    "/vrtmax/a-z/pieter-de-poolvos/": {
-      "path": "/vrtmax/a-z/pieter-de-poolvos/",
-      "title": "Pieter de Poolvos",
-      "url": "https://www.vrt.be/vrtmax/a-z/pieter-de-poolvos/",
-      "image": "https://images.vrt.be/orig/2023/12/21/03bfcbec-9ff1-11ee-b483-02b7b76bf47f.jpg?gravity=48p%2C31p&w=426",
-      "synopsis": "Pieter de Poolvos wil graag koerier worden, zo komt hij op het spoor van een gemeen plan van Otto Van Walrus.",
-      "publishedAt": null,
-      "meta": [
-        "Film",
-        "2023",
-        "Ketnet",
-        "Films",
-        "Kinderen en jongeren"
-      ],
-      "genres": [
-        "voor-kinderen"
-      ],
-      "contentTypes": [
-        "films"
-      ],
-      "brands": [
-        "ketnet"
-      ],
-      "brand": "ketnet",
-      "fingerprint": "Pieter de Poolvos::Pieter de Poolvos wil graag koerier worden, zo komt hij op het spoor van een gemeen plan van Otto Van Walrus.::https://images.vrt.be/orig/2023/12/21/dcd4e018-9ff0-11ee-b483-02b7b76bf47f.jpg?w=426::Films|Kinderen en jongeren::voor-kinderen::films",
-      "fetchedAt": "2026-12-26T14:11:26.285Z"
-    },
     "/vrtmax/a-z/reis-naar-het-noorden/": {
       "path": "/vrtmax/a-z/reis-naar-het-noorden/",
       "title": "Reis naar het Noorden",
@@ -15891,6 +16041,33 @@
       "brand": "ketnet",
       "fingerprint": "Reis naar het Noorden::De jonge aristocratische Sasha droomt ervan om in de voetsporen te treden van haar opa, een poolreiziger die nooit terugkeerde van zijn laatste expeditie.::https://images.vrt.be/orig/2024/12/27/f93c1ce5-3f61-42d3-91d9-086f0e6d1fbf.jpg?w=426::Films|Kinderen en jongeren::voor-kinderen::films",
       "fetchedAt": "2026-12-26T14:11:26.357Z"
+    },
+    "/vrtmax/a-z/pieter-de-poolvos/": {
+      "path": "/vrtmax/a-z/pieter-de-poolvos/",
+      "title": "Pieter de Poolvos",
+      "url": "https://www.vrt.be/vrtmax/a-z/pieter-de-poolvos/",
+      "image": "https://images.vrt.be/orig/2023/12/21/03bfcbec-9ff1-11ee-b483-02b7b76bf47f.jpg?gravity=48p%2C31p&w=426",
+      "synopsis": "Pieter de Poolvos wil graag koerier worden, zo komt hij op het spoor van een gemeen plan van Otto Van Walrus.",
+      "publishedAt": null,
+      "meta": [
+        "Film",
+        "2023",
+        "Ketnet",
+        "Films",
+        "Kinderen en jongeren"
+      ],
+      "genres": [
+        "voor-kinderen"
+      ],
+      "contentTypes": [
+        "films"
+      ],
+      "brands": [
+        "ketnet"
+      ],
+      "brand": "ketnet",
+      "fingerprint": "Pieter de Poolvos::Pieter de Poolvos wil graag koerier worden, zo komt hij op het spoor van een gemeen plan van Otto Van Walrus.::https://images.vrt.be/orig/2023/12/21/dcd4e018-9ff0-11ee-b483-02b7b76bf47f.jpg?w=426::Films|Kinderen en jongeren::voor-kinderen::films",
+      "fetchedAt": "2026-12-26T14:11:26.285Z"
     },
     "/vrtmax/a-z/nina-en-het-geheim-van-de-egel/": {
       "path": "/vrtmax/a-z/nina-en-het-geheim-van-de-egel/",
@@ -23120,32 +23297,6 @@
       "fingerprint": "VRT NWS journaal breaking::VRT NWS brengt extra nieuwsuitzendingen naar aanleiding van de actualiteit.::https://images.vrt.be/orig/2026/11/27/fea4d5ef-b59d-420c-995c-7b3c21aab2fb.jpg?w=426::Nieuws en actua::nieuws-en-actua::",
       "fetchedAt": "2026-12-26T14:11:35.288Z"
     },
-    "/vrtmax/a-z/de-afspraak/": {
-      "path": "/vrtmax/a-z/de-afspraak/",
-      "title": "De afspraak",
-      "url": "https://www.vrt.be/vrtmax/a-z/de-afspraak/",
-      "image": "https://images.vrt.be/orig/2026/09/04/dac31921-4783-485a-8277-b5916c262cbc.jpg?gravity=53p%2C0p&w=426",
-      "synopsis": "Fatma Taspinar, Kobe Ilsen en Xavier Taveirne gaan in gesprek met gasten over nieuws dat ons elke dag bezig houdt. ​",
-      "publishedAt": null,
-      "meta": [
-        "Talkshows",
-        "1 Seizoen",
-        "VRT CANVAS",
-        "Nieuws en actua"
-      ],
-      "genres": [
-        "nieuws-en-actua"
-      ],
-      "contentTypes": [
-        "talkshows"
-      ],
-      "brands": [
-        "vrtnws"
-      ],
-      "brand": "canvas",
-      "fingerprint": "De afspraak::Fatma Taspinar, Kobe Ilsen en Xavier Taveirne gaan in gesprek met gasten over nieuws dat ons elke dag bezig houdt. ​::https://images.vrt.be/orig/2026/08/24/f2e92201-1c5d-461a-8f0d-41676fa6f6d6.jpg?w=426::Talkshows|Nieuws en actua::nieuws-en-actua::talkshows",
-      "fetchedAt": "2026-12-26T14:11:35.288Z"
-    },
     "/vrtmax/a-z/de-zevende-dag/": {
       "path": "/vrtmax/a-z/de-zevende-dag/",
       "title": "VRT NWS De zevende dag",
@@ -23220,6 +23371,32 @@
       "brand": "canvas",
       "fingerprint": "De afspraak op vrijdag::Ivan De Vadder nodigt wekelijks één politicus en twee andere gasten uit. Samen overlopen zij de politieke actualiteit van de afgelopen week.::https://images.vrt.be/orig/2026/08/24/72fd857b-17f5-4a00-88a0-95c0945a5eb8.jpg?w=426::Talkshows|Nieuws en actua::nieuws-en-actua::talkshows",
       "fetchedAt": "2026-12-26T14:11:35.389Z"
+    },
+    "/vrtmax/a-z/de-afspraak/": {
+      "path": "/vrtmax/a-z/de-afspraak/",
+      "title": "De afspraak",
+      "url": "https://www.vrt.be/vrtmax/a-z/de-afspraak/",
+      "image": "https://images.vrt.be/orig/2026/09/04/dac31921-4783-485a-8277-b5916c262cbc.jpg?gravity=53p%2C0p&w=426",
+      "synopsis": "Fatma Taspinar, Kobe Ilsen en Xavier Taveirne gaan in gesprek met gasten over nieuws dat ons elke dag bezig houdt. ​",
+      "publishedAt": null,
+      "meta": [
+        "Talkshows",
+        "1 Seizoen",
+        "VRT CANVAS",
+        "Nieuws en actua"
+      ],
+      "genres": [
+        "nieuws-en-actua"
+      ],
+      "contentTypes": [
+        "talkshows"
+      ],
+      "brands": [
+        "vrtnws"
+      ],
+      "brand": "canvas",
+      "fingerprint": "De afspraak::Fatma Taspinar, Kobe Ilsen en Xavier Taveirne gaan in gesprek met gasten over nieuws dat ons elke dag bezig houdt. ​::https://images.vrt.be/orig/2026/08/24/f2e92201-1c5d-461a-8f0d-41676fa6f6d6.jpg?w=426::Talkshows|Nieuws en actua::nieuws-en-actua::talkshows",
+      "fetchedAt": "2026-12-26T14:11:35.288Z"
     },
     "/vrtmax/a-z/vrt-nws-journaal-met-vgt/": {
       "path": "/vrtmax/a-z/vrt-nws-journaal-met-vgt/",
@@ -23347,6 +23524,32 @@
       "fingerprint": "VRT NWS Pano::VRT NWS Pano brengt diepgravende journalistiek op televisie en online.::https://images.vrt.be/orig/2026/11/18/aebf2834-2e93-4005-8940-2a08dd3d36ae.jpg?w=426::Docu|Nieuws en actua::nieuws-en-actua::docu",
       "fetchedAt": "2026-12-26T14:11:35.588Z"
     },
+    "/vrtmax/a-z/piet-piraat-en-de-scheve-school/": {
+      "path": "/vrtmax/a-z/piet-piraat-en-de-scheve-school/",
+      "title": "Piet Piraat en de scheve school",
+      "url": "https://www.vrt.be/vrtmax/a-z/piet-piraat-en-de-scheve-school/",
+      "image": "https://images.vrt.be/orig/2026/12/23/6b617681-2a25-4806-847e-9a6b152b7ca5.jpg?gravity=46p%2C16p&w=426",
+      "synopsis": "In De Scheve School neemt Piet Piraat zijn nieuwe maatje Bertus Bandiet onder zijn vleugels.",
+      "publishedAt": null,
+      "meta": [
+        "Series",
+        "1 Seizoen",
+        "Ketnet",
+        "Kinderen en jongeren"
+      ],
+      "genres": [
+        "voor-kinderen"
+      ],
+      "contentTypes": [
+        "series"
+      ],
+      "brands": [
+        "ketnet"
+      ],
+      "brand": "ketnet",
+      "fingerprint": "Piet Piraat en de scheve school::In De Scheve School neemt Piet Piraat zijn nieuwe maatje Bertus Bandiet onder zijn vleugels.::https://images.vrt.be/orig/2026/12/24/eb94a1d3-06c9-4cf1-bb1d-1bade7d2b6b3.jpg?w=426::Series|Kinderen en jongeren::voor-kinderen::series",
+      "fetchedAt": "2026-12-30T11:21:50.114Z"
+    },
     "/vrtmax/a-z/sporza--sportgala/": {
       "path": "/vrtmax/a-z/sporza--sportgala/",
       "title": "Sportgala 2026",
@@ -23439,98 +23642,6 @@
       "fingerprint": "Europees voetbal::Wie wint de strijd om de UEFA Europa League en de UEFA Europa Conference League?::https://images.vrt.be/orig/2026/06/01/33905eae-e135-488b-ad36-3791e1c1402b.jpg?w=426::Sport::sport::",
       "fetchedAt": "2026-12-26T14:11:35.716Z"
     },
-    "/vrtmax/a-z/sporza--olympische-stage/": {
-      "path": "/vrtmax/a-z/sporza--olympische-stage/",
-      "title": "Sporza: Olympische stage",
-      "url": "https://www.vrt.be/vrtmax/a-z/sporza--olympische-stage/",
-      "image": "https://images.vrt.be/orig/2026/12/06/be0f5a29-7368-4212-9069-8460fd62f271.jpg?w=426",
-      "synopsis": "Verslag van de olympische stage van Team Belgium in het Turkse Belek, in kader van de voorbereiding op de Olympische Spelen van Los Angeles in 2028",
-      "publishedAt": null,
-      "meta": [
-        "Sport",
-        "2026",
-        "Sporza"
-      ],
-      "genres": [
-        "sport"
-      ],
-      "contentTypes": [],
-      "brands": [
-        "sporza"
-      ],
-      "brand": "sporza",
-      "fingerprint": "Sporza: Olympische stage::Verslag van de olympische stage van Team Belgium in het Turkse Belek, in kader van de voorbereiding op de Olympische Spelen van Los Angeles in 2028::https://images.vrt.be/orig/2026/12/06/394ebdc7-6b07-4e31-aea3-7294722c9a81.jpg?w=426::Sport::sport::",
-      "fetchedAt": "2026-12-26T14:11:35.747Z"
-    },
-    "/vrtmax/a-z/sporza--voetbal/": {
-      "path": "/vrtmax/a-z/sporza--voetbal/",
-      "title": "Sporza: voetbal",
-      "url": "https://www.vrt.be/vrtmax/a-z/sporza--voetbal/",
-      "image": "https://images.vrt.be/orig/2026/05/31/0a6b810e-f23a-41c5-8ced-bccc0716fac6.jpg?gravity=43p%2C48p&w=426",
-      "synopsis": "Liveverslag en samenvattingen van voetbalwedstrijden.",
-      "publishedAt": null,
-      "meta": [
-        "Sport",
-        "1 Seizoen",
-        "Sporza"
-      ],
-      "genres": [
-        "sport"
-      ],
-      "contentTypes": [],
-      "brands": [
-        "sporza"
-      ],
-      "brand": "sporza",
-      "fingerprint": "Sporza: voetbal::Liveverslag en samenvattingen van voetbalwedstrijden.::https://images.vrt.be/orig/2026/05/31/5267bfb6-f954-4728-b703-e56690e115a8.jpg?w=426::Sport::sport::",
-      "fetchedAt": "2026-12-26T14:11:35.754Z"
-    },
-    "/vrtmax/a-z/sporza--rally/": {
-      "path": "/vrtmax/a-z/sporza--rally/",
-      "title": "Sporza: rally",
-      "url": "https://www.vrt.be/vrtmax/a-z/sporza--rally/",
-      "image": "https://images.vrt.be/orig/2025/06/29/bcac589d-4fa9-44ab-bc49-9337960bbda6.jpg?gravity=61p%2C26p&w=426",
-      "synopsis": "Verslaggeving van rallywedstrijden.",
-      "publishedAt": null,
-      "meta": [
-        "Sport",
-        "1 Seizoen",
-        "Sporza"
-      ],
-      "genres": [
-        "sport"
-      ],
-      "contentTypes": [],
-      "brands": [
-        "sporza"
-      ],
-      "brand": "sporza",
-      "fingerprint": "Sporza: rally::Verslaggeving van rallywedstrijden.::https://images.vrt.be/orig/2026/05/31/e1c47c5d-bf84-4e0d-870d-86c7a05a759c.jpg?w=426::Sport::sport::",
-      "fetchedAt": "2026-12-26T14:11:35.789Z"
-    },
-    "/vrtmax/a-z/sporza--basketbal/": {
-      "path": "/vrtmax/a-z/sporza--basketbal/",
-      "title": "Sporza: basketbal",
-      "url": "https://www.vrt.be/vrtmax/a-z/sporza--basketbal/",
-      "image": "https://images.vrt.be/orig/2022/09/15/7daa3478-34d8-11ed-b07d-02b7b76bf47f.jpg?gravity=35p%2C66p&w=426",
-      "synopsis": "Verslaggeving van basketbalwedstrijden.",
-      "publishedAt": null,
-      "meta": [
-        "Sport",
-        "1 Seizoen",
-        "Sporza"
-      ],
-      "genres": [
-        "sport"
-      ],
-      "contentTypes": [],
-      "brands": [
-        "sporza"
-      ],
-      "brand": "sporza",
-      "fingerprint": "Sporza: basketbal::Verslaggeving van basketbalwedstrijden.::https://images.vrt.be/orig/2026/05/31/73b27230-f241-403d-9ee4-df45ef481772.jpg?w=426::Sport::sport::",
-      "fetchedAt": "2026-12-26T14:11:35.832Z"
-    },
     "/vrtmax/a-z/sporza--veldlopen/": {
       "path": "/vrtmax/a-z/sporza--veldlopen/",
       "title": "Sporza: veldlopen",
@@ -23554,6 +23665,29 @@
       "fingerprint": "Sporza: veldlopen::Integrale wedstrijden en samenvattingen van het veldlopen.::https://images.vrt.be/orig/2026/10/15/42af1565-1272-4b26-87bc-0ce986ed0efe.jpg?w=426::Sport::sport::",
       "fetchedAt": "2026-12-26T14:11:35.889Z"
     },
+    "/vrtmax/a-z/sporza--olympische-stage/": {
+      "path": "/vrtmax/a-z/sporza--olympische-stage/",
+      "title": "Sporza: Olympische stage",
+      "url": "https://www.vrt.be/vrtmax/a-z/sporza--olympische-stage/",
+      "image": "https://images.vrt.be/orig/2026/12/06/be0f5a29-7368-4212-9069-8460fd62f271.jpg?w=426",
+      "synopsis": "Verslag van de olympische stage van Team Belgium in het Turkse Belek, in kader van de voorbereiding op de Olympische Spelen van Los Angeles in 2028",
+      "publishedAt": null,
+      "meta": [
+        "Sport",
+        "2026",
+        "Sporza"
+      ],
+      "genres": [
+        "sport"
+      ],
+      "contentTypes": [],
+      "brands": [
+        "sporza"
+      ],
+      "brand": "sporza",
+      "fingerprint": "Sporza: Olympische stage::Verslag van de olympische stage van Team Belgium in het Turkse Belek, in kader van de voorbereiding op de Olympische Spelen van Los Angeles in 2028::https://images.vrt.be/orig/2026/12/06/394ebdc7-6b07-4e31-aea3-7294722c9a81.jpg?w=426::Sport::sport::",
+      "fetchedAt": "2026-12-26T14:11:35.747Z"
+    },
     "/vrtmax/a-z/sporza--veldrijden/": {
       "path": "/vrtmax/a-z/sporza--veldrijden/",
       "title": "Sporza: veldrijden",
@@ -23576,6 +23710,29 @@
       "brand": "sporza",
       "fingerprint": "Sporza: veldrijden::Integrale koersen en samenvattingen van het veldrijden.::https://images.vrt.be/orig/2026/10/06/c203d121-efab-46e3-a216-9e08d11eb36d.jpg?w=426::Sport::sport::",
       "fetchedAt": "2026-12-26T14:11:35.849Z"
+    },
+    "/vrtmax/a-z/sporza--voetbal/": {
+      "path": "/vrtmax/a-z/sporza--voetbal/",
+      "title": "Sporza: voetbal",
+      "url": "https://www.vrt.be/vrtmax/a-z/sporza--voetbal/",
+      "image": "https://images.vrt.be/orig/2026/05/31/0a6b810e-f23a-41c5-8ced-bccc0716fac6.jpg?gravity=43p%2C48p&w=426",
+      "synopsis": "Liveverslag en samenvattingen van voetbalwedstrijden.",
+      "publishedAt": null,
+      "meta": [
+        "Sport",
+        "1 Seizoen",
+        "Sporza"
+      ],
+      "genres": [
+        "sport"
+      ],
+      "contentTypes": [],
+      "brands": [
+        "sporza"
+      ],
+      "brand": "sporza",
+      "fingerprint": "Sporza: voetbal::Liveverslag en samenvattingen van voetbalwedstrijden.::https://images.vrt.be/orig/2026/05/31/5267bfb6-f954-4728-b703-e56690e115a8.jpg?w=426::Sport::sport::",
+      "fetchedAt": "2026-12-26T14:11:35.754Z"
     },
     "/vrtmax/a-z/sporza-wk-koorts/": {
       "path": "/vrtmax/a-z/sporza-wk-koorts/",
@@ -23741,28 +23898,32 @@
       "fingerprint": "Sporza Daily::De hosts van Sporza Daily blikken vooruit op grote sportmomenten.::https://images.vrt.be/orig/2026/06/01/8f192394-601f-41dc-976b-bc25add9a554.png?w=426::Sport::sport::",
       "fetchedAt": "2026-12-26T14:11:36.075Z"
     },
-    "/vrtmax/a-z/sporza--wielerjaaroverzicht/": {
-      "path": "/vrtmax/a-z/sporza--wielerjaaroverzicht/",
-      "title": "Sporza: wielerjaaroverzicht",
-      "url": "https://www.vrt.be/vrtmax/a-z/sporza--wielerjaaroverzicht/",
-      "image": "https://images.vrt.be/orig/2026/01/05/d85e980e-4798-426a-8b31-10d107413857.jpg?gravity=47p%2C34p&w=426",
-      "synopsis": "Van de indrukwekkende solo's van Tadej Pogacar tot de tijdritdominantie van Remco Evenepoel: dat en nog veel meer wielerlekkers in het wielerjaaroverzicht van 2025.",
+    "/vrtmax/a-z/pluisje-durft-te-vliegen/": {
+      "path": "/vrtmax/a-z/pluisje-durft-te-vliegen/",
+      "title": "Pluisje durft te vliegen",
+      "url": "https://www.vrt.be/vrtmax/a-z/pluisje-durft-te-vliegen/",
+      "image": "https://images.vrt.be/orig/2020/06/30/d9091d6f-bac8-11ea-aae0-02b7b76bf47f.jpg?gravity=50p%2C50p&w=426",
+      "synopsis": "Pluisje is een jong en vrolijk vogeltje dat graag samen met zijn beste vriendinnetje Ploveria speelt. Maar Pluisje durft niet te vliegen.",
       "publishedAt": null,
       "meta": [
-        "Sport",
-        "1 Seizoen",
-        "Sporza"
+        "Film",
+        "2018",
+        "Ketnet",
+        "Films",
+        "Kinderen en jongeren"
       ],
       "genres": [
-        "sport"
+        "voor-kinderen"
       ],
-      "contentTypes": [],
+      "contentTypes": [
+        "films"
+      ],
       "brands": [
-        "sporza"
+        "ketnet"
       ],
-      "brand": "sporza",
-      "fingerprint": "Sporza: wielerjaaroverzicht::Van de indrukwekkende solo's van Tadej Pogacar tot de tijdritdominantie van Remco Evenepoel: dat en nog veel meer wielerlekkers in het wielerjaaroverzicht van 2025.::https://images.vrt.be/orig/2026/06/01/0145968a-0d94-4425-91a8-ca42c4c29af7.jpg?w=426::Sport::sport::",
-      "fetchedAt": "2026-12-26T14:11:36.109Z"
+      "brand": "ketnet",
+      "fingerprint": "Pluisje durft te vliegen::Pluisje is een jong en vrolijk vogeltje dat graag samen met zijn beste vriendinnetje Ploveria speelt. Maar Pluisje durft niet te vliegen.::https://images.vrt.be/orig/2021/07/13/edb32187-e3d9-11eb-b07d-02b7b76bf47f.jpg?w=426::Films|Kinderen en jongeren::voor-kinderen::films",
+      "fetchedAt": "2026-12-30T11:21:50.115Z"
     },
     "/vrtmax/a-z/top-ballieman/": {
       "path": "/vrtmax/a-z/top-ballieman/",
@@ -25412,6 +25573,33 @@
       "fingerprint": "De Patrick::Wanneer zijn vader sterft, wordt Patrick hoofd van de naturistencamping. Maar Patrick heeft andere dingen aan zijn hoofd: hij is zijn favoriete hamer kwijt.::https://images.vrt.be/orig/2026/06/29/414cea01-71a3-4bd9-b32f-f5f55df0b730.jpg?w=426::Films::::films",
       "fetchedAt": "2026-12-26T14:11:37.968Z"
     },
+    "/vrtmax/a-z/circus-noel-feel-the-magic/": {
+      "path": "/vrtmax/a-z/circus-noel-feel-the-magic/",
+      "title": "Circus Noël feel the magic",
+      "url": "https://www.vrt.be/vrtmax/a-z/circus-noel-feel-the-magic/",
+      "image": "https://images.vrt.be/orig/2024/01/04/eb5d0ae3-aae5-11ee-b483-02b7b76bf47f.jpg?gravity=54p%2C7p&w=426",
+      "synopsis": "Karo loopt weg van huis omdat haar ouders te veel ruzie maken. Ze reist mee met Circus Noël, dat meedoet aan een belangrijk circusfestival.",
+      "publishedAt": null,
+      "meta": [
+        "Film",
+        "2019",
+        "Ketnet",
+        "Films",
+        "Kinderen en jongeren"
+      ],
+      "genres": [
+        "voor-kinderen"
+      ],
+      "contentTypes": [
+        "films"
+      ],
+      "brands": [
+        "ketnet"
+      ],
+      "brand": "ketnet",
+      "fingerprint": "Circus Noël feel the magic::Karo loopt weg van huis omdat haar ouders te veel ruzie maken. Ze reist mee met Circus Noël, dat meedoet aan een belangrijk circusfestival.::https://images.vrt.be/orig/2024/01/04/ec1696e4-aae5-11ee-b483-02b7b76bf47f.jpg?w=426::Films|Kinderen en jongeren::voor-kinderen::films",
+      "fetchedAt": "2026-12-30T11:21:50.115Z"
+    },
     "/vrtmax/a-z/be-my-voice/": {
       "path": "/vrtmax/a-z/be-my-voice/",
       "title": "Be my voice",
@@ -25810,27 +25998,6 @@
       "brand": "vrt-nu",
       "fingerprint": "Gij weet::Soukaïna Bennani en Hakim Chatar duiken met hun gast in alles wat TikTok, YouTube en Instagram deze week liet opvallen.::https://images.vrt.be/orig/2026/02/18/9791be59-e5c2-4fea-805b-bc4fb3f2986d.jpg?w=426::Talkshows|Human interest|Entertainment::entertainment,human-interest::talkshows",
       "fetchedAt": "2026-12-26T14:11:38.414Z"
-    },
-    "/vrtmax/a-z/like-they-walk-on-the-moon/": {
-      "path": "/vrtmax/a-z/like-they-walk-on-the-moon/",
-      "title": "Like they walk on the moon",
-      "url": "https://www.vrt.be/vrtmax/a-z/like-they-walk-on-the-moon/",
-      "image": "https://images.vrt.be/orig/2026/11/26/40bb1562-2169-4b61-a61a-586aa7fc677e.jpg?w=426",
-      "synopsis": "Wim Opbrouck trekt samen met filmmaker Frederik Carbon de Noordzee op. Langs plekken waar bijna nooit iemand komt, gaan ze op zoek naar de magie van het water.",
-      "publishedAt": null,
-      "meta": [
-        "Cultuur",
-        "2025",
-        "VRT MAX"
-      ],
-      "genres": [
-        "cultuur"
-      ],
-      "contentTypes": [],
-      "brands": [],
-      "brand": "vrt-nu",
-      "fingerprint": "Like they walk on the moon::Wim Opbrouck trekt samen met filmmaker Frederik Carbon de Noordzee op. Langs plekken waar bijna nooit iemand komt, gaan ze op zoek naar de magie van het water.::https://images.vrt.be/orig/2026/12/17/e93bebf1-703d-4afa-a42e-f5631be73264.jpg?w=426::Cultuur::cultuur::",
-      "fetchedAt": "2026-12-26T14:11:38.412Z"
     },
     "/vrtmax/a-z/lenteconcert-in-het-koninklijk-paleis/": {
       "path": "/vrtmax/a-z/lenteconcert-in-het-koninklijk-paleis/",
@@ -27974,6 +28141,76 @@
       "brand": "radio1",
       "fingerprint": "Universiteit van Vlaanderen::Wetenschappers van de vijf Vlaamse universiteiten delen enthousiast en begrijpelijk hun kennis en inzichten.::https://images.vrt.be/orig/2022/12/19/f0f8893e-7f7e-11ed-b07d-02b7b76bf47f.png?w=426::Wetenschap en natuur::wetenschap-en-natuur::",
       "fetchedAt": "2026-12-26T14:11:41.479Z"
+    },
+    "/vrtmax/a-z/sporza--mountainbike/": {
+      "path": "/vrtmax/a-z/sporza--mountainbike/",
+      "title": "Sporza: mountainbike",
+      "url": "https://www.vrt.be/vrtmax/a-z/sporza--mountainbike/",
+      "image": "https://images.vrt.be/orig/2026/12/22/182fe549-e760-4c6f-bb93-1dae44025885.jpg?gravity=72p%2C12p&w=426",
+      "synopsis": ". Bekijk alle afleveringen van Sporza: mountainbike met VRT MAX via de site of app.",
+      "publishedAt": null,
+      "meta": [
+        "Sport",
+        "1 Seizoen",
+        "Sporza"
+      ],
+      "genres": [
+        "sport"
+      ],
+      "contentTypes": [],
+      "brands": [
+        "sporza"
+      ],
+      "brand": "sporza",
+      "fingerprint": "Sporza: mountainbike::::https://images.vrt.be/orig/2026/12/22/3b5b54a3-ffc9-43d7-aebf-a0d03afc3c01.jpg?w=426::Sport::sport::",
+      "fetchedAt": "2026-12-30T11:21:50.157Z"
+    },
+    "/vrtmax/a-z/like-they-walk-on-the-moon/": {
+      "path": "/vrtmax/a-z/like-they-walk-on-the-moon/",
+      "title": "Like they walk on the moon",
+      "url": "https://www.vrt.be/vrtmax/a-z/like-they-walk-on-the-moon/",
+      "image": "https://images.vrt.be/orig/2026/11/26/40bb1562-2169-4b61-a61a-586aa7fc677e.jpg?w=426",
+      "synopsis": "Wim Opbrouck trekt samen met filmmaker Frederik Carbon de Noordzee op. Langs plekken waar bijna nooit iemand komt, gaan ze op zoek naar de magie van het water.",
+      "publishedAt": null,
+      "meta": [
+        "Docu",
+        "2025",
+        "VRT MAX",
+        "Cultuur"
+      ],
+      "genres": [
+        "cultuur"
+      ],
+      "contentTypes": [
+        "docu"
+      ],
+      "brands": [],
+      "brand": "vrt-nu",
+      "fingerprint": "Like they walk on the moon::Wim Opbrouck trekt samen met filmmaker Frederik Carbon de Noordzee op. Langs plekken waar bijna nooit iemand komt, gaan ze op zoek naar de magie van het water.::https://images.vrt.be/orig/2026/12/28/7e11d853-460a-4313-97b4-0993d4bfcec2.jpg?w=426::Docu|Cultuur::cultuur::docu",
+      "fetchedAt": "2026-12-30T11:21:50.427Z"
+    },
+    "/vrtmax/a-z/sporza--wielerjaaroverzicht/": {
+      "path": "/vrtmax/a-z/sporza--wielerjaaroverzicht/",
+      "title": "Sporza: wielerjaaroverzicht",
+      "url": "https://www.vrt.be/vrtmax/a-z/sporza--wielerjaaroverzicht/",
+      "image": "https://images.vrt.be/orig/2026/12/17/3892adf2-6176-40a4-9bc8-028e6ff40ef9.jpg?gravity=60p%2C18p&w=426",
+      "synopsis": "Het wielerjaaroverzicht van 2026: van Omloop Nieuwsblad tot en met de Ronde van Lombardije.",
+      "publishedAt": null,
+      "meta": [
+        "Sport",
+        "2 Seizoenen",
+        "Sporza"
+      ],
+      "genres": [
+        "sport"
+      ],
+      "contentTypes": [],
+      "brands": [
+        "sporza"
+      ],
+      "brand": "sporza",
+      "fingerprint": "Sporza: wielerjaaroverzicht::Het wielerjaaroverzicht van 2026: van Omloop Nieuwsblad tot en met de Ronde van Lombardije.::https://images.vrt.be/orig/2026/12/24/b2192c15-fdcb-4dc4-b12c-c9dd4948a8d4.jpg?w=426::Sport::sport::",
+      "fetchedAt": "2026-12-30T11:21:50.467Z"
     }
   }
 }

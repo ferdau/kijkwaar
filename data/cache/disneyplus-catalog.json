@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-27T09:08:59.029Z",
+  "generatedAt": "2026-12-30T11:25:16.390Z",
   "mode": "incremental",
-  "listed": 3824,
-  "fetched": 0,
-  "reused": 3824,
+  "listed": 3812,
+  "fetched": 2,
+  "reused": 3810,
   "skipped": 0,
   "programs": {
     "entity-0007d7a0-2515-411e-9294-2de6a7b8d00e": {
@@ -1259,22 +1259,6 @@
       "fingerprint": "entity-04c97b72-504b-47f2-9c6f-fe13d9aea82f|https://www.disneyplus.com/nl-be/browse/entity-04c97b72-504b-47f2-9c6f-fe13d9aea82f",
       "fetchedAt": "2026-12-26T20:32:09.217Z"
     },
-    "entity-04d07a40-2e27-4141-aa47-cef856aeee60": {
-      "id": "entity-04d07a40-2e27-4141-aa47-cef856aeee60",
-      "path": "entity-04d07a40-2e27-4141-aa47-cef856aeee60",
-      "title": "American Horror Stories",
-      "url": "https://www.disneyplus.com/nl-be/browse/entity-04d07a40-2e27-4141-aa47-cef856aeee60",
-      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/136e1df5-f006-4056-b5a5-87d4984bad21/compose?aspectRatio=0.71&format=webp&width=600",
-      "synopsis": "'American Horror Stories' is een spin-off van de bekroonde serie 'American Horror Story' van Ryan Murphy en Brad Falchuk. In deze serie wordt elke week een ander horrorverhaal verteld. Al sinds 2011 geven Ryan Murphy en Brad Falchuck het horrorgenre opnieuw vorm met afleveringen over een griezelig gesticht, een heksenkring, een rondreizende freakshow, een spookhotel en zelfs de apocalyps. De tv-serie heeft een groot aantal fans die vol verwachting uitkijken naar de volgende angstaanjagende aflevering. 'American Horror Stories' wordt geproduceerd door Twentieth Television. Bevat flitsende beeld",
-      "publishedAt": "2021-01-01",
-      "type": "series",
-      "genres": [
-        "horror"
-      ],
-      "isFree": false,
-      "fingerprint": "entity-04d07a40-2e27-4141-aa47-cef856aeee60|https://www.disneyplus.com/nl-be/browse/entity-04d07a40-2e27-4141-aa47-cef856aeee60",
-      "fetchedAt": "2026-12-26T20:32:10.021Z"
-    },
     "entity-04dc9396-b3ac-418b-9d32-c0923b1f2821": {
       "id": "entity-04dc9396-b3ac-418b-9d32-c0923b1f2821",
       "path": "entity-04dc9396-b3ac-418b-9d32-c0923b1f2821",
@@ -1556,23 +1540,6 @@
       "isFree": false,
       "fingerprint": "entity-05e49e07-365c-42a0-a4d3-60dbd63d5a61|https://www.disneyplus.com/nl-be/browse/entity-05e49e07-365c-42a0-a4d3-60dbd63d5a61",
       "fetchedAt": "2026-12-26T20:32:13.840Z"
-    },
-    "entity-05eb6a8e-90ed-4947-8c0b-e6536cbddd5f": {
-      "id": "entity-05eb6a8e-90ed-4947-8c0b-e6536cbddd5f",
-      "path": "entity-05eb6a8e-90ed-4947-8c0b-e6536cbddd5f",
-      "title": "The Bear",
-      "url": "https://www.disneyplus.com/nl-be/browse/entity-05eb6a8e-90ed-4947-8c0b-e6536cbddd5f",
-      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/019f010e-dbd0-7cb2-8420-7a94034ff56c/compose?aspectRatio=0.71&format=webp&width=600",
-      "synopsis": "De nieuwe comedyserie 'The Bear' gaat over eten, familie, de waanzinnige sleur, de schoonheid van urgentie en de valkuilen die ermee samenhangen. Terwijl de jonge chef-kok Carmy probeert om zowel The Original Beef of Chicagoland als zichzelf te veranderen, werkt hij samen met een keukenteam van rouwdouwers die hij uiteindelijk als familie gaat beschouwen. Bevat flitsende beelden of patronen die van invloed kunnen zijn op lichtgevoelige kijkers.",
-      "publishedAt": "2022-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "komedie"
-      ],
-      "isFree": false,
-      "fingerprint": "entity-05eb6a8e-90ed-4947-8c0b-e6536cbddd5f|https://www.disneyplus.com/nl-be/browse/entity-05eb6a8e-90ed-4947-8c0b-e6536cbddd5f",
-      "fetchedAt": "2026-12-26T20:32:12.365Z"
     },
     "entity-05f65cbb-d0ac-4bd3-8b51-ed61707b1c4b": {
       "id": "entity-05f65cbb-d0ac-4bd3-8b51-ed61707b1c4b",
@@ -11083,25 +11050,6 @@
       "fingerprint": "entity-2b33d599-499e-4eda-bb70-8861797d2733|https://www.disneyplus.com/nl-be/browse/entity-2b33d599-499e-4eda-bb70-8861797d2733",
       "fetchedAt": "2026-12-26T20:33:57.200Z"
     },
-    "entity-2b4b8988-50c9-4097-bf93-bc34a99a5b4f": {
-      "id": "entity-2b4b8988-50c9-4097-bf93-bc34a99a5b4f",
-      "path": "entity-2b4b8988-50c9-4097-bf93-bc34a99a5b4f",
-      "title": "Paradise",
-      "url": "https://www.disneyplus.com/nl-be/browse/entity-2b4b8988-50c9-4097-bf93-bc34a99a5b4f",
-      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/019c8875-0c12-7cf7-b5fd-11c54a88fa67/compose?aspectRatio=0.71&format=webp&width=600",
-      "synopsis": "Paradise speelt zich af in een rustige gemeenschap waar enkele van 's werelds meest vooraanstaande personen wonen. De rust wordt bruut verstoord door een schokkende moord en een grootschalig onderzoek. Bevat flitsende beelden of patronen die van invloed kunnen zijn op lichtgevoelige kijkers.",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "actie",
-        "avontuur",
-        "thriller"
-      ],
-      "isFree": false,
-      "fingerprint": "entity-2b4b8988-50c9-4097-bf93-bc34a99a5b4f|https://www.disneyplus.com/nl-be/browse/entity-2b4b8988-50c9-4097-bf93-bc34a99a5b4f",
-      "fetchedAt": "2026-12-26T20:33:56.260Z"
-    },
     "entity-2b4c4455-0b40-4a21-83ec-8a647aa7b32b": {
       "id": "entity-2b4c4455-0b40-4a21-83ec-8a647aa7b32b",
       "path": "entity-2b4c4455-0b40-4a21-83ec-8a647aa7b32b",
@@ -12199,22 +12147,6 @@
       "fingerprint": "entity-302365ca-48d3-41c3-abc3-d70477c5ad2c|https://www.disneyplus.com/nl-be/browse/entity-302365ca-48d3-41c3-abc3-d70477c5ad2c",
       "fetchedAt": "2026-12-26T20:34:08.766Z"
     },
-    "entity-302e037b-92b9-4c45-8acd-a0db60d5a159": {
-      "id": "entity-302e037b-92b9-4c45-8acd-a0db60d5a159",
-      "path": "entity-302e037b-92b9-4c45-8acd-a0db60d5a159",
-      "title": "Devil in the Family: The Fall of Ruby Franke",
-      "url": "https://www.disneyplus.com/nl-be/browse/entity-302e037b-92b9-4c45-8acd-a0db60d5a159",
-      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/cd72875f-f0d8-482d-9077-76a56ff2f351/compose?aspectRatio=0.71&format=webp&width=600",
-      "synopsis": "Wanneer de populaire vlogger Ruby Franke in augustus 2023 wordt gearresteerd wegens kindermisbruik, wordt dit al snel een van de meest spraakmakende verhalen van Amerika. Jarenlang toonde het YouTube-kanaal van de Frankes een gezond en gelukkig gezinsleven, met op het hoogtepunt bijna drie miljoen volgers, maar gelukkige gezinnen zijn zelden wat ze lijken. Toen de eerste barsten zichtbaar werden, wendde de familie zich tot hulpverlener Jodi Hildebrandt voor begeleiding, maar al snel belandden ze in een nachtmerrie. Alleen de Frankes weten wat zich in hun huis heeft afgespeeld. In deze serie zu",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "documentaire"
-      ],
-      "isFree": false,
-      "fingerprint": "entity-302e037b-92b9-4c45-8acd-a0db60d5a159|https://www.disneyplus.com/nl-be/browse/entity-302e037b-92b9-4c45-8acd-a0db60d5a159",
-      "fetchedAt": "2026-12-26T20:34:09.837Z"
-    },
     "entity-30429755-5149-401d-a884-315b62020df9": {
       "id": "entity-30429755-5149-401d-a884-315b62020df9",
       "path": "entity-30429755-5149-401d-a884-315b62020df9",
@@ -12664,25 +12596,6 @@
       "isFree": false,
       "fingerprint": "entity-314d28ea-b1de-4326-8144-9d9280288ce6|https://www.disneyplus.com/nl-be/browse/entity-314d28ea-b1de-4326-8144-9d9280288ce6",
       "fetchedAt": "2026-12-26T20:34:13.476Z"
-    },
-    "entity-314f14b4-b70a-4ec6-b634-2559f0b1f77e": {
-      "id": "entity-314f14b4-b70a-4ec6-b634-2559f0b1f77e",
-      "path": "entity-314f14b4-b70a-4ec6-b634-2559f0b1f77e",
-      "title": "Star Wars: The Clone Wars",
-      "url": "https://www.disneyplus.com/nl-be/browse/entity-314f14b4-b70a-4ec6-b634-2559f0b1f77e",
-      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/7d12a812-2078-4a7b-a181-c14ab8d71fbd/compose?aspectRatio=0.71&format=webp&width=600",
-      "synopsis": "Een aanvulling op de Star Wars-saga van uitvoerend producent George Lucas en Lucasfilm Animation! Met hypermoderne computeranimatie van bioscoopfilmkwaliteit, bekende personages, verbazingwekkende actie en de tijdloze strijd tussen goed en kwaad breidt Star Wars: The Clone Wars het Star Wars-verhaal verder uit met gloednieuwe avonturen in een sterrenstelsel hier ver, ver vandaan.",
-      "publishedAt": "2008-01-01",
-      "type": "series",
-      "genres": [
-        "actie",
-        "avontuur",
-        "animatie",
-        "sciencefiction"
-      ],
-      "isFree": false,
-      "fingerprint": "entity-314f14b4-b70a-4ec6-b634-2559f0b1f77e|https://www.disneyplus.com/nl-be/browse/entity-314f14b4-b70a-4ec6-b634-2559f0b1f77e",
-      "fetchedAt": "2026-12-26T20:34:14.745Z"
     },
     "entity-3159d990-2250-4700-a927-c4fb27303cd1": {
       "id": "entity-3159d990-2250-4700-a927-c4fb27303cd1",
@@ -16890,23 +16803,6 @@
       "fingerprint": "entity-42771fe9-3174-43bc-ab6a-d8c3e618b934|https://www.disneyplus.com/nl-be/browse/entity-42771fe9-3174-43bc-ab6a-d8c3e618b934",
       "fetchedAt": "2026-12-26T20:34:57.930Z"
     },
-    "entity-42850dbc-0f98-4d8a-a09a-3427ee8085e5": {
-      "id": "entity-42850dbc-0f98-4d8a-a09a-3427ee8085e5",
-      "path": "entity-42850dbc-0f98-4d8a-a09a-3427ee8085e5",
-      "title": "New Girl",
-      "url": "https://www.disneyplus.com/nl-be/browse/entity-42850dbc-0f98-4d8a-a09a-3427ee8085e5",
-      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/067a1f09-5d5a-4904-97e9-4b2d1e78c04d/compose?aspectRatio=0.71&format=webp&width=600",
-      "synopsis": "New Girl is een comedyserie met een vriendencast met een moderne kijk op vriendschap. Nadat Jess Day (Zooey Deschanel) en haar vriend op een nare manier uit elkaar gaan, gaat ze op zoek naar een nieuwe woning en ze vindt online een fantastische loft, maar daar wonen drie vrijzelle jongens die ze nog nooit heeft ontmoet. Nick (Jake Johnson) is de meest nuchtere van het stel, maar hij is ook een beetje ongeïnspireerd. Hij is gestopt met zijn rechtenstudie en is nu barman. Schmidt (Max Greenfield) is a een jonge snelle carrièreman die nogal trots is op zijn buikspieren. Winston (Lamorne Morris) i",
-      "publishedAt": "2011-01-01",
-      "type": "series",
-      "genres": [
-        "komedie",
-        "romantiek"
-      ],
-      "isFree": false,
-      "fingerprint": "entity-42850dbc-0f98-4d8a-a09a-3427ee8085e5|https://www.disneyplus.com/nl-be/browse/entity-42850dbc-0f98-4d8a-a09a-3427ee8085e5",
-      "fetchedAt": "2026-12-26T20:34:58.539Z"
-    },
     "entity-42871604-a1ca-4bf1-922f-ee04c628fa4a": {
       "id": "entity-42871604-a1ca-4bf1-922f-ee04c628fa4a",
       "path": "entity-42871604-a1ca-4bf1-922f-ee04c628fa4a",
@@ -21066,26 +20962,6 @@
       "fingerprint": "entity-52dc2eb2-289d-4282-98ca-11e5388092a8|https://www.disneyplus.com/nl-be/browse/entity-52dc2eb2-289d-4282-98ca-11e5388092a8",
       "fetchedAt": "2026-12-26T20:35:40.400Z"
     },
-    "entity-52e7dbe7-b28a-428a-963e-acfaa81b4ba6": {
-      "id": "entity-52e7dbe7-b28a-428a-963e-acfaa81b4ba6",
-      "path": "entity-52e7dbe7-b28a-428a-963e-acfaa81b4ba6",
-      "title": "BULLET/BULLET",
-      "url": "https://www.disneyplus.com/nl-be/browse/entity-52e7dbe7-b28a-428a-963e-acfaa81b4ba6",
-      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/03f231e0-6cf0-4628-b209-1b002a2e3928/compose?aspectRatio=0.71&format=webp&width=600",
-      "synopsis": "In de nabije toekomst is de wereld ingestort en in een woestenij veranderd. Armoede dwingt mensen om zich staande te houden met de restanten van vroegere beschavingen. Gear werkt in een tweedehandswinkel en spoort gestolen spullen op met Qu-0213, een robot met vier persoonlijkheden, en Witte Beer, een gokker. Op een dag krijgt Gear een unieke opdracht: samen met zijn vrienden moet hij een belangrijk object stelen. Al snel moeten ze het tegen huurmoordenaars opnemen en raken ze betrokken bij bloedstollende achtervolgingen en hevige gevechten. Wat Gear en zijn vrienden niet weten, is dat het doo",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "actie",
-        "avontuur",
-        "animatie",
-        "sciencefiction",
-        "misdaad"
-      ],
-      "isFree": false,
-      "fingerprint": "entity-52e7dbe7-b28a-428a-963e-acfaa81b4ba6|https://www.disneyplus.com/nl-be/browse/entity-52e7dbe7-b28a-428a-963e-acfaa81b4ba6",
-      "fetchedAt": "2026-12-26T20:35:41.192Z"
-    },
     "entity-532ad878-4b38-45ac-9b5f-7fa04a6a0d26": {
       "id": "entity-532ad878-4b38-45ac-9b5f-7fa04a6a0d26",
       "path": "entity-532ad878-4b38-45ac-9b5f-7fa04a6a0d26",
@@ -21368,25 +21244,6 @@
       "isFree": false,
       "fingerprint": "entity-541d7d2f-5b0d-47c7-a922-54d3ba482db2|https://www.disneyplus.com/nl-be/browse/entity-541d7d2f-5b0d-47c7-a922-54d3ba482db2",
       "fetchedAt": "2026-12-26T20:35:42.974Z"
-    },
-    "entity-5422a5f9-e4f1-475e-9217-65e8249388d0": {
-      "id": "entity-5422a5f9-e4f1-475e-9217-65e8249388d0",
-      "path": "entity-5422a5f9-e4f1-475e-9217-65e8249388d0",
-      "title": "Shōgun",
-      "url": "https://www.disneyplus.com/nl-be/browse/entity-5422a5f9-e4f1-475e-9217-65e8249388d0",
-      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/21be152f-dfc6-4d91-ae59-95fe75667788/compose?aspectRatio=0.71&format=webp&width=600",
-      "synopsis": "Shōgun van FX is gebaseerd op de roman van James Clavell en speelt zich af in Japan in het jaar 1600, aan het begin van een eeuwenlange burgeroorlog. De Japanse Lord Yoshii Toranaga vecht voor zijn leven wanneer zijn vijanden in de Raad van Regenten zich tegen hem keren. Wanneer een mysterieus Europees schip vlak bij een vissersdorpje strandt, maakt Toranaga kennis met de Engelse loods, John Blackthorne. Blackthorne draagt informatie met zich mee die Toranaga zou kunnen helpen de machtsbalans te laten omslaan, en die daarmee ook de invloed van Blackthornes vijanden, de jezuïtische priesters en",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "actie",
-        "avontuur",
-        "geschiedenis"
-      ],
-      "isFree": false,
-      "fingerprint": "entity-5422a5f9-e4f1-475e-9217-65e8249388d0|https://www.disneyplus.com/nl-be/browse/entity-5422a5f9-e4f1-475e-9217-65e8249388d0",
-      "fetchedAt": "2026-12-26T20:35:45.250Z"
     },
     "entity-543babf6-5831-4b6b-bc0b-9854ae1a4811": {
       "id": "entity-543babf6-5831-4b6b-bc0b-9854ae1a4811",
@@ -22356,22 +22213,6 @@
       "isFree": false,
       "fingerprint": "entity-58ab534f-7a68-40f8-b703-654d224dc80b|https://www.disneyplus.com/nl-be/browse/entity-58ab534f-7a68-40f8-b703-654d224dc80b",
       "fetchedAt": "2026-12-26T20:35:53.774Z"
-    },
-    "entity-58cd73be-408d-4eed-8e3d-82339f3f93e2": {
-      "id": "entity-58cd73be-408d-4eed-8e3d-82339f3f93e2",
-      "path": "entity-58cd73be-408d-4eed-8e3d-82339f3f93e2",
-      "title": "The Secret Lives of Mormon Wives",
-      "url": "https://www.disneyplus.com/nl-be/browse/entity-58cd73be-408d-4eed-8e3d-82339f3f93e2",
-      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/01a089aa-65da-7434-8254-7779c8a4a2b3/compose?aspectRatio=0.71&format=webp&width=600",
-      "synopsis": "De schandalige wereld van een groep vrouwelijke mormoonse influencers implodeert wanneer ze verstrikt raken in een seksschandaal dat de internationale krantenkoppen haalt. Hun gemeenschap is tot op het bot geschokt, waarbij geloof, vriendschap en reputaties op het spel komen te staan. Zal #MomTok in staat zijn om te overleven en de gevestigde orde het nakijken te geven, of zal deze groep uit de gratie vallen? Bevat flitsende beelden of patronen die van invloed kunnen zijn op lichtgevoelige kijkers.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "reality"
-      ],
-      "isFree": false,
-      "fingerprint": "entity-58cd73be-408d-4eed-8e3d-82339f3f93e2|https://www.disneyplus.com/nl-be/browse/entity-58cd73be-408d-4eed-8e3d-82339f3f93e2",
-      "fetchedAt": "2026-12-26T20:35:55.369Z"
     },
     "entity-58d3d0ce-8d86-4ccd-bd0c-104551448432": {
       "id": "entity-58d3d0ce-8d86-4ccd-bd0c-104551448432",
@@ -23658,25 +23499,6 @@
       "isFree": false,
       "fingerprint": "entity-5debc8ee-6c07-430e-8f8f-a90a282ee92e|https://www.disneyplus.com/nl-be/browse/entity-5debc8ee-6c07-430e-8f8f-a90a282ee92e",
       "fetchedAt": "2026-12-26T20:36:08.128Z"
-    },
-    "entity-5ded19e6-73f5-4c65-a4f8-759bce8d1114": {
-      "id": "entity-5ded19e6-73f5-4c65-a4f8-759bce8d1114",
-      "path": "entity-5ded19e6-73f5-4c65-a4f8-759bce8d1114",
-      "title": "Predator: Killer of Killers",
-      "url": "https://www.disneyplus.com/nl-be/browse/entity-5ded19e6-73f5-4c65-a4f8-759bce8d1114",
-      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/2f31b841-b4b7-42de-a727-29ae6fc9a0f9/compose?aspectRatio=0.71&format=webp&width=600",
-      "synopsis": "Een geanimeerde actie-avonturenfilm die zich afspeelt in het Predator-universum. Dit verhaal volgt drie van de meest meedogenloze krijgers in de geschiedenis van de mensheid. Een Viking-plunderaar die haar jonge zoon begeleidt op een bloedig zoektocht naar wraak; een ninja in het feodale Japan die zich tegen zijn samoerai-broer keert in een brute strijd om de opvolging en een piloot uit de Tweede Wereldoorlog die de lucht in gaat om een buitenaardse dreiging voor de geallieerden te onderzoeken. Hoewel deze krijgers zelf ook moordenaars zijn, zijn ze slechts een prooi voor hun tegenstander. De ",
-      "publishedAt": "2025-01-01",
-      "type": "film",
-      "genres": [
-        "actie",
-        "avontuur",
-        "animatie",
-        "sciencefiction"
-      ],
-      "isFree": false,
-      "fingerprint": "entity-5ded19e6-73f5-4c65-a4f8-759bce8d1114|https://www.disneyplus.com/nl-be/browse/entity-5ded19e6-73f5-4c65-a4f8-759bce8d1114",
-      "fetchedAt": "2026-12-26T20:36:08.506Z"
     },
     "entity-5dee6ffc-dfb6-425e-b3b2-d665241e99b4": {
       "id": "entity-5dee6ffc-dfb6-425e-b3b2-d665241e99b4",
@@ -47390,24 +47212,6 @@
       "fingerprint": "entity-bac4cde3-997b-4279-a51b-ade51f413fad|https://www.disneyplus.com/nl-be/browse/entity-bac4cde3-997b-4279-a51b-ade51f413fad",
       "fetchedAt": "2026-12-26T20:40:20.173Z"
     },
-    "entity-bad099c4-b88d-486a-8e83-b6a5cb1fa6d3": {
-      "id": "entity-bad099c4-b88d-486a-8e83-b6a5cb1fa6d3",
-      "path": "entity-bad099c4-b88d-486a-8e83-b6a5cb1fa6d3",
-      "title": "Tell Me Lies",
-      "url": "https://www.disneyplus.com/nl-be/browse/entity-bad099c4-b88d-486a-8e83-b6a5cb1fa6d3",
-      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/019bb5f4-a99e-7081-a6b8-1583b46e4448/compose?aspectRatio=0.71&format=webp&width=600",
-      "synopsis": "'Tell Me Lies' gaat over een turbulente, maar opwindende relatie die zich over een periode van acht jaar ontwikkelt. Lucy Albright (Grace Van Patten) en Stephen DeMarco (Jackson White) ontmoeten elkaar op de universiteit, op een leeftijd waarop schijnbaar alledaagse keuzes langetermijngevolgen kunnen hebben. Hoewel ze eerst een typische studentenromance hebben, raken ze al snel verstrikt in een verslavende relatie die niet alleen hun leven, maar dat van iedereen om hen heen voorgoed zal veranderen. Dit programma bevat volwassen thema's. Houd hiermee rekening.",
-      "publishedAt": "2022-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "thriller",
-        "romantiek"
-      ],
-      "isFree": false,
-      "fingerprint": "entity-bad099c4-b88d-486a-8e83-b6a5cb1fa6d3|https://www.disneyplus.com/nl-be/browse/entity-bad099c4-b88d-486a-8e83-b6a5cb1fa6d3",
-      "fetchedAt": "2026-12-26T20:40:19.788Z"
-    },
     "entity-bafc82f0-1f8a-4d9d-812d-1bee6dbc2149": {
       "id": "entity-bafc82f0-1f8a-4d9d-812d-1bee6dbc2149",
       "path": "entity-bafc82f0-1f8a-4d9d-812d-1bee6dbc2149",
@@ -52736,23 +52540,6 @@
       "fingerprint": "entity-d18f08d4-d7e3-489f-b117-b56ecdb44fbb|https://www.disneyplus.com/nl-be/browse/entity-d18f08d4-d7e3-489f-b117-b56ecdb44fbb",
       "fetchedAt": "2026-12-26T20:41:16.398Z"
     },
-    "entity-d1a5e117-5049-4f6a-ad4c-d7ae0c5346c5": {
-      "id": "entity-d1a5e117-5049-4f6a-ad4c-d7ae0c5346c5",
-      "path": "entity-d1a5e117-5049-4f6a-ad4c-d7ae0c5346c5",
-      "title": "Good American Family",
-      "url": "https://www.disneyplus.com/nl-be/browse/entity-d1a5e117-5049-4f6a-ad4c-d7ae0c5346c5",
-      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/bab1a55d-6858-47a6-a02b-80a26c9e7e90/compose?aspectRatio=0.71&format=webp&width=600",
-      "synopsis": "Dit meeslepende drama dat vanuit verschillende oogpunten wordt verteld, is geïnspireerd op de aangrijpende verhalen rond een echtpaar uit het Midden-Westen dat een meisje met een zeldzame vorm van dwerggroei adopteert. Wanneer ze haar samen met hun drie biologische kinderen opvoeden, ontstaat er een mysterie rond haar leeftijd en achtergrond en beginnen ze langzaamaan te vermoeden dat ze misschien niet is wie ze zegt dat ze is. Terwijl ze hun gezin verdedigen tegen de dochter van wie ze denken dat ze een bedreiging vormt, vecht zij haar eigen strijd om haar verleden onder ogen te komen en te z",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "misdaad"
-      ],
-      "isFree": false,
-      "fingerprint": "entity-d1a5e117-5049-4f6a-ad4c-d7ae0c5346c5|https://www.disneyplus.com/nl-be/browse/entity-d1a5e117-5049-4f6a-ad4c-d7ae0c5346c5",
-      "fetchedAt": "2026-12-26T20:41:17.249Z"
-    },
     "entity-d1b61811-a869-4a45-95d1-627abd8cc7c9": {
       "id": "entity-d1b61811-a869-4a45-95d1-627abd8cc7c9",
       "path": "entity-d1b61811-a869-4a45-95d1-627abd8cc7c9",
@@ -53902,23 +53689,6 @@
       "isFree": false,
       "fingerprint": "entity-d587b402-35a3-43e9-9163-f6942bf6784f|https://www.disneyplus.com/nl-be/browse/entity-d587b402-35a3-43e9-9163-f6942bf6784f",
       "fetchedAt": "2026-12-26T20:41:28.894Z"
-    },
-    "entity-d58ab636-473f-4276-b421-d27825b42fce": {
-      "id": "entity-d58ab636-473f-4276-b421-d27825b42fce",
-      "path": "entity-d58ab636-473f-4276-b421-d27825b42fce",
-      "title": "High Potential",
-      "url": "https://www.disneyplus.com/nl-be/browse/entity-d58ab636-473f-4276-b421-d27825b42fce",
-      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/1cee914e-5f8b-4968-86f5-0f561f08e506/compose?aspectRatio=0.71&format=webp&width=600",
-      "synopsis": "High Potential is geschreven door Drew Goddard (The Good Place, The Martian) en de hoofdrol is weggelegd voor Kaitlin Olson. Het verhaal gaat over een alleenstaande moeder met een hoog intellect, wier buitengewone talent voor het oplossen van misdrijven leidt tot een bijzondere samenwerking met een doorgewinterde rechercheur (Daniel Sunjata). Deze serie is gebaseerd op de populaire Franse serie Haut Potentiel Intellectuel. In deze serie schitteren de acteurs Kaitlin Olson als Morgan, Daniel Sunjata als Karadec, Javicia Leslie als Daphne, Deniz Akdeniz als Lev 'Oz' Ozdil, Amirah J als Ava, Matt",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "komedie"
-      ],
-      "isFree": false,
-      "fingerprint": "entity-d58ab636-473f-4276-b421-d27825b42fce|https://www.disneyplus.com/nl-be/browse/entity-d58ab636-473f-4276-b421-d27825b42fce",
-      "fetchedAt": "2026-12-26T20:41:29.075Z"
     },
     "entity-d5b1e174-f9fe-43c9-aa42-cebe40d89783": {
       "id": "entity-d5b1e174-f9fe-43c9-aa42-cebe40d89783",
@@ -60839,25 +60609,6 @@
       "fingerprint": "entity-ef2482b2-d158-4ed9-9460-ea55e14cc9f2|https://www.disneyplus.com/nl-be/browse/entity-ef2482b2-d158-4ed9-9460-ea55e14cc9f2",
       "fetchedAt": "2026-12-26T20:42:44.313Z"
     },
-    "entity-ef31c7e1-cd0f-4e07-848d-1cbfedb50ddf": {
-      "id": "entity-ef31c7e1-cd0f-4e07-848d-1cbfedb50ddf",
-      "path": "entity-ef31c7e1-cd0f-4e07-848d-1cbfedb50ddf",
-      "title": "Only Murders in the Building",
-      "url": "https://www.disneyplus.com/nl-be/browse/entity-ef31c7e1-cd0f-4e07-848d-1cbfedb50ddf",
-      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/01a1e9db-6ed5-79c8-ae54-c910a7b4d39d/compose?aspectRatio=0.71&format=webp&width=600",
-      "synopsis": "Only Murders In The Building volgt drie vreemden die een gezamenlijke obsessie hebben met true crime en betrokken raken bij een echte zaak. Ze onderzoeken de mysterieuze dood van een van hun buren in hun appartementencomplex in New York.",
-      "publishedAt": "2021-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "mysterie",
-        "komedie",
-        "misdaad"
-      ],
-      "isFree": false,
-      "fingerprint": "entity-ef31c7e1-cd0f-4e07-848d-1cbfedb50ddf|https://www.disneyplus.com/nl-be/browse/entity-ef31c7e1-cd0f-4e07-848d-1cbfedb50ddf",
-      "fetchedAt": "2026-12-26T20:42:43.934Z"
-    },
     "entity-ef333a5c-b855-4d3e-a7d9-d9e142b6dc7d": {
       "id": "entity-ef333a5c-b855-4d3e-a7d9-d9e142b6dc7d",
       "path": "entity-ef333a5c-b855-4d3e-a7d9-d9e142b6dc7d",
@@ -65054,6 +64805,44 @@
       "isFree": false,
       "fingerprint": "entity-ffef9dd4-c116-4bdb-9e76-a7ea41ad95cf|https://www.disneyplus.com/nl-be/browse/entity-ffef9dd4-c116-4bdb-9e76-a7ea41ad95cf",
       "fetchedAt": "2026-12-26T20:43:28.390Z"
+    },
+    "entity-30c8620e-3c9b-42ae-8022-c8c6a7861426": {
+      "id": "entity-30c8620e-3c9b-42ae-8022-c8c6a7861426",
+      "path": "entity-30c8620e-3c9b-42ae-8022-c8c6a7861426",
+      "title": "Star Wars: Starfighter",
+      "url": "https://www.disneyplus.com/nl-be/browse/entity-30c8620e-3c9b-42ae-8022-c8c6a7861426",
+      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/01a210d1-7f15-7ce1-a9e8-889b2bb0d290/compose?aspectRatio=0.71&format=webp&width=600",
+      "synopsis": "Bereid je voor op \"Star Wars: Starfighter\", exclusief in de bioscoop 2027.",
+      "publishedAt": null,
+      "type": "film",
+      "genres": [
+        "actie",
+        "avontuur",
+        "sciencefiction"
+      ],
+      "isFree": false,
+      "fingerprint": "entity-30c8620e-3c9b-42ae-8022-c8c6a7861426|https://www.disneyplus.com/nl-be/browse/entity-30c8620e-3c9b-42ae-8022-c8c6a7861426",
+      "fetchedAt": "2026-12-30T11:25:15.970Z"
+    },
+    "entity-4baef481-cf49-429f-99f4-78f8fc9d377b": {
+      "id": "entity-4baef481-cf49-429f-99f4-78f8fc9d377b",
+      "path": "entity-4baef481-cf49-429f-99f4-78f8fc9d377b",
+      "title": "BULLET/BULLET",
+      "url": "https://www.disneyplus.com/nl-be/browse/entity-4baef481-cf49-429f-99f4-78f8fc9d377b",
+      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/03f231e0-6cf0-4628-b209-1b002a2e3928/compose?aspectRatio=0.71&format=webp&width=600",
+      "synopsis": "In de nabije toekomst is de wereld ingestort en in een woestenij veranderd. Armoede dwingt mensen om zich staande te houden met de restanten van vroegere beschavingen. Gear werkt in een tweedehandswinkel en spoort gestolen spullen op met Qu-0213, een robot met vier persoonlijkheden, en Witte Beer, een gokker. Op een dag krijgt Gear een unieke opdracht: samen met zijn vrienden moet hij een belangrijk object stelen. Al snel moeten ze het tegen huurmoordenaars opnemen en raken ze betrokken bij bloedstollende achtervolgingen en hevige gevechten. Wat Gear en zijn vrienden niet weten, is dat het doo",
+      "publishedAt": "2025-01-01",
+      "type": "series",
+      "genres": [
+        "actie",
+        "avontuur",
+        "animatie",
+        "sciencefiction",
+        "misdaad"
+      ],
+      "isFree": false,
+      "fingerprint": "entity-4baef481-cf49-429f-99f4-78f8fc9d377b|https://www.disneyplus.com/nl-be/browse/entity-4baef481-cf49-429f-99f4-78f8fc9d377b",
+      "fetchedAt": "2026-12-30T11:25:16.382Z"
     }
   },
   "skippedPages": {}

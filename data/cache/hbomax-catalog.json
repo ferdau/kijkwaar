@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-27T09:04:14.187Z",
+  "generatedAt": "2026-12-30T11:21:24.712Z",
   "mode": "incremental",
-  "listed": 1637,
+  "listed": 1533,
   "fetched": 3,
-  "reused": 1634,
+  "reused": 1530,
   "skipped": 0,
   "programs": {
     "movie/0027ade1-142b-4b46-8a66-4b8fbcae25af": {
@@ -1480,23 +1480,6 @@
       "fingerprint": "movie/21a9a84b-bc39-42fb-8f3b-03af10aa9db4|Trouble at Timpetill|Feature|21a9a84b-bc39-42fb-8f3b-03af10aa9db4",
       "fetchedAt": "2026-12-26T16:15:40.536Z"
     },
-    "movie/224ea743-a578-4f41-bef5-80bc085308b4": {
-      "path": "movie/224ea743-a578-4f41-bef5-80bc085308b4",
-      "title": "Les Miserables",
-      "url": "https://www.hbomax.com/be/nl/movie/224ea743-a578-4f41-bef5-80bc085308b4",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/224ea743-a578-4f41-bef5-80bc085308b4/c53c1c9d775a812c42c50872271f0c3988e358f6.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Liam Neeson speelt de hoofdrol in deze verfilming van de roman van Victor Hugo over eer en obsessie, die zich afspeelt in het turbulente Frankrijk van het begin van de 19e eeuw.",
-      "publishedAt": "1998-05-01",
-      "type": "film",
-      "genres": [
-        "drama",
-        "muziek"
-      ],
-      "hbomaxId": "224ea743-a578-4f41-bef5-80bc085308b4",
-      "isFree": false,
-      "fingerprint": "movie/224ea743-a578-4f41-bef5-80bc085308b4|Les Miserables|Feature|224ea743-a578-4f41-bef5-80bc085308b4",
-      "fetchedAt": "2026-12-26T16:15:41.081Z"
-    },
     "movie/22736e44-c5f3-4b8c-baa2-4e35c1b7dca2": {
       "path": "movie/22736e44-c5f3-4b8c-baa2-4e35c1b7dca2",
       "title": "Yamakasi",
@@ -1547,23 +1530,6 @@
       "isFree": false,
       "fingerprint": "movie/2286880c-d686-47ee-96c5-0241e8c8a3b3|My Mom Jayne: A Film by Mariska Hargitay|Feature|2286880c-d686-47ee-96c5-0241e8c8a3b3",
       "fetchedAt": "2026-12-26T16:15:42.225Z"
-    },
-    "movie/22bad883-43b3-4be6-aafb-e4ece28f46cc": {
-      "path": "movie/22bad883-43b3-4be6-aafb-e4ece28f46cc",
-      "title": "Murder at Carter County Mines",
-      "url": "https://www.hbomax.com/be/nl/movie/22bad883-43b3-4be6-aafb-e4ece28f46cc",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/22bad883-43b3-4be6-aafb-e4ece28f46cc/a638c9f0-d530-11ee-a7fe-0288acd57a89.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "In Kentucky verdwijnt een stel uit hun huis, met achterlating van mysterieuze sporen. De sporen leiden naar een andere staat en de schokkende waarheid komt uit onverwachte bron.",
-      "publishedAt": "2023-05-24",
-      "type": "film",
-      "genres": [
-        "misdaad",
-        "documentaire"
-      ],
-      "hbomaxId": "22bad883-43b3-4be6-aafb-e4ece28f46cc",
-      "isFree": false,
-      "fingerprint": "movie/22bad883-43b3-4be6-aafb-e4ece28f46cc|Murder at Carter County Mines|Feature|22bad883-43b3-4be6-aafb-e4ece28f46cc",
-      "fetchedAt": "2026-12-26T16:15:42.346Z"
     },
     "movie/23566049-c45c-48a5-b75c-501b590c9c5f": {
       "path": "movie/23566049-c45c-48a5-b75c-501b590c9c5f",
@@ -1821,23 +1787,6 @@
       "isFree": false,
       "fingerprint": "movie/26e5ee3e-5250-43aa-a7b6-0d0195a56bb2|South Park The 25th Anniversary Concert|Feature|26e5ee3e-5250-43aa-a7b6-0d0195a56bb2",
       "fetchedAt": "2026-12-26T16:15:46.746Z"
-    },
-    "movie/272c5538-a8f1-409f-9a48-7ac6a6d969ea": {
-      "path": "movie/272c5538-a8f1-409f-9a48-7ac6a6d969ea",
-      "title": "Matriarch of Murder?",
-      "url": "https://www.hbomax.com/be/nl/movie/272c5538-a8f1-409f-9a48-7ac6a6d969ea",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/272c5538-a8f1-409f-9a48-7ac6a6d969ea/c006ab86-d570-11ee-a7fe-0288acd57a89.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "De brute steekpartij van een vrouw die dood wordt aangetroffen op de treinrails doet haar stad op zijn grondvesten schudden.",
-      "publishedAt": "2023-05-31",
-      "type": "film",
-      "genres": [
-        "misdaad",
-        "documentaire"
-      ],
-      "hbomaxId": "272c5538-a8f1-409f-9a48-7ac6a6d969ea",
-      "isFree": false,
-      "fingerprint": "movie/272c5538-a8f1-409f-9a48-7ac6a6d969ea|Matriarch of Murder?|Feature|272c5538-a8f1-409f-9a48-7ac6a6d969ea",
-      "fetchedAt": "2026-12-26T16:15:47.228Z"
     },
     "movie/2774c327-1c90-4951-8266-ae6d157be5b9": {
       "path": "movie/2774c327-1c90-4951-8266-ae6d157be5b9",
@@ -2308,23 +2257,6 @@
       "isFree": false,
       "fingerprint": "movie/345f3265-aa4d-4799-927a-6d4f3fb54eeb|Thomas de Stoomlocomotief: Het mysterie van de Uitkijkberg|Feature|345f3265-aa4d-4799-927a-6d4f3fb54eeb",
       "fetchedAt": "2026-12-26T16:15:55.983Z"
-    },
-    "movie/34620d3e-71ac-4fbe-991c-656de4887cfa": {
-      "path": "movie/34620d3e-71ac-4fbe-991c-656de4887cfa",
-      "title": "Almost Famous",
-      "url": "https://www.hbomax.com/be/nl/movie/34620d3e-71ac-4fbe-991c-656de4887cfa",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/34620d3e-71ac-4fbe-991c-656de4887cfa/7a8042c4-04d0-11f0-8734-02f5f95c9d3f.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een 15-jarige wordt door muziektijdschrift Rolling Stone op pad gestuurd met Stillwater, de hipste rockband van het moment. Het resultaat is een geestige en ontroerende film over het leven, de liefde en (de gevaren van het) volwassen worden.",
-      "publishedAt": "2000-09-22",
-      "type": "film",
-      "genres": [
-        "drama",
-        "muziek"
-      ],
-      "hbomaxId": "34620d3e-71ac-4fbe-991c-656de4887cfa",
-      "isFree": false,
-      "fingerprint": "movie/34620d3e-71ac-4fbe-991c-656de4887cfa|Almost Famous|Feature|34620d3e-71ac-4fbe-991c-656de4887cfa",
-      "fetchedAt": "2026-12-26T16:15:56.326Z"
     },
     "movie/34d5f6e3-5a22-4663-bcdd-6274b11e5d55": {
       "path": "movie/34d5f6e3-5a22-4663-bcdd-6274b11e5d55",
@@ -2878,24 +2810,6 @@
       "isFree": false,
       "fingerprint": "movie/3e6eb259-d11c-4940-9596-7055174bde9e|The Devil's Academy|Feature|3e6eb259-d11c-4940-9596-7055174bde9e",
       "fetchedAt": "2026-12-26T16:16:06.397Z"
-    },
-    "movie/3ef294ec-a187-4204-9603-61df9177e373": {
-      "path": "movie/3ef294ec-a187-4204-9603-61df9177e373",
-      "title": "Monkey Man",
-      "url": "https://www.hbomax.com/be/nl/movie/3ef294ec-a187-4204-9603-61df9177e373",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/3ef294ec-a187-4204-9603-61df9177e373/0336c950-6ea0-11f0-a058-0afffffa4605.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "De met een Oscar® genomineerde Dev Patel maakt zijn debuut als regisseur met een actiethriller over een man die het opneemt tegen de corrupte leiders die zijn moeder hebben vermoord.",
-      "publishedAt": "2024-04-03",
-      "type": "film",
-      "genres": [
-        "misdaad",
-        "drama",
-        "thriller"
-      ],
-      "hbomaxId": "3ef294ec-a187-4204-9603-61df9177e373",
-      "isFree": false,
-      "fingerprint": "movie/3ef294ec-a187-4204-9603-61df9177e373|Monkey Man|Feature|3ef294ec-a187-4204-9603-61df9177e373",
-      "fetchedAt": "2026-12-26T16:16:06.519Z"
     },
     "movie/3ef748e4-00ba-4458-9191-e1e45542c0c0": {
       "path": "movie/3ef748e4-00ba-4458-9191-e1e45542c0c0",
@@ -3731,23 +3645,6 @@
       "fingerprint": "movie/4d88912b-bb5b-4b67-b5ce-50d06b5d973b|The Da Vinci Code|Feature|4d88912b-bb5b-4b67-b5ce-50d06b5d973b",
       "fetchedAt": "2026-12-26T16:16:21.456Z"
     },
-    "movie/4e65a52c-94ce-4468-824a-be629b831eb7": {
-      "path": "movie/4e65a52c-94ce-4468-824a-be629b831eb7",
-      "title": "Cocaine Bear",
-      "url": "https://www.hbomax.com/be/nl/movie/4e65a52c-94ce-4468-824a-be629b831eb7",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/4e65a52c-94ce-4468-824a-be629b831eb7/48528cd0-5fa3-44ea-94d3-3d685c14db78.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Cocaine Bear is gebaseerd op een waargebeurd verhaal uit 1985 over een drugssmokkelaar, wiens vliegtuig neerstort, en de zwarte beer die de zoekgeraakte cocaïne verorbert.",
-      "publishedAt": "2023-02-24",
-      "type": "film",
-      "genres": [
-        "komedie",
-        "horror"
-      ],
-      "hbomaxId": "4e65a52c-94ce-4468-824a-be629b831eb7",
-      "isFree": false,
-      "fingerprint": "movie/4e65a52c-94ce-4468-824a-be629b831eb7|Cocaine Bear|Feature|4e65a52c-94ce-4468-824a-be629b831eb7",
-      "fetchedAt": "2026-12-26T16:16:21.526Z"
-    },
     "movie/4f662560-7f52-4ad5-ae9b-f4b6517e4f39": {
       "path": "movie/4f662560-7f52-4ad5-ae9b-f4b6517e4f39",
       "title": "Sex And The City: The Movie",
@@ -3992,23 +3889,6 @@
       "isFree": false,
       "fingerprint": "movie/53dc4f6d-8db7-4b06-98ca-66f650fdd4e1|Everest|Feature|53dc4f6d-8db7-4b06-98ca-66f650fdd4e1",
       "fetchedAt": "2026-12-26T16:16:27.605Z"
-    },
-    "movie/53fdf5df-5db7-42ca-b99c-0f45840dbd15": {
-      "path": "movie/53fdf5df-5db7-42ca-b99c-0f45840dbd15",
-      "title": "Stopping the Steal",
-      "url": "https://www.hbomax.com/be/nl/movie/53fdf5df-5db7-42ca-b99c-0f45840dbd15",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/53fdf5df-5db7-42ca-b99c-0f45840dbd15/e5a873d9-b2bc-4953-b4f7-297f9489a0d0.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een kijkje achter de schermen toen president Trump het resultaat van de presidentsverkiezing van 2020 probeerde aan te vechten.",
-      "publishedAt": "2024-09-17",
-      "type": "film",
-      "genres": [
-        "documentaire",
-        "misdaad"
-      ],
-      "hbomaxId": "53fdf5df-5db7-42ca-b99c-0f45840dbd15",
-      "isFree": false,
-      "fingerprint": "movie/53fdf5df-5db7-42ca-b99c-0f45840dbd15|Stopping the Steal|Feature|53fdf5df-5db7-42ca-b99c-0f45840dbd15",
-      "fetchedAt": "2026-12-26T16:16:28.982Z"
     },
     "movie/549b6993-ebf4-4de6-a3e1-bbc6b1485e0b": {
       "path": "movie/549b6993-ebf4-4de6-a3e1-bbc6b1485e0b",
@@ -4616,6 +4496,26 @@
       "fingerprint": "movie/61a3db2e-4de1-4654-bc72-eeab6cb60168|Lady Gaga Chromatica Ball|Feature|61a3db2e-4de1-4654-bc72-eeab6cb60168",
       "fetchedAt": "2026-12-26T16:16:39.881Z"
     },
+    "movie/61afe246-659b-404b-ab30-facab965b34d": {
+      "path": "movie/61afe246-659b-404b-ab30-facab965b34d",
+      "title": "The Iron Giant",
+      "url": "https://www.hbomax.com/be/nl/movie/61afe246-659b-404b-ab30-facab965b34d",
+      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/61afe246-659b-404b-ab30-facab965b34d/7d7d0d74-e785-11f1-ba16-02ffd1ecab83.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
+      "synopsis": "De avontuurlijke Hogarth Hughes redt een lieve ijzeren robot en sluit er vriendschap mee. Het verhaal speelt zich af in het fictieve stadje Rockwell.",
+      "publishedAt": "1999-08-04",
+      "type": "film",
+      "genres": [
+        "kinderen",
+        "familie",
+        "sciencefiction",
+        "fantasie",
+        "animatie"
+      ],
+      "hbomaxId": "61afe246-659b-404b-ab30-facab965b34d",
+      "isFree": false,
+      "fingerprint": "movie/61afe246-659b-404b-ab30-facab965b34d|The Iron Giant|Feature|61afe246-659b-404b-ab30-facab965b34d",
+      "fetchedAt": "2026-12-27T09:04:13.912Z"
+    },
     "movie/6229eae7-153e-4264-8a64-a42d0a1e7e62": {
       "path": "movie/6229eae7-153e-4264-8a64-a42d0a1e7e62",
       "title": "Caddo Lake",
@@ -4719,23 +4619,6 @@
       "isFree": false,
       "fingerprint": "movie/65173003-493c-4cf4-ac6b-b3e62f53f9e6|Broken Harts|Feature|65173003-493c-4cf4-ac6b-b3e62f53f9e6",
       "fetchedAt": "2026-12-26T16:16:41.608Z"
-    },
-    "movie/652f15de-bd3d-444a-a7b1-af6ad3a14e4e": {
-      "path": "movie/652f15de-bd3d-444a-a7b1-af6ad3a14e4e",
-      "title": "The Invisible Guest",
-      "url": "https://www.hbomax.com/be/nl/movie/652f15de-bd3d-444a-a7b1-af6ad3a14e4e",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/652f15de-bd3d-444a-a7b1-af6ad3a14e4e/3ef7311a-89c5-4ec0-8a0c-1e2890a6cf8e.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een jonge zakenvrouw, die wordt beschuldigd van de moord op haar minnaar, schakelt een briljante advocaat in. Met nog maar drie uur te gaan moeten ze achterhalen wat er werkelijk is gebeurd.",
-      "publishedAt": "2026-08-06",
-      "type": "film",
-      "genres": [
-        "drama",
-        "thriller"
-      ],
-      "hbomaxId": "652f15de-bd3d-444a-a7b1-af6ad3a14e4e",
-      "isFree": false,
-      "fingerprint": "movie/652f15de-bd3d-444a-a7b1-af6ad3a14e4e|The Invisible Guest|Feature|652f15de-bd3d-444a-a7b1-af6ad3a14e4e",
-      "fetchedAt": "2026-12-26T16:16:41.664Z"
     },
     "movie/65b7d454-4873-4cd6-a526-2cd7ac5bb703": {
       "path": "movie/65b7d454-4873-4cd6-a526-2cd7ac5bb703",
@@ -6369,25 +6252,6 @@
       "fingerprint": "movie/88989d5b-8461-4197-91af-2f8099378645|The Hangover Part II|Feature|88989d5b-8461-4197-91af-2f8099378645",
       "fetchedAt": "2026-12-26T16:17:13.777Z"
     },
-    "movie/8948465c-1645-48e6-bae5-df39602e9d23": {
-      "path": "movie/8948465c-1645-48e6-bae5-df39602e9d23",
-      "title": "Waterworld",
-      "url": "https://www.hbomax.com/be/nl/movie/8948465c-1645-48e6-bae5-df39602e9d23",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/8948465c-1645-48e6-bae5-df39602e9d23/412fc1fd-6f45-11ef-bb0b-0afff21f57b1?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "De wereld is veranderd in één grote oceaan. Met bouwvallige boten en vanuit geïmproviseerde drijvende steden, vecht men tegen de gevaren, in de hoop ooit het mythische \"Dryland' te vinden.",
-      "publishedAt": "1995-07-28",
-      "type": "film",
-      "genres": [
-        "sciencefiction",
-        "fantasie",
-        "actie",
-        "avontuur"
-      ],
-      "hbomaxId": "8948465c-1645-48e6-bae5-df39602e9d23",
-      "isFree": false,
-      "fingerprint": "movie/8948465c-1645-48e6-bae5-df39602e9d23|Waterworld|Feature|8948465c-1645-48e6-bae5-df39602e9d23",
-      "fetchedAt": "2026-12-26T16:17:13.397Z"
-    },
     "movie/895154e2-3935-421c-91b8-e8cd2f97caab": {
       "path": "movie/895154e2-3935-421c-91b8-e8cd2f97caab",
       "title": "Gran Turismo",
@@ -7675,24 +7539,6 @@
       "fingerprint": "movie/a165da38-1f8a-4be8-8cb4-c06efb2b467e|The Day Sports Stood Still|Feature|a165da38-1f8a-4be8-8cb4-c06efb2b467e",
       "fetchedAt": "2026-12-26T16:17:36.640Z"
     },
-    "movie/a1b5adeb-25be-4deb-8aa0-547db98b972d": {
-      "path": "movie/a1b5adeb-25be-4deb-8aa0-547db98b972d",
-      "title": "Speak No Evil",
-      "url": "https://www.hbomax.com/be/nl/movie/a1b5adeb-25be-4deb-8aa0-547db98b972d",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/a1b5adeb-25be-4deb-8aa0-547db98b972d/7918e1e4-60b9-4f69-b905-43c5b129294e.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een Amerikaans gezin gaat op bezoek bij een Brits gezin dat ze tijdens hun vakantie hebben leren kennen.",
-      "publishedAt": "2024-09-13",
-      "type": "film",
-      "genres": [
-        "horror",
-        "thriller",
-        "drama"
-      ],
-      "hbomaxId": "a1b5adeb-25be-4deb-8aa0-547db98b972d",
-      "isFree": false,
-      "fingerprint": "movie/a1b5adeb-25be-4deb-8aa0-547db98b972d|Speak No Evil|Feature|a1b5adeb-25be-4deb-8aa0-547db98b972d",
-      "fetchedAt": "2026-12-26T16:17:37.172Z"
-    },
     "movie/a1b7b3c2-263b-4967-9db9-2a71bef03b62": {
       "path": "movie/a1b7b3c2-263b-4967-9db9-2a71bef03b62",
       "title": "Band of Brothers: Legacy",
@@ -8043,6 +7889,25 @@
       "isFree": false,
       "fingerprint": "movie/a89406cb-0406-44cf-8788-9d9518d49ad7|The Wild Robot|Feature|a89406cb-0406-44cf-8788-9d9518d49ad7",
       "fetchedAt": "2026-12-26T16:17:43.585Z"
+    },
+    "movie/a8b36b0b-5644-4179-84a7-cce257ff8205": {
+      "path": "movie/a8b36b0b-5644-4179-84a7-cce257ff8205",
+      "title": "Storks",
+      "url": "https://www.hbomax.com/be/nl/movie/a8b36b0b-5644-4179-84a7-cce257ff8205",
+      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/a8b36b0b-5644-4179-84a7-cce257ff8205/de32f339-7eae-4f61-a513-cec4061e057e.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
+      "synopsis": "Ooievaars bezorgen geen baby's meer maar pakketjes. Maar wanneer er een bestelling voor een baby verschijnt, moet de beste bezorgooievaar hard zijn best doen om de fout te herstellen en de baby te bezorgen.",
+      "publishedAt": "2016-09-23",
+      "type": "film",
+      "genres": [
+        "komedie",
+        "kinderen",
+        "familie",
+        "animatie"
+      ],
+      "hbomaxId": "a8b36b0b-5644-4179-84a7-cce257ff8205",
+      "isFree": false,
+      "fingerprint": "movie/a8b36b0b-5644-4179-84a7-cce257ff8205|Storks|Feature|a8b36b0b-5644-4179-84a7-cce257ff8205",
+      "fetchedAt": "2026-12-27T09:04:14.165Z"
     },
     "movie/a9bcabbd-46f4-4c0b-9377-ba705f8812f3": {
       "path": "movie/a9bcabbd-46f4-4c0b-9377-ba705f8812f3",
@@ -8980,23 +8845,6 @@
       "fingerprint": "movie/bd7e8f86-8f24-481d-a4c5-dcb3211a327f|Robin Williams: Come Inside My Mind|Feature|bd7e8f86-8f24-481d-a4c5-dcb3211a327f",
       "fetchedAt": "2026-12-26T16:17:59.620Z"
     },
-    "movie/bd95dd78-f449-4e0d-9b0b-4d4b564fc645": {
-      "path": "movie/bd95dd78-f449-4e0d-9b0b-4d4b564fc645",
-      "title": "Intolerable Cruelty",
-      "url": "https://www.hbomax.com/be/nl/movie/bd95dd78-f449-4e0d-9b0b-4d4b564fc645",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/bd95dd78-f449-4e0d-9b0b-4d4b564fc645/314b1a70-74ca-4c28-8387-7e1ae28976e5.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Miles Massey (Clooney), een fabelachtig succesrijke echtscheidingsadvocaat, huwt met een wraakzuchtige goudzoekster (Zeta-Jones) die het gemunt heeft op zijn fortuin. Dat ontaardt in een hilarische strijd tussen de geslachten...",
-      "publishedAt": "2003-10-10",
-      "type": "film",
-      "genres": [
-        "komedie",
-        "romantiek"
-      ],
-      "hbomaxId": "bd95dd78-f449-4e0d-9b0b-4d4b564fc645",
-      "isFree": false,
-      "fingerprint": "movie/bd95dd78-f449-4e0d-9b0b-4d4b564fc645|Intolerable Cruelty|Feature|bd95dd78-f449-4e0d-9b0b-4d4b564fc645",
-      "fetchedAt": "2026-12-26T16:18:00.234Z"
-    },
     "movie/bd9df964-6794-4754-8d5d-16e7d4ba7f0b": {
       "path": "movie/bd9df964-6794-4754-8d5d-16e7d4ba7f0b",
       "title": "Walking With Great Whites",
@@ -9065,23 +8913,6 @@
       "isFree": false,
       "fingerprint": "movie/bdfe0d97-1cad-4efe-8637-ef6ff38b111e|Kate Berlant: Parmesan|Feature|bdfe0d97-1cad-4efe-8637-ef6ff38b111e",
       "fetchedAt": "2026-12-26T16:18:01.287Z"
-    },
-    "movie/be29c82a-1f88-46fb-9433-e7adb52604b6": {
-      "path": "movie/be29c82a-1f88-46fb-9433-e7adb52604b6",
-      "title": "Murders at the Burger Joint",
-      "url": "https://www.hbomax.com/be/nl/movie/be29c82a-1f88-46fb-9433-e7adb52604b6",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/be29c82a-1f88-46fb-9433-e7adb52604b6/11d1c87e-d51e-11ee-a7fe-0288acd57a89?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "In 1978 raakt Burger Chef, een fastfoodrestaurant in Speedway in Indiana, verwikkeld in een moordmysterie dat veertig jaar later nog steeds bij mensen vragen oproept.",
-      "publishedAt": "2022-09-05",
-      "type": "film",
-      "genres": [
-        "misdaad",
-        "documentaire"
-      ],
-      "hbomaxId": "be29c82a-1f88-46fb-9433-e7adb52604b6",
-      "isFree": false,
-      "fingerprint": "movie/be29c82a-1f88-46fb-9433-e7adb52604b6|Murders at the Burger Joint|Feature|be29c82a-1f88-46fb-9433-e7adb52604b6",
-      "fetchedAt": "2026-12-26T16:18:01.689Z"
     },
     "movie/be5a703f-8fb6-4cd3-847b-9791bf557bce": {
       "path": "movie/be5a703f-8fb6-4cd3-847b-9791bf557bce",
@@ -9485,23 +9316,6 @@
       "fingerprint": "movie/c8b2b8ac-a635-4ed6-9cb6-8da62c3ca30e|Game of Thrones: haardvuur|Feature|c8b2b8ac-a635-4ed6-9cb6-8da62c3ca30e",
       "fetchedAt": "2026-12-26T16:18:09.162Z"
     },
-    "movie/c8b503c5-8082-4dda-9a6f-783328446f03": {
-      "path": "movie/c8b503c5-8082-4dda-9a6f-783328446f03",
-      "title": "What Happened to Valentino Dixon?",
-      "url": "https://www.hbomax.com/be/nl/movie/c8b503c5-8082-4dda-9a6f-783328446f03",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/c8b503c5-8082-4dda-9a6f-783328446f03/9979f319-d52b-11ee-bca3-12c84011b169.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een jongeman wordt voor de ogen van talloze getuigen doodgeschoten. De politie denkt aanvankelijk de zaak snel te kunnen oplossen, maar dan stuiten ze op een reeks mysteries.",
-      "publishedAt": "2023-06-26",
-      "type": "film",
-      "genres": [
-        "misdaad",
-        "documentaire"
-      ],
-      "hbomaxId": "c8b503c5-8082-4dda-9a6f-783328446f03",
-      "isFree": false,
-      "fingerprint": "movie/c8b503c5-8082-4dda-9a6f-783328446f03|What Happened to Valentino Dixon?|Feature|c8b503c5-8082-4dda-9a6f-783328446f03",
-      "fetchedAt": "2026-12-26T16:18:09.516Z"
-    },
     "movie/c8d948b0-8963-4e46-a82a-5d47d150ab64": {
       "path": "movie/c8d948b0-8963-4e46-a82a-5d47d150ab64",
       "title": "MoviePass, MovieCrash",
@@ -9570,44 +9384,6 @@
       "isFree": false,
       "fingerprint": "movie/c955a1dd-632a-415a-80ab-3be9b2ca9644|The Huntsman: Winter's War|Feature|c955a1dd-632a-415a-80ab-3be9b2ca9644",
       "fetchedAt": "2026-12-26T16:18:10.620Z"
-    },
-    "movie/c9999e42-f214-407e-807d-43dcf101301d": {
-      "path": "movie/c9999e42-f214-407e-807d-43dcf101301d",
-      "title": "Khun Pan 3",
-      "url": "https://www.hbomax.com/be/nl/movie/c9999e42-f214-407e-807d-43dcf101301d",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/c9999e42-f214-407e-807d-43dcf101301d/7753c8d2-58ad-11ee-b8be-02bc7d6f97c1.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "In het slot van deze actie-fantasytrilogie ontdekt tovenaar-politieman Khun Pan een complot dat alles waar hij in geloofde op losse schroeven zet.",
-      "publishedAt": "2023-01-01",
-      "type": "film",
-      "genres": [
-        "sciencefiction",
-        "fantasie",
-        "actie",
-        "thriller"
-      ],
-      "hbomaxId": "c9999e42-f214-407e-807d-43dcf101301d",
-      "isFree": false,
-      "fingerprint": "movie/c9999e42-f214-407e-807d-43dcf101301d|Khun Pan 3|Feature|c9999e42-f214-407e-807d-43dcf101301d",
-      "fetchedAt": "2026-12-26T16:18:11.145Z"
-    },
-    "movie/c9b2cc3e-6a9e-402e-8126-e344dcb2cd30": {
-      "path": "movie/c9b2cc3e-6a9e-402e-8126-e344dcb2cd30",
-      "title": "47 Ronin",
-      "url": "https://www.hbomax.com/be/nl/movie/c9b2cc3e-6a9e-402e-8126-e344dcb2cd30",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/c9b2cc3e-6a9e-402e-8126-e344dcb2cd30/5554a5cbe9ca58379e4fc5d81f7859ec25002309.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Nadat een krijgsheer hen verbant, moet een groep van 47 samoerai krijgers zonder meester zijn toevlucht zoeken bij Kai (Keanu Reeves) - een tot slaaf gemaakte halfbloed - in hun ultieme gevecht voor wraak en eerherstel.",
-      "publishedAt": "2013-12-06",
-      "type": "film",
-      "genres": [
-        "actie",
-        "sciencefiction",
-        "fantasie",
-        "avontuur"
-      ],
-      "hbomaxId": "c9b2cc3e-6a9e-402e-8126-e344dcb2cd30",
-      "isFree": false,
-      "fingerprint": "movie/c9b2cc3e-6a9e-402e-8126-e344dcb2cd30|47 Ronin|Feature|c9b2cc3e-6a9e-402e-8126-e344dcb2cd30",
-      "fetchedAt": "2026-12-26T16:18:11.516Z"
     },
     "movie/c9f565d4-be87-4f55-8a5d-6fa138b41c8f": {
       "path": "movie/c9f565d4-be87-4f55-8a5d-6fa138b41c8f",
@@ -10041,24 +9817,6 @@
       "fingerprint": "movie/cf3f9348-bb37-4eb1-a451-c226a26b2cda|Jaws vs The Blob|Feature|cf3f9348-bb37-4eb1-a451-c226a26b2cda",
       "fetchedAt": "2026-12-26T16:18:20.289Z"
     },
-    "movie/cf63e3dc-141e-4007-89e5-c858ab7ea3e1": {
-      "path": "movie/cf63e3dc-141e-4007-89e5-c858ab7ea3e1",
-      "title": "Mercury Rising",
-      "url": "https://www.hbomax.com/be/nl/movie/cf63e3dc-141e-4007-89e5-c858ab7ea3e1",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/cf63e3dc-141e-4007-89e5-c858ab7ea3e1/dccadd1f-8f3f-11f1-ae36-0affc7b274bd.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Art Jeffries (Bruce Willis) strijdt tegen federale agenten om Simon, een negen jaar oude autistische jongen die de nieuwe \"onbreekbare\" code van de regering heeft gekraakt, te beschermen.",
-      "publishedAt": "1998-04-01",
-      "type": "film",
-      "genres": [
-        "actie",
-        "drama",
-        "thriller"
-      ],
-      "hbomaxId": "cf63e3dc-141e-4007-89e5-c858ab7ea3e1",
-      "isFree": false,
-      "fingerprint": "movie/cf63e3dc-141e-4007-89e5-c858ab7ea3e1|Mercury Rising|Feature|cf63e3dc-141e-4007-89e5-c858ab7ea3e1",
-      "fetchedAt": "2026-12-26T16:18:20.434Z"
-    },
     "movie/cf83529f-6381-48cc-850f-43d930856e4c": {
       "path": "movie/cf83529f-6381-48cc-850f-43d930856e4c",
       "title": "American History X",
@@ -10113,24 +9871,6 @@
       "isFree": false,
       "fingerprint": "movie/cfb336ce-92a6-4ba4-b2e4-37e7b3e71e65|The Island|Feature|cfb336ce-92a6-4ba4-b2e4-37e7b3e71e65",
       "fetchedAt": "2026-12-26T16:18:22.981Z"
-    },
-    "movie/cfb59a5c-e39d-42a6-a660-1575d5691559": {
-      "path": "movie/cfb59a5c-e39d-42a6-a660-1575d5691559",
-      "title": "Assault on Precinct 13",
-      "url": "https://www.hbomax.com/be/nl/movie/cfb59a5c-e39d-42a6-a660-1575d5691559",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/cfb59a5c-e39d-42a6-a660-1575d5691559/6b7624b0-c42c-49c1-b89d-eceb224d437c.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Ethan Hawke en Laurence Fishburne nemen het tegen elkaar op, terwijl politieagenten en criminelen met tegenzin hun krachten bundelen om voor hun leven te vechten.",
-      "publishedAt": "2005-01-19",
-      "type": "film",
-      "genres": [
-        "actie",
-        "misdaad",
-        "thriller"
-      ],
-      "hbomaxId": "cfb59a5c-e39d-42a6-a660-1575d5691559",
-      "isFree": false,
-      "fingerprint": "movie/cfb59a5c-e39d-42a6-a660-1575d5691559|Assault on Precinct 13|Feature|cfb59a5c-e39d-42a6-a660-1575d5691559",
-      "fetchedAt": "2026-12-26T16:18:21.979Z"
     },
     "movie/d03181e9-aa1c-477e-94d9-5141449eca2c": {
       "path": "movie/d03181e9-aa1c-477e-94d9-5141449eca2c",
@@ -11518,24 +11258,6 @@
       "fingerprint": "movie/ee6a7540-5cc1-4fee-902c-ac21385ce5f4|Erin Brockovich|Feature|ee6a7540-5cc1-4fee-902c-ac21385ce5f4",
       "fetchedAt": "2026-12-26T16:18:48.036Z"
     },
-    "movie/ef48c81e-7e2f-4a98-8737-a8f54fcf761d": {
-      "path": "movie/ef48c81e-7e2f-4a98-8737-a8f54fcf761d",
-      "title": "8mm",
-      "url": "https://www.hbomax.com/be/nl/movie/ef48c81e-7e2f-4a98-8737-a8f54fcf761d",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/ef48c81e-7e2f-4a98-8737-a8f54fcf761d/add37d6b3188929ffe85be71965f851b4b899873.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Tom Welles is privedetective. Zijn onschuldige, naieve blik op de wereld krijgt een ferme knauw wanneer een weduwe een snuff movie ontdekt in de kluis van haar man. Welles krijgt opdracht om de waarheid achter de moord te ontrafelen...",
-      "publishedAt": "1999-02-26",
-      "type": "film",
-      "genres": [
-        "misdaad",
-        "drama",
-        "mysterie"
-      ],
-      "hbomaxId": "ef48c81e-7e2f-4a98-8737-a8f54fcf761d",
-      "isFree": false,
-      "fingerprint": "movie/ef48c81e-7e2f-4a98-8737-a8f54fcf761d|8mm|Feature|ef48c81e-7e2f-4a98-8737-a8f54fcf761d",
-      "fetchedAt": "2026-12-26T16:18:47.907Z"
-    },
     "movie/efeb8d31-9352-484a-8293-ea6df3c172f2": {
       "path": "movie/efeb8d31-9352-484a-8293-ea6df3c172f2",
       "title": "The Murder of Gabby Petito: What Really Happened",
@@ -11708,23 +11430,6 @@
       "isFree": false,
       "fingerprint": "movie/f1d3f21c-9900-4d06-83aa-10611d0d4ba2|Ramy Youssef: More Feelings|Feature|f1d3f21c-9900-4d06-83aa-10611d0d4ba2",
       "fetchedAt": "2026-12-26T16:18:51.283Z"
-    },
-    "movie/f1fcff61-fdcb-413a-be01-1eb47ecfda7a": {
-      "path": "movie/f1fcff61-fdcb-413a-be01-1eb47ecfda7a",
-      "title": "What Happened at Fells Acres?",
-      "url": "https://www.hbomax.com/be/nl/movie/f1fcff61-fdcb-413a-be01-1eb47ecfda7a",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/f1fcff61-fdcb-413a-be01-1eb47ecfda7a/973e6387-d4c8-11ee-8bac-0aa567ef077d.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Beschuldigingen van kindermisbruik brengen een kleine stad in beroering.",
-      "publishedAt": "2023-06-07",
-      "type": "film",
-      "genres": [
-        "misdaad",
-        "documentaire"
-      ],
-      "hbomaxId": "f1fcff61-fdcb-413a-be01-1eb47ecfda7a",
-      "isFree": false,
-      "fingerprint": "movie/f1fcff61-fdcb-413a-be01-1eb47ecfda7a|What Happened at Fells Acres?|Feature|f1fcff61-fdcb-413a-be01-1eb47ecfda7a",
-      "fetchedAt": "2026-12-26T16:18:52.102Z"
     },
     "movie/f23646a0-461e-444d-81f6-e9791ef1a77b": {
       "path": "movie/f23646a0-461e-444d-81f6-e9791ef1a77b",
@@ -12866,25 +12571,6 @@
       "fingerprint": "show/05c6d316-01e4-4146-94d7-79ea598ef41f|The Perfect Murder|Series|05c6d316-01e4-4146-94d7-79ea598ef41f",
       "fetchedAt": "2026-12-26T16:19:13.772Z"
     },
-    "show/064d824c-1f14-483f-8495-e2b73e03bc53": {
-      "path": "show/064d824c-1f14-483f-8495-e2b73e03bc53",
-      "title": "Reformed",
-      "url": "https://www.hbomax.com/be/nl/show/064d824c-1f14-483f-8495-e2b73e03bc53",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/064d824c-1f14-483f-8495-e2b73e03bc53/30f96f1f-2b4b-11f0-8769-02c81e0da017.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Nadat ze rabbijn is geworden, moet Léa de complexe vragen van iedereen zien te combineren met haar chaotische persoonlijke leven",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "komedie",
-        "drama",
-        "kinderen",
-        "familie"
-      ],
-      "hbomaxId": "064d824c-1f14-483f-8495-e2b73e03bc53",
-      "isFree": false,
-      "fingerprint": "show/064d824c-1f14-483f-8495-e2b73e03bc53|Reformed|Series|064d824c-1f14-483f-8495-e2b73e03bc53",
-      "fetchedAt": "2026-12-26T16:19:13.746Z"
-    },
     "show/0666f06b-6d69-4e7c-aefa-9b03892d8f9b": {
       "path": "show/0666f06b-6d69-4e7c-aefa-9b03892d8f9b",
       "title": "Naked and Afraid Brazil",
@@ -13051,22 +12737,6 @@
       "isFree": false,
       "fingerprint": "show/0a9f1cc0-dc83-46d9-a5cc-a27f345d11c9|Salvage Hunters: The Restorers|Series|0a9f1cc0-dc83-46d9-a5cc-a27f345d11c9",
       "fetchedAt": "2026-12-26T16:19:16.958Z"
-    },
-    "show/0ad51240-62e5-4191-8741-ce313a3272bf": {
-      "path": "show/0ad51240-62e5-4191-8741-ce313a3272bf",
-      "title": "Real Time Crime",
-      "url": "https://www.hbomax.com/be/nl/show/0ad51240-62e5-4191-8741-ce313a3272bf",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/0ad51240-62e5-4191-8741-ce313a3272bf/ba74d387-d512-11ee-8bac-0aa567ef077d.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "In heel Amerika gebruiken Real Time Crime Centers bewakingscamera's, volgsystemen en schotdetectoren om misdaden op te lossen en criminelen voor het gerecht te brengen.",
-      "publishedAt": "2022-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad"
-      ],
-      "hbomaxId": "0ad51240-62e5-4191-8741-ce313a3272bf",
-      "isFree": false,
-      "fingerprint": "show/0ad51240-62e5-4191-8741-ce313a3272bf|Real Time Crime|Series|0ad51240-62e5-4191-8741-ce313a3272bf",
-      "fetchedAt": "2026-12-26T16:19:17.435Z"
     },
     "show/0afbc4f2-c245-4b69-a61e-e42fe56e9cf3": {
       "path": "show/0afbc4f2-c245-4b69-a61e-e42fe56e9cf3",
@@ -13249,23 +12919,6 @@
       "isFree": false,
       "fingerprint": "show/0e97ca17-829a-477b-a0fe-5fd1b65cd7ba|De Frogers: Happy Campers|Series|0e97ca17-829a-477b-a0fe-5fd1b65cd7ba",
       "fetchedAt": "2026-12-26T16:19:20.841Z"
-    },
-    "show/0ee8560d-ba5f-4f4c-8f7f-4ae49eaf46a0": {
-      "path": "show/0ee8560d-ba5f-4f4c-8f7f-4ae49eaf46a0",
-      "title": "Who Hired the Hitman?",
-      "url": "https://www.hbomax.com/be/nl/show/0ee8560d-ba5f-4f4c-8f7f-4ae49eaf46a0",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/0ee8560d-ba5f-4f4c-8f7f-4ae49eaf46a0/5c9cc603-b022-11f0-a9ca-02374aab4f9f.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Spannende onderzoeken naar waargebeurde huurmoordmysteries. Wie zit er achter de moordopdracht die een einde maakte aan het leven van het slachtoffer?",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad",
-        "documentaire"
-      ],
-      "hbomaxId": "0ee8560d-ba5f-4f4c-8f7f-4ae49eaf46a0",
-      "isFree": false,
-      "fingerprint": "show/0ee8560d-ba5f-4f4c-8f7f-4ae49eaf46a0|Who Hired the Hitman?|Series|0ee8560d-ba5f-4f4c-8f7f-4ae49eaf46a0",
-      "fetchedAt": "2026-12-26T16:19:21.352Z"
     },
     "show/0f292408-bfdd-4d2d-9de1-b531bc85cbb3": {
       "path": "show/0f292408-bfdd-4d2d-9de1-b531bc85cbb3",
@@ -13458,24 +13111,6 @@
       "isFree": false,
       "fingerprint": "show/12649602-64c1-437a-b217-8244ac23ecf9|The Knick|Series|12649602-64c1-437a-b217-8244ac23ecf9",
       "fetchedAt": "2026-12-26T16:19:24.941Z"
-    },
-    "show/1279c893-049c-4755-b1df-f69edb295a59": {
-      "path": "show/1279c893-049c-4755-b1df-f69edb295a59",
-      "title": "Mysteries Of The Deep",
-      "url": "https://www.hbomax.com/be/nl/show/1279c893-049c-4755-b1df-f69edb295a59",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/1279c893-049c-4755-b1df-f69edb295a59/a9448ef9-dd3a-11f1-90cb-12fffcfe5237.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Van schepen die spoorloos verdwijnen tot radioactieve haaien en diepe onderzeese afwijkingen. Jeremy Wade verkent elke aflevering een reeks fascinerende en meeslepende verhalen.",
-      "publishedAt": "2020-01-01",
-      "type": "series",
-      "genres": [
-        "documentaire",
-        "avontuur",
-        "horror"
-      ],
-      "hbomaxId": "1279c893-049c-4755-b1df-f69edb295a59",
-      "isFree": false,
-      "fingerprint": "show/1279c893-049c-4755-b1df-f69edb295a59|Mysteries Of The Deep|Series|1279c893-049c-4755-b1df-f69edb295a59",
-      "fetchedAt": "2026-12-26T16:19:26.508Z"
     },
     "show/12b76081-88e2-4f4a-bdf5-1fc625a87966": {
       "path": "show/12b76081-88e2-4f4a-bdf5-1fc625a87966",
@@ -14193,25 +13828,6 @@
       "fingerprint": "show/1f339dc7-e71d-4679-b0a6-58a85ab5d6d0|The Last of Us (with ASL)|Series|1f339dc7-e71d-4679-b0a6-58a85ab5d6d0",
       "fetchedAt": "2026-12-26T16:19:39.521Z"
     },
-    "show/1fa865f9-1fce-4aea-8bc0-5b3976f6cbc5": {
-      "path": "show/1fa865f9-1fce-4aea-8bc0-5b3976f6cbc5",
-      "title": "A Discovery of Witches",
-      "url": "https://www.hbomax.com/be/nl/show/1fa865f9-1fce-4aea-8bc0-5b3976f6cbc5",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/1fa865f9-1fce-4aea-8bc0-5b3976f6cbc5/43e1d9e3-7cbe-11ef-9926-12cb3f34bca7?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Historica Diana Bishop is een heks die haar erfgoed ontkent. Totdat de ontdekking van een oud manuscript haar in een mysterie stort.",
-      "publishedAt": "2018-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "sciencefiction",
-        "fantasie",
-        "romantiek"
-      ],
-      "hbomaxId": "1fa865f9-1fce-4aea-8bc0-5b3976f6cbc5",
-      "isFree": false,
-      "fingerprint": "show/1fa865f9-1fce-4aea-8bc0-5b3976f6cbc5|A Discovery of Witches|Series|1fa865f9-1fce-4aea-8bc0-5b3976f6cbc5",
-      "fetchedAt": "2026-12-26T16:19:39.302Z"
-    },
     "show/1fae3e9f-5980-4bf0-92b0-c764836915e2": {
       "path": "show/1fae3e9f-5980-4bf0-92b0-c764836915e2",
       "title": "Dogu",
@@ -14383,23 +13999,6 @@
       "isFree": false,
       "fingerprint": "show/20bc8fa4-76c8-4920-906d-a39ad6d92280|De Haven Van Rotterdam|Series|20bc8fa4-76c8-4920-906d-a39ad6d92280",
       "fetchedAt": "2026-12-26T16:19:43.036Z"
-    },
-    "show/216b7396-5d53-4606-a097-a8518363c5dc": {
-      "path": "show/216b7396-5d53-4606-a097-a8518363c5dc",
-      "title": "Road Rage",
-      "url": "https://www.hbomax.com/be/nl/show/216b7396-5d53-4606-a097-a8518363c5dc",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/216b7396-5d53-4606-a097-a8518363c5dc/4b30ecb8-cdef-11ef-a403-0affc50a8837.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Schokkende \"on camera\" momenten van echte Road Rage-gebeurtenissen.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad",
-        "reality"
-      ],
-      "hbomaxId": "216b7396-5d53-4606-a097-a8518363c5dc",
-      "isFree": false,
-      "fingerprint": "show/216b7396-5d53-4606-a097-a8518363c5dc|Road Rage|Series|216b7396-5d53-4606-a097-a8518363c5dc",
-      "fetchedAt": "2026-12-26T16:19:44.293Z"
     },
     "show/21fb51bd-46b0-4a0d-bf4e-f76abaeca8d6": {
       "path": "show/21fb51bd-46b0-4a0d-bf4e-f76abaeca8d6",
@@ -14705,23 +14304,6 @@
       "isFree": false,
       "fingerprint": "show/26657073-264a-4f77-842e-378d11b2775e|DTF St. Louis|Series|26657073-264a-4f77-842e-378d11b2775e",
       "fetchedAt": "2026-12-26T16:19:49.856Z"
-    },
-    "show/26974769-c9ef-4edb-ba2f-bece34f1b31e": {
-      "path": "show/26974769-c9ef-4edb-ba2f-bece34f1b31e",
-      "title": "Gold Divers",
-      "url": "https://www.hbomax.com/be/nl/show/26974769-c9ef-4edb-ba2f-bece34f1b31e",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/26974769-c9ef-4edb-ba2f-bece34f1b31e/656adc33-b056-4744-be9d-e8215ad734ac.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "In Nome, Alaska, is de goudkoorts losgebarsten. Mijnwerkers duiken naar de bodem van de ijskoude, onvoorspelbare Beringzee.",
-      "publishedAt": "2012-01-01",
-      "type": "series",
-      "genres": [
-        "avontuur",
-        "reality"
-      ],
-      "hbomaxId": "26974769-c9ef-4edb-ba2f-bece34f1b31e",
-      "isFree": false,
-      "fingerprint": "show/26974769-c9ef-4edb-ba2f-bece34f1b31e|Gold Divers|Series|26974769-c9ef-4edb-ba2f-bece34f1b31e",
-      "fetchedAt": "2026-12-26T16:19:50.178Z"
     },
     "show/26c3aa7a-e262-4883-913d-3d4043a7ee7e": {
       "path": "show/26c3aa7a-e262-4883-913d-3d4043a7ee7e",
@@ -15029,24 +14611,6 @@
       "fingerprint": "show/2c24576b-89c5-4496-8db1-6ec891b07a65|Richard Hammond's Big|Series|2c24576b-89c5-4496-8db1-6ec891b07a65",
       "fetchedAt": "2026-12-26T16:19:55.916Z"
     },
-    "show/2c3d5060-471c-4c5e-ad5a-6b048e64c866": {
-      "path": "show/2c3d5060-471c-4c5e-ad5a-6b048e64c866",
-      "title": "Mariachis",
-      "url": "https://www.hbomax.com/be/nl/show/2c3d5060-471c-4c5e-ad5a-6b048e64c866",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/2c3d5060-471c-4c5e-ad5a-6b048e64c866/2e2d5b0c-cb84-11ee-bca3-12c84011b169.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Door alzheimer herinnert Rosendo Cuevas zich alleen nog zijn jeugd als zanger, dus zijn vrouw Lucía en hun kinderen gebruiken muziek als een vorm van therapie die het gezin dichter bij elkaar brengt en hun hele leven verandert.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "kinderen",
-        "familie"
-      ],
-      "hbomaxId": "2c3d5060-471c-4c5e-ad5a-6b048e64c866",
-      "isFree": false,
-      "fingerprint": "show/2c3d5060-471c-4c5e-ad5a-6b048e64c866|Mariachis|Series|2c3d5060-471c-4c5e-ad5a-6b048e64c866",
-      "fetchedAt": "2026-12-26T16:19:56.465Z"
-    },
     "show/2c55b459-5853-40ba-bf4f-3af8b40c8f38": {
       "path": "show/2c55b459-5853-40ba-bf4f-3af8b40c8f38",
       "title": "Murder In The Heartland",
@@ -15096,24 +14660,6 @@
       "isFree": false,
       "fingerprint": "show/2c68f6a1-ff9e-46e9-b5dc-97d25284f20e|Evil, I|Series|2c68f6a1-ff9e-46e9-b5dc-97d25284f20e",
       "fetchedAt": "2026-12-26T16:19:57.703Z"
-    },
-    "show/2cba78cf-6ad6-41fc-85aa-4440e301f0e6": {
-      "path": "show/2cba78cf-6ad6-41fc-85aa-4440e301f0e6",
-      "title": "The Forgotten Valley",
-      "url": "https://www.hbomax.com/be/nl/show/2cba78cf-6ad6-41fc-85aa-4440e301f0e6",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/2cba78cf-6ad6-41fc-85aa-4440e301f0e6/f97b065e-4529-43a3-a869-15dfc61a451d.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een groep jongeren verdwaalt tijdens een wandeling in het bos en wordt opeens aangevallen. Een van hen raakt gewond en wordt meegenomen, en de rest vlucht naar een spookachtig dorp, gehuld in eeuwige mist, waaruit niemand kan ontsnappen.",
-      "publishedAt": "2022-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "mysterie",
-        "horror"
-      ],
-      "hbomaxId": "2cba78cf-6ad6-41fc-85aa-4440e301f0e6",
-      "isFree": false,
-      "fingerprint": "show/2cba78cf-6ad6-41fc-85aa-4440e301f0e6|The Forgotten Valley|Series|2cba78cf-6ad6-41fc-85aa-4440e301f0e6",
-      "fetchedAt": "2026-12-26T16:19:58.064Z"
     },
     "show/2d15b412-1395-4c52-a897-ff290ea38f8c": {
       "path": "show/2d15b412-1395-4c52-a897-ff290ea38f8c",
@@ -15382,22 +14928,6 @@
       "fingerprint": "show/3235a74a-6fad-4a3a-875d-ef16b1be82e8|The Comeback|Series|3235a74a-6fad-4a3a-875d-ef16b1be82e8",
       "fetchedAt": "2026-12-26T16:20:03.317Z"
     },
-    "show/329c3311-9d45-4b63-8e3a-bfefc0aeb693": {
-      "path": "show/329c3311-9d45-4b63-8e3a-bfefc0aeb693",
-      "title": "Spooked Ireland",
-      "url": "https://www.hbomax.com/be/nl/show/329c3311-9d45-4b63-8e3a-bfefc0aeb693",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/329c3311-9d45-4b63-8e3a-bfefc0aeb693/b809b44e-6f3d-4849-91d9-6adda7db88d9.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Vogue Williams en Chris Fleming verkennen de meest spookachtige locaties van Ierland.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "horror"
-      ],
-      "hbomaxId": "329c3311-9d45-4b63-8e3a-bfefc0aeb693",
-      "isFree": false,
-      "fingerprint": "show/329c3311-9d45-4b63-8e3a-bfefc0aeb693|Spooked Ireland|Series|329c3311-9d45-4b63-8e3a-bfefc0aeb693",
-      "fetchedAt": "2026-12-26T16:20:03.255Z"
-    },
     "show/32b441d9-77ef-4362-ad18-b1635eb8558d": {
       "path": "show/32b441d9-77ef-4362-ad18-b1635eb8558d",
       "title": "The Undoing",
@@ -15521,39 +15051,6 @@
       "isFree": false,
       "fingerprint": "show/3419a317-99bb-4b43-b08d-2a8478cf88a9|Evil Stepmothers|Series|3419a317-99bb-4b43-b08d-2a8478cf88a9",
       "fetchedAt": "2026-12-26T16:20:06.166Z"
-    },
-    "show/345c3e95-859b-4821-a376-0376aa4d634b": {
-      "path": "show/345c3e95-859b-4821-a376-0376aa4d634b",
-      "title": "This is Luna",
-      "url": "https://www.hbomax.com/be/nl/show/345c3e95-859b-4821-a376-0376aa4d634b",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/345c3e95-859b-4821-a376-0376aa4d634b/9b876c0f-623b-11ee-a666-0a509673f275.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Journaliste Luna neemt een klus aan om horoscopen te schrijven op basis van een set tarotkaarten, een erfstuk. Wat ze nooit had verwacht, is dat de kaarten tegen haar praten, haar in een driehoeksverhouding storten en haar lot veranderen.",
-      "publishedAt": "2022-01-01",
-      "type": "series",
-      "genres": [
-        "komedie",
-        "romantiek"
-      ],
-      "hbomaxId": "345c3e95-859b-4821-a376-0376aa4d634b",
-      "isFree": false,
-      "fingerprint": "show/345c3e95-859b-4821-a376-0376aa4d634b|This is Luna|Series|345c3e95-859b-4821-a376-0376aa4d634b",
-      "fetchedAt": "2026-12-26T16:20:06.317Z"
-    },
-    "show/346968f4-d6ed-46bb-9161-7c6b63ca8669": {
-      "path": "show/346968f4-d6ed-46bb-9161-7c6b63ca8669",
-      "title": "Teenage Kiss: The Future Is Dead",
-      "url": "https://www.hbomax.com/be/nl/show/346968f4-d6ed-46bb-9161-7c6b63ca8669",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/346968f4-d6ed-46bb-9161-7c6b63ca8669/4c377bb9-6d11-11ee-a8a3-0a4e33917799.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "In een dystopisch Brazilië proberen tieners met superkrachten van hun puberteit te genieten voordat ze door een saai, grijs lot worden getroffen.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "drama"
-      ],
-      "hbomaxId": "346968f4-d6ed-46bb-9161-7c6b63ca8669",
-      "isFree": false,
-      "fingerprint": "show/346968f4-d6ed-46bb-9161-7c6b63ca8669|Teenage Kiss: The Future Is Dead|Series|346968f4-d6ed-46bb-9161-7c6b63ca8669",
-      "fetchedAt": "2026-12-26T16:20:06.693Z"
     },
     "show/34737423-1246-4a5e-b681-e68547ae4559": {
       "path": "show/34737423-1246-4a5e-b681-e68547ae4559",
@@ -15725,25 +15222,6 @@
       "fingerprint": "show/36432147-c0e4-4c54-9d54-dd94b22d4360|Living A Nightmare|Series|36432147-c0e4-4c54-9d54-dd94b22d4360",
       "fetchedAt": "2026-12-26T16:20:09.797Z"
     },
-    "show/367ca4b0-a8b2-4fbf-969b-1b24dc06eb67": {
-      "path": "show/367ca4b0-a8b2-4fbf-969b-1b24dc06eb67",
-      "title": "Dream Raider",
-      "url": "https://www.hbomax.com/be/nl/show/367ca4b0-a8b2-4fbf-969b-1b24dc06eb67",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/367ca4b0-a8b2-4fbf-969b-1b24dc06eb67/26ad3275-6229-11ee-b8be-02bc7d6f97c1.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Na een reeks bizarre misdaden moet de nuchtere rechercheur Li Xiao hulp zoeken bij de uit de gratie gevallen hoogleraar Tian-Li Cheng, die een gevangenisstraf uitzit en zijn van hem vervreemde dochter An-Ya, een biomedisch ingenieur.",
-      "publishedAt": "2020-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "mysterie",
-        "sciencefiction",
-        "fantasie"
-      ],
-      "hbomaxId": "367ca4b0-a8b2-4fbf-969b-1b24dc06eb67",
-      "isFree": false,
-      "fingerprint": "show/367ca4b0-a8b2-4fbf-969b-1b24dc06eb67|Dream Raider|Series|367ca4b0-a8b2-4fbf-969b-1b24dc06eb67",
-      "fetchedAt": "2026-12-26T16:20:09.740Z"
-    },
     "show/369f71c8-bc34-4d3c-a594-3c413bb0ce4d": {
       "path": "show/369f71c8-bc34-4d3c-a594-3c413bb0ce4d",
       "title": "Boardwalk Empire",
@@ -15760,26 +15238,6 @@
       "isFree": false,
       "fingerprint": "show/369f71c8-bc34-4d3c-a594-3c413bb0ce4d|Boardwalk Empire|Series|369f71c8-bc34-4d3c-a594-3c413bb0ce4d",
       "fetchedAt": "2026-12-26T16:20:09.664Z"
-    },
-    "show/36b44817-14f3-49b8-9317-ae4f8fc498d9": {
-      "path": "show/36b44817-14f3-49b8-9317-ae4f8fc498d9",
-      "title": "Tytgat Chocolat",
-      "url": "https://www.hbomax.com/be/nl/show/36b44817-14f3-49b8-9317-ae4f8fc498d9",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/36b44817-14f3-49b8-9317-ae4f8fc498d9/104a74c7-3d4f-4743-a54d-1b18815908c7?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Jasper Vloemans werkt in een kleine chocoladefabriek met verstandelijk beperkte werknemers. Hij wordt verliefd op zijn collega, Tina. Wanneer Tina plotseling wordt uitgezet naar haar thuisland, gaan Jasper en zijn vrienden op zoek naar haar.",
-      "publishedAt": "2017-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "komedie",
-        "kinderen",
-        "familie",
-        "romantiek"
-      ],
-      "hbomaxId": "36b44817-14f3-49b8-9317-ae4f8fc498d9",
-      "isFree": false,
-      "fingerprint": "show/36b44817-14f3-49b8-9317-ae4f8fc498d9|Tytgat Chocolat|Series|36b44817-14f3-49b8-9317-ae4f8fc498d9",
-      "fetchedAt": "2026-12-26T16:20:10.202Z"
     },
     "show/36cbdf0e-441f-4751-a5cd-a9eb64d838ef": {
       "path": "show/36cbdf0e-441f-4751-a5cd-a9eb64d838ef",
@@ -15833,24 +15291,6 @@
       "isFree": false,
       "fingerprint": "show/371816b7-360a-4fb8-a604-27169c9ca9fa|I, Jack Wright|Series|371816b7-360a-4fb8-a604-27169c9ca9fa",
       "fetchedAt": "2026-12-26T16:20:10.923Z"
-    },
-    "show/378176f7-87f4-49b9-af35-be720b904d59": {
-      "path": "show/378176f7-87f4-49b9-af35-be720b904d59",
-      "title": "Roller Jam",
-      "url": "https://www.hbomax.com/be/nl/show/378176f7-87f4-49b9-af35-be720b904d59",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/378176f7-87f4-49b9-af35-be720b904d59/8910a671-f281-4327-bf08-cc5396de994d.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "In deze dynamische wedstrijdserie dansen de beste rolschaatsteams uit de hele VS door de decennia heen voor een kans om $150.000 te winnen.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "reality",
-        "kinderen",
-        "familie"
-      ],
-      "hbomaxId": "378176f7-87f4-49b9-af35-be720b904d59",
-      "isFree": false,
-      "fingerprint": "show/378176f7-87f4-49b9-af35-be720b904d59|Roller Jam|Series|378176f7-87f4-49b9-af35-be720b904d59",
-      "fetchedAt": "2026-12-26T16:20:11.602Z"
     },
     "show/37ca33f2-8837-4e7e-9154-177c9fc19756": {
       "path": "show/37ca33f2-8837-4e7e-9154-177c9fc19756",
@@ -15951,23 +15391,6 @@
       "isFree": false,
       "fingerprint": "show/39e54bcb-cc77-42f3-948e-84381caaa69c|Dona Beja|Series|39e54bcb-cc77-42f3-948e-84381caaa69c",
       "fetchedAt": "2026-12-26T16:20:13.079Z"
-    },
-    "show/3a226767-0f27-48cc-bd32-1b26204c4956": {
-      "path": "show/3a226767-0f27-48cc-bd32-1b26204c4956",
-      "title": "Candy Cruz",
-      "url": "https://www.hbomax.com/be/nl/show/3a226767-0f27-48cc-bd32-1b26204c4956",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/3a226767-0f27-48cc-bd32-1b26204c4956/c6415960-6d1b-11ee-b32a-123ddb8ec851.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Candy kookt graag voor haar dierbaren, maar als ze aan een grote kookwedstrijd op tv meedoet, ontdekt ze dat haar gerechten levens kunnen veranderen.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "komedie",
-        "romantiek"
-      ],
-      "hbomaxId": "3a226767-0f27-48cc-bd32-1b26204c4956",
-      "isFree": false,
-      "fingerprint": "show/3a226767-0f27-48cc-bd32-1b26204c4956|Candy Cruz|Series|3a226767-0f27-48cc-bd32-1b26204c4956",
-      "fetchedAt": "2026-12-26T16:20:13.101Z"
     },
     "show/3a3028a1-6f7e-4e2b-bcb2-4b99cd9a7b04": {
       "path": "show/3a3028a1-6f7e-4e2b-bcb2-4b99cd9a7b04",
@@ -16085,23 +15508,6 @@
       "fingerprint": "show/3ad01f2f-a001-4108-8c65-5428b8926203|Fixer Upper: The Hotel|Series|3ad01f2f-a001-4108-8c65-5428b8926203",
       "fetchedAt": "2026-12-26T16:20:15.847Z"
     },
-    "show/3b731d6b-e353-4492-8ce2-e406e8bb9208": {
-      "path": "show/3b731d6b-e353-4492-8ce2-e406e8bb9208",
-      "title": "The Graft",
-      "url": "https://www.hbomax.com/be/nl/show/3b731d6b-e353-4492-8ce2-e406e8bb9208",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/3b731d6b-e353-4492-8ce2-e406e8bb9208/6848bd4d-4750-4501-ad5b-e8ce2f9e394e.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Na de verdachte dood van zijn zus staat het leven van Ozan op zijn kop. Zijn zoektocht naar de waarheid trekt hem diep in de criminele onderwereld van Istanbul.",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad",
-        "drama"
-      ],
-      "hbomaxId": "3b731d6b-e353-4492-8ce2-e406e8bb9208",
-      "isFree": false,
-      "fingerprint": "show/3b731d6b-e353-4492-8ce2-e406e8bb9208|The Graft|Series|3b731d6b-e353-4492-8ce2-e406e8bb9208",
-      "fetchedAt": "2026-12-26T16:20:15.906Z"
-    },
     "show/3b8ba42c-30e7-4f7c-ab52-ae7f4f2c9ead": {
       "path": "show/3b8ba42c-30e7-4f7c-ab52-ae7f4f2c9ead",
       "title": "Momma Named Me Sheriff",
@@ -16134,24 +15540,6 @@
       "isFree": false,
       "fingerprint": "show/3b8d4811-796c-419e-bfba-d58abc9a2471|Evil Lives Here: The Killer Speaks|Series|3b8d4811-796c-419e-bfba-d58abc9a2471",
       "fetchedAt": "2026-12-26T16:20:16.117Z"
-    },
-    "show/3bc05d35-24cc-4574-871b-614c48913a08": {
-      "path": "show/3bc05d35-24cc-4574-871b-614c48913a08",
-      "title": "Désenchantées",
-      "url": "https://www.hbomax.com/be/nl/show/3bc05d35-24cc-4574-871b-614c48913a08",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/3bc05d35-24cc-4574-871b-614c48913a08/7ba02f0c-a2e6-4f9b-a9ae-f9ac8bb5a455?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Twintig jaar na de verdwijning van Sarah Leroy keert journaliste Fanny terug om de waarheid aan het licht te brengen en dieper in te gaan op een groep die bekendstaat als ‘les Désenchantées’.",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "thriller",
-        "misdaad"
-      ],
-      "hbomaxId": "3bc05d35-24cc-4574-871b-614c48913a08",
-      "isFree": false,
-      "fingerprint": "show/3bc05d35-24cc-4574-871b-614c48913a08|Désenchantées|Series|3bc05d35-24cc-4574-871b-614c48913a08",
-      "fetchedAt": "2026-12-26T16:20:17.652Z"
     },
     "show/3be11e34-4553-4526-9b95-fa9a5db03364": {
       "path": "show/3be11e34-4553-4526-9b95-fa9a5db03364",
@@ -16369,24 +15757,6 @@
       "fingerprint": "show/3e8c7b01-4c86-43e8-a1d4-be21291e1163|Johnny vs. Amber|Series|3e8c7b01-4c86-43e8-a1d4-be21291e1163",
       "fetchedAt": "2026-12-26T16:20:20.767Z"
     },
-    "show/4014d992-783c-40a3-b4e8-fec4f159ac89": {
-      "path": "show/4014d992-783c-40a3-b4e8-fec4f159ac89",
-      "title": "Gold, Lies & Videotape",
-      "url": "https://www.hbomax.com/be/nl/show/4014d992-783c-40a3-b4e8-fec4f159ac89",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/4014d992-783c-40a3-b4e8-fec4f159ac89/c0bdeb5d-fe3d-4214-85ed-5b97a220c9af.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een familie vecht tegen de Amerikaanse overheid en breekt het grootste Amerikaanse schattenverhaal open.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "documentaire",
-        "geschiedenis",
-        "avontuur"
-      ],
-      "hbomaxId": "4014d992-783c-40a3-b4e8-fec4f159ac89",
-      "isFree": false,
-      "fingerprint": "show/4014d992-783c-40a3-b4e8-fec4f159ac89|Gold, Lies & Videotape|Series|4014d992-783c-40a3-b4e8-fec4f159ac89",
-      "fetchedAt": "2026-12-26T16:20:22.066Z"
-    },
     "show/40451920-1f13-444c-90cd-02bb28a22532": {
       "path": "show/40451920-1f13-444c-90cd-02bb28a22532",
       "title": "Gremlins: Geheimen van de Mogwai",
@@ -16406,23 +15776,6 @@
       "fingerprint": "show/40451920-1f13-444c-90cd-02bb28a22532|Gremlins: Geheimen van de Mogwai|Series|40451920-1f13-444c-90cd-02bb28a22532",
       "fetchedAt": "2026-12-26T16:20:21.909Z"
     },
-    "show/414d6674-320c-475b-a080-5751a285b0a5": {
-      "path": "show/414d6674-320c-475b-a080-5751a285b0a5",
-      "title": "Ça, c'est Paris",
-      "url": "https://www.hbomax.com/be/nl/show/414d6674-320c-475b-a080-5751a285b0a5",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/414d6674-320c-475b-a080-5751a285b0a5/d0ede7ae-ad02-4a34-b443-b4ab6f762ec5.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Gaspard Berthille, directeur van het cabaret Le Tout-Paris, dat hij van zijn vader heeft geërfd, heeft moeite om het succes te behouden. Hij wil het verkopen maar dan dient er zich een investeerder aan.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "komedie"
-      ],
-      "hbomaxId": "414d6674-320c-475b-a080-5751a285b0a5",
-      "isFree": false,
-      "fingerprint": "show/414d6674-320c-475b-a080-5751a285b0a5|Ça, c'est Paris|Series|414d6674-320c-475b-a080-5751a285b0a5",
-      "fetchedAt": "2026-12-26T16:20:21.715Z"
-    },
     "show/418ccba4-dc5f-4515-9cc5-c9d150d098fd": {
       "path": "show/418ccba4-dc5f-4515-9cc5-c9d150d098fd",
       "title": "Scenes from a Marriage",
@@ -16441,24 +15794,6 @@
       "isFree": false,
       "fingerprint": "show/418ccba4-dc5f-4515-9cc5-c9d150d098fd|Scenes from a Marriage|Series|418ccba4-dc5f-4515-9cc5-c9d150d098fd",
       "fetchedAt": "2026-12-26T16:20:22.907Z"
-    },
-    "show/418e9d4f-3636-477c-bd51-48013b66d11b": {
-      "path": "show/418e9d4f-3636-477c-bd51-48013b66d11b",
-      "title": "L'affaire Laura Stern",
-      "url": "https://www.hbomax.com/be/nl/show/418e9d4f-3636-477c-bd51-48013b66d11b",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/418e9d4f-3636-477c-bd51-48013b66d11b/299e7d45-01c9-48f4-92c6-59598f44ee97.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Laura helpt slachtoffers van huiselijk geweld, maar nadat ze getuige is geweest van een brute moord, besluit ze het recht in eigen handen te nemen.",
-      "publishedAt": "2026-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "thriller",
-        "misdaad"
-      ],
-      "hbomaxId": "418e9d4f-3636-477c-bd51-48013b66d11b",
-      "isFree": false,
-      "fingerprint": "show/418e9d4f-3636-477c-bd51-48013b66d11b|L'affaire Laura Stern|Series|418e9d4f-3636-477c-bd51-48013b66d11b",
-      "fetchedAt": "2026-12-26T16:20:23.515Z"
     },
     "show/41cf83d0-86a2-4d3b-8fe4-810c8578e5bc": {
       "path": "show/41cf83d0-86a2-4d3b-8fe4-810c8578e5bc",
@@ -16493,23 +15828,6 @@
       "isFree": false,
       "fingerprint": "show/42521299-a112-480a-8955-4adceafb4319|Metalocalypse|Series|42521299-a112-480a-8955-4adceafb4319",
       "fetchedAt": "2026-12-26T16:20:23.548Z"
-    },
-    "show/42bc143a-3b18-4c8d-b48e-c46f8575824c": {
-      "path": "show/42bc143a-3b18-4c8d-b48e-c46f8575824c",
-      "title": "I Love You, and It Hurts",
-      "url": "https://www.hbomax.com/be/nl/show/42bc143a-3b18-4c8d-b48e-c46f8575824c",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/42bc143a-3b18-4c8d-b48e-c46f8575824c/b28da23d-53fa-11ee-b8be-02bc7d6f97c1.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Rapper Juan Gris vindt liefde en tegenstrijdigheid als hij Lola ontmoet tijdens een felle strijd om gentrificatie in zijn wijk tegen te gaan.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "romantiek"
-      ],
-      "hbomaxId": "42bc143a-3b18-4c8d-b48e-c46f8575824c",
-      "isFree": false,
-      "fingerprint": "show/42bc143a-3b18-4c8d-b48e-c46f8575824c|I Love You, and It Hurts|Series|42bc143a-3b18-4c8d-b48e-c46f8575824c",
-      "fetchedAt": "2026-12-26T16:20:24.205Z"
     },
     "show/432653a5-7652-4708-94d5-09d71a6cc17e": {
       "path": "show/432653a5-7652-4708-94d5-09d71a6cc17e",
@@ -16881,22 +16199,6 @@
       "fingerprint": "show/4695da7a-af7c-44ab-8492-ab8ad954e07a|Mighty Truckers|Series|4695da7a-af7c-44ab-8492-ab8ad954e07a",
       "fetchedAt": "2026-12-26T16:20:31.458Z"
     },
-    "show/46ad3661-15e1-4ec6-b8f5-c296d52301ae": {
-      "path": "show/46ad3661-15e1-4ec6-b8f5-c296d52301ae",
-      "title": "Fortune de France",
-      "url": "https://www.hbomax.com/be/nl/show/46ad3661-15e1-4ec6-b8f5-c296d52301ae",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/46ad3661-15e1-4ec6-b8f5-c296d52301ae/f20cad08-2e7d-4816-a05b-29154da95858?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Frankrijk, 1557. De familie Siorac moet de strijd aan gaan met hun tegenstanders en bij elkaar blijven om hun verschillen te boven te komen en hun ideaal van tolerantie verdedigen.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "drama"
-      ],
-      "hbomaxId": "46ad3661-15e1-4ec6-b8f5-c296d52301ae",
-      "isFree": false,
-      "fingerprint": "show/46ad3661-15e1-4ec6-b8f5-c296d52301ae|Fortune de France|Series|46ad3661-15e1-4ec6-b8f5-c296d52301ae",
-      "fetchedAt": "2026-12-26T16:20:31.777Z"
-    },
     "show/46d55b7b-cdb9-4fdc-8801-9ce3d5101dbe": {
       "path": "show/46d55b7b-cdb9-4fdc-8801-9ce3d5101dbe",
       "title": "Alien Highway",
@@ -17068,23 +16370,6 @@
       "fingerprint": "show/481062ff-bbf1-4064-aadc-69ab1690e785|De Gijzeling in de Apple Store|Series|481062ff-bbf1-4064-aadc-69ab1690e785",
       "fetchedAt": "2026-12-26T16:20:35.301Z"
     },
-    "show/487b8c24-cac7-467c-86bc-d8a604fc6f50": {
-      "path": "show/487b8c24-cac7-467c-86bc-d8a604fc6f50",
-      "title": "Justice, USA",
-      "url": "https://www.hbomax.com/be/nl/show/487b8c24-cac7-467c-86bc-d8a604fc6f50",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/487b8c24-cac7-467c-86bc-d8a604fc6f50/94caaff8-7910-4ff8-9186-8bde1098f754?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een fascinerende kijk van binnenuit op het strafrechtsysteem van Nashville.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "documentaire",
-        "misdaad"
-      ],
-      "hbomaxId": "487b8c24-cac7-467c-86bc-d8a604fc6f50",
-      "isFree": false,
-      "fingerprint": "show/487b8c24-cac7-467c-86bc-d8a604fc6f50|Justice, USA|Series|487b8c24-cac7-467c-86bc-d8a604fc6f50",
-      "fetchedAt": "2026-12-26T16:20:35.364Z"
-    },
     "show/49609f34-dcfc-43e9-8a48-aa332f60c858": {
       "path": "show/49609f34-dcfc-43e9-8a48-aa332f60c858",
       "title": "Dead Of Winter",
@@ -17166,24 +16451,6 @@
       "isFree": false,
       "fingerprint": "show/4acff5f8-7b3d-4b0a-b342-1699340dcac3|La Grande Maison Tokyo|Series|4acff5f8-7b3d-4b0a-b342-1699340dcac3",
       "fetchedAt": "2026-12-26T16:20:37.702Z"
-    },
-    "show/4b5bfb90-64ab-492a-af27-4ecf0acd5186": {
-      "path": "show/4b5bfb90-64ab-492a-af27-4ecf0acd5186",
-      "title": "Human vs Hamster",
-      "url": "https://www.hbomax.com/be/nl/show/4b5bfb90-64ab-492a-af27-4ecf0acd5186",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/4b5bfb90-64ab-492a-af27-4ecf0acd5186/e2f54dea-9f73-4616-878c-7965eef6bc00.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "In deze innovatieve competitie nemen mensen en hamsters het tegen elkaar op in epische gevechten op het gebied van vaardigheden, kracht en behendigheid voor geldprijzen.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "reality",
-        "kinderen",
-        "familie"
-      ],
-      "hbomaxId": "4b5bfb90-64ab-492a-af27-4ecf0acd5186",
-      "isFree": false,
-      "fingerprint": "show/4b5bfb90-64ab-492a-af27-4ecf0acd5186|Human vs Hamster|Series|4b5bfb90-64ab-492a-af27-4ecf0acd5186",
-      "fetchedAt": "2026-12-26T16:20:37.345Z"
     },
     "show/4b9602b6-d707-4874-a400-32111e1f3f18": {
       "path": "show/4b9602b6-d707-4874-a400-32111e1f3f18",
@@ -17349,23 +16616,6 @@
       "isFree": false,
       "fingerprint": "show/4f0e80f4-07be-40dc-bb3b-d96fb0f8f3c6|Alaskan Killer Bigfoot|Series|4f0e80f4-07be-40dc-bb3b-d96fb0f8f3c6",
       "fetchedAt": "2026-12-26T16:20:40.381Z"
-    },
-    "show/4f170896-c779-4f83-b4f8-6e88bc2fb8db": {
-      "path": "show/4f170896-c779-4f83-b4f8-6e88bc2fb8db",
-      "title": "Now or never: FC Montfermeil",
-      "url": "https://www.hbomax.com/be/nl/show/4f170896-c779-4f83-b4f8-6e88bc2fb8db",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/4f170896-c779-4f83-b4f8-6e88bc2fb8db/95d007c2-4c18-11f0-97f2-027602c5f941.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Volg de jonge voetballers in de beruchte Parijse buitenwijk Montfermeil in een cruciaal seizoen dat hun toekomst zal bepalen.",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "documentaire",
-        "sport"
-      ],
-      "hbomaxId": "4f170896-c779-4f83-b4f8-6e88bc2fb8db",
-      "isFree": false,
-      "fingerprint": "show/4f170896-c779-4f83-b4f8-6e88bc2fb8db|Now or never: FC Montfermeil|Series|4f170896-c779-4f83-b4f8-6e88bc2fb8db",
-      "fetchedAt": "2026-12-26T16:20:40.763Z"
     },
     "show/4f68e1fa-ead3-4b79-aa1c-2d8a124763cc": {
       "path": "show/4f68e1fa-ead3-4b79-aa1c-2d8a124763cc",
@@ -17689,22 +16939,6 @@
       "fingerprint": "show/54a39750-7cff-41a2-9f4b-0ab00ada5025|Enlightened|Series|54a39750-7cff-41a2-9f4b-0ab00ada5025",
       "fetchedAt": "2026-12-26T16:20:46.897Z"
     },
-    "show/54abba25-37c2-4d96-87e0-e55af04ad9be": {
-      "path": "show/54abba25-37c2-4d96-87e0-e55af04ad9be",
-      "title": "My Magic Closet",
-      "url": "https://www.hbomax.com/be/nl/show/54abba25-37c2-4d96-87e0-e55af04ad9be",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/54abba25-37c2-4d96-87e0-e55af04ad9be/56d19adf-58c6-11ee-a666-0a509673f275.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Het leven van Carol, een Koreaans-Braziliaanse tiener, staat op zijn kop als ze een portaal vindt naar de slaapzaal van ‘s werelds grootste K-popband.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "komedie"
-      ],
-      "hbomaxId": "54abba25-37c2-4d96-87e0-e55af04ad9be",
-      "isFree": false,
-      "fingerprint": "show/54abba25-37c2-4d96-87e0-e55af04ad9be|My Magic Closet|Series|54abba25-37c2-4d96-87e0-e55af04ad9be",
-      "fetchedAt": "2026-12-26T16:20:46.514Z"
-    },
     "show/54d0fe14-2e9a-45fe-bfb8-8c4cd023be40": {
       "path": "show/54d0fe14-2e9a-45fe-bfb8-8c4cd023be40",
       "title": "This Town",
@@ -17990,22 +17224,6 @@
       "fingerprint": "show/5a5fea94-4819-4a1d-b66d-9fd2179a7d1c|The Yogurt Shop Murders|Series|5a5fea94-4819-4a1d-b66d-9fd2179a7d1c",
       "fetchedAt": "2026-12-26T16:20:52.421Z"
     },
-    "show/5aa1a25e-1fce-47a3-9cb5-0074c6c78a06": {
-      "path": "show/5aa1a25e-1fce-47a3-9cb5-0074c6c78a06",
-      "title": "Little Disasters",
-      "url": "https://www.hbomax.com/be/nl/show/5aa1a25e-1fce-47a3-9cb5-0074c6c78a06",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/5aa1a25e-1fce-47a3-9cb5-0074c6c78a06/6c23ad02-7d82-4d0c-b874-689ead0ea447.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een stel vriendinnen die voor het eerst moeder zijn geworden, raakt verscheurd wanneer een van hen wordt beschuldigd van het mishandelen van haar baby, wat hun gezinnen bijna verwoest.",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "drama"
-      ],
-      "hbomaxId": "5aa1a25e-1fce-47a3-9cb5-0074c6c78a06",
-      "isFree": false,
-      "fingerprint": "show/5aa1a25e-1fce-47a3-9cb5-0074c6c78a06|Little Disasters|Series|5aa1a25e-1fce-47a3-9cb5-0074c6c78a06",
-      "fetchedAt": "2026-12-26T16:20:52.212Z"
-    },
     "show/5aa3d56a-40c8-4092-b315-bf1a55d17119": {
       "path": "show/5aa3d56a-40c8-4092-b315-bf1a55d17119",
       "title": "Funny or Die Presents",
@@ -18021,23 +17239,6 @@
       "isFree": false,
       "fingerprint": "show/5aa3d56a-40c8-4092-b315-bf1a55d17119|Funny or Die Presents|Series|5aa3d56a-40c8-4092-b315-bf1a55d17119",
       "fetchedAt": "2026-12-26T16:20:52.190Z"
-    },
-    "show/5b27e614-104f-4988-8d7f-23aa7e57aa87": {
-      "path": "show/5b27e614-104f-4988-8d7f-23aa7e57aa87",
-      "title": "Banksters",
-      "url": "https://www.hbomax.com/be/nl/show/5b27e614-104f-4988-8d7f-23aa7e57aa87",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/5b27e614-104f-4988-8d7f-23aa7e57aa87/85fc08c3-fb5e-11f0-a2b3-12a894277793.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Wanneer de twintiger Yusuf wordt gearresteerd voor een reeks bankovervallen, probeert zijn zus het geld terug te geven en te achterhalen wie hem heeft verraden.",
-      "publishedAt": "2026-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "misdaad"
-      ],
-      "hbomaxId": "5b27e614-104f-4988-8d7f-23aa7e57aa87",
-      "isFree": false,
-      "fingerprint": "show/5b27e614-104f-4988-8d7f-23aa7e57aa87|Banksters|Series|5b27e614-104f-4988-8d7f-23aa7e57aa87",
-      "fetchedAt": "2026-12-26T16:20:52.824Z"
     },
     "show/5b58bb5d-7446-4860-8021-01030f52f25a": {
       "path": "show/5b58bb5d-7446-4860-8021-01030f52f25a",
@@ -18055,22 +17256,6 @@
       "isFree": false,
       "fingerprint": "show/5b58bb5d-7446-4860-8021-01030f52f25a|Onision: In Real Life|Series|5b58bb5d-7446-4860-8021-01030f52f25a",
       "fetchedAt": "2026-12-26T16:20:54.336Z"
-    },
-    "show/5b639a19-6ed6-4934-ba36-b85af7c8b196": {
-      "path": "show/5b639a19-6ed6-4934-ba36-b85af7c8b196",
-      "title": "Murder in the Wicked West",
-      "url": "https://www.hbomax.com/be/nl/show/5b639a19-6ed6-4934-ba36-b85af7c8b196",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/5b639a19-6ed6-4934-ba36-b85af7c8b196/5a3468fa-d52e-11ee-bca3-12c84011b169.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "In het nieuwe Wilde Westen gebruiken rechercheurs ouderwetse methoden om een moordenaar te pakken.",
-      "publishedAt": "2022-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad"
-      ],
-      "hbomaxId": "5b639a19-6ed6-4934-ba36-b85af7c8b196",
-      "isFree": false,
-      "fingerprint": "show/5b639a19-6ed6-4934-ba36-b85af7c8b196|Murder in the Wicked West|Series|5b639a19-6ed6-4934-ba36-b85af7c8b196",
-      "fetchedAt": "2026-12-26T16:20:54.440Z"
     },
     "show/5bf55276-4e04-41eb-8924-0b14cf7a1c53": {
       "path": "show/5bf55276-4e04-41eb-8924-0b14cf7a1c53",
@@ -18378,22 +17563,6 @@
       "fingerprint": "show/61a59a72-d476-49a8-9cbd-2c49741b423f|The Curious Case of...|Series|61a59a72-d476-49a8-9cbd-2c49741b423f",
       "fetchedAt": "2026-12-26T16:20:59.566Z"
     },
-    "show/627ef0d1-efe8-484e-972c-5ff07997dadd": {
-      "path": "show/627ef0d1-efe8-484e-972c-5ff07997dadd",
-      "title": "Caught!",
-      "url": "https://www.hbomax.com/be/nl/show/627ef0d1-efe8-484e-972c-5ff07997dadd",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/627ef0d1-efe8-484e-972c-5ff07997dadd/56d2a23f-68b1-11f0-b80d-02a07e508a33.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Kijk hoe iPhones en camera's nietsvermoedende mensen betrappen op slecht gedrag.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad"
-      ],
-      "hbomaxId": "627ef0d1-efe8-484e-972c-5ff07997dadd",
-      "isFree": false,
-      "fingerprint": "show/627ef0d1-efe8-484e-972c-5ff07997dadd|Caught!|Series|627ef0d1-efe8-484e-972c-5ff07997dadd",
-      "fetchedAt": "2026-12-26T16:20:59.814Z"
-    },
     "show/62b9148c-eaca-4099-a810-e7735ec91ce6": {
       "path": "show/62b9148c-eaca-4099-a810-e7735ec91ce6",
       "title": "The Pitt (with ASL)",
@@ -18440,23 +17609,6 @@
       "isFree": false,
       "fingerprint": "show/63413c17-9985-48d2-b93e-dd2dc556c03a|Insane Pools: Off the Deep End|Series|63413c17-9985-48d2-b93e-dd2dc556c03a",
       "fetchedAt": "2026-12-26T16:21:00.723Z"
-    },
-    "show/6351fc5d-77a7-4ce4-a811-38cb7e3110db": {
-      "path": "show/6351fc5d-77a7-4ce4-a811-38cb7e3110db",
-      "title": "Time After Time",
-      "url": "https://www.hbomax.com/be/nl/show/6351fc5d-77a7-4ce4-a811-38cb7e3110db",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/6351fc5d-77a7-4ce4-a811-38cb7e3110db/97d55372-0f7b-4b59-af23-e9f60bccf6f5?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "In de zomer van 1990 verdwijnt Arianna. De vondst van haar lichaam leidt vandaag tot een reeks onvoorspelbare gebeurtenissen die Elio ertoe brengen die noodlottige zomer opnieuw te beleven.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "thriller"
-      ],
-      "hbomaxId": "6351fc5d-77a7-4ce4-a811-38cb7e3110db",
-      "isFree": false,
-      "fingerprint": "show/6351fc5d-77a7-4ce4-a811-38cb7e3110db|Time After Time|Series|6351fc5d-77a7-4ce4-a811-38cb7e3110db",
-      "fetchedAt": "2026-12-26T16:21:01.338Z"
     },
     "show/642fcd3e-49ae-457c-a512-8d8bef1d1cef": {
       "path": "show/642fcd3e-49ae-457c-a512-8d8bef1d1cef",
@@ -18631,20 +17783,6 @@
       "isFree": false,
       "fingerprint": "show/654e72d7-d8bc-40f9-8fbe-9d58c6863f65|Welcome To Killer Town|Series|654e72d7-d8bc-40f9-8fbe-9d58c6863f65",
       "fetchedAt": "2026-12-26T16:21:04.206Z"
-    },
-    "show/66043def-ead4-4cdd-acd0-194327673686": {
-      "path": "show/66043def-ead4-4cdd-acd0-194327673686",
-      "title": "Next Baking Master: Paris",
-      "url": "https://www.hbomax.com/be/nl/show/66043def-ead4-4cdd-acd0-194327673686",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/66043def-ead4-4cdd-acd0-194327673686/b9130a48-1e50-41d4-81cf-4c811ba66d2e.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Stephanie Boswell en Ludo Lefebvre nodigen tien Amerikaanse bakkers uit in Parijs, waar ze zullen strijden om een bakmeester te worden. Met toegang tot de meest iconische winkels en experts, zal hun avontuur hun vaardigheden testen.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [],
-      "hbomaxId": "66043def-ead4-4cdd-acd0-194327673686",
-      "isFree": false,
-      "fingerprint": "show/66043def-ead4-4cdd-acd0-194327673686|Next Baking Master: Paris|Series|66043def-ead4-4cdd-acd0-194327673686",
-      "fetchedAt": "2026-12-26T16:21:05.056Z"
     },
     "show/665156fc-7741-4839-ac36-66cc99afe8f3": {
       "path": "show/665156fc-7741-4839-ac36-66cc99afe8f3",
@@ -18888,23 +18026,6 @@
       "fingerprint": "show/6a0a0227-f567-46ba-9a2d-04374c5f6193|Band of Brothers|Series|6a0a0227-f567-46ba-9a2d-04374c5f6193",
       "fetchedAt": "2026-12-26T16:21:08.698Z"
     },
-    "show/6a91c15c-8abd-4e67-93f2-86e9164c85cc": {
-      "path": "show/6a91c15c-8abd-4e67-93f2-86e9164c85cc",
-      "title": "Lost Monster Files",
-      "url": "https://www.hbomax.com/be/nl/show/6a91c15c-8abd-4e67-93f2-86e9164c85cc",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/6a91c15c-8abd-4e67-93f2-86e9164c85cc/d441612d-88da-46fe-814e-d4557f9e2497.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een team van experts met exclusieve toegang tot Ivan Sandersons herontdekte cryptide archief zal zijn meest fascinerende wezens analyseren met behulp van moderne technologie.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "horror",
-        "sciencefiction"
-      ],
-      "hbomaxId": "6a91c15c-8abd-4e67-93f2-86e9164c85cc",
-      "isFree": false,
-      "fingerprint": "show/6a91c15c-8abd-4e67-93f2-86e9164c85cc|Lost Monster Files|Series|6a91c15c-8abd-4e67-93f2-86e9164c85cc",
-      "fetchedAt": "2026-12-26T16:21:09.155Z"
-    },
     "show/6ace005a-41eb-4e44-bf13-abdfaa9e5143": {
       "path": "show/6ace005a-41eb-4e44-bf13-abdfaa9e5143",
       "title": "Rick and Morty: The Anime",
@@ -18989,23 +18110,6 @@
       "isFree": false,
       "fingerprint": "show/6c39354a-c52d-46d7-982c-b5d196988189|IT: Welcome to Derry|Series|6c39354a-c52d-46d7-982c-b5d196988189",
       "fetchedAt": "2026-12-26T16:21:11.045Z"
-    },
-    "show/6c91c6f1-e7e7-4bb1-87e5-85a9e0883a60": {
-      "path": "show/6c91c6f1-e7e7-4bb1-87e5-85a9e0883a60",
-      "title": "Hell on Earth: The Verónica Case",
-      "url": "https://www.hbomax.com/be/nl/show/6c91c6f1-e7e7-4bb1-87e5-85a9e0883a60",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/6c91c6f1-e7e7-4bb1-87e5-85a9e0883a60/ff226c07-a667-4c82-bf97-6521b7df0a3c.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Deze docuserie vertelt de nasleep van de verkrachting van de 13-jarige Verónica Rodríguez García in 1998 en haar moeders zoektocht naar gerechtigheid.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "documentaire",
-        "misdaad"
-      ],
-      "hbomaxId": "6c91c6f1-e7e7-4bb1-87e5-85a9e0883a60",
-      "isFree": false,
-      "fingerprint": "show/6c91c6f1-e7e7-4bb1-87e5-85a9e0883a60|Hell on Earth: The Verónica Case|Series|6c91c6f1-e7e7-4bb1-87e5-85a9e0883a60",
-      "fetchedAt": "2026-12-26T16:21:11.264Z"
     },
     "show/6d2c3ea4-77dc-4a5d-85c2-dca11fd7bd6e": {
       "path": "show/6d2c3ea4-77dc-4a5d-85c2-dca11fd7bd6e",
@@ -19179,23 +18283,6 @@
       "fingerprint": "show/6f1381c9-9946-4f8c-9267-de1fddbac365|De Rampzalige Avonturen Van Flapjack|Series|6f1381c9-9946-4f8c-9267-de1fddbac365",
       "fetchedAt": "2026-12-26T16:21:14.096Z"
     },
-    "show/6f8b08c6-88a6-4ce0-a35b-969bd0387658": {
-      "path": "show/6f8b08c6-88a6-4ce0-a35b-969bd0387658",
-      "title": "Lethally Blonde",
-      "url": "https://www.hbomax.com/be/nl/show/6f8b08c6-88a6-4ce0-a35b-969bd0387658",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/6f8b08c6-88a6-4ce0-a35b-969bd0387658/8ea66872-de48-4ab7-bdde-a36056cfce00?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Presentatrice Holly Madison onthult een gewaagde serie waarin sexappeal en waargebeurde misdaad samenkomen.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad",
-        "documentaire"
-      ],
-      "hbomaxId": "6f8b08c6-88a6-4ce0-a35b-969bd0387658",
-      "isFree": false,
-      "fingerprint": "show/6f8b08c6-88a6-4ce0-a35b-969bd0387658|Lethally Blonde|Series|6f8b08c6-88a6-4ce0-a35b-969bd0387658",
-      "fetchedAt": "2026-12-26T16:21:14.413Z"
-    },
     "show/6ffe1a71-0ab8-4495-b1d6-94667e117f1b": {
       "path": "show/6ffe1a71-0ab8-4495-b1d6-94667e117f1b",
       "title": "Someone You Thought You Knew",
@@ -19297,23 +18384,6 @@
       "fingerprint": "show/71582aa1-6900-4be1-98a8-bce2930aa555|My Cat From Hell|Series|71582aa1-6900-4be1-98a8-bce2930aa555",
       "fetchedAt": "2026-12-26T16:21:16.188Z"
     },
-    "show/71d1661a-7f27-4e24-895b-ed7d09b087cf": {
-      "path": "show/71d1661a-7f27-4e24-895b-ed7d09b087cf",
-      "title": "Women's Hell",
-      "url": "https://www.hbomax.com/be/nl/show/71d1661a-7f27-4e24-895b-ed7d09b087cf",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/71d1661a-7f27-4e24-895b-ed7d09b087cf/b171733f-0f92-4f30-a7cd-a8b7a71f1c8d.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Deze dramaserie speelt zich af in het Polen van voor de Tweede Wereldoorlog en volgt de strijd van een vrouw voor gerechtigheid voor slachtoffers van seksueel geweld – en voor haar eigen autonomie.",
-      "publishedAt": "2026-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "misdaad"
-      ],
-      "hbomaxId": "71d1661a-7f27-4e24-895b-ed7d09b087cf",
-      "isFree": false,
-      "fingerprint": "show/71d1661a-7f27-4e24-895b-ed7d09b087cf|Women's Hell|Series|71d1661a-7f27-4e24-895b-ed7d09b087cf",
-      "fetchedAt": "2026-12-26T16:21:16.586Z"
-    },
     "show/72570307-468e-4f1a-bf73-049eb75ca113": {
       "path": "show/72570307-468e-4f1a-bf73-049eb75ca113",
       "title": "MILF of Norway",
@@ -19345,39 +18415,6 @@
       "isFree": false,
       "fingerprint": "show/72591c0a-2fad-43e4-863c-c53090c4269e|Rage|Series|72591c0a-2fad-43e4-863c-c53090c4269e",
       "fetchedAt": "2026-12-26T16:21:17.738Z"
-    },
-    "show/729e13c7-9681-4aca-8069-fa921276c5de": {
-      "path": "show/729e13c7-9681-4aca-8069-fa921276c5de",
-      "title": "Seduced To Slay",
-      "url": "https://www.hbomax.com/be/nl/show/729e13c7-9681-4aca-8069-fa921276c5de",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/729e13c7-9681-4aca-8069-fa921276c5de/8d78a3c6-6b08-11f1-8052-0affff79b575.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Wanneer een stel een moord pleegt, moet de politie weten wie wie heeft gemanipuleerd.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad"
-      ],
-      "hbomaxId": "729e13c7-9681-4aca-8069-fa921276c5de",
-      "isFree": false,
-      "fingerprint": "show/729e13c7-9681-4aca-8069-fa921276c5de|Seduced To Slay|Series|729e13c7-9681-4aca-8069-fa921276c5de",
-      "fetchedAt": "2026-12-26T16:21:17.622Z"
-    },
-    "show/73caf9a5-2e65-4342-8f27-03a6d6ed2aeb": {
-      "path": "show/73caf9a5-2e65-4342-8f27-03a6d6ed2aeb",
-      "title": "Women Wearing Shoulder Pads",
-      "url": "https://www.hbomax.com/be/nl/show/73caf9a5-2e65-4342-8f27-03a6d6ed2aeb",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/73caf9a5-2e65-4342-8f27-03a6d6ed2aeb/a16d424b-6d87-11f0-8596-0affe3b685e9.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een rijke vrouw reist naar Ecuador om cavia's te fokken voor de winst, maar haar leven wordt al snel gecompliceerd door een mysterieuze stalker.",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "animatie",
-        "komedie"
-      ],
-      "hbomaxId": "73caf9a5-2e65-4342-8f27-03a6d6ed2aeb",
-      "isFree": false,
-      "fingerprint": "show/73caf9a5-2e65-4342-8f27-03a6d6ed2aeb|Women Wearing Shoulder Pads|Series|73caf9a5-2e65-4342-8f27-03a6d6ed2aeb",
-      "fetchedAt": "2026-12-26T16:21:17.584Z"
     },
     "show/741f99b5-55d7-4bb4-baab-c59daa3e48f9": {
       "path": "show/741f99b5-55d7-4bb4-baab-c59daa3e48f9",
@@ -19629,23 +18666,6 @@
       "isFree": false,
       "fingerprint": "show/77c92a27-f409-45fe-9747-4ca2455cd952|The Outsider|Series|77c92a27-f409-45fe-9747-4ca2455cd952",
       "fetchedAt": "2026-12-26T16:21:22.630Z"
-    },
-    "show/7888496f-ccaf-4a03-95e7-d1a2f8065503": {
-      "path": "show/7888496f-ccaf-4a03-95e7-d1a2f8065503",
-      "title": "Scent of Time",
-      "url": "https://www.hbomax.com/be/nl/show/7888496f-ccaf-4a03-95e7-d1a2f8065503",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/7888496f-ccaf-4a03-95e7-d1a2f8065503/af255aba-780e-11ee-a91d-02038fb3271b.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Het huwelijk van een jonge vrouw met de erfgenaam van een Chinees wierookimperium wordt de ondergang van haar familie. Maar ze kan het nog goedmaken.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "romantiek"
-      ],
-      "hbomaxId": "7888496f-ccaf-4a03-95e7-d1a2f8065503",
-      "isFree": false,
-      "fingerprint": "show/7888496f-ccaf-4a03-95e7-d1a2f8065503|Scent of Time|Series|7888496f-ccaf-4a03-95e7-d1a2f8065503",
-      "fetchedAt": "2026-12-26T16:21:23.131Z"
     },
     "show/78b6fa0c-47c4-4fdf-ad77-67a407efd900": {
       "path": "show/78b6fa0c-47c4-4fdf-ad77-67a407efd900",
@@ -19935,24 +18955,6 @@
       "fingerprint": "show/7f7f30ab-778b-409e-8b0f-7326a87fd7c5|Then You Run|Series|7f7f30ab-778b-409e-8b0f-7326a87fd7c5",
       "fetchedAt": "2026-12-26T16:21:28.886Z"
     },
-    "show/7f81121d-4c37-49ef-8430-86105fabab92": {
-      "path": "show/7f81121d-4c37-49ef-8430-86105fabab92",
-      "title": "Il était deux fois",
-      "url": "https://www.hbomax.com/be/nl/show/7f81121d-4c37-49ef-8430-86105fabab92",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/7f81121d-4c37-49ef-8430-86105fabab92/9e641c62-4f8b-4d27-b6e1-f567758dc6bd?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Gabrielle wordt in 2025 wakker na twaalf jaar geheugenverlies. Een nieuwe verdwijning brengt haar weer op het spoor van haar dochter Julie.",
-      "publishedAt": "2026-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "thriller",
-        "misdaad"
-      ],
-      "hbomaxId": "7f81121d-4c37-49ef-8430-86105fabab92",
-      "isFree": false,
-      "fingerprint": "show/7f81121d-4c37-49ef-8430-86105fabab92|Il était deux fois|Series|7f81121d-4c37-49ef-8430-86105fabab92",
-      "fetchedAt": "2026-12-26T16:21:29.669Z"
-    },
     "show/7fa91855-54bb-4352-9aab-134c9974f6fe": {
       "path": "show/7fa91855-54bb-4352-9aab-134c9974f6fe",
       "title": "How to Create a Sex Scandal",
@@ -20055,23 +19057,6 @@
       "fingerprint": "show/8061d451-9b46-41b7-8ddd-1c50bc809244|Feride Vs. The World|Series|8061d451-9b46-41b7-8ddd-1c50bc809244",
       "fetchedAt": "2026-12-26T16:21:31.434Z"
     },
-    "show/812e5466-becc-4b1e-87f4-c9e39a301586": {
-      "path": "show/812e5466-becc-4b1e-87f4-c9e39a301586",
-      "title": "Coyotl, Heroe and Beast",
-      "url": "https://www.hbomax.com/be/nl/show/812e5466-becc-4b1e-87f4-c9e39a301586",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/812e5466-becc-4b1e-87f4-c9e39a301586/32068edc-d9a0-11ef-b983-1212e16ae493.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "In een Noord-Mexicaans stadje dat in de greep is van twee drugskartels, omarmt een jonge man genaamd Lupe zijn gevaarlijke lot als Coyotl, een mythisch wezen half mens, half beest, om de beschermer te worden die zijn volk nodig heeft.",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "horror"
-      ],
-      "hbomaxId": "812e5466-becc-4b1e-87f4-c9e39a301586",
-      "isFree": false,
-      "fingerprint": "show/812e5466-becc-4b1e-87f4-c9e39a301586|Coyotl, Heroe and Beast|Series|812e5466-becc-4b1e-87f4-c9e39a301586",
-      "fetchedAt": "2026-12-26T16:21:31.425Z"
-    },
     "show/814ea2d5-ea9c-4164-8c35-12d6aa60ade6": {
       "path": "show/814ea2d5-ea9c-4164-8c35-12d6aa60ade6",
       "title": "When No One Sees Us",
@@ -20159,6 +19144,24 @@
       "isFree": false,
       "fingerprint": "show/8204f019-ec97-46fe-af47-c4f69354427c|Para - We Are King|Series|8204f019-ec97-46fe-af47-c4f69354427c",
       "fetchedAt": "2026-12-26T16:21:33.282Z"
+    },
+    "show/8208d87a-aaf3-4926-9790-78118da68641": {
+      "path": "show/8208d87a-aaf3-4926-9790-78118da68641",
+      "title": "In the Eye of the Storm: Chasers",
+      "url": "https://www.hbomax.com/be/nl/show/8208d87a-aaf3-4926-9790-78118da68641",
+      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/8208d87a-aaf3-4926-9790-78118da68641/56d50b4f-10c7-4fae-b489-aeecd1c3ee2f.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
+      "synopsis": "Elk jaar verzamelen tornadojagers zich massaal in Tornado Alley in de VS. Deze stormjagers nemen grote risico's om te bewijzen dat ze de beste zijn.",
+      "publishedAt": "2026-01-01",
+      "type": "series",
+      "genres": [
+        "reality",
+        "documentaire",
+        "avontuur"
+      ],
+      "hbomaxId": "8208d87a-aaf3-4926-9790-78118da68641",
+      "isFree": false,
+      "fingerprint": "show/8208d87a-aaf3-4926-9790-78118da68641|In the Eye of the Storm: Chasers|Series|8208d87a-aaf3-4926-9790-78118da68641",
+      "fetchedAt": "2026-12-27T09:04:14.186Z"
     },
     "show/821477dc-54c0-4048-8f33-4be2753a884e": {
       "path": "show/821477dc-54c0-4048-8f33-4be2753a884e",
@@ -20625,23 +19628,6 @@
       "fingerprint": "show/8abf5890-bb42-4b38-a306-e496e3e3bc98|Quiet in Class|Series|8abf5890-bb42-4b38-a306-e496e3e3bc98",
       "fetchedAt": "2026-12-26T16:21:42.616Z"
     },
-    "show/8b2b5abf-5e6c-4c12-829a-e482eef5c730": {
-      "path": "show/8b2b5abf-5e6c-4c12-829a-e482eef5c730",
-      "title": "The Last Woodsmen",
-      "url": "https://www.hbomax.com/be/nl/show/8b2b5abf-5e6c-4c12-829a-e482eef5c730",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/8b2b5abf-5e6c-4c12-829a-e482eef5c730/cdc4d74c-4ec1-11f1-918f-0affdfbe29f5.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "In de bosbouw leveren grote bomen veel geld op. Jared Douglas en zijn team kappen en transporteren de grootste en waardevolste bomen op aarde.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "reality",
-        "avontuur"
-      ],
-      "hbomaxId": "8b2b5abf-5e6c-4c12-829a-e482eef5c730",
-      "isFree": false,
-      "fingerprint": "show/8b2b5abf-5e6c-4c12-829a-e482eef5c730|The Last Woodsmen|Series|8b2b5abf-5e6c-4c12-829a-e482eef5c730",
-      "fetchedAt": "2026-12-26T16:21:43.410Z"
-    },
     "show/8b4445f1-6319-46c6-93d8-df6dd8802c10": {
       "path": "show/8b4445f1-6319-46c6-93d8-df6dd8802c10",
       "title": "Exterminate All the Brutes",
@@ -20817,22 +19803,6 @@
       "fingerprint": "show/8ccef3d0-794f-4940-a66e-beca229f5bca|Black Sails|Series|8ccef3d0-794f-4940-a66e-beca229f5bca",
       "fetchedAt": "2026-12-26T16:21:46.179Z"
     },
-    "show/8d23c3b7-e636-4a4a-94e4-a79a38fbfdc5": {
-      "path": "show/8d23c3b7-e636-4a4a-94e4-a79a38fbfdc5",
-      "title": "No One Can Hear You Scream",
-      "url": "https://www.hbomax.com/be/nl/show/8d23c3b7-e636-4a4a-94e4-a79a38fbfdc5",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/8d23c3b7-e636-4a4a-94e4-a79a38fbfdc5/e2e1244e-6ec0-4e28-8571-0985a24b5d08.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Schreeuwen om hulp blijven onbeantwoord in ijzingwekkende verhalen over moord en overleven.",
-      "publishedAt": "2022-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad"
-      ],
-      "hbomaxId": "8d23c3b7-e636-4a4a-94e4-a79a38fbfdc5",
-      "isFree": false,
-      "fingerprint": "show/8d23c3b7-e636-4a4a-94e4-a79a38fbfdc5|No One Can Hear You Scream|Series|8d23c3b7-e636-4a4a-94e4-a79a38fbfdc5",
-      "fetchedAt": "2026-12-26T16:21:46.237Z"
-    },
     "show/8da265c7-344c-4617-b448-eaf4f518423e": {
       "path": "show/8da265c7-344c-4617-b448-eaf4f518423e",
       "title": "The Narco Hack",
@@ -20849,22 +19819,6 @@
       "isFree": false,
       "fingerprint": "show/8da265c7-344c-4617-b448-eaf4f518423e|The Narco Hack|Series|8da265c7-344c-4617-b448-eaf4f518423e",
       "fetchedAt": "2026-12-26T16:21:47.390Z"
-    },
-    "show/8ddf4ab1-f2db-4287-8d11-d4154c56ea88": {
-      "path": "show/8ddf4ab1-f2db-4287-8d11-d4154c56ea88",
-      "title": "Help! My House Is Haunted",
-      "url": "https://www.hbomax.com/be/nl/show/8ddf4ab1-f2db-4287-8d11-d4154c56ea88",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/8ddf4ab1-f2db-4287-8d11-d4154c56ea88/e439cc8c-d535-11ee-a7fe-0288acd57a89.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Drie vooraanstaande paranormale experts uit het Verenigd Koninkrijk werken samen om bange gezinnen te helpen hun huizen terug te krijgen van onwelkome geesten.",
-      "publishedAt": "2018-01-01",
-      "type": "series",
-      "genres": [
-        "horror"
-      ],
-      "hbomaxId": "8ddf4ab1-f2db-4287-8d11-d4154c56ea88",
-      "isFree": false,
-      "fingerprint": "show/8ddf4ab1-f2db-4287-8d11-d4154c56ea88|Help! My House Is Haunted|Series|8ddf4ab1-f2db-4287-8d11-d4154c56ea88",
-      "fetchedAt": "2026-12-26T16:21:47.353Z"
     },
     "show/8eaec747-b719-4537-a4ed-1c95885112d0": {
       "path": "show/8eaec747-b719-4537-a4ed-1c95885112d0",
@@ -21095,24 +20049,6 @@
       "fingerprint": "show/914df6ec-a6b1-4650-ba25-1d7359481dcb|Collision|Series|914df6ec-a6b1-4650-ba25-1d7359481dcb",
       "fetchedAt": "2026-12-26T16:21:51.225Z"
     },
-    "show/917b4a95-a90a-409c-bb02-8cc698c13769": {
-      "path": "show/917b4a95-a90a-409c-bb02-8cc698c13769",
-      "title": "Laetitia",
-      "url": "https://www.hbomax.com/be/nl/show/917b4a95-a90a-409c-bb02-8cc698c13769",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/917b4a95-a90a-409c-bb02-8cc698c13769/24c4ac7b-58c3-11ee-b8be-02bc7d6f97c1.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een miniserie geïnspireerd op de moord op de 18-jarige Laëtitia Perrais, een zaak die Frankrijk schokte, de tekortkomingen van het kinderbeschermingssysteem aan het licht bracht en het debat over recidivisten op gang bracht.",
-      "publishedAt": "2021-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "misdaad",
-        "mysterie"
-      ],
-      "hbomaxId": "917b4a95-a90a-409c-bb02-8cc698c13769",
-      "isFree": false,
-      "fingerprint": "show/917b4a95-a90a-409c-bb02-8cc698c13769|Laetitia|Series|917b4a95-a90a-409c-bb02-8cc698c13769",
-      "fetchedAt": "2026-12-26T16:21:51.251Z"
-    },
     "show/91cffa3f-fe77-4fc3-bf3f-26322316d5f9": {
       "path": "show/91cffa3f-fe77-4fc3-bf3f-26322316d5f9",
       "title": "Patria",
@@ -21162,22 +20098,6 @@
       "isFree": false,
       "fingerprint": "show/920dc342-cb8a-4c38-a0a5-04ee899dd238|Proud|Series|920dc342-cb8a-4c38-a0a5-04ee899dd238",
       "fetchedAt": "2026-12-26T16:21:52.772Z"
-    },
-    "show/923d7f41-cb03-4c2a-bbde-00be83b7f909": {
-      "path": "show/923d7f41-cb03-4c2a-bbde-00be83b7f909",
-      "title": "Does Murder Sleep?",
-      "url": "https://www.hbomax.com/be/nl/show/923d7f41-cb03-4c2a-bbde-00be83b7f909",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/923d7f41-cb03-4c2a-bbde-00be83b7f909/c536cd91-d535-11ee-8bac-0aa567ef077d.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Er kunnen vreselijke dingen gebeuren als mensen in slaap vallen.",
-      "publishedAt": "2012-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad"
-      ],
-      "hbomaxId": "923d7f41-cb03-4c2a-bbde-00be83b7f909",
-      "isFree": false,
-      "fingerprint": "show/923d7f41-cb03-4c2a-bbde-00be83b7f909|Does Murder Sleep?|Series|923d7f41-cb03-4c2a-bbde-00be83b7f909",
-      "fetchedAt": "2026-12-26T16:21:53.282Z"
     },
     "show/92560c9b-551c-4fe8-82aa-ae5e023e2d69": {
       "path": "show/92560c9b-551c-4fe8-82aa-ae5e023e2d69",
@@ -21609,22 +20529,6 @@
       "fingerprint": "show/9897309e-6654-42cf-8ce7-7305ae4a020f|Border Control Poland|Series|9897309e-6654-42cf-8ce7-7305ae4a020f",
       "fetchedAt": "2026-12-26T16:22:01.791Z"
     },
-    "show/991bd064-fc32-484c-83bf-c08109fd4ae4": {
-      "path": "show/991bd064-fc32-484c-83bf-c08109fd4ae4",
-      "title": "Tell Me Everything",
-      "url": "https://www.hbomax.com/be/nl/show/991bd064-fc32-484c-83bf-c08109fd4ae4",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/991bd064-fc32-484c-83bf-c08109fd4ae4/400cc96a-49db-11ef-9983-12c0da8c75ad.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Er is iets mis met Jonny. Hij is vrolijk, hij is verdrietig, en alles ertussenin. Kortom, hij is een puber. Dat is altijd al moeilijk geweest. Maar het is nog moeilijker om in deze tijden een puber met depressie te zijn.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "drama"
-      ],
-      "hbomaxId": "991bd064-fc32-484c-83bf-c08109fd4ae4",
-      "isFree": false,
-      "fingerprint": "show/991bd064-fc32-484c-83bf-c08109fd4ae4|Tell Me Everything|Series|991bd064-fc32-484c-83bf-c08109fd4ae4",
-      "fetchedAt": "2026-12-26T16:22:02.906Z"
-    },
     "show/998748f0-0f1d-4e20-be87-7eaec3b1d7ff": {
       "path": "show/998748f0-0f1d-4e20-be87-7eaec3b1d7ff",
       "title": "Fit for a Killer",
@@ -21675,22 +20579,6 @@
       "fingerprint": "show/99b10704-7863-4b08-90c0-e8ccc61553f1|Extreme Couponing: All Stars|Series|99b10704-7863-4b08-90c0-e8ccc61553f1",
       "fetchedAt": "2026-12-26T16:22:03.608Z"
     },
-    "show/9a0737a5-66e8-4a82-8c0c-5fbe5ccb5a22": {
-      "path": "show/9a0737a5-66e8-4a82-8c0c-5fbe5ccb5a22",
-      "title": "Still A Mystery",
-      "url": "https://www.hbomax.com/be/nl/show/9a0737a5-66e8-4a82-8c0c-5fbe5ccb5a22",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/9a0737a5-66e8-4a82-8c0c-5fbe5ccb5a22/294aca09-9a6b-457d-9eda-34fe5393139e.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Als een zaak gesloten is, wil dat nog niet zeggen dat de waarheid is onthuld. Deze serie ontleedt elk stukje bewijs en presenteert nieuwe theorieën in een zoektocht om de waarheid bloot te leggen.",
-      "publishedAt": "2019-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad"
-      ],
-      "hbomaxId": "9a0737a5-66e8-4a82-8c0c-5fbe5ccb5a22",
-      "isFree": false,
-      "fingerprint": "show/9a0737a5-66e8-4a82-8c0c-5fbe5ccb5a22|Still A Mystery|Series|9a0737a5-66e8-4a82-8c0c-5fbe5ccb5a22",
-      "fetchedAt": "2026-12-26T16:22:05.054Z"
-    },
     "show/9a17f94f-885c-40e4-851c-e3f43672ff9f": {
       "path": "show/9a17f94f-885c-40e4-851c-e3f43672ff9f",
       "title": "Angel City",
@@ -21725,23 +20613,6 @@
       "isFree": false,
       "fingerprint": "show/9a4a3645-74e0-4e4d-9f35-31464b402357|True Detective|Series|9a4a3645-74e0-4e4d-9f35-31464b402357",
       "fetchedAt": "2026-12-26T16:22:04.642Z"
-    },
-    "show/9aa6efac-63e7-4bb4-9157-38cfec5ccdd3": {
-      "path": "show/9aa6efac-63e7-4bb4-9157-38cfec5ccdd3",
-      "title": "We Are Jeni",
-      "url": "https://www.hbomax.com/be/nl/show/9aa6efac-63e7-4bb4-9157-38cfec5ccdd3",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/9aa6efac-63e7-4bb4-9157-38cfec5ccdd3/fdd8376c-831a-4cf9-9138-7f64eae2aea8.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Jeni Haynes creëert honderden persoonlijkheden om misbruik door haar vader te overleven — en verenigt ze om gerechtigheid te zoeken.",
-      "publishedAt": "2026-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad",
-        "documentaire"
-      ],
-      "hbomaxId": "9aa6efac-63e7-4bb4-9157-38cfec5ccdd3",
-      "isFree": false,
-      "fingerprint": "show/9aa6efac-63e7-4bb4-9157-38cfec5ccdd3|We Are Jeni|Series|9aa6efac-63e7-4bb4-9157-38cfec5ccdd3",
-      "fetchedAt": "2026-12-26T16:22:04.948Z"
     },
     "show/9ab7825b-a28d-49b7-96a9-a5e66daec999": {
       "path": "show/9ab7825b-a28d-49b7-96a9-a5e66daec999",
@@ -22219,24 +21090,6 @@
       "fingerprint": "show/a253b93c-78cf-4c8c-9a20-2cda7c6d4009|The Diana Investigations|Series|a253b93c-78cf-4c8c-9a20-2cda7c6d4009",
       "fetchedAt": "2026-12-26T16:22:15.519Z"
     },
-    "show/a2606cd3-11f0-4f05-a2ab-fe798f0a00af": {
-      "path": "show/a2606cd3-11f0-4f05-a2ab-fe798f0a00af",
-      "title": "The Head",
-      "url": "https://www.hbomax.com/be/nl/show/a2606cd3-11f0-4f05-a2ab-fe798f0a00af",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/a2606cd3-11f0-4f05-a2ab-fe798f0a00af/6822277c-1524-11f0-893b-129dcf998215.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een elitegroep wetenschappers maakt zich klaar voor een lange poolnacht op het Polaris VI Antarctic Research Station - maar in het holst van de winter verliest de basis plotseling de communicatie met de buitenwereld en begint een gewelddadige nachtmerrie.",
-      "publishedAt": "2021-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "mysterie",
-        "thriller"
-      ],
-      "hbomaxId": "a2606cd3-11f0-4f05-a2ab-fe798f0a00af",
-      "isFree": false,
-      "fingerprint": "show/a2606cd3-11f0-4f05-a2ab-fe798f0a00af|The Head|Series|a2606cd3-11f0-4f05-a2ab-fe798f0a00af",
-      "fetchedAt": "2026-12-26T16:22:16.059Z"
-    },
     "show/a27b5e0a-68eb-48e2-baa6-2b0f01d5b8be": {
       "path": "show/a27b5e0a-68eb-48e2-baa6-2b0f01d5b8be",
       "title": "The Synanon Fix: Did The Cure Become a Cult?",
@@ -22370,22 +21223,6 @@
       "isFree": false,
       "fingerprint": "show/a4d15a65-9071-43b9-abd8-ad905928743a|The Fall of Diddy|Series|a4d15a65-9071-43b9-abd8-ad905928743a",
       "fetchedAt": "2026-12-26T16:22:18.947Z"
-    },
-    "show/a4e8edbb-3ce6-4567-8fb8-1f8b3450bfbd": {
-      "path": "show/a4e8edbb-3ce6-4567-8fb8-1f8b3450bfbd",
-      "title": "How (Not) to Get Rid of a Body",
-      "url": "https://www.hbomax.com/be/nl/show/a4e8edbb-3ce6-4567-8fb8-1f8b3450bfbd",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/a4e8edbb-3ce6-4567-8fb8-1f8b3450bfbd/bee02e56-5b65-40b5-8833-8d7b0e674163.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Ontdek de buitengewone moeite die moordenaars doen om zich van hun slachtoffers te ontdoen.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad"
-      ],
-      "hbomaxId": "a4e8edbb-3ce6-4567-8fb8-1f8b3450bfbd",
-      "isFree": false,
-      "fingerprint": "show/a4e8edbb-3ce6-4567-8fb8-1f8b3450bfbd|How (Not) to Get Rid of a Body|Series|a4e8edbb-3ce6-4567-8fb8-1f8b3450bfbd",
-      "fetchedAt": "2026-12-26T16:22:18.734Z"
     },
     "show/a533ce9d-761c-4876-a2e5-d5ca00014558": {
       "path": "show/a533ce9d-761c-4876-a2e5-d5ca00014558",
@@ -22573,24 +21410,6 @@
       "isFree": false,
       "fingerprint": "show/a991c2a8-b8fa-4586-9d98-882178f6d893|The Nightclub: Stories from Turkish Nightlife|Series|a991c2a8-b8fa-4586-9d98-882178f6d893",
       "fetchedAt": "2026-12-26T16:22:23.176Z"
-    },
-    "show/a9b1a9dd-89df-477b-9533-6a23fd7aa890": {
-      "path": "show/a9b1a9dd-89df-477b-9533-6a23fd7aa890",
-      "title": "Belphegor",
-      "url": "https://www.hbomax.com/be/nl/show/a9b1a9dd-89df-477b-9533-6a23fd7aa890",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/a9b1a9dd-89df-477b-9533-6a23fd7aa890/74742a18-4563-4a79-93ed-15132a48b681?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Hafsa is net bij het Louvre is aangenomen en ze komt oog in oog te staan met een duizend jaar oud artefact dat de god Belphegor voorstelt.",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "thriller",
-        "mysterie"
-      ],
-      "hbomaxId": "a9b1a9dd-89df-477b-9533-6a23fd7aa890",
-      "isFree": false,
-      "fingerprint": "show/a9b1a9dd-89df-477b-9533-6a23fd7aa890|Belphegor|Series|a9b1a9dd-89df-477b-9533-6a23fd7aa890",
-      "fetchedAt": "2026-12-26T16:22:22.699Z"
     },
     "show/aa2147df-430e-4206-a200-979b4fc3ea4a": {
       "path": "show/aa2147df-430e-4206-a200-979b4fc3ea4a",
@@ -22797,25 +21616,6 @@
       "fingerprint": "show/abf622b5-c240-4ca5-8671-15c3bd0e9ffc|Devil Among Us|Series|abf622b5-c240-4ca5-8671-15c3bd0e9ffc",
       "fetchedAt": "2026-12-26T16:22:26.766Z"
     },
-    "show/abf903b8-45fd-4f89-8bd3-3aecfe5766a7": {
-      "path": "show/abf903b8-45fd-4f89-8bd3-3aecfe5766a7",
-      "title": "Paul American",
-      "url": "https://www.hbomax.com/be/nl/show/abf903b8-45fd-4f89-8bd3-3aecfe5766a7",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/abf903b8-45fd-4f89-8bd3-3aecfe5766a7/5c457352-abbe-4879-be32-06d677360f91.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een realityserie over het leven van Jake en Logan Paul met uiteraard een speciale rol voor schaatskampioen en geliefde van Jake: Jutta Leerdam.",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "reality",
-        "sport",
-        "kinderen",
-        "familie"
-      ],
-      "hbomaxId": "abf903b8-45fd-4f89-8bd3-3aecfe5766a7",
-      "isFree": false,
-      "fingerprint": "show/abf903b8-45fd-4f89-8bd3-3aecfe5766a7|Paul American|Series|abf903b8-45fd-4f89-8bd3-3aecfe5766a7",
-      "fetchedAt": "2026-12-26T16:22:27.821Z"
-    },
     "show/ac020fb8-1cb7-485f-bbad-fe6a3e78797c": {
       "path": "show/ac020fb8-1cb7-485f-bbad-fe6a3e78797c",
       "title": "Yaga",
@@ -22833,41 +21633,6 @@
       "fingerprint": "show/ac020fb8-1cb7-485f-bbad-fe6a3e78797c|Yaga|Series|ac020fb8-1cb7-485f-bbad-fe6a3e78797c",
       "fetchedAt": "2026-12-26T16:22:27.561Z"
     },
-    "show/ac6c0d42-a1fb-4dbb-959a-3477ede128ec": {
-      "path": "show/ac6c0d42-a1fb-4dbb-959a-3477ede128ec",
-      "title": "Operation Undercover",
-      "url": "https://www.hbomax.com/be/nl/show/ac6c0d42-a1fb-4dbb-959a-3477ede128ec",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/ac6c0d42-a1fb-4dbb-959a-3477ede128ec/ee15a338-78b5-44f0-a29e-75204cf9231d.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Undercoveragenten werken samen met CIS om de meest beruchte verdachten van drugshandel op te pakken.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad",
-        "reality"
-      ],
-      "hbomaxId": "ac6c0d42-a1fb-4dbb-959a-3477ede128ec",
-      "isFree": false,
-      "fingerprint": "show/ac6c0d42-a1fb-4dbb-959a-3477ede128ec|Operation Undercover|Series|ac6c0d42-a1fb-4dbb-959a-3477ede128ec",
-      "fetchedAt": "2026-12-26T16:22:28.194Z"
-    },
-    "show/ac7d0ec4-d6ab-4004-ab5c-cfcda5964bf7": {
-      "path": "show/ac7d0ec4-d6ab-4004-ab5c-cfcda5964bf7",
-      "title": "37 Secondes",
-      "url": "https://www.hbomax.com/be/nl/show/ac7d0ec4-d6ab-4004-ab5c-cfcda5964bf7",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/ac7d0ec4-d6ab-4004-ab5c-cfcda5964bf7/02e78b3b-ffb8-437b-a8a9-935fb1423a87?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Wanneer de Bugaled Breizh binnen enkele seconden zinkt en vijf zeelieden om het leven komen, vermoedt Marie dat er iets verborgen wordt gehouden en zet ze alles op het spel in een decennialange zoektocht naar de waarheid.",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "misdaad",
-        "geschiedenis"
-      ],
-      "hbomaxId": "ac7d0ec4-d6ab-4004-ab5c-cfcda5964bf7",
-      "isFree": false,
-      "fingerprint": "show/ac7d0ec4-d6ab-4004-ab5c-cfcda5964bf7|37 Secondes|Series|ac7d0ec4-d6ab-4004-ab5c-cfcda5964bf7",
-      "fetchedAt": "2026-12-26T16:22:28.780Z"
-    },
     "show/ac8dafe9-d4da-45d7-ae97-edb3f06f56ef": {
       "path": "show/ac8dafe9-d4da-45d7-ae97-edb3f06f56ef",
       "title": "Conspiracies & Coverups",
@@ -22883,22 +21648,6 @@
       "isFree": false,
       "fingerprint": "show/ac8dafe9-d4da-45d7-ae97-edb3f06f56ef|Conspiracies & Coverups|Series|ac8dafe9-d4da-45d7-ae97-edb3f06f56ef",
       "fetchedAt": "2026-12-26T16:22:29.717Z"
-    },
-    "show/ac9ac282-68d7-4166-a15c-27673a66d2ec": {
-      "path": "show/ac9ac282-68d7-4166-a15c-27673a66d2ec",
-      "title": "Married to Evil",
-      "url": "https://www.hbomax.com/be/nl/show/ac9ac282-68d7-4166-a15c-27673a66d2ec",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/ac9ac282-68d7-4166-a15c-27673a66d2ec/136a0b6e-d52f-11ee-8bac-0aa567ef077d.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Ken je degene met wie je getrouwd bent eigenlijk wel? Weet je het zeker?",
-      "publishedAt": "2022-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad"
-      ],
-      "hbomaxId": "ac9ac282-68d7-4166-a15c-27673a66d2ec",
-      "isFree": false,
-      "fingerprint": "show/ac9ac282-68d7-4166-a15c-27673a66d2ec|Married to Evil|Series|ac9ac282-68d7-4166-a15c-27673a66d2ec",
-      "fetchedAt": "2026-12-26T16:22:29.699Z"
     },
     "show/acaeeec8-e8f5-4198-85e2-192f8b79bdff": {
       "path": "show/acaeeec8-e8f5-4198-85e2-192f8b79bdff",
@@ -23160,23 +21909,6 @@
       "fingerprint": "show/af9e24b8-65f8-4515-88a9-2c6b1874e874|1000-lb Roomies|Series|af9e24b8-65f8-4515-88a9-2c6b1874e874",
       "fetchedAt": "2026-12-26T16:22:35.928Z"
     },
-    "show/b0462780-bbc4-49c8-ab0c-11e0034dbdc9": {
-      "path": "show/b0462780-bbc4-49c8-ab0c-11e0034dbdc9",
-      "title": "Sambre",
-      "url": "https://www.hbomax.com/be/nl/show/b0462780-bbc4-49c8-ab0c-11e0034dbdc9",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/b0462780-bbc4-49c8-ab0c-11e0034dbdc9/3d6f7176-e5c2-4141-be1f-2f1c332c2845.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "In de jaren 80 werden talloze vrouwen verkracht bij de rivier de Sambre. Kijk mee naar het onderzoek en het effect ervan op de #MeToo-beweging.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "mysterie"
-      ],
-      "hbomaxId": "b0462780-bbc4-49c8-ab0c-11e0034dbdc9",
-      "isFree": false,
-      "fingerprint": "show/b0462780-bbc4-49c8-ab0c-11e0034dbdc9|Sambre|Series|b0462780-bbc4-49c8-ab0c-11e0034dbdc9",
-      "fetchedAt": "2026-12-26T16:22:35.216Z"
-    },
     "show/b06c5626-7574-434f-8bb2-203a4e7ced94": {
       "path": "show/b06c5626-7574-434f-8bb2-203a4e7ced94",
       "title": "Thirst With Shay Mitchell",
@@ -23192,22 +21924,6 @@
       "isFree": false,
       "fingerprint": "show/b06c5626-7574-434f-8bb2-203a4e7ced94|Thirst With Shay Mitchell|Series|b06c5626-7574-434f-8bb2-203a4e7ced94",
       "fetchedAt": "2026-12-26T16:22:35.280Z"
-    },
-    "show/b0ad698c-f6aa-495e-834d-1e2a2ebe93bb": {
-      "path": "show/b0ad698c-f6aa-495e-834d-1e2a2ebe93bb",
-      "title": "Second Chance Stage",
-      "url": "https://www.hbomax.com/be/nl/show/b0ad698c-f6aa-495e-834d-1e2a2ebe93bb",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/b0ad698c-f6aa-495e-834d-1e2a2ebe93bb/8a3b34bd-bcd0-11ef-9b32-0affe4fbdaa5.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Gewone mensen met buitengewone talenten brengen hun dromen weer tot leven met deze talentenjacht die een tweede kans op de spotlights biedt.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "reality"
-      ],
-      "hbomaxId": "b0ad698c-f6aa-495e-834d-1e2a2ebe93bb",
-      "isFree": false,
-      "fingerprint": "show/b0ad698c-f6aa-495e-834d-1e2a2ebe93bb|Second Chance Stage|Series|b0ad698c-f6aa-495e-834d-1e2a2ebe93bb",
-      "fetchedAt": "2026-12-26T16:22:35.499Z"
     },
     "show/b0ae26e3-3747-413b-ba4e-79995be52035": {
       "path": "show/b0ae26e3-3747-413b-ba4e-79995be52035",
@@ -23226,22 +21942,6 @@
       "isFree": false,
       "fingerprint": "show/b0ae26e3-3747-413b-ba4e-79995be52035|What's My Name: Muhammad Ali|Series|b0ae26e3-3747-413b-ba4e-79995be52035",
       "fetchedAt": "2026-12-26T16:22:36.631Z"
-    },
-    "show/b0c32d5a-754b-44c3-b265-b67acc7d0375": {
-      "path": "show/b0c32d5a-754b-44c3-b265-b67acc7d0375",
-      "title": "Invincible Fight Girl",
-      "url": "https://www.hbomax.com/be/nl/show/b0c32d5a-754b-44c3-b265-b67acc7d0375",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/b0c32d5a-754b-44c3-b265-b67acc7d0375/6d1f8f4f-f501-4718-9058-c009841c07f2.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een jonge worstelaar in spe gaat op een wereldreis om haar droom na te jagen en de grootste worstelaar aller tijden te worden.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "animatie"
-      ],
-      "hbomaxId": "b0c32d5a-754b-44c3-b265-b67acc7d0375",
-      "isFree": false,
-      "fingerprint": "show/b0c32d5a-754b-44c3-b265-b67acc7d0375|Invincible Fight Girl|Series|b0c32d5a-754b-44c3-b265-b67acc7d0375",
-      "fetchedAt": "2026-12-26T16:22:36.439Z"
     },
     "show/b1113b51-d27b-4941-a0d4-bc2826158464": {
       "path": "show/b1113b51-d27b-4941-a0d4-bc2826158464",
@@ -23697,23 +22397,6 @@
       "fingerprint": "show/b7459e3a-36d6-4626-9e3d-6f5bea58c2e8|The Last Day|Series|b7459e3a-36d6-4626-9e3d-6f5bea58c2e8",
       "fetchedAt": "2026-12-26T16:22:46.726Z"
     },
-    "show/b7536a88-b044-4633-9f88-686cc124dce3": {
-      "path": "show/b7536a88-b044-4633-9f88-686cc124dce3",
-      "title": "Royal Crackers",
-      "url": "https://www.hbomax.com/be/nl/show/b7536a88-b044-4633-9f88-686cc124dce3",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/b7536a88-b044-4633-9f88-686cc124dce3/38f18f3f-ec02-11f0-bf58-12a0369c3b79.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Royal Crackers was ooit een grote snackvoerfabrikant, maar het bedrijf van de familie Hornsby is in verval geraakt. Als de patriarch van de familie in coma raakt, doet de rest er alles aan om het bedrijf weer zo groot te maken als vroeger.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "animatie",
-        "komedie"
-      ],
-      "hbomaxId": "b7536a88-b044-4633-9f88-686cc124dce3",
-      "isFree": false,
-      "fingerprint": "show/b7536a88-b044-4633-9f88-686cc124dce3|Royal Crackers|Series|b7536a88-b044-4633-9f88-686cc124dce3",
-      "fetchedAt": "2026-12-26T16:22:46.834Z"
-    },
     "show/b7611e8b-65be-4556-893c-7045bbacdd08": {
       "path": "show/b7611e8b-65be-4556-893c-7045bbacdd08",
       "title": "The Torment",
@@ -23817,22 +22500,6 @@
       "fingerprint": "show/b930854b-fb6b-43fe-b38b-251b2d290fd0|The Pacific|Series|b930854b-fb6b-43fe-b38b-251b2d290fd0",
       "fetchedAt": "2026-12-26T16:22:49.060Z"
     },
-    "show/b95d0d5d-15e5-4fde-8246-a9e98c29cff7": {
-      "path": "show/b95d0d5d-15e5-4fde-8246-a9e98c29cff7",
-      "title": "Des Vivants",
-      "url": "https://www.hbomax.com/be/nl/show/b95d0d5d-15e5-4fde-8246-a9e98c29cff7",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/b95d0d5d-15e5-4fde-8246-a9e98c29cff7/90e54c47-f55a-422c-b898-767f49ebf59c?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Zeven gijzelaars van Bataclan komen samen om de gruwelen die ze hebben meegemaakt te bevatten.",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "drama"
-      ],
-      "hbomaxId": "b95d0d5d-15e5-4fde-8246-a9e98c29cff7",
-      "isFree": false,
-      "fingerprint": "show/b95d0d5d-15e5-4fde-8246-a9e98c29cff7|Des Vivants|Series|b95d0d5d-15e5-4fde-8246-a9e98c29cff7",
-      "fetchedAt": "2026-12-26T16:22:49.408Z"
-    },
     "show/b96114b5-71a4-411a-901f-be47fea3570e": {
       "path": "show/b96114b5-71a4-411a-901f-be47fea3570e",
       "title": "Salvage Hunters: Classic Cars",
@@ -23883,22 +22550,6 @@
       "fingerprint": "show/b97b3b66-cad3-4af0-9760-3a84e1ed6063|Uprooted|Series|b97b3b66-cad3-4af0-9760-3a84e1ed6063",
       "fetchedAt": "2026-12-26T16:22:50.368Z"
     },
-    "show/b9893e95-23ad-44da-9c96-60d1192b5b6f": {
-      "path": "show/b9893e95-23ad-44da-9c96-60d1192b5b6f",
-      "title": "Murder Under the Friday Night Lights",
-      "url": "https://www.hbomax.com/be/nl/show/b9893e95-23ad-44da-9c96-60d1192b5b6f",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/b9893e95-23ad-44da-9c96-60d1192b5b6f/17120a5d-2a72-4017-b42e-cf46dea9d4d9.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "In het hele land verenigt middelbare school-American Football de gemeenschappen van kleine steden. Na een gruwelijke moord zal de gemeenschap nooit meer hetzelfde zijn.",
-      "publishedAt": "2022-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad"
-      ],
-      "hbomaxId": "b9893e95-23ad-44da-9c96-60d1192b5b6f",
-      "isFree": false,
-      "fingerprint": "show/b9893e95-23ad-44da-9c96-60d1192b5b6f|Murder Under the Friday Night Lights|Series|b9893e95-23ad-44da-9c96-60d1192b5b6f",
-      "fetchedAt": "2026-12-26T16:22:50.702Z"
-    },
     "show/b9c27771-247a-459d-b751-85460d3fd5a2": {
       "path": "show/b9c27771-247a-459d-b751-85460d3fd5a2",
       "title": "And Just Like That...",
@@ -23916,23 +22567,6 @@
       "fingerprint": "show/b9c27771-247a-459d-b751-85460d3fd5a2|And Just Like That...|Series|b9c27771-247a-459d-b751-85460d3fd5a2",
       "fetchedAt": "2026-12-26T16:22:51.392Z"
     },
-    "show/b9d34d1e-2a82-4807-9b87-1d62a7b1bc72": {
-      "path": "show/b9d34d1e-2a82-4807-9b87-1d62a7b1bc72",
-      "title": "Eli Roth Presents: The Legion of Exorcists",
-      "url": "https://www.hbomax.com/be/nl/show/b9d34d1e-2a82-4807-9b87-1d62a7b1bc72",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/b9d34d1e-2a82-4807-9b87-1d62a7b1bc72/58d01aa9-4ae7-11f1-918f-0affdfbe29f5.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "s Werelds meest vooraanstaande exorcisten komen samen om waargebeurde verhalen te delen over demonische bezetenheid en hun strijd om de ziel van de mensheid te redden.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "horror",
-        "mysterie"
-      ],
-      "hbomaxId": "b9d34d1e-2a82-4807-9b87-1d62a7b1bc72",
-      "isFree": false,
-      "fingerprint": "show/b9d34d1e-2a82-4807-9b87-1d62a7b1bc72|Eli Roth Presents: The Legion of Exorcists|Series|b9d34d1e-2a82-4807-9b87-1d62a7b1bc72",
-      "fetchedAt": "2026-12-26T16:22:51.727Z"
-    },
     "show/ba08beca-9a60-4b3d-a0bb-c321129f977d": {
       "path": "show/ba08beca-9a60-4b3d-a0bb-c321129f977d",
       "title": "The Crimson Rivers",
@@ -23949,23 +22583,6 @@
       "isFree": false,
       "fingerprint": "show/ba08beca-9a60-4b3d-a0bb-c321129f977d|The Crimson Rivers|Series|ba08beca-9a60-4b3d-a0bb-c321129f977d",
       "fetchedAt": "2026-12-26T16:22:52.454Z"
-    },
-    "show/ba6c61ec-801f-404c-bfae-26ada23d18a0": {
-      "path": "show/ba6c61ec-801f-404c-bfae-26ada23d18a0",
-      "title": "Polar Park",
-      "url": "https://www.hbomax.com/be/nl/show/ba6c61ec-801f-404c-bfae-26ada23d18a0",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/ba6c61ec-801f-404c-bfae-26ada23d18a0/ca084f2f-0d9c-410d-8ebd-3455b2129dac?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "David Rousseau is een succesvol auteur die last heeft van schrijversblok. Hij gaat terug naar Mouthe om het geheim van zijn geboorte te ontrafelen.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "mysterie"
-      ],
-      "hbomaxId": "ba6c61ec-801f-404c-bfae-26ada23d18a0",
-      "isFree": false,
-      "fingerprint": "show/ba6c61ec-801f-404c-bfae-26ada23d18a0|Polar Park|Series|ba6c61ec-801f-404c-bfae-26ada23d18a0",
-      "fetchedAt": "2026-12-26T16:22:52.444Z"
     },
     "show/bacea560-87bc-4a38-bbce-522df8dfd365": {
       "path": "show/bacea560-87bc-4a38-bbce-522df8dfd365",
@@ -24104,22 +22721,6 @@
       "fingerprint": "show/bd72ab33-a15f-4f1d-b1a3-c4bbebea736c|100 Days Wild|Series|bd72ab33-a15f-4f1d-b1a3-c4bbebea736c",
       "fetchedAt": "2026-12-26T16:22:55.856Z"
     },
-    "show/bdc2be86-1fa8-4fcf-ab69-066e15c7e65d": {
-      "path": "show/bdc2be86-1fa8-4fcf-ab69-066e15c7e65d",
-      "title": "Divided Youth",
-      "url": "https://www.hbomax.com/be/nl/show/bdc2be86-1fa8-4fcf-ab69-066e15c7e65d",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/bdc2be86-1fa8-4fcf-ab69-066e15c7e65d/92f61bea-1433-4d6a-b6e6-4dff9a57c9b3.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Als haar vriend Icaro dood wordt aangetroffen, weigert rapper Malu te geloven dat het zelfmoord was en besluit ze zelf op onderzoek te gaan.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "drama"
-      ],
-      "hbomaxId": "bdc2be86-1fa8-4fcf-ab69-066e15c7e65d",
-      "isFree": false,
-      "fingerprint": "show/bdc2be86-1fa8-4fcf-ab69-066e15c7e65d|Divided Youth|Series|bdc2be86-1fa8-4fcf-ab69-066e15c7e65d",
-      "fetchedAt": "2026-12-26T16:22:55.463Z"
-    },
     "show/bde4ccde-0cdf-4e54-9a1a-4e2488c71ae3": {
       "path": "show/bde4ccde-0cdf-4e54-9a1a-4e2488c71ae3",
       "title": "The Girls on the Bus",
@@ -24220,22 +22821,6 @@
       "fingerprint": "show/bf3d6533-f318-41ff-bcf5-472363728b9c|Oh My God... Yes! A Series of Extremely Relatable Circumstances|Series|bf3d6533-f318-41ff-bcf5-472363728b9c",
       "fetchedAt": "2026-12-26T16:22:58.156Z"
     },
-    "show/bfbe58e8-8ebf-4456-9e3a-f493cf3f0b85": {
-      "path": "show/bfbe58e8-8ebf-4456-9e3a-f493cf3f0b85",
-      "title": "Where Murder Lies",
-      "url": "https://www.hbomax.com/be/nl/show/bfbe58e8-8ebf-4456-9e3a-f493cf3f0b85",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/bfbe58e8-8ebf-4456-9e3a-f493cf3f0b85/eaa51349-d52f-11ee-8bac-0aa567ef077d.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "De huiveringwekkende, waargebeurde verhalen over moordonderzoeken die geleidelijk de ene waarheid na de andere aan het licht brachten",
-      "publishedAt": "2021-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad"
-      ],
-      "hbomaxId": "bfbe58e8-8ebf-4456-9e3a-f493cf3f0b85",
-      "isFree": false,
-      "fingerprint": "show/bfbe58e8-8ebf-4456-9e3a-f493cf3f0b85|Where Murder Lies|Series|bfbe58e8-8ebf-4456-9e3a-f493cf3f0b85",
-      "fetchedAt": "2026-12-26T16:22:58.377Z"
-    },
     "show/bfdd24ea-26fb-4cb2-b1ed-e768515533c1": {
       "path": "show/bfdd24ea-26fb-4cb2-b1ed-e768515533c1",
       "title": "Two Sides of the Abyss",
@@ -24269,22 +22854,6 @@
       "isFree": false,
       "fingerprint": "show/c0139301-3373-46bb-a45d-7d1c0114603f|Athletes To Watch: Paris 2024|Series|c0139301-3373-46bb-a45d-7d1c0114603f",
       "fetchedAt": "2026-12-26T16:22:59.978Z"
-    },
-    "show/c02411d2-d88f-4d07-9286-4b65b6104c7d": {
-      "path": "show/c02411d2-d88f-4d07-9286-4b65b6104c7d",
-      "title": "True Conviction",
-      "url": "https://www.hbomax.com/be/nl/show/c02411d2-d88f-4d07-9286-4b65b6104c7d",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/c02411d2-d88f-4d07-9286-4b65b6104c7d/da10e52c-d534-11ee-8bac-0aa567ef077d.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "True Conviction vertelt de waargebeurde verhalen over hoe moorden op straat worden opgelost en gewonnen in de rechtszaal. Presentatrice Anna-Sigga Nicolazzi neemt je mee in de strijd om gerechtigheid voor slachtoffers en hun geliefden.",
-      "publishedAt": "2018-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad"
-      ],
-      "hbomaxId": "c02411d2-d88f-4d07-9286-4b65b6104c7d",
-      "isFree": false,
-      "fingerprint": "show/c02411d2-d88f-4d07-9286-4b65b6104c7d|True Conviction|Series|c02411d2-d88f-4d07-9286-4b65b6104c7d",
-      "fetchedAt": "2026-12-26T16:23:00.396Z"
     },
     "show/c087fc77-fc40-4933-8a66-6447949f684c": {
       "path": "show/c087fc77-fc40-4933-8a66-6447949f684c",
@@ -24520,22 +23089,6 @@
       "isFree": false,
       "fingerprint": "show/c42c83dd-a174-433b-8f44-51806de1fba2|Like Water for Chocolate|Series|c42c83dd-a174-433b-8f44-51806de1fba2",
       "fetchedAt": "2026-12-26T16:23:06.281Z"
-    },
-    "show/c45f9263-fe54-4642-b25c-bc8683a66b5a": {
-      "path": "show/c45f9263-fe54-4642-b25c-bc8683a66b5a",
-      "title": "Deadliest Mums & Dads",
-      "url": "https://www.hbomax.com/be/nl/show/c45f9263-fe54-4642-b25c-bc8683a66b5a",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/c45f9263-fe54-4642-b25c-bc8683a66b5a/dc7d84c1-1a36-40ec-a98d-00f025a3f006.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Schokkende verhalen van ouders die hun eigen kinderen vermoorden. Criminoloog David Wilson analyseert de misdaden door de motivaties te ontrafelen en waarschuwingssignalen te identificeren die leiden tot de moorden.",
-      "publishedAt": "2021-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad"
-      ],
-      "hbomaxId": "c45f9263-fe54-4642-b25c-bc8683a66b5a",
-      "isFree": false,
-      "fingerprint": "show/c45f9263-fe54-4642-b25c-bc8683a66b5a|Deadliest Mums & Dads|Series|c45f9263-fe54-4642-b25c-bc8683a66b5a",
-      "fetchedAt": "2026-12-26T16:23:05.677Z"
     },
     "show/c4b685b2-c1cd-47e9-80a9-95bf9afadd2c": {
       "path": "show/c4b685b2-c1cd-47e9-80a9-95bf9afadd2c",
@@ -24805,22 +23358,6 @@
       "fingerprint": "show/c85c42d0-3d9b-4d5c-bf5d-9a976dbbe7d2|His Dark Materials|Series|c85c42d0-3d9b-4d5c-bf5d-9a976dbbe7d2",
       "fetchedAt": "2026-12-26T16:23:12.241Z"
     },
-    "show/c8660151-2274-4db2-b7c7-c1a35ff63864": {
-      "path": "show/c8660151-2274-4db2-b7c7-c1a35ff63864",
-      "title": "The Friday the 13th Murders",
-      "url": "https://www.hbomax.com/be/nl/show/c8660151-2274-4db2-b7c7-c1a35ff63864",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/c8660151-2274-4db2-b7c7-c1a35ff63864/52c5fd58-252d-4bb0-bda3-ead2cdd6819d.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Deze huiveringwekkende serie onthult echte moorden die verband houden met vrijdag de 13e, waarbij elke angstaanjagende zaak laat zien hoe bijgeloof verandert in een horrorverhaal uit het echte leven.",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad"
-      ],
-      "hbomaxId": "c8660151-2274-4db2-b7c7-c1a35ff63864",
-      "isFree": false,
-      "fingerprint": "show/c8660151-2274-4db2-b7c7-c1a35ff63864|The Friday the 13th Murders|Series|c8660151-2274-4db2-b7c7-c1a35ff63864",
-      "fetchedAt": "2026-12-26T16:23:12.424Z"
-    },
     "show/c86fa040-2491-479c-9ab4-462afce6832f": {
       "path": "show/c86fa040-2491-479c-9ab4-462afce6832f",
       "title": "Jellystone!",
@@ -24906,22 +23443,6 @@
       "isFree": false,
       "fingerprint": "show/c93d3c54-30e9-4a9f-8106-ec9970872c22|Truth Behind the Moon Landing|Series|c93d3c54-30e9-4a9f-8106-ec9970872c22",
       "fetchedAt": "2026-12-26T16:23:13.814Z"
-    },
-    "show/c95b000f-1b00-40fe-a272-6a2037005f40": {
-      "path": "show/c95b000f-1b00-40fe-a272-6a2037005f40",
-      "title": "The Dead Files",
-      "url": "https://www.hbomax.com/be/nl/show/c95b000f-1b00-40fe-a272-6a2037005f40",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/c95b000f-1b00-40fe-a272-6a2037005f40/d200451e-71b7-4a41-aca2-9e69b869523f.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Sommige huizen zijn letterlijk spookhuizen. De bewoners worden opgeschrikt door mysterieuze geluiden, schaduwen of zelfs fysiek contact door iemand die ze vervolgens niet zien. Ten einde raad roepen ze de hulp in van Amy Allan en Steve DiSchiavi.",
-      "publishedAt": "2011-01-01",
-      "type": "series",
-      "genres": [
-        "horror"
-      ],
-      "hbomaxId": "c95b000f-1b00-40fe-a272-6a2037005f40",
-      "isFree": false,
-      "fingerprint": "show/c95b000f-1b00-40fe-a272-6a2037005f40|The Dead Files|Series|c95b000f-1b00-40fe-a272-6a2037005f40",
-      "fetchedAt": "2026-12-26T16:23:14.308Z"
     },
     "show/c967b1a4-d0e2-491e-967e-ae09f88fef62": {
       "path": "show/c967b1a4-d0e2-491e-967e-ae09f88fef62",
@@ -25634,39 +24155,6 @@
       "fingerprint": "show/d7c77d2b-0ac7-41bf-97ac-cff269a8539c|House of the Dragon (met ASL)|Series|d7c77d2b-0ac7-41bf-97ac-cff269a8539c",
       "fetchedAt": "2026-12-26T16:23:30.483Z"
     },
-    "show/d8075fd9-fb2a-459d-a5bb-9a4d76bdd9b5": {
-      "path": "show/d8075fd9-fb2a-459d-a5bb-9a4d76bdd9b5",
-      "title": "Les Saisons",
-      "url": "https://www.hbomax.com/be/nl/show/d8075fd9-fb2a-459d-a5bb-9a4d76bdd9b5",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/d8075fd9-fb2a-459d-a5bb-9a4d76bdd9b5/ad52e869-8b58-4f4c-8a17-144ef39d369b?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "In de zomer van 1991 ontmoet Camille haar beste vrienden Martin en Alexandre, waarmee een liefdesverhaal begint dat meer dan dertig jaar zal duren.",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "drama"
-      ],
-      "hbomaxId": "d8075fd9-fb2a-459d-a5bb-9a4d76bdd9b5",
-      "isFree": false,
-      "fingerprint": "show/d8075fd9-fb2a-459d-a5bb-9a4d76bdd9b5|Les Saisons|Series|d8075fd9-fb2a-459d-a5bb-9a4d76bdd9b5",
-      "fetchedAt": "2026-12-26T16:23:30.198Z"
-    },
-    "show/d8242979-29c7-4727-9c1f-024496f4c578": {
-      "path": "show/d8242979-29c7-4727-9c1f-024496f4c578",
-      "title": "Who's By Your Side",
-      "url": "https://www.hbomax.com/be/nl/show/d8242979-29c7-4727-9c1f-024496f4c578",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/d8242979-29c7-4727-9c1f-024496f4c578/77aae2be-e54e-48bb-b4f7-afb2616939f4.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Zeng Yung-Jie en Zeng Yung-Chi zijn zussen; Yung-Jie is zachtmoedig, Yung-Chi gaat helemaal voor de liefde. Ze waren allebei jaloers op elkaars huwelijk, maar na een opeenvolging van tegenslagen zijn hun zorgeloze leventjes ingestort...",
-      "publishedAt": "2021-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "thriller"
-      ],
-      "hbomaxId": "d8242979-29c7-4727-9c1f-024496f4c578",
-      "isFree": false,
-      "fingerprint": "show/d8242979-29c7-4727-9c1f-024496f4c578|Who's By Your Side|Series|d8242979-29c7-4727-9c1f-024496f4c578",
-      "fetchedAt": "2026-12-26T16:23:30.512Z"
-    },
     "show/d8bca212-939b-4376-9620-63c03b20c709": {
       "path": "show/d8bca212-939b-4376-9620-63c03b20c709",
       "title": "Unprecedented",
@@ -25771,23 +24259,6 @@
       "fingerprint": "show/d9eb25df-e3ba-4e32-b407-8e418ff9d0fe|Looking|Series|d9eb25df-e3ba-4e32-b407-8e418ff9d0fe",
       "fetchedAt": "2026-12-26T16:23:33.208Z"
     },
-    "show/d9f83e9e-b1c3-464b-8895-588cd01aa05b": {
-      "path": "show/d9f83e9e-b1c3-464b-8895-588cd01aa05b",
-      "title": "Cobra",
-      "url": "https://www.hbomax.com/be/nl/show/d9f83e9e-b1c3-464b-8895-588cd01aa05b",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/d9f83e9e-b1c3-464b-8895-588cd01aa05b/c5af6f9a-60e2-4fa0-965a-4e45f9a9998e?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een drama over de reactie van het COBRA-crisisteam van de Britse regering op een ongekende natuurramp.",
-      "publishedAt": "2020-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "thriller"
-      ],
-      "hbomaxId": "d9f83e9e-b1c3-464b-8895-588cd01aa05b",
-      "isFree": false,
-      "fingerprint": "show/d9f83e9e-b1c3-464b-8895-588cd01aa05b|Cobra|Series|d9f83e9e-b1c3-464b-8895-588cd01aa05b",
-      "fetchedAt": "2026-12-26T16:23:33.405Z"
-    },
     "show/d9fa1e09-156b-4b2c-a579-04242d662be2": {
       "path": "show/d9fa1e09-156b-4b2c-a579-04242d662be2",
       "title": "Idris Elba: Fighter",
@@ -25838,23 +24309,6 @@
       "isFree": false,
       "fingerprint": "show/da3df644-5bbe-44e1-a7c3-54348b979423|The Devil Speaks|Series|da3df644-5bbe-44e1-a7c3-54348b979423",
       "fetchedAt": "2026-12-26T16:23:34.818Z"
-    },
-    "show/da918675-9340-4d56-aaa0-07a0ab91f3b8": {
-      "path": "show/da918675-9340-4d56-aaa0-07a0ab91f3b8",
-      "title": "Teenage Euthanasia",
-      "url": "https://www.hbomax.com/be/nl/show/da918675-9340-4d56-aaa0-07a0ab91f3b8",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/da918675-9340-4d56-aaa0-07a0ab91f3b8/2dbf3f8c-8373-11ee-a91d-02038fb3271b.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Teenage Euthanasia speelt zich af in de nabije toekomst en gaat over de familie Fantasy, die in Florida begrafenisonderneming Tender Endings runnen.",
-      "publishedAt": "2021-01-01",
-      "type": "series",
-      "genres": [
-        "animatie",
-        "komedie"
-      ],
-      "hbomaxId": "da918675-9340-4d56-aaa0-07a0ab91f3b8",
-      "isFree": false,
-      "fingerprint": "show/da918675-9340-4d56-aaa0-07a0ab91f3b8|Teenage Euthanasia|Series|da918675-9340-4d56-aaa0-07a0ab91f3b8",
-      "fetchedAt": "2026-12-26T16:23:34.970Z"
     },
     "show/daa407bc-2b8b-4dae-bede-955dff1dbfd1": {
       "path": "show/daa407bc-2b8b-4dae-bede-955dff1dbfd1",
@@ -25990,24 +24444,6 @@
       "isFree": false,
       "fingerprint": "show/dd019205-250e-4184-ad4e-f6c88d0b958d|The Eric Andre Show|Series|dd019205-250e-4184-ad4e-f6c88d0b958d",
       "fetchedAt": "2026-12-26T16:23:38.329Z"
-    },
-    "show/dd1f75da-c4a5-4eb7-ab31-0afba6f0e6cf": {
-      "path": "show/dd1f75da-c4a5-4eb7-ab31-0afba6f0e6cf",
-      "title": "Malditos",
-      "url": "https://www.hbomax.com/be/nl/show/dd1f75da-c4a5-4eb7-ab31-0afba6f0e6cf",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/dd1f75da-c4a5-4eb7-ab31-0afba6f0e6cf/bbdbaac4-ebf6-4bb3-845d-f540306ab2f6.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een zigeunermatriarch en haar zonen worden met uitzetting bedreigd en vechten om hun clan te redden, terwijl ze een duister geheim verbergen dat hen zou kunnen vernietigen.",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad",
-        "drama",
-        "thriller"
-      ],
-      "hbomaxId": "dd1f75da-c4a5-4eb7-ab31-0afba6f0e6cf",
-      "isFree": false,
-      "fingerprint": "show/dd1f75da-c4a5-4eb7-ab31-0afba6f0e6cf|Malditos|Series|dd1f75da-c4a5-4eb7-ab31-0afba6f0e6cf",
-      "fetchedAt": "2026-12-26T16:23:38.661Z"
     },
     "show/dd5a8bdf-a76e-49ed-a0d6-3b5fcc45a608": {
       "path": "show/dd5a8bdf-a76e-49ed-a0d6-3b5fcc45a608",
@@ -26210,20 +24646,6 @@
       "fingerprint": "show/e161e395-1b7a-409d-898d-6659f964a7d9|Gentleman Jack|Series|e161e395-1b7a-409d-898d-6659f964a7d9",
       "fetchedAt": "2026-12-26T16:23:42.957Z"
     },
-    "show/e2183039-be2a-4a50-bceb-435abf4e7b13": {
-      "path": "show/e2183039-be2a-4a50-bceb-435abf4e7b13",
-      "title": "Breaking New Ground",
-      "url": "https://www.hbomax.com/be/nl/show/e2183039-be2a-4a50-bceb-435abf4e7b13",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/e2183039-be2a-4a50-bceb-435abf4e7b13/5f1c36d6-3341-11ef-9971-0affc1338a59.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "In een renovatieverhaal dat veerkracht viert, wordt een 200 jaar oud huis met een gecompliceerde geschiedenis in een huis vol liefde getransformeerd.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [],
-      "hbomaxId": "e2183039-be2a-4a50-bceb-435abf4e7b13",
-      "isFree": false,
-      "fingerprint": "show/e2183039-be2a-4a50-bceb-435abf4e7b13|Breaking New Ground|Series|e2183039-be2a-4a50-bceb-435abf4e7b13",
-      "fetchedAt": "2026-12-26T16:23:43.430Z"
-    },
     "show/e2f37e9a-2470-4072-baaf-3a3abb24d920": {
       "path": "show/e2f37e9a-2470-4072-baaf-3a3abb24d920",
       "title": "Marcial Maciel: The Wolf of God",
@@ -26256,22 +24678,6 @@
       "isFree": false,
       "fingerprint": "show/e36a9f19-edd4-450c-8cb2-49f7d9755003|Savage Builds|Series|e36a9f19-edd4-450c-8cb2-49f7d9755003",
       "fetchedAt": "2026-12-26T16:23:44.144Z"
-    },
-    "show/e37b15f5-1df8-4799-b6ef-96f0f5089296": {
-      "path": "show/e37b15f5-1df8-4799-b6ef-96f0f5089296",
-      "title": "The Producer",
-      "url": "https://www.hbomax.com/be/nl/show/e37b15f5-1df8-4799-b6ef-96f0f5089296",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/e37b15f5-1df8-4799-b6ef-96f0f5089296/86e6f24b-a0ab-11f1-8ebb-0affc6a98025.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een ambitieuze muziekproducent en een ervaren magnaat slaan de handen ineen om samen de competitieve Mandopop-wereld te veroveren.",
-      "publishedAt": "2026-01-01",
-      "type": "series",
-      "genres": [
-        "drama"
-      ],
-      "hbomaxId": "e37b15f5-1df8-4799-b6ef-96f0f5089296",
-      "isFree": false,
-      "fingerprint": "show/e37b15f5-1df8-4799-b6ef-96f0f5089296|The Producer|Series|e37b15f5-1df8-4799-b6ef-96f0f5089296",
-      "fetchedAt": "2026-12-26T16:23:44.358Z"
     },
     "show/e43ace69-18b5-4ef2-9430-22d48c30d62a": {
       "path": "show/e43ace69-18b5-4ef2-9430-22d48c30d62a",
@@ -26393,23 +24799,6 @@
       "fingerprint": "show/e597f111-aedc-486d-af21-a00affd3e027|This Came Out of Me|Series|e597f111-aedc-486d-af21-a00affd3e027",
       "fetchedAt": "2026-12-26T16:23:46.578Z"
     },
-    "show/e598e833-8915-4d0a-ac94-667f9b8a5780": {
-      "path": "show/e598e833-8915-4d0a-ac94-667f9b8a5780",
-      "title": "The Rocky Mountain Mortician Murder",
-      "url": "https://www.hbomax.com/be/nl/show/e598e833-8915-4d0a-ac94-667f9b8a5780",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/e598e833-8915-4d0a-ac94-667f9b8a5780/e8c790cd-bf35-11f0-98f0-0affe3375c7d.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een schokkende moord in een klein stadje legt een bizarre wereld bloot van oplichters, begrafenisondernemers, gigolo's en huurmoordenaars.",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad",
-        "documentaire"
-      ],
-      "hbomaxId": "e598e833-8915-4d0a-ac94-667f9b8a5780",
-      "isFree": false,
-      "fingerprint": "show/e598e833-8915-4d0a-ac94-667f9b8a5780|The Rocky Mountain Mortician Murder|Series|e598e833-8915-4d0a-ac94-667f9b8a5780",
-      "fetchedAt": "2026-12-26T16:23:46.923Z"
-    },
     "show/e5d867d2-a32c-4ac4-8c8b-e9b7897f18d5": {
       "path": "show/e5d867d2-a32c-4ac4-8c8b-e9b7897f18d5",
       "title": "Louisa & Rowan: op de camping",
@@ -26512,22 +24901,6 @@
       "fingerprint": "show/e8774d57-3463-461a-a600-2073bd1a199b|Jessica's Grote Wereldje|Series|e8774d57-3463-461a-a600-2073bd1a199b",
       "fetchedAt": "2026-12-26T16:23:49.015Z"
     },
-    "show/e8b6e8ea-07c9-4faf-a298-00ec936d0498": {
-      "path": "show/e8b6e8ea-07c9-4faf-a298-00ec936d0498",
-      "title": "Love, Honor, Betray",
-      "url": "https://www.hbomax.com/be/nl/show/e8b6e8ea-07c9-4faf-a298-00ec936d0498",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/e8b6e8ea-07c9-4faf-a298-00ec936d0498/bb69f8a4-d553-11ee-bca3-12c84011b169.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "De verhalen van echtgenotes en echtgenoten die op schokkende manieren door hun partners zijn gedupeerd.",
-      "publishedAt": "2021-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad"
-      ],
-      "hbomaxId": "e8b6e8ea-07c9-4faf-a298-00ec936d0498",
-      "isFree": false,
-      "fingerprint": "show/e8b6e8ea-07c9-4faf-a298-00ec936d0498|Love, Honor, Betray|Series|e8b6e8ea-07c9-4faf-a298-00ec936d0498",
-      "fetchedAt": "2026-12-26T16:23:49.673Z"
-    },
     "show/e8d516df-be68-42a3-8180-82a4b56ff589": {
       "path": "show/e8d516df-be68-42a3-8180-82a4b56ff589",
       "title": "Youth",
@@ -26578,24 +24951,6 @@
       "isFree": false,
       "fingerprint": "show/e947b6ca-8186-4b57-90ef-c511d29cc37f|The Murder Tapes|Series|e947b6ca-8186-4b57-90ef-c511d29cc37f",
       "fetchedAt": "2026-12-26T16:23:50.378Z"
-    },
-    "show/e9971e2f-2476-49a1-bac9-80e89bab92c3": {
-      "path": "show/e9971e2f-2476-49a1-bac9-80e89bab92c3",
-      "title": "The Accidental Influencer",
-      "url": "https://www.hbomax.com/be/nl/show/e9971e2f-2476-49a1-bac9-80e89bab92c3",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/e9971e2f-2476-49a1-bac9-80e89bab92c3/f2069ee9-c61f-11ee-bc01-0277465740e5.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Nadat ze gedumpt is door haar vriend, stort een gewone 30-jarige haar hart uit op sociale media - en wordt ze onbedoeld een virale sensatie.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "romantiek",
-        "komedie"
-      ],
-      "hbomaxId": "e9971e2f-2476-49a1-bac9-80e89bab92c3",
-      "isFree": false,
-      "fingerprint": "show/e9971e2f-2476-49a1-bac9-80e89bab92c3|The Accidental Influencer|Series|e9971e2f-2476-49a1-bac9-80e89bab92c3",
-      "fetchedAt": "2026-12-26T16:23:50.903Z"
     },
     "show/e9fd7e4a-8e04-4f39-807c-ef49877ac274": {
       "path": "show/e9fd7e4a-8e04-4f39-807c-ef49877ac274",
@@ -26697,22 +25052,6 @@
       "isFree": false,
       "fingerprint": "show/eada90f0-b5b6-4fc4-aeeb-a350a9ceb46c|The Chair Company|Series|eada90f0-b5b6-4fc4-aeeb-a350a9ceb46c",
       "fetchedAt": "2026-12-26T16:23:52.532Z"
-    },
-    "show/eb02d3fe-549c-463c-9bd4-ee5cada44216": {
-      "path": "show/eb02d3fe-549c-463c-9bd4-ee5cada44216",
-      "title": "The Real Murders on Elm Street",
-      "url": "https://www.hbomax.com/be/nl/show/eb02d3fe-549c-463c-9bd4-ee5cada44216",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/eb02d3fe-549c-463c-9bd4-ee5cada44216/fecbf553-6408-11ef-96ad-02805d6a02df?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Deze ijzingwekkende verhalen bewijzen dat horror echt kan plaatsvinden in Elm Street.",
-      "publishedAt": "2024-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad"
-      ],
-      "hbomaxId": "eb02d3fe-549c-463c-9bd4-ee5cada44216",
-      "isFree": false,
-      "fingerprint": "show/eb02d3fe-549c-463c-9bd4-ee5cada44216|The Real Murders on Elm Street|Series|eb02d3fe-549c-463c-9bd4-ee5cada44216",
-      "fetchedAt": "2026-12-26T16:23:53.526Z"
     },
     "show/eb0e435f-1225-4fb5-8326-9792e791169a": {
       "path": "show/eb0e435f-1225-4fb5-8326-9792e791169a",
@@ -26873,25 +25212,6 @@
       "isFree": false,
       "fingerprint": "show/ecda2f00-4aa5-42ca-b9c7-6664dd7d38ea|Mr. Bean: De Tekenfilmserie|Series|ecda2f00-4aa5-42ca-b9c7-6664dd7d38ea",
       "fetchedAt": "2026-12-26T16:23:56.056Z"
-    },
-    "show/ecfd3ec0-245d-4e33-98d2-d0e1987e4545": {
-      "path": "show/ecfd3ec0-245d-4e33-98d2-d0e1987e4545",
-      "title": "GARCIA!",
-      "url": "https://www.hbomax.com/be/nl/show/ecfd3ec0-245d-4e33-98d2-d0e1987e4545",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/ecfd3ec0-245d-4e33-98d2-d0e1987e4545/ea73f08e-6226-11ee-b8be-02bc7d6f97c1.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "García, een supersoldaat die onder Franco is gecreëerd en 60 jaar lang ingevroren is gebleven, ontwaakt in het heden. Samen met een journaliste ontdekt hij een samenzwering die Spanje in een tweede burgeroorlog dreigt te storten.",
-      "publishedAt": "2022-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "actie",
-        "thriller",
-        "avontuur"
-      ],
-      "hbomaxId": "ecfd3ec0-245d-4e33-98d2-d0e1987e4545",
-      "isFree": false,
-      "fingerprint": "show/ecfd3ec0-245d-4e33-98d2-d0e1987e4545|GARCIA!|Series|ecfd3ec0-245d-4e33-98d2-d0e1987e4545",
-      "fetchedAt": "2026-12-26T16:23:56.810Z"
     },
     "show/ed6bc3ee-80be-4f4e-b52b-3d91ea1c32dd": {
       "path": "show/ed6bc3ee-80be-4f4e-b52b-3d91ea1c32dd",
@@ -27162,22 +25482,6 @@
       "isFree": false,
       "fingerprint": "show/f25a9deb-a531-453f-b8b0-003c092c240f|House of Saddam|Series|f25a9deb-a531-453f-b8b0-003c092c240f",
       "fetchedAt": "2026-12-26T16:24:02.695Z"
-    },
-    "show/f2c5c87f-fa10-4b33-b0a5-1768ad66d67c": {
-      "path": "show/f2c5c87f-fa10-4b33-b0a5-1768ad66d67c",
-      "title": "Sin City Tow",
-      "url": "https://www.hbomax.com/be/nl/show/f2c5c87f-fa10-4b33-b0a5-1768ad66d67c",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/f2c5c87f-fa10-4b33-b0a5-1768ad66d67c/0cb5d559-399e-41ad-884c-3386fc924db6?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Takelwagenchauffeurs doen hun werk langs de straten van Las Vegas en krijgen daarbij te maken met de woede van de bizarste mensen van deze stad, die niet voor niets Sin City heet.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "reality"
-      ],
-      "hbomaxId": "f2c5c87f-fa10-4b33-b0a5-1768ad66d67c",
-      "isFree": false,
-      "fingerprint": "show/f2c5c87f-fa10-4b33-b0a5-1768ad66d67c|Sin City Tow|Series|f2c5c87f-fa10-4b33-b0a5-1768ad66d67c",
-      "fetchedAt": "2026-12-26T16:24:03.111Z"
     },
     "show/f33ea1b0-72ef-4a9d-b53e-786aeaaa84bb": {
       "path": "show/f33ea1b0-72ef-4a9d-b53e-786aeaaa84bb",
@@ -27505,22 +25809,6 @@
       "fingerprint": "show/f73d39dc-ca5e-4b72-936a-ffcfdae33f3b|Branson|Series|f73d39dc-ca5e-4b72-936a-ffcfdae33f3b",
       "fetchedAt": "2026-12-26T16:24:09.642Z"
     },
-    "show/f796f185-6947-4602-b5c4-9fbe71d6912f": {
-      "path": "show/f796f185-6947-4602-b5c4-9fbe71d6912f",
-      "title": "Albatros",
-      "url": "https://www.hbomax.com/be/nl/show/f796f185-6947-4602-b5c4-9fbe71d6912f",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/f796f185-6947-4602-b5c4-9fbe71d6912f/3e422cb9-93ff-4fcd-8fe5-b3d3f1e0f964?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Wanneer tien zwaarlijvige personen zich aanmelden voor een afslankkamp, worden ze al snel geconfronteerd met een strijd tegen niet alleen hun lichaam, maar ook hun geest - en elkaar.",
-      "publishedAt": "2020-01-01",
-      "type": "series",
-      "genres": [
-        "drama"
-      ],
-      "hbomaxId": "f796f185-6947-4602-b5c4-9fbe71d6912f",
-      "isFree": false,
-      "fingerprint": "show/f796f185-6947-4602-b5c4-9fbe71d6912f|Albatros|Series|f796f185-6947-4602-b5c4-9fbe71d6912f",
-      "fetchedAt": "2026-12-26T16:24:09.698Z"
-    },
     "show/f7b16534-5a7b-4e0e-906f-406d25e6b7af": {
       "path": "show/f7b16534-5a7b-4e0e-906f-406d25e6b7af",
       "title": "Love & Death",
@@ -27604,22 +25892,6 @@
       "isFree": false,
       "fingerprint": "show/f855c056-dd0f-4b11-9127-4896096609e5|Finding Andrea|Series|f855c056-dd0f-4b11-9127-4896096609e5",
       "fetchedAt": "2026-12-26T16:24:12.300Z"
-    },
-    "show/f8a5ed8e-a5d6-418a-90a0-8c41f55ac208": {
-      "path": "show/f8a5ed8e-a5d6-418a-90a0-8c41f55ac208",
-      "title": "Mother, May I Murder?",
-      "url": "https://www.hbomax.com/be/nl/show/f8a5ed8e-a5d6-418a-90a0-8c41f55ac208",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/f8a5ed8e-a5d6-418a-90a0-8c41f55ac208/8ced7306-a85a-11f0-abb1-0afffd029469.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Angstaanjagende waargebeurde verhalen van moeders en hun kinderen wanneer de sterkste band van de natuur verandert in samenzwering, manipulatie en moord. Daden van hebzucht, wraak en wreedheid laten sporen van vernietiging achter in heel Amerika.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "misdaad"
-      ],
-      "hbomaxId": "f8a5ed8e-a5d6-418a-90a0-8c41f55ac208",
-      "isFree": false,
-      "fingerprint": "show/f8a5ed8e-a5d6-418a-90a0-8c41f55ac208|Mother, May I Murder?|Series|f8a5ed8e-a5d6-418a-90a0-8c41f55ac208",
-      "fetchedAt": "2026-12-26T16:24:12.380Z"
     },
     "show/f8c800e3-7639-4883-a0f1-8eb5adbb5ced": {
       "path": "show/f8c800e3-7639-4883-a0f1-8eb5adbb5ced",
@@ -27913,40 +26185,6 @@
       "fingerprint": "show/fdd51b71-b747-4b03-905b-737429a159a9|The Mind behind Power|Series|fdd51b71-b747-4b03-905b-737429a159a9",
       "fetchedAt": "2026-12-26T16:24:19.346Z"
     },
-    "show/fdd67bcb-cceb-44af-b597-8921edd1a343": {
-      "path": "show/fdd67bcb-cceb-44af-b597-8921edd1a343",
-      "title": "Spy/Master",
-      "url": "https://www.hbomax.com/be/nl/show/fdd67bcb-cceb-44af-b597-8921edd1a343",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/fdd67bcb-cceb-44af-b597-8921edd1a343/e228e9ac-6228-11ee-a42d-12adcdd08855.jpg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Victor Godeanu, de rechterhand van president Nicolae Ceaușescu, leidt een dubbelleven als geheim agent voor de Russen. Hij heeft één kans om Roemenië te ontvluchten voordat hij ontmaskerd wordt.",
-      "publishedAt": "2023-01-01",
-      "type": "series",
-      "genres": [
-        "drama",
-        "thriller"
-      ],
-      "hbomaxId": "fdd67bcb-cceb-44af-b597-8921edd1a343",
-      "isFree": false,
-      "fingerprint": "show/fdd67bcb-cceb-44af-b597-8921edd1a343|Spy/Master|Series|fdd67bcb-cceb-44af-b597-8921edd1a343",
-      "fetchedAt": "2026-12-26T16:24:19.082Z"
-    },
-    "show/fdf28fd1-70f5-4883-b7ba-031e42441815": {
-      "path": "show/fdf28fd1-70f5-4883-b7ba-031e42441815",
-      "title": "Los Topuria",
-      "url": "https://www.hbomax.com/be/nl/show/fdf28fd1-70f5-4883-b7ba-031e42441815",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/fdf28fd1-70f5-4883-b7ba-031e42441815/861b54f2-2439-4a93-abb9-7fcfdeccd1ac.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Ilia Topuria gaat zijn volgende uitdaging aan: koning van de lichtgewichtdivisie worden en zijn reputatie verder versterken.",
-      "publishedAt": "2026-01-01",
-      "type": "series",
-      "genres": [
-        "sport",
-        "documentaire"
-      ],
-      "hbomaxId": "fdf28fd1-70f5-4883-b7ba-031e42441815",
-      "isFree": false,
-      "fingerprint": "show/fdf28fd1-70f5-4883-b7ba-031e42441815|Los Topuria|Series|fdf28fd1-70f5-4883-b7ba-031e42441815",
-      "fetchedAt": "2026-12-26T16:24:19.356Z"
-    },
     "show/fea80189-7c6c-4185-aed9-64130fcebaf4": {
       "path": "show/fea80189-7c6c-4185-aed9-64130fcebaf4",
       "title": "Making Magic",
@@ -28050,62 +26288,57 @@
       "fingerprint": "show/fff09eaf-17c3-446b-be32-8a0d47e4ccf1|Tijd voor Avontuur|Series|fff09eaf-17c3-446b-be32-8a0d47e4ccf1",
       "fetchedAt": "2026-12-26T16:24:22.286Z"
     },
-    "movie/61afe246-659b-404b-ab30-facab965b34d": {
-      "path": "movie/61afe246-659b-404b-ab30-facab965b34d",
-      "title": "The Iron Giant",
-      "url": "https://www.hbomax.com/be/nl/movie/61afe246-659b-404b-ab30-facab965b34d",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/61afe246-659b-404b-ab30-facab965b34d/7d7d0d74-e785-11f1-ba16-02ffd1ecab83.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "De avontuurlijke Hogarth Hughes redt een lieve ijzeren robot en sluit er vriendschap mee. Het verhaal speelt zich af in het fictieve stadje Rockwell.",
-      "publishedAt": "1999-08-04",
-      "type": "film",
-      "genres": [
-        "kinderen",
-        "familie",
-        "sciencefiction",
-        "fantasie",
-        "animatie"
-      ],
-      "hbomaxId": "61afe246-659b-404b-ab30-facab965b34d",
-      "isFree": false,
-      "fingerprint": "movie/61afe246-659b-404b-ab30-facab965b34d|The Iron Giant|Feature|61afe246-659b-404b-ab30-facab965b34d",
-      "fetchedAt": "2026-12-27T09:04:13.912Z"
-    },
-    "movie/a8b36b0b-5644-4179-84a7-cce257ff8205": {
-      "path": "movie/a8b36b0b-5644-4179-84a7-cce257ff8205",
-      "title": "Storks",
-      "url": "https://www.hbomax.com/be/nl/movie/a8b36b0b-5644-4179-84a7-cce257ff8205",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/a8b36b0b-5644-4179-84a7-cce257ff8205/de32f339-7eae-4f61-a513-cec4061e057e.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Ooievaars bezorgen geen baby's meer maar pakketjes. Maar wanneer er een bestelling voor een baby verschijnt, moet de beste bezorgooievaar hard zijn best doen om de fout te herstellen en de baby te bezorgen.",
-      "publishedAt": "2016-09-23",
-      "type": "film",
-      "genres": [
-        "komedie",
-        "kinderen",
-        "familie",
-        "animatie"
-      ],
-      "hbomaxId": "a8b36b0b-5644-4179-84a7-cce257ff8205",
-      "isFree": false,
-      "fingerprint": "movie/a8b36b0b-5644-4179-84a7-cce257ff8205|Storks|Feature|a8b36b0b-5644-4179-84a7-cce257ff8205",
-      "fetchedAt": "2026-12-27T09:04:14.165Z"
-    },
-    "show/8208d87a-aaf3-4926-9790-78118da68641": {
-      "path": "show/8208d87a-aaf3-4926-9790-78118da68641",
-      "title": "In the Eye of the Storm: Chasers",
-      "url": "https://www.hbomax.com/be/nl/show/8208d87a-aaf3-4926-9790-78118da68641",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/8208d87a-aaf3-4926-9790-78118da68641/56d50b4f-10c7-4fae-b489-aeecd1c3ee2f.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Elk jaar verzamelen tornadojagers zich massaal in Tornado Alley in de VS. Deze stormjagers nemen grote risico's om te bewijzen dat ze de beste zijn.",
+    "show/1b51ab9f-a4b1-4e68-85b8-6a650757c574": {
+      "path": "show/1b51ab9f-a4b1-4e68-85b8-6a650757c574",
+      "title": "Secret Life of a Vegas Casino",
+      "url": "https://www.hbomax.com/be/nl/show/1b51ab9f-a4b1-4e68-85b8-6a650757c574",
+      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/1b51ab9f-a4b1-4e68-85b8-6a650757c574/850affc1-0539-4f3d-8d82-73da33ccb808.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
+      "synopsis": "Een unieke blik achter de schermen van Vegas: het team van casino Golden Nugget krijgt te maken met torenhoge eisen en wangedrag.",
       "publishedAt": "2026-01-01",
       "type": "series",
       "genres": [
-        "reality",
-        "documentaire",
-        "avontuur"
+        "reality"
       ],
-      "hbomaxId": "8208d87a-aaf3-4926-9790-78118da68641",
+      "hbomaxId": "1b51ab9f-a4b1-4e68-85b8-6a650757c574",
       "isFree": false,
-      "fingerprint": "show/8208d87a-aaf3-4926-9790-78118da68641|In the Eye of the Storm: Chasers|Series|8208d87a-aaf3-4926-9790-78118da68641",
-      "fetchedAt": "2026-12-27T09:04:14.186Z"
+      "fingerprint": "show/1b51ab9f-a4b1-4e68-85b8-6a650757c574|Secret Life of a Vegas Casino|Series|1b51ab9f-a4b1-4e68-85b8-6a650757c574",
+      "fetchedAt": "2026-12-30T11:21:24.449Z"
+    },
+    "movie/259d9164-eabc-446b-8224-396a154160fa": {
+      "path": "movie/259d9164-eabc-446b-8224-396a154160fa",
+      "title": "Het monster van Parijs",
+      "url": "https://www.hbomax.com/be/nl/movie/259d9164-eabc-446b-8224-396a154160fa",
+      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/259d9164-eabc-446b-8224-396a154160fa/301d5e3a-fa04-11f1-a95a-02ffc4020f4d.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
+      "synopsis": "In een geheimzinnige tuin woont een bijzonder monster dat onverwacht verliefd wordt op een jonge, talentvolle zangeres.",
+      "publishedAt": "2011-08-28",
+      "type": "film",
+      "genres": [
+        "kinderen",
+        "familie",
+        "animatie"
+      ],
+      "hbomaxId": "259d9164-eabc-446b-8224-396a154160fa",
+      "isFree": false,
+      "fingerprint": "movie/259d9164-eabc-446b-8224-396a154160fa|Het monster van Parijs|Feature|259d9164-eabc-446b-8224-396a154160fa",
+      "fetchedAt": "2026-12-30T11:21:24.518Z"
+    },
+    "movie/e35cb3d3-8720-484d-b231-51a1cf628283": {
+      "path": "movie/e35cb3d3-8720-484d-b231-51a1cf628283",
+      "title": "Innerspace",
+      "url": "https://www.hbomax.com/be/nl/movie/e35cb3d3-8720-484d-b231-51a1cf628283",
+      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/e35cb3d3-8720-484d-b231-51a1cf628283/afe47278-48d6-11ef-96ad-02805d6a02df?host=wbd-images.prod-vod.h264.io&partner=beamcom",
+      "synopsis": "De geheime test van een miniaturisatieproces gaat mis als spionnen de technologie stelen en de bestuurder van ‘s werelds eerste toestel op molecuulformaat per ongeluk in een ader wordt gespoten bij een supermarktmedewerker met hypochondrie.",
+      "publishedAt": "1987-01-01",
+      "type": "film",
+      "genres": [
+        "komedie",
+        "sciencefiction",
+        "fantasie"
+      ],
+      "hbomaxId": "e35cb3d3-8720-484d-b231-51a1cf628283",
+      "isFree": false,
+      "fingerprint": "movie/e35cb3d3-8720-484d-b231-51a1cf628283|Innerspace|Feature|e35cb3d3-8720-484d-b231-51a1cf628283",
+      "fetchedAt": "2026-12-30T11:21:24.709Z"
     }
   },
   "skippedPages": {}
