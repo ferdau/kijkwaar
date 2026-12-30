@@ -1,6 +1,7 @@
 import { sleep } from "./http.js";
 import { catalogGenres } from "./genres.js";
 import { decodeEntities, slugify } from "./text.js";
+import { isDpgPortraitUrl } from "./dpg-images.js";
 
 const BASE = "https://www.streamz.be/streamz";
 const SITEMAP = `${BASE}/sitemap.xml`;
@@ -217,7 +218,11 @@ function teaserToListed(teaser, rowTitle = "", premium = false) {
     path,
     url: programUrl(path),
     title: cleanText(teaser.title),
-    image: cleanUrl(teaser.imageUrl),
+    image:
+      cleanUrl(teaser.portraitImageUrl) ||
+      cleanUrl(teaser.portraitTeaserImageUrl) ||
+      cleanUrl(teaser.posterImageUrl) ||
+      cleanUrl(teaser.imageUrl),
     typeHint: typeHintFrom(teaser.genre || rowTitle),
     premiumPlus: premium || isPremiumRow(rowTitle),
     comingSoon: Boolean(teaser.comingSoon),
@@ -235,7 +240,7 @@ function remember(byPath, program) {
   byPath.set(id, {
     ...prior,
     title: program.title || prior.title,
-    image: program.image || prior.image,
+    image: preferredListedImage(prior.image, program.image),
     typeHint: program.typeHint || prior.typeHint,
     premiumPlus: Boolean(prior.premiumPlus || program.premiumPlus),
     comingSoon: Boolean(prior.comingSoon || program.comingSoon),
@@ -258,8 +263,14 @@ function parseTitlePage(html, path, listed) {
 
   const title = cleanText(detail?.title?.label) || cleanText(listed.title) || titleFromPath(path);
   const canonical = pathFromUrl(data?.props?.pageProps?.currentUrl || "") || path;
+  const listedImage = cleanUrl(listed.image);
   const image =
-    cleanUrl(listed.image) ||
+    cleanUrl(detail?.portraitImageUrl) ||
+    cleanUrl(detail?.portraitTeaserImageUrl) ||
+    cleanUrl(detail?.posterImageUrl) ||
+    (isDpgPortraitUrl(listedImage) ? listedImage : null) ||
+    listedImage ||
+    cleanUrl(detail?.landscapeImageUrl) ||
     cleanUrl(detail?.landscapeTeaserImageUrl) ||
     cleanUrl(detail?.backgroundImage?.url1280) ||
     cleanUrl(detail?.title?.imageUrl);
@@ -269,6 +280,7 @@ function parseTitlePage(html, path, listed) {
     title,
     url: programUrl(canonical),
     image,
+    landscapeImage: cleanUrl(detail?.landscapeImageUrl) || cleanUrl(detail?.landscapeTeaserImageUrl) || null,
     synopsis: cleanText(detail?.description) || metaDescription(html),
     publishedAt: year ? `${year}-01-01` : null,
     type: detectType(detail, format, listed.typeHint),
@@ -419,6 +431,12 @@ function cleanText(value) {
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 600);
+}
+
+function preferredListedImage(prior, next) {
+  if (isDpgPortraitUrl(next)) return next;
+  if (isDpgPortraitUrl(prior)) return prior;
+  return next || prior || null;
 }
 
 function cleanUrl(value) {

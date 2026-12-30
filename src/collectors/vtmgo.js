@@ -3,11 +3,13 @@ import { readJson, writeJson } from "../lib/http.js";
 import {
   fetchProgramDetails,
   listCatalogPrograms,
+  listPortraitImages,
   listingFingerprint,
   mapLimit,
   programToItem,
   programUrl,
 } from "../lib/vtmgo-api.js";
+import { applyPortraitImages } from "../lib/dpg-images.js";
 
 const root = resolve(import.meta.dirname, "../..");
 const snapshotPath = resolve(root, "data/cache/vtmgo-catalog.json");
@@ -61,6 +63,8 @@ export async function collectVtmGo({ mode } = {}) {
     }
   });
 
+  const portraits = await listPortraitImages();
+  const upgraded = applyPortraitImages(nextPrograms, portraits);
   const programs = Object.values(nextPrograms).sort((a, b) => a.title.localeCompare(b.title, "nl"));
   await writeJson(snapshotPath, {
     generatedAt: new Date().toISOString(),
@@ -71,7 +75,7 @@ export async function collectVtmGo({ mode } = {}) {
     programs: nextPrograms,
   });
 
-  console.log(`VTM GO ${runMode}: ${programs.length} titels, ${fetched} nieuw of gewijzigd, ${reused} hergebruikt`);
+  console.log(`VTM GO ${runMode}: ${programs.length} titels, ${fetched} nieuw of gewijzigd, ${reused} hergebruikt, ${upgraded} portraitposters`);
 
   return {
     provider: "vtmgo",
@@ -94,6 +98,7 @@ export async function scrapeVtmGoCatalog() {
       programs[listedProgram.path] = mergeProgram(listedProgram, null, listingFingerprint(listedProgram));
     }
   });
+  applyPortraitImages(programs, await listPortraitImages());
   return { programs, errors, listed: listed.programs.length };
 }
 
@@ -104,6 +109,7 @@ function mergeProgram(listed, details, fingerprint) {
     title,
     url: details?.url || programUrl(listed.path),
     image: details?.image || null,
+    landscapeImage: details?.image || null,
     synopsis: details?.synopsis || "",
     publishedAt: details?.publishedAt || null,
     type: details?.type || "series",

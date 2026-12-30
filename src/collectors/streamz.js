@@ -8,6 +8,7 @@ import {
   programToItem,
   programUrl,
 } from "../lib/streamz-api.js";
+import { applyPortraitImages, isDpgPortraitUrl } from "../lib/dpg-images.js";
 
 const root = resolve(import.meta.dirname, "../..");
 const snapshotPath = resolve(root, "data/cache/streamz-catalog.json");
@@ -67,6 +68,10 @@ export async function collectStreamz(_chromePath, { mode } = {}) {
     }
   });
 
+  const portraits = new Map(
+    listed.programs.filter((program) => isDpgPortraitUrl(program.image)).map((program) => [program.path, program.image]),
+  );
+  const upgraded = applyPortraitImages(nextPrograms, portraits);
   const programs = Object.values(nextPrograms)
     .filter((program) => program.title && program.url)
     .sort((a, b) => a.title.localeCompare(b.title, "nl"));
@@ -82,7 +87,7 @@ export async function collectStreamz(_chromePath, { mode } = {}) {
 
   const plusCount = programs.filter((program) => program.premiumPlus).length;
   console.log(
-    `Streamz ${runMode}: ${programs.length} titels (${programs.length - plusCount} Streamz, ${plusCount} Premium+), ${fetched} nieuw of gewijzigd, ${reused} hergebruikt`,
+    `Streamz ${runMode}: ${programs.length} titels (${programs.length - plusCount} Streamz, ${plusCount} Premium+), ${fetched} nieuw of gewijzigd, ${reused} hergebruikt, ${upgraded} portraitposters`,
   );
 
   return {
@@ -108,6 +113,10 @@ export async function scrapeStreamzCatalog() {
       programs[merged.path] = merged;
     }
   });
+  applyPortraitImages(
+    programs,
+    new Map(listed.programs.filter((program) => isDpgPortraitUrl(program.image)).map((program) => [program.path, program.image])),
+  );
   return { programs, errors, listed: listed.programs.length };
 }
 
@@ -125,6 +134,7 @@ function mergeProgram(listed, details, fingerprint) {
     title,
     url: details?.url || listed?.url || programUrl(path),
     image: details?.image || listed?.image || null,
+    landscapeImage: details?.landscapeImage || listed?.landscapeImage || details?.image || null,
     synopsis: details?.synopsis || "",
     publishedAt: details?.publishedAt || null,
     type: details?.type || (listed?.typeHint === "film" ? "film" : "series"),

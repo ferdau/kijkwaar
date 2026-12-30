@@ -191,6 +191,7 @@ export function programToItem(program) {
     providers: ["vrtmax"],
     url: program.url || programUrl(program.path),
     image: program.image || null,
+    landscapeImage: program.landscapeImage || null,
     synopsis: program.synopsis || "",
     publishedAt: publishedAtFromMeta(program.meta),
     genres,

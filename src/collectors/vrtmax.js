@@ -65,13 +65,7 @@ export async function collectVrtMax({ mode } = {}) {
       prior.url;
 
     if (canReuse) {
-      nextPrograms[listedProgram.path] = {
-        ...prior,
-        genres: listedProgram.genres,
-        contentTypes: listedProgram.contentTypes,
-        brands: listedProgram.brands,
-        fingerprint,
-      };
+      nextPrograms[listedProgram.path] = mergeProgram(listedProgram, prior, fingerprint);
       reused += 1;
       return;
     }
@@ -128,7 +122,8 @@ function mergeProgram(listed, details, fingerprint) {
     path: listed.path,
     title,
     url: details?.url || programUrl(listed.path),
-    image: details?.image || listed.image || null,
+    image: listed.image || details?.image || null,
+    landscapeImage: details?.landscapeImage || details?.image || listed.landscapeImage || null,
     synopsis: details?.synopsis || listed.description || "",
     publishedAt: null,
     meta: unique([...(details?.meta || []), ...(listed.meta || [])]),
