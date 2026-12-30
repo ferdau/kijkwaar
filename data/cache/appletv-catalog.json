@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-30T11:21:38.445Z",
+  "generatedAt": "2026-12-30T14:58:11.800Z",
   "mode": "incremental",
   "listed": 369,
-  "fetched": 13,
-  "reused": 356,
+  "fetched": 0,
+  "reused": 369,
   "skipped": 0,
   "programs": {
     "movie/911-inside-the-presidents-war-room/umc.cmc.5s01y0s59i9clfn2jjghr5cp3": {
@@ -486,6 +486,24 @@
       "fingerprint": "movie/echo-valley/umc.cmc.1al6pi2y17htw3z98tbacgo55|Echo Valley|https://is1-ssl.mzstatic.com/image/thumb/VE5ykQaTu8-iOUcnweocaw/600x900CA.TVA23C01.jpg|film|2025-06-13|thriller|original",
       "fetchedAt": "2026-12-26T16:16:38.581Z"
     },
+    "movie/een-charlie-brown-kerstmis/umc.cmc.mbxalimrwrtq72wj4h601pyf": {
+      "path": "movie/een-charlie-brown-kerstmis/umc.cmc.mbxalimrwrtq72wj4h601pyf",
+      "title": "Een Charlie Brown Kerstmis",
+      "url": "https://tv.apple.com/be/movie/een-charlie-brown-kerstmis/umc.cmc.mbxalimrwrtq72wj4h601pyf",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/mRHq_44YSunlpm8otqhA-g/600x900.jpg",
+      "synopsis": "Kerstmis is te commercieel en dus is Charlie Brown depressief. Hij regisseert het kerstspel maar kan hij zijn vrienden die liever dansen aan het acteren krijgen? En lukt het hem de 'perfecte' boom te vinden en de ware betekenis van Kerst te ontdekken?",
+      "publishedAt": null,
+      "type": "film",
+      "genres": [
+        "animatie",
+        "kinderen",
+        "komedie"
+      ],
+      "isFree": false,
+      "isAppleOriginal": true,
+      "fingerprint": "movie/een-charlie-brown-kerstmis/umc.cmc.mbxalimrwrtq72wj4h601pyf|Een Charlie Brown Kerstmis|https://is1-ssl.mzstatic.com/image/thumb/mRHq_44YSunlpm8otqhA-g/600x900CA.TVA23C01.jpg|film||animatie|original",
+      "fetchedAt": "2026-12-30T11:21:38.131Z"
+    },
     "movie/een-charlie-brown-thanksgiving/umc.cmc.7grdgbjdq3tiy37f4dc3yeyms": {
       "path": "movie/een-charlie-brown-thanksgiving/umc.cmc.7grdgbjdq3tiy37f4dc3yeyms",
       "title": "Een Charlie Brown Thanksgiving",
@@ -795,6 +813,40 @@
       "isAppleOriginal": true,
       "fingerprint": "movie/hala/umc.cmc.50urrw5kgscwaukyucgeuhyeq|Hala|https://is1-ssl.mzstatic.com/image/thumb/Fjuo6NbqmDYdKOVmT41tXw/600x900CA.TVA23C01.jpg|film|2019-12-06|drama|original",
       "fetchedAt": "2026-12-26T16:16:39.361Z"
+    },
+    "movie/hannah-waddingham-home-for-christmas/umc.cmc.1mzq8kys0zfx8kl7fmam7kuku": {
+      "path": "movie/hannah-waddingham-home-for-christmas/umc.cmc.1mzq8kys0zfx8kl7fmam7kuku",
+      "title": "Hannah Waddingham: Home for Christmas",
+      "url": "https://tv.apple.com/be/movie/hannah-waddingham-home-for-christmas/umc.cmc.1mzq8kys0zfx8kl7fmam7kuku",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/qHRi2-z3qCzBdFag71peog/600x900.jpg",
+      "synopsis": "Vier de feestdagen met Emmy®-winnares Hannah Waddingham die samen met speciale gasten een muzikaal spektakel neerzet in het London Coliseum.",
+      "publishedAt": "2023-11-22",
+      "type": "film",
+      "genres": [
+        "muziek",
+        "komedie"
+      ],
+      "isFree": false,
+      "isAppleOriginal": true,
+      "fingerprint": "movie/hannah-waddingham-home-for-christmas/umc.cmc.1mzq8kys0zfx8kl7fmam7kuku|Hannah Waddingham: Home for Christmas|https://is1-ssl.mzstatic.com/image/thumb/qHRi2-z3qCzBdFag71peog/600x900CA.TVA23C01.jpg|film|2023-11-22||original",
+      "fetchedAt": "2026-12-30T11:21:38.200Z"
+    },
+    "movie/het-fluwelen-konijn/umc.cmc.7kjdwwm5m1cnk7t080steajqz": {
+      "path": "movie/het-fluwelen-konijn/umc.cmc.7kjdwwm5m1cnk7t080steajqz",
+      "title": "Het fluwelen konijn",
+      "url": "https://tv.apple.com/be/movie/het-fluwelen-konijn/umc.cmc.7kjdwwm5m1cnk7t080steajqz",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/lI0iH1VJ-yNFHEMW3BnLmg/600x900.jpg",
+      "synopsis": "Gebaseerd op het geliefde, klassieke boek. Wanneer de zevenjarige William met Kerstmis een nieuw lievelingsspeelgoed krijgt, ontmoet hij een levenslange vriend en ontgrendelt hij een wereld vol magie.",
+      "publishedAt": "2023-11-22",
+      "type": "film",
+      "genres": [
+        "kinderen",
+        "animatie"
+      ],
+      "isFree": false,
+      "isAppleOriginal": true,
+      "fingerprint": "movie/het-fluwelen-konijn/umc.cmc.7kjdwwm5m1cnk7t080steajqz|Het fluwelen konijn|https://is1-ssl.mzstatic.com/image/thumb/lI0iH1VJ-yNFHEMW3BnLmg/600x900CA.TVA23C01.jpg|film|2023-11-22||original",
+      "fetchedAt": "2026-12-30T11:21:38.176Z"
     },
     "movie/het-is-de-grote-pompoen-charlie-brown/umc.cmc.1c5nvp802hos5t3u0umlukkwh": {
       "path": "movie/het-is-de-grote-pompoen-charlie-brown/umc.cmc.1c5nvp802hos5t3u0umlukkwh",
@@ -1168,6 +1220,24 @@
       "fingerprint": "movie/napoleon/umc.cmc.25k80oxl3vo69c8rimk8v81s1|Napoleon|https://is1-ssl.mzstatic.com/image/thumb/BHAkh_boPiqXxMxV_0VbYw/600x900CA.TVA23C01.jpg|film|2023-11-22|drama|original",
       "fetchedAt": "2026-12-26T16:16:40.692Z"
     },
+    "movie/night-at-the-museum/umc.cmc.6af6q8820kxoqlv5uvia21a5b": {
+      "path": "movie/night-at-the-museum/umc.cmc.6af6q8820kxoqlv5uvia21a5b",
+      "title": "Night at the Museum",
+      "url": "https://tv.apple.com/be/movie/night-at-the-museum/umc.cmc.6af6q8820kxoqlv5uvia21a5b",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Video118/v4/62/84/a1/6284a172-1fa2-3248-1ed0-b58a5ceae016/pr_source.lsr/600x900.jpg",
+      "synopsis": "In het Natural History Museum komen de tentoonstellingen tot leven.",
+      "publishedAt": "2006-12-22",
+      "type": "film",
+      "genres": [
+        "avontuur",
+        "komedie",
+        "fantasie"
+      ],
+      "isFree": false,
+      "isAppleOriginal": false,
+      "fingerprint": "movie/night-at-the-museum/umc.cmc.6af6q8820kxoqlv5uvia21a5b|Night at the Museum|https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/59/ed/6b/59ed6b34-a751-b4ef-8003-8ad369eec206/NightAtTheMuseum_BckdrpTall_1680x3636.png/600x900BDT.TVA23D01.jpg|film|2006-12-22|avontuur,komedie,fantasie|",
+      "fetchedAt": "2026-12-30T11:21:38.251Z"
+    },
     "movie/on-the-rocks/umc.cmc.1mydlea6wicrm013138speg6m": {
       "path": "movie/on-the-rocks/umc.cmc.1mydlea6wicrm013138speg6m",
       "title": "On The Rocks",
@@ -1463,6 +1533,24 @@
       "fingerprint": "movie/snoopy-presenteert-lucys-school/umc.cmc.45v5b3bbri53qgfjhirzrivp2|Snoopy presenteert: Lucy's school|https://is1-ssl.mzstatic.com/image/thumb/8gJpIiKonHr-9Qw-3tYQgw/600x900CA.TVA23C01.jpg|film|2022-08-12|animatie|original",
       "fetchedAt": "2026-12-26T16:16:41.810Z"
     },
+    "movie/snoopy-presenteert-nog-12-dagen-tot-kerstmis/umc.cmc.7js98w9pfzw394wpm8da3cuzq": {
+      "path": "movie/snoopy-presenteert-nog-12-dagen-tot-kerstmis/umc.cmc.7js98w9pfzw394wpm8da3cuzq",
+      "title": "Snoopy presenteert: nog 12 dagen tot Kerstmis",
+      "url": "https://tv.apple.com/be/movie/snoopy-presenteert-nog-12-dagen-tot-kerstmis/umc.cmc.7js98w9pfzw394wpm8da3cuzq",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/EFvM_miqW7wbV_KvmIJuzg/600x900.jpg",
+      "synopsis": "Om van de stoutlijst van de Kerstman af te komen, doet Snoopy er alles aan om de allerliefste hond te worden.",
+      "publishedAt": "2026-11-13",
+      "type": "film",
+      "genres": [
+        "animatie",
+        "kinderen",
+        "komedie"
+      ],
+      "isFree": false,
+      "isAppleOriginal": true,
+      "fingerprint": "movie/snoopy-presenteert-nog-12-dagen-tot-kerstmis/umc.cmc.7js98w9pfzw394wpm8da3cuzq|Snoopy presenteert: nog 12 dagen tot Kerstmis|https://is1-ssl.mzstatic.com/image/thumb/EFvM_miqW7wbV_KvmIJuzg/600x900CA.TVA23C01.jpg|film|2026-11-13|animatie,kinderen,komedie|original",
+      "fetchedAt": "2026-12-30T11:21:38.220Z"
+    },
     "movie/snoopy-presenteert-oost-west-thuis-best/umc.cmc.52sgmi3vdpedurrbtz6louqqo": {
       "path": "movie/snoopy-presenteert-oost-west-thuis-best/umc.cmc.52sgmi3vdpedurrbtz6louqqo",
       "title": "Snoopy presenteert: oost west, thuis best",
@@ -1605,23 +1693,22 @@
       "fingerprint": "movie/stiller--meara-nothing-is-lost/umc.cmc.1ercqbwn9nqrnbajqhf1v5kki|Stiller & Meara: Nothing Is Lost|https://is1-ssl.mzstatic.com/image/thumb/GjPuvqrRA-97lXACgr4x1w/600x900CA.TVA23C01.jpg|film|2025-10-24|documentaire|original",
       "fetchedAt": "2026-12-26T16:16:41.997Z"
     },
-    "movie/een-charlie-brown-kerstmis/umc.cmc.mbxalimrwrtq72wj4h601pyf": {
-      "path": "movie/een-charlie-brown-kerstmis/umc.cmc.mbxalimrwrtq72wj4h601pyf",
-      "title": "Een Charlie Brown Kerstmis",
-      "url": "https://tv.apple.com/be/movie/een-charlie-brown-kerstmis/umc.cmc.mbxalimrwrtq72wj4h601pyf",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/mRHq_44YSunlpm8otqhA-g/600x900.jpg",
-      "synopsis": "Kerstmis is te commercieel en dus is Charlie Brown depressief. Hij regisseert het kerstspel maar kan hij zijn vrienden die liever dansen aan het acteren krijgen? En lukt het hem de 'perfecte' boom te vinden en de ware betekenis van Kerst te ontdekken?",
-      "publishedAt": null,
+    "movie/sunshine/umc.cmc.kjbya937j82mxlexdhbh3rg1": {
+      "path": "movie/sunshine/umc.cmc.kjbya937j82mxlexdhbh3rg1",
+      "title": "Sunshine",
+      "url": "https://tv.apple.com/be/movie/sunshine/umc.cmc.kjbya937j82mxlexdhbh3rg1",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music/0d/ef/18/mzi.evsmtqka.jpg/600x900.jpg",
+      "synopsis": "In 2057 is de zon stervende. Om de aarde te redden gaat een groep van 6 mannen en 2 vrouwen aan boord van het ruimteschip Icarus II. Hun missie: een bom in de zon plaatsen, zodat deze weer tot leven komt. Nadat ze al het contact met de aarde hebben verloren, begint de angstaanjagende reis...Sunshine is een spectaculaire film vol met actie en adembenemende special effects!",
+      "publishedAt": "2007-04-11",
       "type": "film",
       "genres": [
-        "animatie",
-        "kinderen",
-        "komedie"
+        "sciencefiction",
+        "thriller"
       ],
       "isFree": false,
-      "isAppleOriginal": true,
-      "fingerprint": "movie/een-charlie-brown-kerstmis/umc.cmc.mbxalimrwrtq72wj4h601pyf|Een Charlie Brown Kerstmis|https://is1-ssl.mzstatic.com/image/thumb/mRHq_44YSunlpm8otqhA-g/600x900CA.TVA23C01.jpg|film||animatie|original",
-      "fetchedAt": "2026-12-30T11:21:38.131Z"
+      "isAppleOriginal": false,
+      "fingerprint": "movie/sunshine/umc.cmc.kjbya937j82mxlexdhbh3rg1|Sunshine|https://is1-ssl.mzstatic.com/image/thumb/Ey3eHqXF4kMsNQ873PfI3Q/600x900nr.jpg|film|2007-04-11|sciencefiction,thriller|",
+      "fetchedAt": "2026-12-30T11:21:38.253Z"
     },
     "movie/swan-song/umc.cmc.2u5ulzjcxh7e50uhichjjlsv6": {
       "path": "movie/swan-song/umc.cmc.2u5ulzjcxh7e50uhichjjlsv6",
@@ -1641,22 +1728,23 @@
       "fingerprint": "movie/swan-song/umc.cmc.2u5ulzjcxh7e50uhichjjlsv6|Swan Song|https://is1-ssl.mzstatic.com/image/thumb/kTYw_rDsciyS5LLIorxKQg/600x900CA.TVA23C01.jpg|film|2021-12-17|drama|original",
       "fetchedAt": "2026-12-26T16:16:42.126Z"
     },
-    "movie/het-fluwelen-konijn/umc.cmc.7kjdwwm5m1cnk7t080steajqz": {
-      "path": "movie/het-fluwelen-konijn/umc.cmc.7kjdwwm5m1cnk7t080steajqz",
-      "title": "Het fluwelen konijn",
-      "url": "https://tv.apple.com/be/movie/het-fluwelen-konijn/umc.cmc.7kjdwwm5m1cnk7t080steajqz",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/lI0iH1VJ-yNFHEMW3BnLmg/600x900.jpg",
-      "synopsis": "Gebaseerd op het geliefde, klassieke boek. Wanneer de zevenjarige William met Kerstmis een nieuw lievelingsspeelgoed krijgt, ontmoet hij een levenslange vriend en ontgrendelt hij een wereld vol magie.",
-      "publishedAt": "2023-11-22",
+    "movie/tenzing/umc.cmc.6lic0hhuxkrbem0n29vzjopii": {
+      "path": "movie/tenzing/umc.cmc.6lic0hhuxkrbem0n29vzjopii",
+      "title": "Tenzing",
+      "url": "https://tv.apple.com/be/movie/tenzing/umc.cmc.6lic0hhuxkrbem0n29vzjopii",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/a1dty47eP2ouyeBLLJBAyw/600x900.jpg",
+      "synopsis": "Naar een bijzonder waargebeurd verhaal. Een vastberaden man gaat op een gevaarlijke, nagenoeg onmogelijke, missie om zijn droom te verwezenlijken en de eerste persoon op de top van Mount Everest te worden.",
+      "publishedAt": "2026-10-16",
       "type": "film",
       "genres": [
-        "kinderen",
-        "animatie"
+        "drama",
+        "avontuur",
+        "actie"
       ],
       "isFree": false,
       "isAppleOriginal": true,
-      "fingerprint": "movie/het-fluwelen-konijn/umc.cmc.7kjdwwm5m1cnk7t080steajqz|Het fluwelen konijn|https://is1-ssl.mzstatic.com/image/thumb/lI0iH1VJ-yNFHEMW3BnLmg/600x900CA.TVA23C01.jpg|film|2023-11-22||original",
-      "fetchedAt": "2026-12-30T11:21:38.176Z"
+      "fingerprint": "movie/tenzing/umc.cmc.6lic0hhuxkrbem0n29vzjopii|Tenzing|https://is1-ssl.mzstatic.com/image/thumb/DxQ1P2C15OKnSeuqG3aItw/600x900nr.jpg|film|2026-10-16|drama,avontuur,actie|original",
+      "fetchedAt": "2026-12-30T11:21:38.253Z"
     },
     "movie/tetris/umc.cmc.4evmgcam356pzgxs2l7a18d7b": {
       "path": "movie/tetris/umc.cmc.4evmgcam356pzgxs2l7a18d7b",
@@ -4199,22 +4287,23 @@
       "fingerprint": "show/murderbot/umc.cmc.5owrzntj9v1gpg31wshflud03|Murderbot|https://is1-ssl.mzstatic.com/image/thumb/Wg5_5JuKK_etCRVuMxesMg/600x900CA.TVA23C01.jpg|series|2025-05-16|sciencefiction,actie,komedie|original",
       "fetchedAt": "2026-12-26T16:16:48.085Z"
     },
-    "movie/hannah-waddingham-home-for-christmas/umc.cmc.1mzq8kys0zfx8kl7fmam7kuku": {
-      "path": "movie/hannah-waddingham-home-for-christmas/umc.cmc.1mzq8kys0zfx8kl7fmam7kuku",
-      "title": "Hannah Waddingham: Home for Christmas",
-      "url": "https://tv.apple.com/be/movie/hannah-waddingham-home-for-christmas/umc.cmc.1mzq8kys0zfx8kl7fmam7kuku",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/qHRi2-z3qCzBdFag71peog/600x900.jpg",
-      "synopsis": "Vier de feestdagen met Emmy®-winnares Hannah Waddingham die samen met speciale gasten een muzikaal spektakel neerzet in het London Coliseum.",
-      "publishedAt": "2023-11-22",
-      "type": "film",
+    "show/my-brother-the-minotaur/umc.cmc.2xp2k3if93s921ariv5tlhr1p": {
+      "path": "show/my-brother-the-minotaur/umc.cmc.2xp2k3if93s921ariv5tlhr1p",
+      "title": "My Brother the Minotaur",
+      "url": "https://tv.apple.com/be/show/my-brother-the-minotaur/umc.cmc.2xp2k3if93s921ariv5tlhr1p",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Ahu0MK6D08cDw-rg4m80TQ/600x900.jpg",
+      "synopsis": "Een minotaurus opgevoed door mensen krijgt dromen over zijn mythische verleden en gaat op een groot avontuur, met hulp van zijn broer en vrienden, om te ontdekken wie hij echt is.",
+      "publishedAt": "2026-04-24",
+      "type": "series",
       "genres": [
-        "muziek",
-        "komedie"
+        "animatie",
+        "fantasie",
+        "kinderen"
       ],
       "isFree": false,
       "isAppleOriginal": true,
-      "fingerprint": "movie/hannah-waddingham-home-for-christmas/umc.cmc.1mzq8kys0zfx8kl7fmam7kuku|Hannah Waddingham: Home for Christmas|https://is1-ssl.mzstatic.com/image/thumb/qHRi2-z3qCzBdFag71peog/600x900CA.TVA23C01.jpg|film|2023-11-22||original",
-      "fetchedAt": "2026-12-30T11:21:38.200Z"
+      "fingerprint": "show/my-brother-the-minotaur/umc.cmc.2xp2k3if93s921ariv5tlhr1p|My Brother the Minotaur|https://is1-ssl.mzstatic.com/image/thumb/Ahu0MK6D08cDw-rg4m80TQ/600x900CA.TVA23C01.jpg|series|2026-04-24|animatie,fantasie,kinderen|original",
+      "fetchedAt": "2026-12-30T11:21:38.335Z"
     },
     "show/my-kind-of-country/umc.cmc.k3xdiqrkcoln2fa2ikksndt0": {
       "path": "show/my-kind-of-country/umc.cmc.k3xdiqrkcoln2fa2ikksndt0",
@@ -4484,23 +4573,22 @@
       "fingerprint": "show/pluribus/umc.cmc.37axgovs2yozlyh3c2cmwzlza|Pluribus|https://is1-ssl.mzstatic.com/image/thumb/40JBhZHEKxrCX2RaixIHYg/600x900CA.TVA23C01.jpg|series|2025-11-07|drama,sciencefiction,mysterie|original",
       "fetchedAt": "2026-12-26T16:16:48.720Z"
     },
-    "movie/snoopy-presenteert-nog-12-dagen-tot-kerstmis/umc.cmc.7js98w9pfzw394wpm8da3cuzq": {
-      "path": "movie/snoopy-presenteert-nog-12-dagen-tot-kerstmis/umc.cmc.7js98w9pfzw394wpm8da3cuzq",
-      "title": "Snoopy presenteert: nog 12 dagen tot Kerstmis",
-      "url": "https://tv.apple.com/be/movie/snoopy-presenteert-nog-12-dagen-tot-kerstmis/umc.cmc.7js98w9pfzw394wpm8da3cuzq",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/EFvM_miqW7wbV_KvmIJuzg/600x900.jpg",
-      "synopsis": "Om van de stoutlijst van de Kerstman af te komen, doet Snoopy er alles aan om de allerliefste hond te worden.",
-      "publishedAt": "2026-11-13",
-      "type": "film",
+    "show/prehistoric-planet/umc.cmc.4lh4bmztauvkooqz400akxav": {
+      "path": "show/prehistoric-planet/umc.cmc.4lh4bmztauvkooqz400akxav",
+      "title": "Prehistoric Planet",
+      "url": "https://tv.apple.com/be/show/prehistoric-planet/umc.cmc.4lh4bmztauvkooqz400akxav",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/JpUv5bXYRskYCDBFOzxIYA/600x900.jpg",
+      "synopsis": "Ervaar de wonderen van onze wereld zoals nooit tevoren in deze prachtige serie van Jon Favreau en de producenten van Planet Earth. Reis terug naar een tijd waarin indrukwekkende dinosaurussen en buitengewone wezens het land, de zee en de lucht bevolkten.",
+      "publishedAt": "2022-05-23",
+      "type": "series",
       "genres": [
-        "animatie",
-        "kinderen",
-        "komedie"
+        "documentaire",
+        "geschiedenis"
       ],
       "isFree": false,
       "isAppleOriginal": true,
-      "fingerprint": "movie/snoopy-presenteert-nog-12-dagen-tot-kerstmis/umc.cmc.7js98w9pfzw394wpm8da3cuzq|Snoopy presenteert: nog 12 dagen tot Kerstmis|https://is1-ssl.mzstatic.com/image/thumb/EFvM_miqW7wbV_KvmIJuzg/600x900CA.TVA23C01.jpg|film|2026-11-13|animatie,kinderen,komedie|original",
-      "fetchedAt": "2026-12-30T11:21:38.220Z"
+      "fingerprint": "show/prehistoric-planet/umc.cmc.4lh4bmztauvkooqz400akxav|Prehistoric Planet|https://is1-ssl.mzstatic.com/image/thumb/JpUv5bXYRskYCDBFOzxIYA/600x900CA.TVA23C01.jpg|series|2022-05-23|documentaire,geschiedenis|original",
+      "fetchedAt": "2026-12-30T11:21:38.417Z"
     },
     "show/presumed-innocent/umc.cmc.5hnqrhwtzt3esr7rb1wq2ppvn": {
       "path": "show/presumed-innocent/umc.cmc.5hnqrhwtzt3esr7rb1wq2ppvn",
@@ -4763,23 +4851,23 @@
       "fingerprint": "show/shantaram/umc.cmc.atxsrive40xli3zh3uxjimut|Shantaram|https://is1-ssl.mzstatic.com/image/thumb/ZJfatmmmVVgyGfQ71J6M6Q/600x900CA.TVA23C01.jpg|series|2022-10-14|drama|original",
       "fetchedAt": "2026-12-26T16:16:49.593Z"
     },
-    "movie/night-at-the-museum/umc.cmc.6af6q8820kxoqlv5uvia21a5b": {
-      "path": "movie/night-at-the-museum/umc.cmc.6af6q8820kxoqlv5uvia21a5b",
-      "title": "Night at the Museum",
-      "url": "https://tv.apple.com/be/movie/night-at-the-museum/umc.cmc.6af6q8820kxoqlv5uvia21a5b",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Video118/v4/62/84/a1/6284a172-1fa2-3248-1ed0-b58a5ceae016/pr_source.lsr/600x900.jpg",
-      "synopsis": "In het Natural History Museum komen de tentoonstellingen tot leven.",
-      "publishedAt": "2006-12-22",
-      "type": "film",
+    "show/shape-island/umc.cmc.40xdlw2jijoj95c3a6y2m3738": {
+      "path": "show/shape-island/umc.cmc.40xdlw2jijoj95c3a6y2m3738",
+      "title": "Shape Island",
+      "url": "https://tv.apple.com/be/show/shape-island/umc.cmc.40xdlw2jijoj95c3a6y2m3738",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Qgz_clIobLVi5KXvcBvWWg/600x900.jpg",
+      "synopsis": "Op een betoverend eiland gaan Vierkant, Driehoek en Cirkel op zoek naar avontuur en verbinding en leren ze om te gaan met elkaars verschillen. Naar de internationale bestsellers van Mac Barnett en Jon Klassen.",
+      "publishedAt": "2023-01-20",
+      "type": "series",
       "genres": [
-        "avontuur",
-        "komedie",
-        "fantasie"
+        "kinderen",
+        "animatie",
+        "komedie"
       ],
       "isFree": false,
-      "isAppleOriginal": false,
-      "fingerprint": "movie/night-at-the-museum/umc.cmc.6af6q8820kxoqlv5uvia21a5b|Night at the Museum|https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/59/ed/6b/59ed6b34-a751-b4ef-8003-8ad369eec206/NightAtTheMuseum_BckdrpTall_1680x3636.png/600x900BDT.TVA23D01.jpg|film|2006-12-22|avontuur,komedie,fantasie|",
-      "fetchedAt": "2026-12-30T11:21:38.251Z"
+      "isAppleOriginal": true,
+      "fingerprint": "show/shape-island/umc.cmc.40xdlw2jijoj95c3a6y2m3738|Shape Island|https://is1-ssl.mzstatic.com/image/thumb/Qgz_clIobLVi5KXvcBvWWg/600x900CA.TVA23C01.jpg|series|2023-01-20|kinderen,animatie,komedie|original",
+      "fetchedAt": "2026-12-30T11:21:38.355Z"
     },
     "show/shes-fine/umc.cmc.75jylxcgedi5osq4tqq8y48u3": {
       "path": "show/shes-fine/umc.cmc.75jylxcgedi5osq4tqq8y48u3",
@@ -5763,23 +5851,23 @@
       "fingerprint": "show/the-shrink-next-door/umc.cmc.jov1gljmqnux0i15rbqsoyfk|The Shrink Next Door|https://is1-ssl.mzstatic.com/image/thumb/apF0_yzHeJwMOYzJ6Btdng/600x900CA.TVA23C01.jpg|series|2021-11-12|drama|original",
       "fetchedAt": "2026-12-26T16:16:51.535Z"
     },
-    "movie/tenzing/umc.cmc.6lic0hhuxkrbem0n29vzjopii": {
-      "path": "movie/tenzing/umc.cmc.6lic0hhuxkrbem0n29vzjopii",
-      "title": "Tenzing",
-      "url": "https://tv.apple.com/be/movie/tenzing/umc.cmc.6lic0hhuxkrbem0n29vzjopii",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/a1dty47eP2ouyeBLLJBAyw/600x900.jpg",
-      "synopsis": "Naar een bijzonder waargebeurd verhaal. Een vastberaden man gaat op een gevaarlijke, nagenoeg onmogelijke, missie om zijn droom te verwezenlijken en de eerste persoon op de top van Mount Everest te worden.",
-      "publishedAt": "2026-10-16",
-      "type": "film",
+    "show/the-sisters-grimm/umc.cmc.2hc9ggvxaqddv779k4zupmrw": {
+      "path": "show/the-sisters-grimm/umc.cmc.2hc9ggvxaqddv779k4zupmrw",
+      "title": "The Sisters Grimm",
+      "url": "https://tv.apple.com/be/show/the-sisters-grimm/umc.cmc.2hc9ggvxaqddv779k4zupmrw",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/apqRBbI37fgwxNKFCyJr3A/600x900.jpg",
+      "synopsis": "Een jaar na de mysterieuze verdwijning van hun ouders verhuizen de zusjes Sabrina en Daphne naar een magisch stadje waar sprookjes echt zijn en achter elke hoek geheimen schuilen.",
+      "publishedAt": "2025-10-03",
+      "type": "series",
       "genres": [
-        "drama",
-        "avontuur",
-        "actie"
+        "animatie",
+        "fantasie",
+        "avontuur"
       ],
       "isFree": false,
       "isAppleOriginal": true,
-      "fingerprint": "movie/tenzing/umc.cmc.6lic0hhuxkrbem0n29vzjopii|Tenzing|https://is1-ssl.mzstatic.com/image/thumb/DxQ1P2C15OKnSeuqG3aItw/600x900nr.jpg|film|2026-10-16|drama,avontuur,actie|original",
-      "fetchedAt": "2026-12-30T11:21:38.253Z"
+      "fingerprint": "show/the-sisters-grimm/umc.cmc.2hc9ggvxaqddv779k4zupmrw|The Sisters Grimm|https://is1-ssl.mzstatic.com/image/thumb/apqRBbI37fgwxNKFCyJr3A/600x900CA.TVA23C01.jpg|series|2025-10-03|animatie,fantasie,avontuur|original",
+      "fetchedAt": "2026-12-30T11:21:38.422Z"
     },
     "show/the-studio/umc.cmc.7518algxc4lsoobtsx30dqb52": {
       "path": "show/the-studio/umc.cmc.7518algxc4lsoobtsx30dqb52",
@@ -6213,40 +6301,40 @@
       "fingerprint": "show/wonder-pets-in-the-city/umc.cmc.dsa24wciry96i1e8dcq0b9sm|Wonder Pets: In the City|https://is1-ssl.mzstatic.com/image/thumb/y2n07E1ptzlUPpS-UfaSZg/600x900CA.TVA23C01.jpg|series|2024-12-13|kinderen|original",
       "fetchedAt": "2026-12-26T16:16:52.446Z"
     },
-    "movie/sunshine/umc.cmc.kjbya937j82mxlexdhbh3rg1": {
-      "path": "movie/sunshine/umc.cmc.kjbya937j82mxlexdhbh3rg1",
-      "title": "Sunshine",
-      "url": "https://tv.apple.com/be/movie/sunshine/umc.cmc.kjbya937j82mxlexdhbh3rg1",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music/0d/ef/18/mzi.evsmtqka.jpg/600x900.jpg",
-      "synopsis": "In 2057 is de zon stervende. Om de aarde te redden gaat een groep van 6 mannen en 2 vrouwen aan boord van het ruimteschip Icarus II. Hun missie: een bom in de zon plaatsen, zodat deze weer tot leven komt. Nadat ze al het contact met de aarde hebben verloren, begint de angstaanjagende reis...Sunshine is een spectaculaire film vol met actie en adembenemende special effects!",
-      "publishedAt": "2007-04-11",
-      "type": "film",
-      "genres": [
-        "sciencefiction",
-        "thriller"
-      ],
-      "isFree": false,
-      "isAppleOriginal": false,
-      "fingerprint": "movie/sunshine/umc.cmc.kjbya937j82mxlexdhbh3rg1|Sunshine|https://is1-ssl.mzstatic.com/image/thumb/Ey3eHqXF4kMsNQ873PfI3Q/600x900nr.jpg|film|2007-04-11|sciencefiction,thriller|",
-      "fetchedAt": "2026-12-30T11:21:38.253Z"
-    },
-    "show/my-brother-the-minotaur/umc.cmc.2xp2k3if93s921ariv5tlhr1p": {
-      "path": "show/my-brother-the-minotaur/umc.cmc.2xp2k3if93s921ariv5tlhr1p",
-      "title": "My Brother the Minotaur",
-      "url": "https://tv.apple.com/be/show/my-brother-the-minotaur/umc.cmc.2xp2k3if93s921ariv5tlhr1p",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Ahu0MK6D08cDw-rg4m80TQ/600x900.jpg",
-      "synopsis": "Een minotaurus opgevoed door mensen krijgt dromen over zijn mythische verleden en gaat op een groot avontuur, met hulp van zijn broer en vrienden, om te ontdekken wie hij echt is.",
-      "publishedAt": "2026-04-24",
+    "show/wondla/umc.cmc.2ghd8ombh4fd37rfs27ivfa94": {
+      "path": "show/wondla/umc.cmc.2ghd8ombh4fd37rfs27ivfa94",
+      "title": "WondLa",
+      "url": "https://tv.apple.com/be/show/wondla/umc.cmc.2ghd8ombh4fd37rfs27ivfa94",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/UQTdv_EAhBdJ72Cvuz4eNQ/600x900.jpg",
+      "synopsis": "Als ze moet vluchten uit haar ondergrondse bunker naar het aardoppervlak ontdekt Eva een wereld die haar versteld doet staan. Tijdens haar reis over verraderlijk terrein en langs onbekende beschavingen probeert Eva de ultieme vraag te beantwoorden: Is ze de laatste mens?",
+      "publishedAt": "2024-06-28",
       "type": "series",
       "genres": [
         "animatie",
         "fantasie",
-        "kinderen"
+        "avontuur"
       ],
       "isFree": false,
       "isAppleOriginal": true,
-      "fingerprint": "show/my-brother-the-minotaur/umc.cmc.2xp2k3if93s921ariv5tlhr1p|My Brother the Minotaur|https://is1-ssl.mzstatic.com/image/thumb/Ahu0MK6D08cDw-rg4m80TQ/600x900CA.TVA23C01.jpg|series|2026-04-24|animatie,fantasie,kinderen|original",
-      "fetchedAt": "2026-12-30T11:21:38.335Z"
+      "fingerprint": "show/wondla/umc.cmc.2ghd8ombh4fd37rfs27ivfa94|WondLa|https://is1-ssl.mzstatic.com/image/thumb/UQTdv_EAhBdJ72Cvuz4eNQ/600x900CA.TVA23C01.jpg|series|2024-06-28|animatie,fantasie,avontuur|original",
+      "fetchedAt": "2026-12-30T11:21:38.363Z"
+    },
+    "show/yo-gabba-gabbaland/umc.cmc.6a8qdw6e76cba2l0rkgzfbocl": {
+      "path": "show/yo-gabba-gabbaland/umc.cmc.6a8qdw6e76cba2l0rkgzfbocl",
+      "title": "Yo Gabba GabbaLand!",
+      "url": "https://tv.apple.com/be/show/yo-gabba-gabbaland/umc.cmc.6a8qdw6e76cba2l0rkgzfbocl",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/igKOQWTmJbG-r4ROLJfRRQ/600x900.jpg",
+      "synopsis": "Step inside a fantastic land of fun and imagination with Kammy Kam and her beloved friends! Through music and magic, they learn about their world and unlock limitless wonder.",
+      "publishedAt": "2024-08-09",
+      "type": "series",
+      "genres": [
+        "kinderen",
+        "muziek"
+      ],
+      "isFree": false,
+      "isAppleOriginal": true,
+      "fingerprint": "show/yo-gabba-gabbaland/umc.cmc.6a8qdw6e76cba2l0rkgzfbocl|Yo Gabba GabbaLand!|https://is1-ssl.mzstatic.com/image/thumb/igKOQWTmJbG-r4ROLJfRRQ/600x900CA.TVA23C01.jpg|series|2024-08-09|kinderen,muziek|original",
+      "fetchedAt": "2026-12-30T11:21:38.444Z"
     },
     "show/your-friends--neighbors/umc.cmc.74o37kzay0yuuub8iumddjsg": {
       "path": "show/your-friends--neighbors/umc.cmc.74o37kzay0yuuub8iumddjsg",
@@ -6281,94 +6369,6 @@
       "isAppleOriginal": true,
       "fingerprint": "show/zenumagier/umc.cmc.ym2z4w07kwsi1wywwxtyckr|||series|||original",
       "fetchedAt": "2026-12-26T16:16:52.670Z"
-    },
-    "show/shape-island/umc.cmc.40xdlw2jijoj95c3a6y2m3738": {
-      "path": "show/shape-island/umc.cmc.40xdlw2jijoj95c3a6y2m3738",
-      "title": "Shape Island",
-      "url": "https://tv.apple.com/be/show/shape-island/umc.cmc.40xdlw2jijoj95c3a6y2m3738",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Qgz_clIobLVi5KXvcBvWWg/600x900.jpg",
-      "synopsis": "Op een betoverend eiland gaan Vierkant, Driehoek en Cirkel op zoek naar avontuur en verbinding en leren ze om te gaan met elkaars verschillen. Naar de internationale bestsellers van Mac Barnett en Jon Klassen.",
-      "publishedAt": "2023-01-20",
-      "type": "series",
-      "genres": [
-        "kinderen",
-        "animatie",
-        "komedie"
-      ],
-      "isFree": false,
-      "isAppleOriginal": true,
-      "fingerprint": "show/shape-island/umc.cmc.40xdlw2jijoj95c3a6y2m3738|Shape Island|https://is1-ssl.mzstatic.com/image/thumb/Qgz_clIobLVi5KXvcBvWWg/600x900CA.TVA23C01.jpg|series|2023-01-20|kinderen,animatie,komedie|original",
-      "fetchedAt": "2026-12-30T11:21:38.355Z"
-    },
-    "show/wondla/umc.cmc.2ghd8ombh4fd37rfs27ivfa94": {
-      "path": "show/wondla/umc.cmc.2ghd8ombh4fd37rfs27ivfa94",
-      "title": "WondLa",
-      "url": "https://tv.apple.com/be/show/wondla/umc.cmc.2ghd8ombh4fd37rfs27ivfa94",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/UQTdv_EAhBdJ72Cvuz4eNQ/600x900.jpg",
-      "synopsis": "Als ze moet vluchten uit haar ondergrondse bunker naar het aardoppervlak ontdekt Eva een wereld die haar versteld doet staan. Tijdens haar reis over verraderlijk terrein en langs onbekende beschavingen probeert Eva de ultieme vraag te beantwoorden: Is ze de laatste mens?",
-      "publishedAt": "2024-06-28",
-      "type": "series",
-      "genres": [
-        "animatie",
-        "fantasie",
-        "avontuur"
-      ],
-      "isFree": false,
-      "isAppleOriginal": true,
-      "fingerprint": "show/wondla/umc.cmc.2ghd8ombh4fd37rfs27ivfa94|WondLa|https://is1-ssl.mzstatic.com/image/thumb/UQTdv_EAhBdJ72Cvuz4eNQ/600x900CA.TVA23C01.jpg|series|2024-06-28|animatie,fantasie,avontuur|original",
-      "fetchedAt": "2026-12-30T11:21:38.363Z"
-    },
-    "show/prehistoric-planet/umc.cmc.4lh4bmztauvkooqz400akxav": {
-      "path": "show/prehistoric-planet/umc.cmc.4lh4bmztauvkooqz400akxav",
-      "title": "Prehistoric Planet",
-      "url": "https://tv.apple.com/be/show/prehistoric-planet/umc.cmc.4lh4bmztauvkooqz400akxav",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/JpUv5bXYRskYCDBFOzxIYA/600x900.jpg",
-      "synopsis": "Ervaar de wonderen van onze wereld zoals nooit tevoren in deze prachtige serie van Jon Favreau en de producenten van Planet Earth. Reis terug naar een tijd waarin indrukwekkende dinosaurussen en buitengewone wezens het land, de zee en de lucht bevolkten.",
-      "publishedAt": "2022-05-23",
-      "type": "series",
-      "genres": [
-        "documentaire",
-        "geschiedenis"
-      ],
-      "isFree": false,
-      "isAppleOriginal": true,
-      "fingerprint": "show/prehistoric-planet/umc.cmc.4lh4bmztauvkooqz400akxav|Prehistoric Planet|https://is1-ssl.mzstatic.com/image/thumb/JpUv5bXYRskYCDBFOzxIYA/600x900CA.TVA23C01.jpg|series|2022-05-23|documentaire,geschiedenis|original",
-      "fetchedAt": "2026-12-30T11:21:38.417Z"
-    },
-    "show/the-sisters-grimm/umc.cmc.2hc9ggvxaqddv779k4zupmrw": {
-      "path": "show/the-sisters-grimm/umc.cmc.2hc9ggvxaqddv779k4zupmrw",
-      "title": "The Sisters Grimm",
-      "url": "https://tv.apple.com/be/show/the-sisters-grimm/umc.cmc.2hc9ggvxaqddv779k4zupmrw",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/apqRBbI37fgwxNKFCyJr3A/600x900.jpg",
-      "synopsis": "Een jaar na de mysterieuze verdwijning van hun ouders verhuizen de zusjes Sabrina en Daphne naar een magisch stadje waar sprookjes echt zijn en achter elke hoek geheimen schuilen.",
-      "publishedAt": "2025-10-03",
-      "type": "series",
-      "genres": [
-        "animatie",
-        "fantasie",
-        "avontuur"
-      ],
-      "isFree": false,
-      "isAppleOriginal": true,
-      "fingerprint": "show/the-sisters-grimm/umc.cmc.2hc9ggvxaqddv779k4zupmrw|The Sisters Grimm|https://is1-ssl.mzstatic.com/image/thumb/apqRBbI37fgwxNKFCyJr3A/600x900CA.TVA23C01.jpg|series|2025-10-03|animatie,fantasie,avontuur|original",
-      "fetchedAt": "2026-12-30T11:21:38.422Z"
-    },
-    "show/yo-gabba-gabbaland/umc.cmc.6a8qdw6e76cba2l0rkgzfbocl": {
-      "path": "show/yo-gabba-gabbaland/umc.cmc.6a8qdw6e76cba2l0rkgzfbocl",
-      "title": "Yo Gabba GabbaLand!",
-      "url": "https://tv.apple.com/be/show/yo-gabba-gabbaland/umc.cmc.6a8qdw6e76cba2l0rkgzfbocl",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/igKOQWTmJbG-r4ROLJfRRQ/600x900.jpg",
-      "synopsis": "Step inside a fantastic land of fun and imagination with Kammy Kam and her beloved friends! Through music and magic, they learn about their world and unlock limitless wonder.",
-      "publishedAt": "2024-08-09",
-      "type": "series",
-      "genres": [
-        "kinderen",
-        "muziek"
-      ],
-      "isFree": false,
-      "isAppleOriginal": true,
-      "fingerprint": "show/yo-gabba-gabbaland/umc.cmc.6a8qdw6e76cba2l0rkgzfbocl|Yo Gabba GabbaLand!|https://is1-ssl.mzstatic.com/image/thumb/igKOQWTmJbG-r4ROLJfRRQ/600x900CA.TVA23C01.jpg|series|2024-08-09|kinderen,muziek|original",
-      "fetchedAt": "2026-12-30T11:21:38.444Z"
     }
   },
   "skippedPages": {}

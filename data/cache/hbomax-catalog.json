@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-30T11:21:24.712Z",
+  "generatedAt": "2026-12-30T14:57:55.141Z",
   "mode": "incremental",
   "listed": 1533,
-  "fetched": 3,
-  "reused": 1530,
+  "fetched": 0,
+  "reused": 1533,
   "skipped": 0,
   "programs": {
     "movie/0027ade1-142b-4b46-8a66-4b8fbcae25af": {
@@ -1703,6 +1703,24 @@
       "isFree": false,
       "fingerprint": "movie/25768909-39b8-4cb2-a39f-e059460f7add|Harry Potter en de Orde van de Feniks|Feature|25768909-39b8-4cb2-a39f-e059460f7add",
       "fetchedAt": "2026-12-26T16:15:45.449Z"
+    },
+    "movie/259d9164-eabc-446b-8224-396a154160fa": {
+      "path": "movie/259d9164-eabc-446b-8224-396a154160fa",
+      "title": "Het monster van Parijs",
+      "url": "https://www.hbomax.com/be/nl/movie/259d9164-eabc-446b-8224-396a154160fa",
+      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/259d9164-eabc-446b-8224-396a154160fa/301d5e3a-fa04-11f1-a95a-02ffc4020f4d.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
+      "synopsis": "In een geheimzinnige tuin woont een bijzonder monster dat onverwacht verliefd wordt op een jonge, talentvolle zangeres.",
+      "publishedAt": "2011-08-28",
+      "type": "film",
+      "genres": [
+        "kinderen",
+        "familie",
+        "animatie"
+      ],
+      "hbomaxId": "259d9164-eabc-446b-8224-396a154160fa",
+      "isFree": false,
+      "fingerprint": "movie/259d9164-eabc-446b-8224-396a154160fa|Het monster van Parijs|Feature|259d9164-eabc-446b-8224-396a154160fa",
+      "fetchedAt": "2026-12-30T11:21:24.518Z"
     },
     "movie/25d1b944-b245-4857-b0d9-b11b1f5ed3d3": {
       "path": "movie/25d1b944-b245-4857-b0d9-b11b1f5ed3d3",
@@ -10847,6 +10865,24 @@
       "fingerprint": "movie/e2c13d86-8375-43cc-a94f-3d1bf79314f6|Into the Shark Bite|Feature|e2c13d86-8375-43cc-a94f-3d1bf79314f6",
       "fetchedAt": "2026-12-26T16:18:39.823Z"
     },
+    "movie/e35cb3d3-8720-484d-b231-51a1cf628283": {
+      "path": "movie/e35cb3d3-8720-484d-b231-51a1cf628283",
+      "title": "Innerspace",
+      "url": "https://www.hbomax.com/be/nl/movie/e35cb3d3-8720-484d-b231-51a1cf628283",
+      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/e35cb3d3-8720-484d-b231-51a1cf628283/afe47278-48d6-11ef-96ad-02805d6a02df?host=wbd-images.prod-vod.h264.io&partner=beamcom",
+      "synopsis": "De geheime test van een miniaturisatieproces gaat mis als spionnen de technologie stelen en de bestuurder van ‘s werelds eerste toestel op molecuulformaat per ongeluk in een ader wordt gespoten bij een supermarktmedewerker met hypochondrie.",
+      "publishedAt": "1987-01-01",
+      "type": "film",
+      "genres": [
+        "komedie",
+        "sciencefiction",
+        "fantasie"
+      ],
+      "hbomaxId": "e35cb3d3-8720-484d-b231-51a1cf628283",
+      "isFree": false,
+      "fingerprint": "movie/e35cb3d3-8720-484d-b231-51a1cf628283|Innerspace|Feature|e35cb3d3-8720-484d-b231-51a1cf628283",
+      "fetchedAt": "2026-12-30T11:21:24.709Z"
+    },
     "movie/e37195fe-c232-4ba0-bb9e-c4004279b6fa": {
       "path": "movie/e37195fe-c232-4ba0-bb9e-c4004279b6fa",
       "title": "Joker",
@@ -13618,6 +13654,22 @@
       "isFree": false,
       "fingerprint": "show/1a76c9d9-5aaa-4254-91c3-b1b639301022|The Shivering Truth|Series|1a76c9d9-5aaa-4254-91c3-b1b639301022",
       "fetchedAt": "2026-12-26T16:19:35.741Z"
+    },
+    "show/1b51ab9f-a4b1-4e68-85b8-6a650757c574": {
+      "path": "show/1b51ab9f-a4b1-4e68-85b8-6a650757c574",
+      "title": "Secret Life of a Vegas Casino",
+      "url": "https://www.hbomax.com/be/nl/show/1b51ab9f-a4b1-4e68-85b8-6a650757c574",
+      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/1b51ab9f-a4b1-4e68-85b8-6a650757c574/850affc1-0539-4f3d-8d82-73da33ccb808.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
+      "synopsis": "Een unieke blik achter de schermen van Vegas: het team van casino Golden Nugget krijgt te maken met torenhoge eisen en wangedrag.",
+      "publishedAt": "2026-01-01",
+      "type": "series",
+      "genres": [
+        "reality"
+      ],
+      "hbomaxId": "1b51ab9f-a4b1-4e68-85b8-6a650757c574",
+      "isFree": false,
+      "fingerprint": "show/1b51ab9f-a4b1-4e68-85b8-6a650757c574|Secret Life of a Vegas Casino|Series|1b51ab9f-a4b1-4e68-85b8-6a650757c574",
+      "fetchedAt": "2026-12-30T11:21:24.449Z"
     },
     "show/1b9b93c6-1326-4163-8968-33e46369ca76": {
       "path": "show/1b9b93c6-1326-4163-8968-33e46369ca76",
@@ -26287,58 +26339,6 @@
       "isFree": false,
       "fingerprint": "show/fff09eaf-17c3-446b-be32-8a0d47e4ccf1|Tijd voor Avontuur|Series|fff09eaf-17c3-446b-be32-8a0d47e4ccf1",
       "fetchedAt": "2026-12-26T16:24:22.286Z"
-    },
-    "show/1b51ab9f-a4b1-4e68-85b8-6a650757c574": {
-      "path": "show/1b51ab9f-a4b1-4e68-85b8-6a650757c574",
-      "title": "Secret Life of a Vegas Casino",
-      "url": "https://www.hbomax.com/be/nl/show/1b51ab9f-a4b1-4e68-85b8-6a650757c574",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/1b51ab9f-a4b1-4e68-85b8-6a650757c574/850affc1-0539-4f3d-8d82-73da33ccb808.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een unieke blik achter de schermen van Vegas: het team van casino Golden Nugget krijgt te maken met torenhoge eisen en wangedrag.",
-      "publishedAt": "2026-01-01",
-      "type": "series",
-      "genres": [
-        "reality"
-      ],
-      "hbomaxId": "1b51ab9f-a4b1-4e68-85b8-6a650757c574",
-      "isFree": false,
-      "fingerprint": "show/1b51ab9f-a4b1-4e68-85b8-6a650757c574|Secret Life of a Vegas Casino|Series|1b51ab9f-a4b1-4e68-85b8-6a650757c574",
-      "fetchedAt": "2026-12-30T11:21:24.449Z"
-    },
-    "movie/259d9164-eabc-446b-8224-396a154160fa": {
-      "path": "movie/259d9164-eabc-446b-8224-396a154160fa",
-      "title": "Het monster van Parijs",
-      "url": "https://www.hbomax.com/be/nl/movie/259d9164-eabc-446b-8224-396a154160fa",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/259d9164-eabc-446b-8224-396a154160fa/301d5e3a-fa04-11f1-a95a-02ffc4020f4d.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "In een geheimzinnige tuin woont een bijzonder monster dat onverwacht verliefd wordt op een jonge, talentvolle zangeres.",
-      "publishedAt": "2011-08-28",
-      "type": "film",
-      "genres": [
-        "kinderen",
-        "familie",
-        "animatie"
-      ],
-      "hbomaxId": "259d9164-eabc-446b-8224-396a154160fa",
-      "isFree": false,
-      "fingerprint": "movie/259d9164-eabc-446b-8224-396a154160fa|Het monster van Parijs|Feature|259d9164-eabc-446b-8224-396a154160fa",
-      "fetchedAt": "2026-12-30T11:21:24.518Z"
-    },
-    "movie/e35cb3d3-8720-484d-b231-51a1cf628283": {
-      "path": "movie/e35cb3d3-8720-484d-b231-51a1cf628283",
-      "title": "Innerspace",
-      "url": "https://www.hbomax.com/be/nl/movie/e35cb3d3-8720-484d-b231-51a1cf628283",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/e35cb3d3-8720-484d-b231-51a1cf628283/afe47278-48d6-11ef-96ad-02805d6a02df?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "De geheime test van een miniaturisatieproces gaat mis als spionnen de technologie stelen en de bestuurder van ‘s werelds eerste toestel op molecuulformaat per ongeluk in een ader wordt gespoten bij een supermarktmedewerker met hypochondrie.",
-      "publishedAt": "1987-01-01",
-      "type": "film",
-      "genres": [
-        "komedie",
-        "sciencefiction",
-        "fantasie"
-      ],
-      "hbomaxId": "e35cb3d3-8720-484d-b231-51a1cf628283",
-      "isFree": false,
-      "fingerprint": "movie/e35cb3d3-8720-484d-b231-51a1cf628283|Innerspace|Feature|e35cb3d3-8720-484d-b231-51a1cf628283",
-      "fetchedAt": "2026-12-30T11:21:24.709Z"
     }
   },
   "skippedPages": {}

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-30T11:25:16.390Z",
+  "generatedAt": "2026-12-30T15:01:45.302Z",
   "mode": "incremental",
   "listed": 3812,
-  "fetched": 2,
-  "reused": 3810,
+  "fetched": 0,
+  "reused": 3812,
   "skipped": 0,
   "programs": {
     "entity-0007d7a0-2515-411e-9294-2de6a7b8d00e": {
@@ -12391,6 +12391,24 @@
       "fingerprint": "entity-30c7bfa8-63f8-4bfe-b257-e64fa816c8da|https://www.disneyplus.com/nl-be/browse/entity-30c7bfa8-63f8-4bfe-b257-e64fa816c8da",
       "fetchedAt": "2026-12-26T20:34:11.436Z"
     },
+    "entity-30c8620e-3c9b-42ae-8022-c8c6a7861426": {
+      "id": "entity-30c8620e-3c9b-42ae-8022-c8c6a7861426",
+      "path": "entity-30c8620e-3c9b-42ae-8022-c8c6a7861426",
+      "title": "Star Wars: Starfighter",
+      "url": "https://www.disneyplus.com/nl-be/browse/entity-30c8620e-3c9b-42ae-8022-c8c6a7861426",
+      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/01a210d1-7f15-7ce1-a9e8-889b2bb0d290/compose?aspectRatio=0.71&format=webp&width=600",
+      "synopsis": "Bereid je voor op \"Star Wars: Starfighter\", exclusief in de bioscoop 2027.",
+      "publishedAt": null,
+      "type": "film",
+      "genres": [
+        "actie",
+        "avontuur",
+        "sciencefiction"
+      ],
+      "isFree": false,
+      "fingerprint": "entity-30c8620e-3c9b-42ae-8022-c8c6a7861426|https://www.disneyplus.com/nl-be/browse/entity-30c8620e-3c9b-42ae-8022-c8c6a7861426",
+      "fetchedAt": "2026-12-30T11:25:15.970Z"
+    },
     "entity-30ca809c-941f-4f65-aabf-d542a790daf3": {
       "id": "entity-30ca809c-941f-4f65-aabf-d542a790daf3",
       "path": "entity-30ca809c-941f-4f65-aabf-d542a790daf3",
@@ -19163,6 +19181,26 @@
       "isFree": false,
       "fingerprint": "entity-4bad153d-91d0-4848-b665-2fa64708d257|https://www.disneyplus.com/nl-be/browse/entity-4bad153d-91d0-4848-b665-2fa64708d257",
       "fetchedAt": "2026-12-26T20:35:21.062Z"
+    },
+    "entity-4baef481-cf49-429f-99f4-78f8fc9d377b": {
+      "id": "entity-4baef481-cf49-429f-99f4-78f8fc9d377b",
+      "path": "entity-4baef481-cf49-429f-99f4-78f8fc9d377b",
+      "title": "BULLET/BULLET",
+      "url": "https://www.disneyplus.com/nl-be/browse/entity-4baef481-cf49-429f-99f4-78f8fc9d377b",
+      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/03f231e0-6cf0-4628-b209-1b002a2e3928/compose?aspectRatio=0.71&format=webp&width=600",
+      "synopsis": "In de nabije toekomst is de wereld ingestort en in een woestenij veranderd. Armoede dwingt mensen om zich staande te houden met de restanten van vroegere beschavingen. Gear werkt in een tweedehandswinkel en spoort gestolen spullen op met Qu-0213, een robot met vier persoonlijkheden, en Witte Beer, een gokker. Op een dag krijgt Gear een unieke opdracht: samen met zijn vrienden moet hij een belangrijk object stelen. Al snel moeten ze het tegen huurmoordenaars opnemen en raken ze betrokken bij bloedstollende achtervolgingen en hevige gevechten. Wat Gear en zijn vrienden niet weten, is dat het doo",
+      "publishedAt": "2025-01-01",
+      "type": "series",
+      "genres": [
+        "actie",
+        "avontuur",
+        "animatie",
+        "sciencefiction",
+        "misdaad"
+      ],
+      "isFree": false,
+      "fingerprint": "entity-4baef481-cf49-429f-99f4-78f8fc9d377b|https://www.disneyplus.com/nl-be/browse/entity-4baef481-cf49-429f-99f4-78f8fc9d377b",
+      "fetchedAt": "2026-12-30T11:25:16.382Z"
     },
     "entity-4c195dac-ff91-40ab-b7eb-8ac4bd580631": {
       "id": "entity-4c195dac-ff91-40ab-b7eb-8ac4bd580631",
@@ -64805,44 +64843,6 @@
       "isFree": false,
       "fingerprint": "entity-ffef9dd4-c116-4bdb-9e76-a7ea41ad95cf|https://www.disneyplus.com/nl-be/browse/entity-ffef9dd4-c116-4bdb-9e76-a7ea41ad95cf",
       "fetchedAt": "2026-12-26T20:43:28.390Z"
-    },
-    "entity-30c8620e-3c9b-42ae-8022-c8c6a7861426": {
-      "id": "entity-30c8620e-3c9b-42ae-8022-c8c6a7861426",
-      "path": "entity-30c8620e-3c9b-42ae-8022-c8c6a7861426",
-      "title": "Star Wars: Starfighter",
-      "url": "https://www.disneyplus.com/nl-be/browse/entity-30c8620e-3c9b-42ae-8022-c8c6a7861426",
-      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/01a210d1-7f15-7ce1-a9e8-889b2bb0d290/compose?aspectRatio=0.71&format=webp&width=600",
-      "synopsis": "Bereid je voor op \"Star Wars: Starfighter\", exclusief in de bioscoop 2027.",
-      "publishedAt": null,
-      "type": "film",
-      "genres": [
-        "actie",
-        "avontuur",
-        "sciencefiction"
-      ],
-      "isFree": false,
-      "fingerprint": "entity-30c8620e-3c9b-42ae-8022-c8c6a7861426|https://www.disneyplus.com/nl-be/browse/entity-30c8620e-3c9b-42ae-8022-c8c6a7861426",
-      "fetchedAt": "2026-12-30T11:25:15.970Z"
-    },
-    "entity-4baef481-cf49-429f-99f4-78f8fc9d377b": {
-      "id": "entity-4baef481-cf49-429f-99f4-78f8fc9d377b",
-      "path": "entity-4baef481-cf49-429f-99f4-78f8fc9d377b",
-      "title": "BULLET/BULLET",
-      "url": "https://www.disneyplus.com/nl-be/browse/entity-4baef481-cf49-429f-99f4-78f8fc9d377b",
-      "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/03f231e0-6cf0-4628-b209-1b002a2e3928/compose?aspectRatio=0.71&format=webp&width=600",
-      "synopsis": "In de nabije toekomst is de wereld ingestort en in een woestenij veranderd. Armoede dwingt mensen om zich staande te houden met de restanten van vroegere beschavingen. Gear werkt in een tweedehandswinkel en spoort gestolen spullen op met Qu-0213, een robot met vier persoonlijkheden, en Witte Beer, een gokker. Op een dag krijgt Gear een unieke opdracht: samen met zijn vrienden moet hij een belangrijk object stelen. Al snel moeten ze het tegen huurmoordenaars opnemen en raken ze betrokken bij bloedstollende achtervolgingen en hevige gevechten. Wat Gear en zijn vrienden niet weten, is dat het doo",
-      "publishedAt": "2025-01-01",
-      "type": "series",
-      "genres": [
-        "actie",
-        "avontuur",
-        "animatie",
-        "sciencefiction",
-        "misdaad"
-      ],
-      "isFree": false,
-      "fingerprint": "entity-4baef481-cf49-429f-99f4-78f8fc9d377b|https://www.disneyplus.com/nl-be/browse/entity-4baef481-cf49-429f-99f4-78f8fc9d377b",
-      "fetchedAt": "2026-12-30T11:25:16.382Z"
     }
   },
   "skippedPages": {}
