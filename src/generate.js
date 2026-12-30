@@ -1,6 +1,7 @@
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { buildSections } from "./sections.js";
+import { buildSections, weeklyNewFilmSeries } from "./sections.js";
+import { WEEK_PROVIDERS, absoluteUrl, jsonLdScript, robotsTxt, sitemapXml, titlePageSeo, weekPageSeo } from "./seo.js";
 import { readJson } from "./lib/http.js";
 import { brusselsDate, brusselsHour, daysAgo, escapeHtml, formatDate, formatWhen, slugify } from "./lib/text.js";
 import { isInactiveShow } from "./lib/cadence.js";
@@ -60,6 +61,8 @@ async function main() {
   await mkdir(resolve(dist, "podcast"), { recursive: true });
   await rm(resolve(dist, "kanaal"), { recursive: true, force: true });
   await mkdir(resolve(dist, "kanaal"), { recursive: true });
+  await rm(resolve(dist, "nieuw"), { recursive: true, force: true });
+  await mkdir(resolve(dist, "nieuw"), { recursive: true });
   await cp(resolve(root, "public"), dist, { recursive: true });
   await writeFile(resolve(dist, "catalog.json"), JSON.stringify({
     generatedAt: catalog.generatedAt,
@@ -75,12 +78,15 @@ async function main() {
     resolve(dist, "index.html"),
     layout({
       title: "KijkWaar — Alles wat je kan kijken. Op één plek.",
+      description: "KijkWaar toont waar je series, films, tv en online programma's kan kijken in België.",
+      canonical: "",
       nav: "home",
       body: `
         ${heroHtml(hero, "")}
-        <div id="zoekresultaten" class="grid grid-mixed" hidden></div>
+        <div id="zoekresultaten" class="zoekresultaten" hidden></div>
         <div id="home-inhoud">
         ${homeSections.map((section) => (section.id === "vanavond" ? tonightRowHtml(section, "") : rowHtml(section, ""))).join("\n")}
+        ${weekHomeHtml("")}
         </div>
       `,
       providers,
@@ -100,6 +106,8 @@ async function main() {
     resolve(dist, "series.html"),
     layout({
       title: "Series — KijkWaar",
+      description: "Zoek waar je series kan kijken in België, per dienst.",
+      canonical: "series.html",
       nav: "series",
       body: `${pageHead("Series", { search: { scope: "series", placeholder: "Zoek een serie" } })}
         ${genreFilterHtml(series)}
@@ -113,6 +121,8 @@ async function main() {
     resolve(dist, "films.html"),
     layout({
       title: "Films — KijkWaar",
+      description: "Zoek waar je films kan kijken in België, per dienst.",
+      canonical: "films.html",
       nav: "films",
       body: `${pageHead("Films", { search: { scope: "film", placeholder: "Zoek een film" } })}
         ${genreFilterHtml(films)}
@@ -220,7 +230,7 @@ async function main() {
       title: "Zoeken — KijkWaar",
       nav: "",
       body: `<section class="page-head"><h1>Zoeken</h1></section>
-        <div id="zoekresultaten" class="grid grid-mixed" hidden></div>`,
+        <div id="zoekresultaten" class="zoekresultaten" hidden></div>`,
       providers,
       statusById,
       searchOpen: true,
@@ -255,11 +265,62 @@ async function main() {
     );
   }
 
+  const weekly = weeklyNewFilmSeries(catalog);
+  const weekCounts = [];
+  for (const provider of WEEK_PROVIDERS) {
+    const items = weekly.filter((title) => title.providers?.some((id) => provider.match.includes(id)));
+    const shown = items.slice(0, 96);
+    weekCounts.push({ provider, count: items.length });
+    const seo = weekPageSeo(provider);
+    await writeFile(
+      resolve(dist, "nieuw", `${provider.id}.html`),
+      layout({
+        title: seo.pageTitle,
+        description: seo.description,
+        canonical: seo.canonical,
+        jsonLd: seo.jsonLd,
+        nav: "",
+        serviceFilter: false,
+        body: `${pageHead(`Nieuw deze week op ${provider.name}`)}
+          <p class="seo-links">${escapeHtml(seo.description)}${items.length > shown.length ? ` De ${shown.length} recentste titels.` : ""}</p>
+          ${
+            shown.length
+              ? gridHtml(shown, "../", "mixed")
+              : `<p class="empty">Deze week zijn er geen nieuwe films of series op ${escapeHtml(provider.name)}.</p>`
+          }`,
+        providers,
+        statusById,
+        base: "../",
+      }),
+    );
+  }
+
+  await writeFile(
+    resolve(dist, "nieuw.html"),
+    layout({
+      title: "Nieuw deze week — KijkWaar",
+      description: "Nieuw deze week op Netflix, Streamz, Disney+ en de andere gevolgde diensten in België.",
+      canonical: "nieuw.html",
+      nav: "",
+      body: `<section class="page-head"><h1>Nieuw deze week</h1><p>Films en series die deze week nieuw zijn per dienst.</p></section>
+        <ul class="nieuw-index">${weekCounts
+          .map(({ provider, count }) => `<li><a href="nieuw/${escapeHtml(provider.id)}.html">Nieuw deze week op ${escapeHtml(provider.name)}</a> <span>${count}</span></li>`)
+          .join("")}</ul>`,
+      providers,
+      statusById,
+    }),
+  );
+
   for (const title of catalog.titles) {
+    const seo = title.type === "film" || title.type === "series" ? titlePageSeo(title, PROVIDER_LABELS) : null;
     await writeFile(
       resolve(dist, "titel", `${title.slug}.html`),
       layout({
-        title: `${title.title} — KijkWaar`,
+        title: seo?.pageTitle || `${title.title} — KijkWaar`,
+        description: seo?.description,
+        canonical: seo?.canonical || `titel/${title.slug}.html`,
+        image: seo?.image,
+        jsonLd: seo?.jsonLd,
         nav: titleNav(title.type),
         body: titleHtml(title, "../"),
         providers,
@@ -285,12 +346,29 @@ async function main() {
     resolve(dist, "admin.html"),
     layout({
       title: "Admin — KijkWaar",
+      robots: "noindex,nofollow",
       nav: "",
       body: adminHtml(catalog, buildMs, report, providers),
       providers,
       statusById,
     }),
   );
+
+  const lastmod = String(catalog.generatedAt || "").slice(0, 10);
+  const filmSeries = catalog.titles.filter((title) => title.type === "film" || title.type === "series");
+  await writeFile(
+    resolve(dist, "sitemap.xml"),
+    sitemapXml([
+      { path: "", lastmod },
+      { path: "films.html", lastmod },
+      { path: "series.html", lastmod },
+      { path: "nieuw.html", lastmod },
+      { path: "diensten.html", lastmod },
+      ...WEEK_PROVIDERS.map((provider) => ({ path: `nieuw/${provider.id}.html`, lastmod })),
+      ...filmSeries.map((title) => ({ path: `titel/${title.slug}.html`, lastmod })),
+    ]),
+  );
+  await writeFile(resolve(dist, "robots.txt"), robotsTxt());
 
   console.log(`Tijd site bouwen: ${formatDuration(buildMs)}`);
   console.log(`Site gebouwd in dist/ (${catalog.titles.length} titels, ${sections.length} secties)`);
@@ -427,6 +505,21 @@ function genreFilterHtml(titles) {
     </div>`;
 }
 
+function weekHomeHtml(base) {
+  return `<section class="week-home" aria-labelledby="week-home-titel">
+    <div class="row-head">
+      <h2 id="week-home-titel">Nieuw deze week</h2>
+      <a href="${base}nieuw.html">Alle diensten</a>
+    </div>
+    <ul class="week-home-grid">
+      ${WEEK_PROVIDERS.map(
+        (provider) =>
+          `<li><a href="${base}nieuw/${escapeHtml(provider.id)}.html"><span>Nieuw deze week op</span> ${escapeHtml(provider.name)}</a></li>`,
+      ).join("")}
+    </ul>
+  </section>`;
+}
+
 function pageHead(title, { search, channel, toggles, suggest } = {}) {
   return `<section class="page-head"><div class="page-head-row"><h1>${escapeHtml(title)}</h1>${toggles || ""}${suggest ? suggestHtml(suggest) : ""}${channel ? hideChannelHtml(channel) : ""}${search ? categorySearchHtml(search) : ""}</div></section>`;
 }
@@ -480,7 +573,7 @@ function channelPageHtml({ title, channels, items, channelHeading, itemsHeading,
   })}
     <section class="view-panel" data-view-panel="kanalen" hidden>
       <div class="row-head view-panel-head"><h2>${escapeHtml(channelHeading)}</h2><span>${channels.length}</span></div>
-      <div class="channel-rail">${channels.map((channel) => channelCard(channel, base)).join("")}</div>
+      <div class="channel-grid">${channels.map((channel) => channelCard(channel, base)).join("")}</div>
     </section>
     <section class="view-panel content-block" data-view-panel="${escapeHtml(itemsView)}">
       <div class="row-head view-panel-head"><h2>${escapeHtml(itemsHeading)}</h2><span>${items.length}</span></div>
@@ -701,6 +794,7 @@ function titleHtml(title, base) {
     <div>
       <p class="kicker">${escapeHtml(title.type)}</p>
       <h1>${escapeHtml(title.title)}</h1>
+      ${title.type === "film" || title.type === "series" ? `<p class="seo-lead">${escapeHtml(titlePageSeo(title, PROVIDER_LABELS).phrase)}</p>` : ""}
       ${genreLine(title)}
       <p>${escapeHtml(title.synopsis || "Geen beschrijving beschikbaar. Open de aanbieder voor details.")}</p>
       ${extra.join("")}
@@ -1257,8 +1351,15 @@ function layout({
   base = "",
   searchOpen = false,
   nav = "",
+  description = "KijkWaar toont waar je series, films, tv en online programma's kan kijken in België.",
+  canonical = "",
+  robots = "",
+  image = "",
+  jsonLd = null,
+  serviceFilter = true,
 }) {
   const searchPlaceholder = "Zoeken";
+  const canonicalUrl = absoluteUrl(canonical);
   return `<!doctype html>
 <html lang="nl">
 <head>
@@ -1268,6 +1369,15 @@ function layout({
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="KijkWaar">
   <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}">
+  ${robots ? `<meta name="robots" content="${escapeHtml(robots)}">` : ""}
+  <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
+  <meta property="og:title" content="${escapeHtml(title)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
+  <meta property="og:type" content="website">
+  ${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ""}
+  ${jsonLdScript(jsonLd)}
   <link rel="icon" href="${base}assets/favicon.svg">
   <link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png">
   <link rel="manifest" href="${base}manifest.webmanifest">
@@ -1292,13 +1402,15 @@ function layout({
     </div>
     <a class="dienst-knop${nav === "diensten" ? " is-active" : ""}" href="${base}diensten.html"${nav === "diensten" ? ` aria-current="page"` : ""}>Mijn diensten</a>
   </header>
-  <main id="inhoud">${body}</main>
+  <main id="inhoud"${serviceFilter ? "" : ` data-service-filter="off"`}>${body}</main>
   <footer>
-    <p>KijkWaar is geen streamingdienst, maar een gids. <a href="https://forms.gle/SXZs9Y3co3t6tc2a7" target="_blank" rel="noopener noreferrer">Feedback</a> · <a href="https://github.com/ferdau/kijkwaar" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    <p>KijkWaar is geen streamingdienst, maar een gids. <a href="${base}nieuw.html">Nieuw deze week</a> · <a href="https://forms.gle/SXZs9Y3co3t6tc2a7" target="_blank" rel="noopener noreferrer">Feedback</a> · <a href="https://github.com/ferdau/kijkwaar" target="_blank" rel="noopener noreferrer">GitHub</a></p>
     <p>Open source. Catalogus, posters en beschikbaarheid komen van de publieke pagina's van elke dienst.</p>
+    <p>Bezoeken tellen we anoniem met Cloudflare, zonder cookies.</p>
   </footer>
   <script>window.KIJKWAAR_BASE=${JSON.stringify(base)};window.KIJKWAAR_PROVIDERS=${JSON.stringify(providers)};window.KIJKWAAR_STATUS=${JSON.stringify(statusById)};</script>
   <script src="${base}js/site.js"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f690604e966d4b90bc5fd50757a06d21"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>`;
 }

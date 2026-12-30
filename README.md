@@ -12,17 +12,19 @@ De site staat op [ferdau.github.io/kijkwaar](https://ferdau.github.io/kijkwaar/)
 ## Wat de site doet
 
 - Dagelijkse catalogus van Vlaamse tv, streaming, YouTube en podcasts
-- Per titel: waar je kan kijken, met link naar de aanbieder
+- Per titel: waar je kan kijken, met link naar de aanbieder. Op een film- of seriepagina staan jouw diensten eerst. Diensten die de titel aanbieden maar die je niet aan hebt staan, verschijnen daaronder apart
+- Elke film en serie heeft een indexeerbare pagina met de titel “Waar kijk je [titel] in België”, een beschrijving, canonical-URL en structured data. De sitemap staat op `/sitemap.xml`, robots.txt verwijst ernaar
 - Filter op jouw diensten: bij je eerste bezoek staan alle beschikbare diensten aan. Je keuzes blijven bewaard in je browser
 - Homepage zonder de rijen Nieuw in de laatste 24 uur, Nieuw deze week, Podcasts, Vanavond om 20 uur, Gratis kijken en Online. Die blijven bereikbaar via hun eigen pagina
 - Vanavond op tv toont de volledige strook: per zender de bewaarde primetimeprogramma's, inclusief Canvas, Play5, VTM 2 en de andere gevolgde zenders
 - Aparte pagina's voor series, films, online, podcasts en Shorts. Die types blijven gescheiden
+- Per dienst een pagina “Nieuw deze week op …”, onder meer Netflix, Streamz en Disney+. Die pagina toont de titels van die dienst, ook als de dienst uit staat bij Mijn diensten. Het overzicht staat op `nieuw.html`. Onderaan de homepage staan de links naar die weekpagina’s
 - Films en series laden een compacte lijst en tonen pas titels nadat het filter op jouw diensten is toegepast. Tijdens het laden zie je geen ongefilterde catalogus
 - Films en series kan je filteren op genre. Elke dienst levert genres uit haar eigen publieke catalogus, aangevuld met wat we al uit de titel of de tv-gids halen. Als de catalogus de data heeft, staan er ook chips voor Recent toegevoegd en Recent uitgebracht. Die tonen telkens de 50 meest recente titels binnen jouw diensten, nieuwste eerst
 - Online opent op de video's, Shorts op de Shorts. Met de toggles wissel je naar de kanalen. Online-video's staan in landscape, met kanaal en publicatiedatum. Op een kanaal- of videopagina kan je een kanaal verbergen; dat kanaal schuift dan naar het einde van de kanalenlijst
 - Podcasts opent op de recente afleveringen. Met de toggles Afleveringen en Podcasts wissel je van lijst
 - Podcasts zonder nieuwe aflevering in ongeveer drie maanden staan in een aparte groep. Maandelijkse reeksen, ook die rond het begin van de maand verschijnen, staan samen bij Maandelijks
-- Zoeken in de header is altijd site-breed. Series, films, online, podcasts en Shorts hebben daarnaast een zoekknop naast de paginatitel, voor zoeken binnen die pagina
+- Zoeken in de header is altijd site-breed. Titels van jouw diensten staan bovenaan. Titels van diensten die je niet aan hebt staan, verschijnen daaronder in een aparte sectie, met de dienst die je nodig hebt. Series, films, online, podcasts en Shorts hebben daarnaast een zoekknop naast de paginatitel, voor zoeken binnen die pagina
 - Statische HTML, elke nacht opnieuw gebouwd. Zoeken en het dienstenfilter gebeuren in de browser. Films en series komen uit `films.json` en `series.json`, zodat de pagina eerst kan filteren en daarna pas kaarten tekent. Een zoekterm matcht een heel woord of het begin van een woord, ook bij één of twee letters. Letters midden in een woord tellen niet mee, zodat AA niet in waarheid of gaan voorkomt
 - De site is installeerbaar als app. Op de live HTTPS-site of op localhost kies je in de browser Installeren of Zet op beginscherm. Er is geen aparte app-storeversie
 
@@ -36,7 +38,7 @@ bronnen  →  npm run ingest  →  data/catalog.json  →  npm run build  →  d
 
 1. **Ingest** (`src/ingest.js`) leest elke bron, voegt titels samen en vult ontbrekende posters en omschrijvingen aan.
 2. **Catalogus** (`data/catalog.json`) is de enige databron voor de site. Tijdens ontwikkeling kan je die catalogus en `data/cache/` committen, zodat de live site jouw lokale sync gebruikt.
-3. **Build** (`src/generate.js`) schrijft statische HTML naar `dist/`: homepage, titelpagina's, secties, podcasts, zoeken, plus `films.json` en `series.json` voor de film- en seriepagina's.
+3. **Build** (`src/generate.js`) schrijft statische HTML naar `dist/`: homepage, titelpagina's, secties, podcasts, zoeken, weekpagina's per dienst, `sitemap.xml`, `robots.txt`, plus `films.json` en `series.json` voor de film- en seriepagina's.
 4. **Serve** (`src/serve.js`) zet `dist/` lokaal klaar op poort 4173.
 
 Er zijn geen npm-dependencies. Node 20 of nieuwer volstaat.
@@ -58,7 +60,7 @@ npm run daily
 npm run serve
 ```
 
-Open [http://localhost:4173](http://localhost:4173). De publieke statuspagina staat op [http://localhost:4173/admin.html](http://localhost:4173/admin.html).
+Open [http://localhost:4173](http://localhost:4173). De publieke statuspagina staat op [http://localhost:4173/admin.html](http://localhost:4173/admin.html). De sitemap staat op [http://localhost:4173/sitemap.xml](http://localhost:4173/sitemap.xml). Canonical-URL's gebruiken `https://ferdau.github.io/kijkwaar`, tenzij je `KIJKWAAR_SITE_URL` zet.
 
 | Commando | Wat het doet |
 | --- | --- |
@@ -159,7 +161,7 @@ Per programma lezen we titel, start, einde, beschrijving en, als die er is, de E
 | **Streamz Premium+** | Zelfde Streamz-catalogus. De Premium+-lijst en de titelpagina bepalen exclusieve titels | Publieke Premium+-titels | Betalend. Wie Streamz Premium+ aanvinkt, ziet ook de gewone Streamz-titels |
 | **Netflix BE** | Publieke Belgische genrepagina's van `netflix.com/be`, daarna titel, tekst, genres en afbeelding per titelpagina | Publieke Netflix-subset, Netflix-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Zoeken, de ledenbibliotheek en genrepagina's achter login blijven buiten |
 | **Disney+ BE** | Publieke sitemap van `disneyplus.com`, alleen `nl-be`-titels, daarna elke titelpagina | Volledige publieke Disney+-catalogus, Disney+-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. De lijst leest wereldwijde deelsitemaps |
-| **Prime Video** | Publieke storefront van `primevideo.com/-/nl`, daarna elke titelpagina | Titels inbegrepen bij Prime in België, Prime-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Huur- of kooptitels en extra zenderabonnementen blijven buiten |
+| **Prime Video** | Publieke storefront van `primevideo.com/-/nl`, daarna elke titelpagina | Titels inbegrepen bij Prime in België, Prime-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Huur- of kooptitels en extra zenderabonnementen blijven buiten. Als de storefront geen Belgische catalogus teruggeeft, blijft de vorige Belgische snapshot staan |
 | **HBO Max** | Publieke sitemaps van `hbomax.com/be/nl` voor films en series, daarna elke titelpagina | Volledige publieke HBO Max-catalogus, HBO Max-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Sport- en live-titels vallen buiten |
 | **Apple TV** | Publieke sitemaps en cataloguspagina's van `tv.apple.com/be`, daarna elke titelpagina | Apple Originals en titels op het Apple TV-abonnement, Apple TV-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Huur- of kooptitels uit de iTunes-winkel blijven buiten |
 
@@ -171,6 +173,7 @@ Publieke RSS per kanaal, geen YouTube Data API en geen API-sleutel.
 - Shorts: video-id's van de publieke Shorts-pagina van het kanaal, `#shorts` in titel of beschrijving, of een korte speelduur
 - Collector: `src/collectors/youtube.js`
 - Config: `youtube` in `config/sources.json`
+- Als een feed tijdelijk 503 geeft, blijven de laatst bekende video's van dat kanaal in de catalogus
 
 De kanalenlijst staat alleen in `config/sources.json`. Een nieuw kanaal voeg je toe met een pull request: zet de naam en de YouTube-handle in die lijst. De ingest zoekt het channel-id zelf op via de publieke kanaalpagina. Een `channelId` mag, maar is niet nodig.
 

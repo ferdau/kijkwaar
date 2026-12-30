@@ -7,6 +7,12 @@ export const PRIME_CHANNELS = ["VRT 1", "VTM", "Play4"];
 export const SECONDARY_CHANNELS = ["VRT CANVAS", "Play5", "VTM 2"];
 export const TERTIARY_CHANNELS = ["Ketnet", "VTM 3", "Play6", "Play7"];
 
+export function weeklyNewFilmSeries(catalog, now = new Date()) {
+  const titles = catalog.titles || [];
+  const start = catalogStart(titles);
+  return sortNew(titles.filter((title) => (title.type === "film" || title.type === "series") && isWeeklyNew(title, now, start)));
+}
+
 export function buildSections(catalog, sectionDefs, now = new Date()) {
   const titles = catalog.titles || [];
   const today = brusselsDate(now);

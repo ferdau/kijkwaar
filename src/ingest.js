@@ -55,7 +55,14 @@ async function main() {
     hboReport,
     appleReport,
   ] = await Promise.all([
-    timePhase(phases, "youtube", "YouTube", () => safe("youtube", () => collectYoutube(sources.youtube))),
+    timePhase(phases, "youtube", "YouTube", () =>
+      safe("youtube", () =>
+        collectYoutube(
+          sources.youtube,
+          (previous.titles || []).filter((title) => title.type === "youtube" || title.type === "short"),
+        ),
+      ),
+    ),
     timePhase(phases, "podcast", "Podcasts", () => safe("podcast", () => collectPodcasts(sources.podcasts))),
     timePhase(phases, "play", "Play", () => safe("play", () => collectPlay())),
     timePhase(phases, "tv", "Tv-gids", () => safe("tv", () => collectEpg(sources.epgUrl, sources.primetimeChannels))),
@@ -115,6 +122,8 @@ async function main() {
     errors: streamzPlusItems.length ? [] : ["Geen Streamz Premium+-titels gevonden op de publieke catalogus."],
   });
   reports.push(netflixReport, disneyReport, primeReport, hboReport, appleReport);
+  keepPreviousProvider(youtubeReport, previous.titles, (title) => title.type === "youtube" || title.type === "short", "youtube");
+  keepPreviousProvider(primeReport, previous.titles, (title) => (title.providers || []).includes("prime"), "prime");
 
   const now = new Date().toISOString();
   const merged = new Map();
@@ -470,6 +479,34 @@ async function safe(name, fn) {
   } catch (error) {
     return { provider: name, status: "error", items: [], errors: [error.message] };
   }
+}
+
+function keepPreviousProvider(report, previousTitles, match, provider) {
+  if ((report.items || []).length) return;
+  const kept = (previousTitles || []).filter(match).map((title) => previousTitleToItem(title, provider));
+  if (!kept.length) return;
+  report.items = kept;
+  report.status = "limited";
+  report.errors = [...(report.errors || []), "Vorige catalogustitels blijven staan omdat de bron niets teruggaf."];
+}
+
+function previousTitleToItem(title, provider) {
+  return {
+    title: title.title,
+    showTitle: title.showTitle || title.channel || null,
+    type: title.type,
+    providers: [provider],
+    url: title.links?.[provider] || "",
+    image: title.image || null,
+    synopsis: title.synopsis || "",
+    publishedAt: title.publishedAt || null,
+    genres: title.genres || [],
+    isFree: Boolean(title.isFree),
+    source: provider,
+    channel: title.channel || null,
+    videoId: title.videoId || null,
+    slugHint: title.slug,
+  };
 }
 
 main().catch((error) => {

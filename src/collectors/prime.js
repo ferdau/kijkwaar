@@ -21,11 +21,13 @@ export async function collectPrime(chromePath, { mode } = {}) {
 
   const listed = await listCatalogPrograms({ chromePath });
   listed.programs = listed.programs.filter(includedWithPrime);
-  if (!listed.programs.length) {
+  const belgian = !listed.territory || listed.territory === "BE";
+  if (!listed.programs.length || !belgian) {
+    const kept = Object.values(snapshot.programs || {}).filter((program) => program.title && program.url);
     return {
       provider: "prime",
-      status: "error",
-      items: [],
+      status: kept.length ? "limited" : "error",
+      items: kept.map(programToItem),
       errors: listed.errors.length ? listed.errors : ["Prime Video gaf geen catalogustitels terug."],
     };
   }

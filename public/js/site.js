@@ -7,7 +7,7 @@ window.kijkwaarFallback = function kijkwaarFallback(img) {
   fallback.className = "poster-fallback";
   fallback.textContent = img.getAttribute("data-fallback") || "";
   img.replaceWith(fallback);
-  const page = fallback.closest(".title-page");
+  const page = fallback.closest(".title-page, .hero");
   if (page) delete page.dataset.imageFormat;
 };
 
@@ -19,20 +19,29 @@ function imageFormat(width, height) {
   return "square";
 }
 
-function applyTitlePosterFormat(page, img) {
+function applyPosterFormat(container, img) {
   const format = imageFormat(img.naturalWidth, img.naturalHeight);
   if (!format) return;
-  page.dataset.imageFormat = format;
+  container.dataset.imageFormat = format;
   img.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+}
+
+function watchPosterFormat(container, img) {
+  if (!container || !img) return;
+  const apply = () => applyPosterFormat(container, img);
+  if (img.complete && img.naturalWidth) apply();
+  else img.addEventListener("load", apply, { once: true });
+}
+
+function setupHeroPoster() {
+  const hero = document.querySelector(".hero");
+  watchPosterFormat(hero, hero?.querySelector(".hero-media img"));
 }
 
 function setupTitlePoster() {
   const page = document.querySelector(".title-page");
-  const img = page?.querySelector(".title-poster img");
-  if (!page || !img) return;
-  const apply = () => applyTitlePosterFormat(page, img);
-  if (img.complete && img.naturalWidth) apply();
-  else img.addEventListener("load", apply, { once: true });
+  watchPosterFormat(page, page?.querySelector(".title-poster img"));
+  setupHeroPoster();
 }
 
 function escapeHtml(value = "") {
@@ -149,6 +158,8 @@ function setupTonight() {
     if (copy) copy.textContent = heroPick.synopsis || "Bekijk waar deze titel te zien is.";
     if (watch) watch.setAttribute("href", `${base}titel/${heroPick.slug}.html`);
     hero.setAttribute("data-providers", (heroPick.providers || []).join(","));
+    delete hero.dataset.imageFormat;
+    setupHeroPoster();
   }
 }
 
@@ -180,7 +191,7 @@ function applyHiddenChannels() {
     const hideable = type === "youtube" || type === "short";
     card.classList.toggle("is-channel-hidden", hideable && !onChannelPage && hidden.has(channel));
   });
-  document.querySelectorAll(".channel-rail").forEach((rail) => {
+  document.querySelectorAll(".channel-rail, .view-panel[data-view-panel='kanalen'] .channel-grid").forEach((rail) => {
     const cards = [...rail.querySelectorAll(".channel-card")];
     cards.sort((a, b) => Number(hidden.has(a.getAttribute("data-channel") || "")) - Number(hidden.has(b.getAttribute("data-channel") || "")));
     cards.forEach((card) => {
@@ -272,10 +283,27 @@ function matchesSearch(haystack, query) {
   );
 }
 
+function isFilmOrSeriesPage(node) {
+  const page = node?.closest?.(".title-page") || (node?.classList?.contains("title-page") ? node : null);
+  const type = page?.dataset.type || "";
+  return type === "film" || type === "series";
+}
+
+function skipServiceFilter(node) {
+  const main = document.getElementById("inhoud");
+  return main?.dataset.serviceFilter === "off" && main.contains(node) && !node.closest("#zoekresultaten");
+}
+
 function applyFilter() {
   const selected = new Set(loadServices());
   document.querySelectorAll("[data-providers]").forEach((node) => {
     if (node.classList.contains("title-page")) return;
+    if (node.closest("#zoekresultaten")) return;
+    if (skipServiceFilter(node)) {
+      node.classList.remove("is-hidden");
+      return;
+    }
+    if (isFilmOrSeriesPage(node) && (node.closest(".watch-list, .watch-list-andere") || node.classList.contains("air-guide"))) return;
     const ids = (node.getAttribute("data-providers") || "").split(",").filter(Boolean);
     const visible = matchesFilter(ids, selected);
     node.classList.toggle("is-hidden", !visible);
@@ -319,17 +347,23 @@ function applyFilter() {
   }
   const titlePage = main.querySelector(".title-page");
   if (!titlePage) return;
-  const watchItems = [...titlePage.querySelectorAll(".watch-list li")];
+  const watchItems = [...titlePage.querySelectorAll(".watch-list li, .watch-list-andere li")];
   const streamz = watchItems.find((item) => item.dataset.providers === "streamz");
   const streamzButton = streamz?.querySelector(".watch-btn");
   const streamzLabel = streamzButton?.querySelector("span");
   if (streamzLabel) {
     const id = selectedProvider("streamz", selected);
     const inherited = id === "streamzplus";
-    if (inherited && watchItems.some((item) => item.dataset.providers === id)) streamz.classList.add("is-hidden");
+    const duplicate = inherited && watchItems.some((item) => item.dataset.providers === id);
+    streamz.classList.toggle("is-duplicate", duplicate);
+    if (duplicate) streamz.classList.add("is-hidden");
     const label = `Kijken op ${PROVIDER_NAMES.get(inherited ? id : "streamz") || "Streamz"}`;
     streamzLabel.textContent = label;
     streamzButton.setAttribute("aria-label", `${label}, opent in een nieuw tabblad`);
+  }
+  if (isFilmOrSeriesPage(titlePage)) {
+    arrangeTitleServices(titlePage, selected, watchItems);
+    return;
   }
   const watchVisible = watchItems.some((item) => !item.classList.contains("is-hidden"));
   let titleNote = document.getElementById("titel-filter");
@@ -345,6 +379,77 @@ function applyFilter() {
     titleNote.innerHTML = `Geen kijk- of luisterlink bij je gekozen diensten. Pas je keuzes aan bij <a href="${base}diensten.html">Mijn diensten</a>.`;
   } else if (titleNote) {
     titleNote.hidden = true;
+  }
+}
+
+function arrangeTitleServices(titlePage, selected, watchItems) {
+  const list = titlePage.querySelector(".watch-list");
+  const owned = [];
+  const other = [];
+  for (const item of watchItems) {
+    item.classList.remove("is-other-service");
+    if (item.classList.contains("is-duplicate")) {
+      item.classList.add("is-hidden");
+      continue;
+    }
+    item.classList.remove("is-hidden");
+    const ids = (item.getAttribute("data-providers") || "").split(",").filter(Boolean);
+    if (matchesFilter(ids, selected)) owned.push(item);
+    else other.push(item);
+  }
+  if (list) {
+    owned.forEach((item) => list.append(item));
+    list.hidden = !owned.length;
+  }
+  const air = titlePage.querySelector(".air-guide");
+  if (air) {
+    const tvOn = selected.has("tv");
+    air.hidden = false;
+    air.classList.toggle("is-other-service", !tvOn);
+    let airNote = air.querySelector(".watch-andere-note");
+    if (!tvOn) {
+      if (!airNote) {
+        airNote = document.createElement("p");
+        airNote.className = "watch-andere-note";
+        air.querySelector("h2")?.after(airNote);
+      }
+      airNote.hidden = false;
+      airNote.textContent = "Lineaire tv staat niet aan bij Mijn diensten.";
+    } else if (airNote) {
+      airNote.hidden = true;
+    }
+  }
+  const anchor = list || titlePage.querySelector(".title-page h2, h2");
+  let titleNote = document.getElementById("titel-filter");
+  const hasOwned = owned.length > 0 || Boolean(air && selected.has("tv"));
+  if ((watchItems.length || air) && !hasOwned) {
+    if (!titleNote) {
+      titleNote = document.createElement("p");
+      titleNote.id = "titel-filter";
+      titleNote.className = "title-filter";
+    }
+    titleNote.hidden = false;
+    titleNote.textContent = "Niets bij jouw diensten.";
+    anchor?.after(titleNote);
+  } else if (titleNote) {
+    titleNote.hidden = true;
+  }
+  let otherBlock = titlePage.querySelector(".watch-andere");
+  if (other.length) {
+    if (!otherBlock) {
+      otherBlock = document.createElement("div");
+      otherBlock.className = "watch-andere";
+      otherBlock.innerHTML = `<h2>Andere diensten</h2><p class="watch-andere-note">Deze diensten bieden de titel aan, maar staan niet aan bij Mijn diensten.</p><ul class="watch-list watch-list-andere"></ul>`;
+    }
+    const otherList = otherBlock.querySelector(".watch-list-andere");
+    other.forEach((item) => {
+      item.classList.add("is-other-service");
+      otherList.append(item);
+    });
+    otherBlock.hidden = false;
+    (titleNote && !titleNote.hidden ? titleNote : anchor)?.after(otherBlock);
+  } else if (otherBlock) {
+    otherBlock.hidden = true;
   }
 }
 
@@ -373,20 +478,59 @@ function resultMeta(title, selected) {
   return providerLabels(title.providers || [], selected);
 }
 
-function resultCard(title, base, selected) {
+function unusedProviderLabels(ids, selected) {
+  const names = [];
+  const seen = new Set();
+  for (const id of ids) {
+    if (selectedProvider(id, selected)) continue;
+    const name = PROVIDER_NAMES.get(id) || id;
+    if (seen.has(name)) continue;
+    seen.add(name);
+    names.push(name);
+  }
+  return names.join(" · ");
+}
+
+function neededServiceLabel(title, selected) {
+  const names = unusedProviderLabels(title.providers || [], selected);
+  return names ? `Nodig: ${names}` : resultMeta(title, selected);
+}
+
+function resultCard(title, base, selected, other = false) {
   const providers = (title.providers || []).join(",");
   const image = title.image
     ? `<img src="${escapeHtml(title.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(title.title)}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
     : `<div class="poster-fallback">${escapeHtml(title.title)}</div>`;
   const price = homePriceBadge(title);
   const media = price ? `<span class="poster-wrap">${image}${price}</span>` : image;
-  return `<article class="card" data-providers="${escapeHtml(providers)}" data-type="${escapeHtml(title.type || "")}">
+  const meta = other ? neededServiceLabel(title, selected) : resultMeta(title, selected);
+  const labels = !other && (title.type === "film" || title.type === "series") ? " data-provider-labels" : "";
+  return `<article class="card${other ? " is-other-service" : ""}" data-providers="${escapeHtml(providers)}" data-type="${escapeHtml(title.type || "")}">
     <a href="${base}titel/${escapeHtml(title.slug)}.html">
       ${media}
       <h3>${escapeHtml(title.title)}</h3>
-      <p${title.type === "film" || title.type === "series" ? " data-provider-labels" : ""}>${escapeHtml(resultMeta(title, selected))}</p>
+      <p${labels}>${escapeHtml(meta)}</p>
     </a>
   </article>`;
+}
+
+function podcastShowCard(show, base, other = false) {
+  const image = show.image
+    ? `<img src="${escapeHtml(show.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(show.name)}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
+    : `<div class="poster-fallback">${escapeHtml(show.name)}</div>`;
+  const meta = other ? "Nodig: Podcasts" : (show.cadence?.label || "Podcast");
+  return `<article class="channel-card${other ? " is-other-service" : ""}" data-providers="podcast" data-type="channel">
+    <a href="${base}podcast/${escapeHtml(show.slug)}.html">${image}<h3>${escapeHtml(show.name)}</h3><p>${escapeHtml(meta)}</p></a>
+  </article>`;
+}
+
+function searchSection(title, note, cards, extraClass = "") {
+  if (!cards.length) return "";
+  return `<section class="zoek-sectie${extraClass}">
+    <div class="row-head"><h2>${escapeHtml(title)}</h2></div>
+    ${note ? `<p class="zoek-sectie-note">${escapeHtml(note)}</p>` : ""}
+    <div class="grid grid-mixed">${cards.join("")}</div>
+  </section>`;
 }
 
 function homePriceBadge(title) {
@@ -505,7 +649,7 @@ async function setupCatalogSearch(field) {
   if (!target && main) {
     target = document.createElement("div");
     target.id = "zoekresultaten";
-    target.className = "grid grid-mixed";
+    target.className = "zoekresultaten";
     target.hidden = true;
     main.prepend(target);
   }
@@ -544,24 +688,29 @@ async function setupCatalogSearch(field) {
     const data = await loadCatalog();
     if (field.value.trim().toLowerCase() !== q) return;
     const hits = (data.titles || [])
-      .filter((title) => matchesSearch([title.title, title.showTitle, title.guest, title.topic, title.channel].filter(Boolean).join(" "), q))
-      .filter((title) => matchesFilter(title.providers || [], selected));
-    const showHits = selected.has("podcast") ? (data.podcastShows || []).filter((show) =>
+      .filter((title) => matchesSearch([title.title, title.showTitle, title.guest, title.topic, title.channel].filter(Boolean).join(" "), q));
+    const ownedHits = hits.filter((title) => matchesFilter(title.providers || [], selected));
+    const otherHits = hits.filter((title) => !matchesFilter(title.providers || [], selected));
+    const showHits = (data.podcastShows || []).filter((show) =>
       matchesSearch(`${show.name} ${show.publisher || ""} ${show.latestTitle || ""}`, q),
-    ) : [];
-    const cards = [
-      ...showHits.map((show) => {
-        const image = show.image
-          ? `<img src="${escapeHtml(show.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(show.name)}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
-          : `<div class="poster-fallback">${escapeHtml(show.name)}</div>`;
-        return `<article class="channel-card" data-providers="podcast" data-type="channel">
-          <a href="${base}podcast/${escapeHtml(show.slug)}.html">${image}<h3>${escapeHtml(show.name)}</h3><p>${escapeHtml(show.cadence?.label || "Podcast")}</p></a>
-        </article>`;
-      }),
-      ...hits.map((title) => resultCard(title, base, selected)),
+    );
+    const ownedShows = selected.has("podcast") ? showHits : [];
+    const otherShows = selected.has("podcast") ? [] : showHits;
+    const ownedCards = [
+      ...ownedShows.map((show) => podcastShowCard(show, base)),
+      ...ownedHits.map((title) => resultCard(title, base, selected)),
     ];
-    target.className = "grid grid-mixed";
-    target.innerHTML = cards.join("") || `<p class="empty">Geen titel gevonden. Probeer een andere zoekterm of zet extra diensten aan.</p>`;
+    const otherCards = [
+      ...otherShows.map((show) => podcastShowCard(show, base, true)),
+      ...otherHits.map((title) => resultCard(title, base, selected, true)),
+    ];
+    target.className = "zoekresultaten";
+    if (!ownedCards.length && !otherCards.length) {
+      target.innerHTML = `<p class="empty">Geen titel gevonden. Probeer een andere zoekterm.</p>`;
+      return;
+    }
+    const ownedNote = ownedCards.length ? "" : "Niets gevonden bij jouw diensten.";
+    target.innerHTML = `${ownedNote ? `<p class="empty">${ownedNote}</p>` : ""}${searchSection("Op jouw diensten", "", ownedCards)}${searchSection("Andere diensten", "Deze titels staan niet bij jouw diensten. Om ze te kijken of beluisteren, heb je de vermelde dienst nodig.", otherCards, " zoek-andere")}`;
   };
   field.addEventListener("input", render);
   render();

@@ -1,11 +1,13 @@
 import { atomEntries } from "../lib/xml.js";
-import { fetchText } from "../lib/http.js";
+import { fetchText, sleep } from "../lib/http.js";
 import { slugify } from "../lib/text.js";
 
-export async function collectYoutube(channels) {
+export async function collectYoutube(channels, previousTitles = []) {
   const items = [];
   const errors = [];
+  const previousByChannel = groupPrevious(previousTitles);
   for (const channel of channels) {
+    const name = channel.name || channel.handle || channel.channelId;
     try {
       const resolved = await resolveChannel(channel);
       const xml = await fetchText(`https://www.youtube.com/feeds/videos.xml?channel_id=${resolved.channelId}`);
@@ -38,8 +40,10 @@ export async function collectYoutube(channels) {
         });
       }
     } catch (error) {
-      errors.push(`${channel.name || channel.handle || channel.channelId}: ${error.message}`);
+      errors.push(`${name}: ${error.message}`);
+      items.push(...(previousByChannel.get(name) || []));
     }
+    await sleep(200);
   }
   return {
     provider: "youtube",
@@ -47,6 +51,33 @@ export async function collectYoutube(channels) {
     items,
     errors,
   };
+}
+
+function groupPrevious(titles) {
+  const grouped = new Map();
+  for (const title of titles) {
+    if (title.type !== "youtube" && title.type !== "short") continue;
+    const name = title.channel || title.showTitle;
+    if (!name) continue;
+    if (!grouped.has(name)) grouped.set(name, []);
+    grouped.get(name).push({
+      title: title.title,
+      showTitle: title.showTitle || name,
+      type: title.type,
+      providers: ["youtube"],
+      url: title.links?.youtube || (title.videoId ? `https://www.youtube.com/watch?v=${title.videoId}` : ""),
+      image: title.image || null,
+      synopsis: title.synopsis || "",
+      publishedAt: title.publishedAt || null,
+      genres: title.genres || (title.type === "short" ? ["short"] : ["online"]),
+      isFree: true,
+      source: "youtube",
+      channel: name,
+      videoId: title.videoId,
+      slugHint: title.slug,
+    });
+  }
+  return grouped;
 }
 
 async function resolveChannel(channel) {
