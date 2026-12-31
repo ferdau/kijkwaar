@@ -19,6 +19,7 @@ export async function collectYoutube(channels, previousTitles = []) {
         }
       }
       for (const entry of entries) {
+        if (!(await isAvailable(entry.videoId))) continue;
         const short = isShort(entry, shortIds);
         items.push({
           title: entry.title,
@@ -41,7 +42,7 @@ export async function collectYoutube(channels, previousTitles = []) {
       }
     } catch (error) {
       errors.push(`${name}: ${error.message}`);
-      items.push(...(previousByChannel.get(name) || []));
+      items.push(...(await availableItems(previousByChannel.get(name) || [])));
     }
     await sleep(200);
   }
@@ -134,6 +135,32 @@ function isShort(entry, shortIds) {
   if (entry.videoId && shortIds.has(entry.videoId)) return true;
   if (/\/shorts\//.test(entry.link || "")) return true;
   return /#shorts?\b/i.test(`${entry.title} ${entry.description}`);
+}
+
+async function availableItems(items) {
+  const kept = [];
+  for (const item of items) {
+    if (await isAvailable(item.videoId)) kept.push(item);
+  }
+  return kept;
+}
+
+async function isAvailable(videoId) {
+  if (!videoId) return false;
+  try {
+    const response = await fetch(
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${videoId}`)}&format=json`,
+      {
+        headers: {
+          "user-agent": "KijkWaar/0.1 (+https://kijkwaar.be; catalogusgids; geen video-download)",
+          accept: "application/json",
+        },
+      },
+    );
+    return response.status !== 404;
+  } catch {
+    return true;
+  }
 }
 
 async function looksLikeShort(entry) {

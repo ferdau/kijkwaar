@@ -177,6 +177,7 @@ Publieke RSS per kanaal, geen YouTube Data API en geen API-sleutel.
 - Collector: `src/collectors/youtube.js`
 - Config: `youtube` in `config/sources.json`
 - Als een feed tijdelijk 503 geeft, blijven de laatst bekende video's van dat kanaal in de catalogus. De YouTube-status is dan beperkt, niet in orde
+- Verwijderde of anderszins onbeschikbare video's komen niet in de catalogus. De ingest controleert dat via de publieke oEmbed-gegevens van YouTube
 
 De kanalenlijst staat alleen in `config/sources.json`. Een nieuw kanaal voeg je toe met een pull request: zet de naam en de YouTube-handle in die lijst. De ingest zoekt het channel-id zelf op via de publieke kanaalpagina. Een `channelId` mag, maar is niet nodig.
 
