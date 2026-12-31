@@ -7,7 +7,7 @@ KijkWaar is een Vlaamse kijk-gids. De site toont waar je series, films, tv-progr
 - Licentie: [MIT](LICENSE)
 - Meewerken: [CONTRIBUTING.md](CONTRIBUTING.md)
 
-De site staat op [ferdau.github.io/kijkwaar](https://ferdau.github.io/kijkwaar/). Broncode: [github.com/ferdau/kijkwaar](https://github.com/ferdau/kijkwaar).
+De site staat op [kijkwaar.be](https://kijkwaar.be/). Broncode: [github.com/ferdau/kijkwaar](https://github.com/ferdau/kijkwaar).
 
 ## Wat de site doet
 
@@ -63,7 +63,7 @@ npm run daily
 npm run serve
 ```
 
-Open [http://localhost:4173](http://localhost:4173). De publieke statuspagina staat op [http://localhost:4173/admin.html](http://localhost:4173/admin.html). De sitemap staat op [http://localhost:4173/sitemap.xml](http://localhost:4173/sitemap.xml). Canonical-URL's gebruiken `https://ferdau.github.io/kijkwaar`, tenzij je `KIJKWAAR_SITE_URL` zet.
+Open [http://localhost:4173](http://localhost:4173). De publieke statuspagina staat op [http://localhost:4173/admin.html](http://localhost:4173/admin.html). De sitemap staat op [http://localhost:4173/sitemap.xml](http://localhost:4173/sitemap.xml). Canonical-URL's, de sitemap en robots.txt gebruiken `https://kijkwaar.be`, tenzij je `KIJKWAAR_SITE_URL` zet.
 
 | Commando | Wat het doet |
 | --- | --- |
@@ -102,9 +102,9 @@ Op een andere machine volstaat cron:
 
 ## Hosting
 
-De live site is [https://ferdau.github.io/kijkwaar/](https://ferdau.github.io/kijkwaar/). GitHub Pages toont de gegenereerde HTML. Er is geen applicatieserver.
+De live site is [https://kijkwaar.be/](https://kijkwaar.be/). GitHub Pages toont de gegenereerde HTML. Er is geen applicatieserver.
 
-`kijkwaar.github.io` vraagt een GitHub-organisatie of -account met de naam `kijkwaar`. Tot die bestaat, hosten we de site als projectpagina van deze repo.
+`public/CNAME` zet het custom domain `kijkwaar.be`. Canonical-URL's, Open Graph, JSON-LD, `sitemap.xml` en `robots.txt` komen uit `SITE_URL` in `src/seo.js`.
 
 De workflow in `.github/workflows/pages.yml` publiceert `dist/` naar GitHub Pages. GitHub bewaart `data/catalog.json` en `data/cache/` in de Actions-cache. Die bestanden mogen ook in git, als je een lokale sync live wil zetten.
 
@@ -233,7 +233,7 @@ src/serve.js             lokale server
 src/collectors/          één bestand per bron
 src/lib/                 HTTP, Chrome, posters, omschrijvingen, tekst, podcast-ritme, fasetiming
 src/sections.js          welke titels in welke rij komen
-public/                  CSS, JS, logo, manifest en service worker
+public/                  CSS, JS, logo, manifest, service worker en CNAME
 scripts/daily.sh         nachtelijke run
 scripts/pages-mode.js    kiest op GitHub tussen refresh en alleen bouwen
 data/                    catalogus en cache; committen als je een lokale sync live zet

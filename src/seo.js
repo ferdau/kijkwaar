@@ -1,7 +1,7 @@
 import { escapeHtml } from "./lib/text.js";
 import { GENRE_LABELS, catalogGenres } from "./lib/genres.js";
 
-export const SITE_URL = (process.env.KIJKWAAR_SITE_URL || "https://ferdau.github.io/kijkwaar").replace(/\/$/, "");
+export const SITE_URL = (process.env.KIJKWAAR_SITE_URL || "https://kijkwaar.be").replace(/\/$/, "");
 
 export const WEEK_PROVIDERS = [
   { id: "netflix", name: "Netflix", match: ["netflix"] },

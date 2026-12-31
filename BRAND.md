@@ -12,7 +12,7 @@ StreamGids lag voor de hand, maar `streamgids.be`, `streamgids.com` en `streamgi
 
 - Naam: KijkWaar
 - Tagline: Alles wat je kan kijken. Op één plek.
-- Domein: kijkwaar.be (vrij op 19 december 2026). kijkwaar.com is bezet; voor dit Belgische product is `.be` het juiste adres.
+- Domein: [kijkwaar.be](https://kijkwaar.be/). kijkwaar.com is bezet; voor dit Belgische product is `.be` het juiste adres.
 - Toon: helder Vlaams. “Vanavond op VTM”, geen techtaal.
 
 ## Logo
