@@ -260,8 +260,19 @@ input, select, textarea { font: inherit; font-size: 16px; }
 .note { color: var(--muted); }
 .title-filter { color: var(--muted); margin: 12px 0 0; }
 .title-filter a { color: var(--amber); }
-.seo-lead, .watch-answer { color: var(--muted); max-width: 68ch; }
-.watch-answer { color: var(--papier); }
+.seo-lead { color: var(--muted); max-width: 68ch; }
+.watch-answer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 .seo-links { padding: 0 28px 16px; color: var(--muted); }
 .seo-links a { color: var(--amber); }
 .week-home { padding: 12px 0 28px; }
