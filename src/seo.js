@@ -157,6 +157,30 @@ export function mediaPageSeo(title) {
   };
 }
 
+export function homePageSeo() {
+  const description = "KijkWaar toont waar je series, films, tv en online programma's kan kijken in België.";
+  const url = absoluteUrl("/");
+  return {
+    pageTitle: "KijkWaar — Alles wat je kan kijken. Op één plek.",
+    description,
+    canonical: "",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "KijkWaar",
+      description,
+      url,
+      inLanguage: "nl-BE",
+      publisher: {
+        "@type": "Organization",
+        name: "KijkWaar",
+        url,
+        logo: absoluteUrl("assets/icon-512.png"),
+      },
+    },
+  };
+}
+
 export function weekPageSeo(provider) {
   const pageTitle = `Nieuw deze week op ${provider.name} — KijkWaar`;
   const description = `Nieuw deze week op ${provider.name} in België. Films en series die recent bij deze dienst zijn bijgekomen.`;

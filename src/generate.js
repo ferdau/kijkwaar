@@ -1,7 +1,7 @@
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { buildSections, weeklyNewFilmSeries } from "./sections.js";
-import { WEEK_PROVIDERS, absoluteUrl, jsonLdScript, llmsTxt, mediaPageSeo, robotsTxt, sitemapXml, titlePageSeo, weekPageSeo } from "./seo.js";
+import { WEEK_PROVIDERS, absoluteUrl, homePageSeo, jsonLdScript, llmsTxt, mediaPageSeo, robotsTxt, sitemapXml, titlePageSeo, weekPageSeo } from "./seo.js";
 import { readJson } from "./lib/http.js";
 import { brusselsDate, brusselsHour, daysAgo, escapeHtml, formatDate, formatWhen, slugify } from "./lib/text.js";
 import { isInactiveShow } from "./lib/cadence.js";
@@ -91,13 +91,15 @@ async function main() {
 
   const homeSections = sections.filter((section) => section.home && (section.items.length || section.pool?.length));
   const hero = pickHero(catalog.titles, sections);
+  const homeSeo = homePageSeo();
 
   await writeFile(
     resolve(dist, "index.html"),
     layout({
-      title: "KijkWaar — Alles wat je kan kijken. Op één plek.",
-      description: "KijkWaar toont waar je series, films, tv en online programma's kan kijken in België.",
-      canonical: "",
+      title: homeSeo.pageTitle,
+      description: homeSeo.description,
+      canonical: homeSeo.canonical,
+      jsonLd: homeSeo.jsonLd,
       nav: "home",
       body: `
         ${heroHtml(hero, "")}
