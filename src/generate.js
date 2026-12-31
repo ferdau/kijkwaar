@@ -1484,9 +1484,10 @@ function layout({
   </header>
   <main id="inhoud"${serviceFilter ? "" : ` data-service-filter="off"`}>${body}</main>
   <footer>
-    <p>KijkWaar is geen streamingdienst, maar een gids. <a href="${base}nieuw.html">Nieuw deze week</a> · <a href="https://forms.gle/SXZs9Y3co3t6tc2a7" target="_blank" rel="noopener noreferrer">Feedback</a> · <a href="https://github.com/ferdau/kijkwaar" target="_blank" rel="noopener noreferrer">Broncode</a></p>
-    <p>Open source onder AGPL-3.0. Catalogus, posters en beschikbaarheid komen van de publieke pagina's van elke dienst. Ontbrekende posters en omschrijvingen kunnen van Wikipedia komen, met afbeeldingen van Wikimedia Commons.</p>
+    <p>Open source onder AGPL-3.0. KijkWaar is geen streamingdienst, maar een gids.</p>
+    <p class="footer-links"><a href="${base}nieuw.html">Nieuw deze week</a> · <a href="https://forms.gle/SXZs9Y3co3t6tc2a7" target="_blank" rel="noopener noreferrer">Feedback</a> · <a href="https://github.com/ferdau/kijkwaar" target="_blank" rel="noopener noreferrer">Broncode</a></p>
     <p>Bezoeken tellen we anoniem met Cloudflare, zonder cookies.</p>
+    <p class="footer-note">Catalogus, posters en beschikbaarheid komen van de publieke pagina's van elke dienst. Ontbrekende posters en omschrijvingen kunnen van Wikipedia komen, met afbeeldingen van Wikimedia Commons.</p>
   </footer>
   <script>window.KIJKWAAR_BASE=${JSON.stringify(base)};window.KIJKWAAR_PROVIDERS=${JSON.stringify(providers)};window.KIJKWAAR_STATUS=${JSON.stringify(statusById)};</script>
   <script src="${base}js/site.js"></script>
