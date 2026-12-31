@@ -20,7 +20,7 @@ img { max-width: 100%; display: block; }
   display: flex; gap: 24px; align-items: center;
   padding: 14px 28px; background: rgba(11,11,13,.94); border-bottom: 1px solid var(--line);
 }
-.brand img { height: 24px; width: auto; }
+.brand img { height: 28px; width: auto; }
 nav { display: flex; gap: 16px; flex-wrap: wrap; }
 nav a, .dienst-knop { color: var(--muted); font-size: 14px; }
 nav a:hover, .dienst-knop:hover, nav a:focus { color: var(--papier); }

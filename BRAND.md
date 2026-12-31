@@ -17,7 +17,7 @@ StreamGids lag voor de hand, maar `streamgids.be`, `streamgids.com` en `streamgi
 
 ## Logo
 
-Woordmerk: KijkWaar, strak grotesk.
+Woordmerk: KijkWaar, strak grotesk. In de header staat KijkWaar.be, met `.be` in Avondlicht.
 
 Beeldmerk: een oude tv in avondlicht, met een play-driehoek op het scherm. Favicon en app-icoon tonen alleen dat beeldmerk, zonder woordmerk. De favicon heeft geen achtergrondvlak. In lichtmodus is het merk Nacht, in donkere modus Avondlicht.
 

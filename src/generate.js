@@ -1467,7 +1467,7 @@ function layout({
 <body>
   <a class="skip" href="#inhoud">Naar inhoud</a>
   <header class="top">
-    <a class="brand" href="${base}index.html"><img src="${base}assets/logo.svg" alt="KijkWaar"></a>
+    <a class="brand" href="${base}index.html"><img src="${base}assets/logo.svg" alt="KijkWaar.be"></a>
     <nav>
       ${navHtml(base, nav)}
     </nav>
