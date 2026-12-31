@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-30T14:57:55.141Z",
+  "generatedAt": "2026-12-31T09:49:38.860Z",
   "mode": "incremental",
-  "listed": 1533,
-  "fetched": 0,
-  "reused": 1533,
+  "listed": 1534,
+  "fetched": 2,
+  "reused": 1532,
   "skipped": 0,
   "programs": {
     "movie/0027ade1-142b-4b46-8a66-4b8fbcae25af": {
@@ -12073,24 +12073,6 @@
       "isFree": false,
       "fingerprint": "movie/fd816a7a-2c3f-4049-a3c3-908f153f14ed|Lost Beasts of the Ice Age|Feature|fd816a7a-2c3f-4049-a3c3-908f153f14ed",
       "fetchedAt": "2026-12-26T16:19:02.480Z"
-    },
-    "movie/fe2ca4f1-a70f-4e2e-80d5-b9155a576a32": {
-      "path": "movie/fe2ca4f1-a70f-4e2e-80d5-b9155a576a32",
-      "title": "Ali & Cavett: The Tale of the Tapes",
-      "url": "https://www.hbomax.com/be/nl/movie/fe2ca4f1-a70f-4e2e-80d5-b9155a576a32",
-      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/fe2ca4f1-a70f-4e2e-80d5-b9155a576a32/f22635a1-1544-4dec-b4c2-642aa06954e3?host=wbd-images.prod-vod.h264.io&partner=beamcom",
-      "synopsis": "Een onthullende documentaire over het leven van bokslegende Muhammad Ali, gezien door de lens van zijn vele optredens in de iconische talkshow van Dick Cavett.",
-      "publishedAt": "2020-01-01",
-      "type": "film",
-      "genres": [
-        "documentaire",
-        "geschiedenis",
-        "sport"
-      ],
-      "hbomaxId": "fe2ca4f1-a70f-4e2e-80d5-b9155a576a32",
-      "isFree": false,
-      "fingerprint": "movie/fe2ca4f1-a70f-4e2e-80d5-b9155a576a32|Ali & Cavett: The Tale of the Tapes|Feature|fe2ca4f1-a70f-4e2e-80d5-b9155a576a32",
-      "fetchedAt": "2026-12-26T16:19:02.900Z"
     },
     "movie/fe86d856-4dc5-4527-af51-4e8e4876013c": {
       "path": "movie/fe86d856-4dc5-4527-af51-4e8e4876013c",
@@ -26339,6 +26321,45 @@
       "isFree": false,
       "fingerprint": "show/fff09eaf-17c3-446b-be32-8a0d47e4ccf1|Tijd voor Avontuur|Series|fff09eaf-17c3-446b-be32-8a0d47e4ccf1",
       "fetchedAt": "2026-12-26T16:24:22.286Z"
+    },
+    "movie/553302dd-ba13-4421-a1bb-6101e6ff1a3b": {
+      "path": "movie/553302dd-ba13-4421-a1bb-6101e6ff1a3b",
+      "title": "Space Jam: A New Legacy",
+      "url": "https://www.hbomax.com/be/nl/movie/553302dd-ba13-4421-a1bb-6101e6ff1a3b",
+      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/553302dd-ba13-4421-a1bb-6101e6ff1a3b/76c31444-bb80-11f1-a644-0affe1b7a11b?host=wbd-images.prod-vod.h264.io&partner=beamcom",
+      "synopsis": "Welkom bij de Jam! De wereldberoemde NBA-kampioen LeBron James gaat samen met Looney Tunes-legende Bugs Bunny op een wild avontuur in de teken-/liveactionfilm Space Jam: A New Legacy.",
+      "publishedAt": "2021-07-16",
+      "type": "film",
+      "genres": [
+        "kinderen",
+        "familie",
+        "animatie",
+        "sport",
+        "komedie"
+      ],
+      "hbomaxId": "553302dd-ba13-4421-a1bb-6101e6ff1a3b",
+      "isFree": false,
+      "fingerprint": "movie/553302dd-ba13-4421-a1bb-6101e6ff1a3b|Space Jam: A New Legacy|Feature|553302dd-ba13-4421-a1bb-6101e6ff1a3b",
+      "fetchedAt": "2026-12-31T09:49:38.745Z"
+    },
+    "movie/911ef770-d719-451b-8ad5-95a15712df90": {
+      "path": "movie/911ef770-d719-451b-8ad5-95a15712df90",
+      "title": "Space Jam",
+      "url": "https://www.hbomax.com/be/nl/movie/911ef770-d719-451b-8ad5-95a15712df90",
+      "image": "https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/911ef770-d719-451b-8ad5-95a15712df90/9865ef23-a4d8-4ab4-9d5c-0acb817f999c?host=wbd-images.prod-vod.h264.io&partner=beamcom",
+      "synopsis": "Basketbalsuperster Michael Jordan en tekenfilmlegende Bugs Bunny werken samen met andere basketbalgrootheden en Looney Tunes-personages in deze combinatie van animatie en liveaction.",
+      "publishedAt": "1996-11-15",
+      "type": "film",
+      "genres": [
+        "sport",
+        "kinderen",
+        "familie",
+        "animatie"
+      ],
+      "hbomaxId": "911ef770-d719-451b-8ad5-95a15712df90",
+      "isFree": false,
+      "fingerprint": "movie/911ef770-d719-451b-8ad5-95a15712df90|Space Jam|Feature|911ef770-d719-451b-8ad5-95a15712df90",
+      "fetchedAt": "2026-12-31T09:49:38.859Z"
     }
   },
   "skippedPages": {}

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-30T14:57:55.924Z",
+  "generatedAt": "2026-12-31T09:49:42.122Z",
   "mode": "incremental",
-  "listed": 889,
+  "listed": 886,
   "fetched": 0,
-  "reused": 889,
+  "reused": 886,
   "programs": {
     "12-years-a-slave~edb19c46-8c9c-44f4-90c1-6a7cc678d1fa": {
       "path": "12-years-a-slave~edb19c46-8c9c-44f4-90c1-6a7cc678d1fa",
@@ -861,40 +861,6 @@
       "comingSoon": false,
       "fingerprint": "anaconda~584aadd7-cc9c-4f23-8c74-27c379e24763|Anaconda|268125057||streamz|now",
       "fetchedAt": "2026-12-30T14:12:22.456Z"
-    },
-    "anchorman-2-the-legend-continues~86ccdaeb-6557-4e04-9bae-273b34be600c": {
-      "path": "anchorman-2-the-legend-continues~86ccdaeb-6557-4e04-9bae-273b34be600c",
-      "title": "Anchorman 2: The Legend Continues",
-      "url": "https://www.streamz.be/streamz/anchorman-2-the-legend-continues~86ccdaeb-6557-4e04-9bae-273b34be600c",
-      "image": "https://images0.persgroep.net/rcs/hdkQTgTSxW9rpKEDiUlgsReplE8/diocontent/175651178/_fitwidth/320?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "landscapeImage": "https://images1.persgroep.net/rcs/s-cIk5B-ZacHQlNns3opo76AxPc/diocontent/240527242/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Ron Burgundy is terug en grappiger dan ooit! Nadat hij zijn baan heeft verloren aan zijn vrouw en medepresentatrice, brengt Ron het oude nieuwsteam weer samen om de strijd aan te gaan met zijn nieuwe rivaal.",
-      "publishedAt": "2013-01-01",
-      "type": "film",
-      "genres": [
-        "komedie"
-      ],
-      "premiumPlus": false,
-      "comingSoon": false,
-      "fingerprint": "anchorman-2-the-legend-continues~86ccdaeb-6557-4e04-9bae-273b34be600c|Anchorman 2: The Legend Continues|175651178||streamz|now",
-      "fetchedAt": "2026-12-30T14:12:22.487Z"
-    },
-    "anchorman-the-legend-of-ron-burgundy~11dc889e-38f1-40c2-af8a-f85f279c0892": {
-      "path": "anchorman-the-legend-of-ron-burgundy~11dc889e-38f1-40c2-af8a-f85f279c0892",
-      "title": "Anchorman: The Legend of Ron Burgundy",
-      "url": "https://www.streamz.be/streamz/anchorman-the-legend-of-ron-burgundy~11dc889e-38f1-40c2-af8a-f85f279c0892",
-      "image": "https://images4.persgroep.net/rcs/-j7thI5Y2ySuZzneZFlOrv8Tj_o/diocontent/175815879/_fitwidth/320?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "landscapeImage": "https://images4.persgroep.net/rcs/8dX7Vr-s8THugn9w4BOE37huRmQ/diocontent/240526879/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "In 1970 was journalistiek in San Diego nog een gerespecteerd,exclusief mannelijk beroep. Maar dan besluit de zender dat er ook vrouwen in beeld moeten komen. Enter Veronica Corningstone, die Ron Burgundy gauw van de werkvloer dreigt te kegelen.",
-      "publishedAt": "2004-01-01",
-      "type": "film",
-      "genres": [
-        "komedie"
-      ],
-      "premiumPlus": false,
-      "comingSoon": false,
-      "fingerprint": "anchorman-the-legend-of-ron-burgundy~11dc889e-38f1-40c2-af8a-f85f279c0892|Anchorman: The Legend of Ron Burgundy|175815879||streamz|now",
-      "fetchedAt": "2026-12-30T14:12:22.508Z"
     },
     "andrea-bocelli-because-i-believe~f8f2d294-f203-4193-8272-1ea27ebc76e0": {
       "path": "andrea-bocelli-because-i-believe~f8f2d294-f203-4193-8272-1ea27ebc76e0",
@@ -6348,23 +6314,6 @@
       "comingSoon": false,
       "fingerprint": "jade-mintjens-bedankt-om-te-komen~409e2dda-ae59-402d-a1a2-4473f2e28e9d|Jade Mintjens - Bedankt om te komen|278423359||streamz|now",
       "fetchedAt": "2026-12-30T14:12:34.955Z"
-    },
-    "jade-mintjens-eindejaars~58f024d2-9681-4860-8137-3de1ce181aa8": {
-      "path": "jade-mintjens-eindejaars~58f024d2-9681-4860-8137-3de1ce181aa8",
-      "title": "Jade Mintjens - #Eindejaars",
-      "url": "https://www.streamz.be/streamz/jade-mintjens-eindejaars~58f024d2-9681-4860-8137-3de1ce181aa8",
-      "image": "https://images3.persgroep.net/rcs/MPdOPIb6mc0aiJsXyOiUYzQN5tE/diocontent/225756601/_fitwidth/320?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "landscapeImage": "https://images2.persgroep.net/rcs/w9yj9wZU0uAwBpzTFVPclolxS7Q/diocontent/225756602/_fitwidth/426?appId=038a353bad43ac27fd436dc5419c256b&quality=0.8",
-      "synopsis": "Na ruim 130 voorstellingen en 3 tv- en radioregistraties, legt Bert Gabriels de kranten definitief opzij en geeft hij het stokje van zijn #Eindejaars door aan collega Jade Mintjens, die haar licht laat schijnen over 2022.",
-      "publishedAt": "2022-01-01",
-      "type": "film",
-      "genres": [
-        "komedie"
-      ],
-      "premiumPlus": false,
-      "comingSoon": false,
-      "fingerprint": "jade-mintjens-eindejaars~58f024d2-9681-4860-8137-3de1ce181aa8|Jade Mintjens - #Eindejaars|225756601||streamz|now",
-      "fetchedAt": "2026-12-30T14:12:34.897Z"
     },
     "jaime-la-vie~04e2b1db-6c25-456e-86bf-d0266b424aa7": {
       "path": "jaime-la-vie~04e2b1db-6c25-456e-86bf-d0266b424aa7",

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-30T14:58:11.800Z",
+  "generatedAt": "2026-12-31T09:49:57.496Z",
   "mode": "incremental",
   "listed": 369,
-  "fetched": 0,
-  "reused": 369,
+  "fetched": 9,
+  "reused": 360,
   "skipped": 0,
   "programs": {
     "movie/911-inside-the-presidents-war-room/umc.cmc.5s01y0s59i9clfn2jjghr5cp3": {
@@ -831,23 +831,6 @@
       "fingerprint": "movie/hannah-waddingham-home-for-christmas/umc.cmc.1mzq8kys0zfx8kl7fmam7kuku|Hannah Waddingham: Home for Christmas|https://is1-ssl.mzstatic.com/image/thumb/qHRi2-z3qCzBdFag71peog/600x900CA.TVA23C01.jpg|film|2023-11-22||original",
       "fetchedAt": "2026-12-30T11:21:38.200Z"
     },
-    "movie/het-fluwelen-konijn/umc.cmc.7kjdwwm5m1cnk7t080steajqz": {
-      "path": "movie/het-fluwelen-konijn/umc.cmc.7kjdwwm5m1cnk7t080steajqz",
-      "title": "Het fluwelen konijn",
-      "url": "https://tv.apple.com/be/movie/het-fluwelen-konijn/umc.cmc.7kjdwwm5m1cnk7t080steajqz",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/lI0iH1VJ-yNFHEMW3BnLmg/600x900.jpg",
-      "synopsis": "Gebaseerd op het geliefde, klassieke boek. Wanneer de zevenjarige William met Kerstmis een nieuw lievelingsspeelgoed krijgt, ontmoet hij een levenslange vriend en ontgrendelt hij een wereld vol magie.",
-      "publishedAt": "2023-11-22",
-      "type": "film",
-      "genres": [
-        "kinderen",
-        "animatie"
-      ],
-      "isFree": false,
-      "isAppleOriginal": true,
-      "fingerprint": "movie/het-fluwelen-konijn/umc.cmc.7kjdwwm5m1cnk7t080steajqz|Het fluwelen konijn|https://is1-ssl.mzstatic.com/image/thumb/lI0iH1VJ-yNFHEMW3BnLmg/600x900CA.TVA23C01.jpg|film|2023-11-22||original",
-      "fetchedAt": "2026-12-30T11:21:38.176Z"
-    },
     "movie/het-is-de-grote-pompoen-charlie-brown/umc.cmc.1c5nvp802hos5t3u0umlukkwh": {
       "path": "movie/het-is-de-grote-pompoen-charlie-brown/umc.cmc.1c5nvp802hos5t3u0umlukkwh",
       "title": "Het is de grote pompoen, Charlie Brown",
@@ -1219,24 +1202,6 @@
       "isAppleOriginal": true,
       "fingerprint": "movie/napoleon/umc.cmc.25k80oxl3vo69c8rimk8v81s1|Napoleon|https://is1-ssl.mzstatic.com/image/thumb/BHAkh_boPiqXxMxV_0VbYw/600x900CA.TVA23C01.jpg|film|2023-11-22|drama|original",
       "fetchedAt": "2026-12-26T16:16:40.692Z"
-    },
-    "movie/night-at-the-museum/umc.cmc.6af6q8820kxoqlv5uvia21a5b": {
-      "path": "movie/night-at-the-museum/umc.cmc.6af6q8820kxoqlv5uvia21a5b",
-      "title": "Night at the Museum",
-      "url": "https://tv.apple.com/be/movie/night-at-the-museum/umc.cmc.6af6q8820kxoqlv5uvia21a5b",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Video118/v4/62/84/a1/6284a172-1fa2-3248-1ed0-b58a5ceae016/pr_source.lsr/600x900.jpg",
-      "synopsis": "In het Natural History Museum komen de tentoonstellingen tot leven.",
-      "publishedAt": "2006-12-22",
-      "type": "film",
-      "genres": [
-        "avontuur",
-        "komedie",
-        "fantasie"
-      ],
-      "isFree": false,
-      "isAppleOriginal": false,
-      "fingerprint": "movie/night-at-the-museum/umc.cmc.6af6q8820kxoqlv5uvia21a5b|Night at the Museum|https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/59/ed/6b/59ed6b34-a751-b4ef-8003-8ad369eec206/NightAtTheMuseum_BckdrpTall_1680x3636.png/600x900BDT.TVA23D01.jpg|film|2006-12-22|avontuur,komedie,fantasie|",
-      "fetchedAt": "2026-12-30T11:21:38.251Z"
     },
     "movie/on-the-rocks/umc.cmc.1mydlea6wicrm013138speg6m": {
       "path": "movie/on-the-rocks/umc.cmc.1mydlea6wicrm013138speg6m",
@@ -3686,24 +3651,6 @@
       "fingerprint": "show/k-pop-idols/umc.cmc.j0nrrycfzizv3g28dhz2bks|K-Pop Idols|https://is1-ssl.mzstatic.com/image/thumb/dgSJMnVmh6lFO1bVgxaDRA/600x900CA.TVA23C01.jpg|series|2024-08-30|documentaire|original",
       "fetchedAt": "2026-12-26T16:16:46.880Z"
     },
-    "show/kamp-snoopy/umc.cmc.4erhnrmkf9vgeojl3uryxsc0j": {
-      "path": "show/kamp-snoopy/umc.cmc.4erhnrmkf9vgeojl3uryxsc0j",
-      "title": "Kamp Snoopy",
-      "url": "https://tv.apple.com/be/show/kamp-snoopy/umc.cmc.4erhnrmkf9vgeojl3uryxsc0j",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/r3JlnLQx5THbTzdF6GQXDg/600x900.jpg",
-      "synopsis": "Snoopy en zijn Beaglescouts ontdekken dat hun troep ontbonden dreigt te worden, dus trekken ze de wildernis in om hun badges te behalen. Ondertussen genieten Charlie Brown en zijn vriendjes van hun zomerkamp.",
-      "publishedAt": "2024-06-14",
-      "type": "series",
-      "genres": [
-        "animatie",
-        "kinderen",
-        "komedie"
-      ],
-      "isFree": false,
-      "isAppleOriginal": true,
-      "fingerprint": "show/kamp-snoopy/umc.cmc.4erhnrmkf9vgeojl3uryxsc0j|Kamp Snoopy|https://is1-ssl.mzstatic.com/image/thumb/r3JlnLQx5THbTzdF6GQXDg/600x900CA.TVA23C01.jpg|series|2024-06-14|animatie|original",
-      "fetchedAt": "2026-12-26T16:16:46.952Z"
-    },
     "show/knife-edge-chasing-michelin-stars/umc.cmc.2yhce9h11ctctdi23b29k1ek3": {
       "path": "show/knife-edge-chasing-michelin-stars/umc.cmc.2yhce9h11ctctdi23b29k1ek3",
       "title": "Knife Edge: Chasing Michelin Stars",
@@ -4356,23 +4303,6 @@
       "fingerprint": "show/nocturne/umc.cmc.4cfsq1juke72zutv5xp0pw3rj|Nocturne|https://is1-ssl.mzstatic.com/image/thumb/m3T3dmN1diaMgGx7mXC4Dg/600x900nr.jpg|series|2026-10-30|misdaad,thriller,drama|original",
       "fetchedAt": "2026-12-26T16:16:48.238Z"
     },
-    "show/not-a-box/umc.cmc.5v5f721a2mlxcurdhh0wm56if": {
-      "path": "show/not-a-box/umc.cmc.5v5f721a2mlxcurdhh0wm56if",
-      "title": "Not a Box",
-      "url": "https://tv.apple.com/be/show/not-a-box/umc.cmc.5v5f721a2mlxcurdhh0wm56if",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/HeajbyhLnGw3OkO1XeX0NA/600x900.jpg",
-      "synopsis": "Get creative with bright-eyed bunny Riley! With just one cardboard box, Riley imagines magical worlds full of new friends and fantastic adventures. Based on the award-winning book series by Antoinette Portis.",
-      "publishedAt": "2025-06-13",
-      "type": "series",
-      "genres": [
-        "kinderen",
-        "animatie"
-      ],
-      "isFree": false,
-      "isAppleOriginal": true,
-      "fingerprint": "show/not-a-box/umc.cmc.5v5f721a2mlxcurdhh0wm56if|Not a Box|https://is1-ssl.mzstatic.com/image/thumb/HeajbyhLnGw3OkO1XeX0NA/600x900CA.TVA23C01.jpg|series|2025-06-13|kinderen,animatie|original",
-      "fetchedAt": "2026-12-26T21:06:57.281Z"
-    },
     "show/now-and-then/umc.cmc.1w3e47nmnt4o304oaauh4k2rm": {
       "path": "show/now-and-then/umc.cmc.1w3e47nmnt4o304oaauh4k2rm",
       "title": "Now and Then",
@@ -5020,24 +4950,6 @@
       "isAppleOriginal": true,
       "fingerprint": "show/smoke/umc.cmc.4lplbt076d3um4tenis7k58e3|Smoke|https://is1-ssl.mzstatic.com/image/thumb/cqez-85y1TdT2BZQgzyo5A/600x900CA.TVA23C01.jpg|series|2025-06-27|thriller|original",
       "fetchedAt": "2026-12-26T16:16:49.867Z"
-    },
-    "show/snoopy-in-de-ruimte-de-zoektocht-naar-leven/umc.cmc.12l86ri6vfjlimw2m8b8dzszs": {
-      "path": "show/snoopy-in-de-ruimte-de-zoektocht-naar-leven/umc.cmc.12l86ri6vfjlimw2m8b8dzszs",
-      "title": "Snoopy in de ruimte: de zoektocht naar leven",
-      "url": "https://tv.apple.com/be/show/snoopy-in-de-ruimte-de-zoektocht-naar-leven/umc.cmc.12l86ri6vfjlimw2m8b8dzszs",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/fpXWFEe4i0QNhpKYEn1uJw/600x900.jpg",
-      "synopsis": "Ga met Snoopy op reis naar de ruimte! Samen met Charlie Brown, Woodstock en de rest van de Peanuts beleeft Snoopy spannende interstellaire avonturen waarin er een hoop te ontdekken valt.",
-      "publishedAt": "2019-11-01",
-      "type": "series",
-      "genres": [
-        "animatie",
-        "kinderen",
-        "komedie"
-      ],
-      "isFree": false,
-      "isAppleOriginal": true,
-      "fingerprint": "show/snoopy-in-de-ruimte-de-zoektocht-naar-leven/umc.cmc.12l86ri6vfjlimw2m8b8dzszs|Snoopy in de ruimte: de zoektocht naar leven|https://is1-ssl.mzstatic.com/image/thumb/fpXWFEe4i0QNhpKYEn1uJw/600x900CA.TVA23C01.jpg|series|2019-11-01|animatie|original",
-      "fetchedAt": "2026-12-26T16:16:49.786Z"
     },
     "show/spookschrijver/umc.cmc.3z6okqcnxoo6ohte3k2z5vvrp": {
       "path": "show/spookschrijver/umc.cmc.3z6okqcnxoo6ohte3k2z5vvrp",
@@ -5767,22 +5679,23 @@
       "fingerprint": "show/the-problem-with-jon-stewart/umc.cmc.4fcexvzqezr25p9weks6sxpob|The Problem With Jon Stewart|https://is1-ssl.mzstatic.com/image/thumb/5MA5YeRT7C4G2T4iZaCDxA/600x900CA.TVA23C01.jpg|series|2021-09-30|komedie|original",
       "fetchedAt": "2026-12-26T16:16:51.289Z"
     },
-    "show/the-reluctant-traveler-with-eugene-levy/umc.cmc.237ur6qdup9h826huv7jg25yu": {
-      "path": "show/the-reluctant-traveler-with-eugene-levy/umc.cmc.237ur6qdup9h826huv7jg25yu",
-      "title": "The Reluctant Traveler with Eugene Levy",
-      "url": "https://tv.apple.com/be/show/the-reluctant-traveler-with-eugene-levy/umc.cmc.237ur6qdup9h826huv7jg25yu",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/S0ywLqvJ5QE90nKrp5odgQ/600x900.jpg",
-      "synopsis": "Bekroonde acteur en schuwe ontdekkingsreiziger Eugene Levy stapt buiten zijn comfortzone en gaat op reis naar 's werelds mooiste en fascinerendste bestemmingen.",
-      "publishedAt": "2023-02-24",
+    "show/kamp-snoopy/umc.cmc.4erhnrmkf9vgeojl3uryxsc0j": {
+      "path": "show/kamp-snoopy/umc.cmc.4erhnrmkf9vgeojl3uryxsc0j",
+      "title": "Kamp Snoopy",
+      "url": "https://tv.apple.com/be/show/kamp-snoopy/umc.cmc.4erhnrmkf9vgeojl3uryxsc0j",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/r3JlnLQx5THbTzdF6GQXDg/600x900.jpg",
+      "synopsis": "Snoopy en zijn Beaglescouts ontdekken dat hun troep ontbonden dreigt te worden, dus trekken ze de wildernis in om hun badges te behalen. Ondertussen genieten Charlie Brown en zijn vriendjes van hun zomerkamp.",
+      "publishedAt": "2024-06-14",
       "type": "series",
       "genres": [
-        "documentaire",
+        "animatie",
+        "kinderen",
         "komedie"
       ],
       "isFree": false,
       "isAppleOriginal": true,
-      "fingerprint": "show/the-reluctant-traveler-with-eugene-levy/umc.cmc.237ur6qdup9h826huv7jg25yu|The Reluctant Traveler with Eugene Levy|https://is1-ssl.mzstatic.com/image/thumb/S0ywLqvJ5QE90nKrp5odgQ/600x900CA.TVA23C01.jpg|series|2023-02-24|documentaire,komedie|original",
-      "fetchedAt": "2026-12-27T09:04:29.031Z"
+      "fingerprint": "show/kamp-snoopy/umc.cmc.4erhnrmkf9vgeojl3uryxsc0j|Kamp Snoopy|https://is1-ssl.mzstatic.com/image/thumb/r3JlnLQx5THbTzdF6GQXDg/600x900CA.TVA23C01.jpg|series|2024-06-14|animatie,kinderen,komedie|original",
+      "fetchedAt": "2026-12-31T09:49:56.850Z"
     },
     "show/the-ritual/umc.cmc.4fzstxngdskxrthe0jj9kmkug": {
       "path": "show/the-ritual/umc.cmc.4fzstxngdskxrthe0jj9kmkug",
@@ -6022,41 +5935,39 @@
       "fingerprint": "show/tiny-world/umc.cmc.1sid6bqjoez4sxonuulq12af7|Tiny World|https://is1-ssl.mzstatic.com/image/thumb/kVl5Prkcgm4e7gDKTkmLuA/600x900CA.TVA23C01.jpg|series|2020-10-02|documentaire|original",
       "fetchedAt": "2026-12-26T16:16:52.213Z"
     },
-    "show/traques/umc.cmc.4w9agfyrx2fgc5k9rls2cffho": {
-      "path": "show/traques/umc.cmc.4w9agfyrx2fgc5k9rls2cffho",
-      "title": "Traqués",
-      "url": "https://tv.apple.com/be/show/traques/umc.cmc.4w9agfyrx2fgc5k9rls2cffho",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/jfJZWVHmoYgujGyb8e9xZg/600x900.jpg",
-      "synopsis": "Een jachttrip van een vriendengroep loopt behoorlijk uit de hand. Ze beloven dit geheim te houden. Maar er is achterdocht, en een meedogenloze bende die uit is op wraak. Hun moraal, familie en dierlijke instincten worden op de proef gesteld.",
-      "publishedAt": "2026-03-04",
-      "type": "series",
+    "movie/het-fluwelen-konijn/umc.cmc.7kjdwwm5m1cnk7t080steajqz": {
+      "path": "movie/het-fluwelen-konijn/umc.cmc.7kjdwwm5m1cnk7t080steajqz",
+      "title": "Het fluwelen konijn",
+      "url": "https://tv.apple.com/be/movie/het-fluwelen-konijn/umc.cmc.7kjdwwm5m1cnk7t080steajqz",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/lI0iH1VJ-yNFHEMW3BnLmg/600x900.jpg",
+      "synopsis": "Gebaseerd op het geliefde, klassieke boek. Wanneer de zevenjarige William met Kerstmis een nieuw lievelingsspeelgoed krijgt, ontmoet hij een levenslange vriend en ontgrendelt hij een wereld vol magie.",
+      "publishedAt": "2023-11-22",
+      "type": "film",
       "genres": [
-        "thriller",
-        "mysterie",
-        "drama"
+        "kinderen",
+        "animatie"
       ],
       "isFree": false,
       "isAppleOriginal": true,
-      "fingerprint": "show/traques/umc.cmc.4w9agfyrx2fgc5k9rls2cffho|Traqués|https://is1-ssl.mzstatic.com/image/thumb/jfJZWVHmoYgujGyb8e9xZg/600x900CA.TVA23C01.jpg|series|2026-03-04|thriller|original",
-      "fetchedAt": "2026-12-26T16:16:51.948Z"
+      "fingerprint": "movie/het-fluwelen-konijn/umc.cmc.7kjdwwm5m1cnk7t080steajqz|Het fluwelen konijn|https://is1-ssl.mzstatic.com/image/thumb/lI0iH1VJ-yNFHEMW3BnLmg/600x900CA.TVA23C01.jpg|film|2023-11-22|kinderen,animatie|original",
+      "fetchedAt": "2026-12-31T09:49:56.852Z"
     },
-    "show/truth-be-told/umc.cmc.6hegr60w8pjyfcblgocjek7oo": {
-      "path": "show/truth-be-told/umc.cmc.6hegr60w8pjyfcblgocjek7oo",
-      "title": "Truth Be Told",
-      "url": "https://tv.apple.com/be/show/truth-be-told/umc.cmc.6hegr60w8pjyfcblgocjek7oo",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/wCaLzcjK77tqvMA2QBG6UA/600x900.jpg",
-      "synopsis": "Duik in de wereld van true-crime podcasts. In deze NAACP Image-winnende dramaserie speelt Octavia Spencer een podcaster die alles op het spel zet - zelfs haar leven - om de waarheid en gerechtigheid na te streven.",
-      "publishedAt": "2019-12-06",
+    "show/not-a-box/umc.cmc.5v5f721a2mlxcurdhh0wm56if": {
+      "path": "show/not-a-box/umc.cmc.5v5f721a2mlxcurdhh0wm56if",
+      "title": "Not a Box",
+      "url": "https://tv.apple.com/be/show/not-a-box/umc.cmc.5v5f721a2mlxcurdhh0wm56if",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/HeajbyhLnGw3OkO1XeX0NA/600x900.jpg",
+      "synopsis": "Get creative with bright-eyed bunny Riley! With just one cardboard box, Riley imagines magical worlds full of new friends and fantastic adventures. Based on the award-winning book series by Antoinette Portis.",
+      "publishedAt": "2025-06-13",
       "type": "series",
       "genres": [
-        "drama",
-        "misdaad",
-        "mysterie"
+        "kinderen",
+        "animatie"
       ],
       "isFree": false,
       "isAppleOriginal": true,
-      "fingerprint": "show/truth-be-told/umc.cmc.6hegr60w8pjyfcblgocjek7oo|Truth Be Told|https://is1-ssl.mzstatic.com/image/thumb/wCaLzcjK77tqvMA2QBG6UA/600x900CA.TVA23C01.jpg|series|2019-12-06|drama,misdaad,mysterie|original",
-      "fetchedAt": "2026-12-26T16:16:51.985Z"
+      "fingerprint": "show/not-a-box/umc.cmc.5v5f721a2mlxcurdhh0wm56if|Not a Box|https://is1-ssl.mzstatic.com/image/thumb/HeajbyhLnGw3OkO1XeX0NA/600x900CA.TVA23C01.jpg|series|2025-06-13|kinderen|original",
+      "fetchedAt": "2026-12-31T09:49:56.895Z"
     },
     "show/trying/umc.cmc.6muy4la7lj1omu5nci4bt2m66": {
       "path": "show/trying/umc.cmc.6muy4la7lj1omu5nci4bt2m66",
@@ -6127,23 +6038,23 @@
       "fingerprint": "show/unconditional/umc.cmc.12pym1hetoynay361npi90btj|Unconditional|https://is1-ssl.mzstatic.com/image/thumb/N5DoutsmSQFUuVUQ73aQJg/600x900CA.TVA23C01.jpg|series|2026-05-08|thriller|original",
       "fetchedAt": "2026-12-26T16:16:52.137Z"
     },
-    "show/vietnam-the-war-that-changed-america/umc.cmc.5louo8zb5eb7zs0dgk06tnk22": {
-      "path": "show/vietnam-the-war-that-changed-america/umc.cmc.5louo8zb5eb7zs0dgk06tnk22",
-      "title": "Vietnam: The War That Changed America",
-      "url": "https://tv.apple.com/be/show/vietnam-the-war-that-changed-america/umc.cmc.5louo8zb5eb7zs0dgk06tnk22",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Bu_n1oC4lTW0_8NeFv6Diw/600x900.jpg",
-      "synopsis": "De hereniging van oude vrienden, persoonlijke verslagen en zelden vertoonde beelden schetsen een buitengewoon en diepgaand beeld van hoe het was om een ​​van de langste oorlogen uit de geschiedenis te doorstaan. Verteld door Ethan Hawke.",
-      "publishedAt": "2025-01-31",
+    "show/traques/umc.cmc.4w9agfyrx2fgc5k9rls2cffho": {
+      "path": "show/traques/umc.cmc.4w9agfyrx2fgc5k9rls2cffho",
+      "title": "Traqués",
+      "url": "https://tv.apple.com/be/show/traques/umc.cmc.4w9agfyrx2fgc5k9rls2cffho",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/jfJZWVHmoYgujGyb8e9xZg/600x900.jpg",
+      "synopsis": "Een jachttrip van een vriendengroep loopt behoorlijk uit de hand. Ze beloven dit geheim te houden. Maar er is achterdocht, en een meedogenloze bende die uit is op wraak. Hun moraal, familie en dierlijke instincten worden op de proef gesteld.",
+      "publishedAt": "2026-03-04",
       "type": "series",
       "genres": [
-        "documentaire",
-        "geschiedenis",
-        "oorlog"
+        "thriller",
+        "mysterie",
+        "drama"
       ],
       "isFree": false,
       "isAppleOriginal": true,
-      "fingerprint": "show/vietnam-the-war-that-changed-america/umc.cmc.5louo8zb5eb7zs0dgk06tnk22|Vietnam: The War That Changed America|https://is1-ssl.mzstatic.com/image/thumb/Bu_n1oC4lTW0_8NeFv6Diw/600x900CA.TVA23C01.jpg|series|2025-01-31|documentaire|original",
-      "fetchedAt": "2026-12-26T16:16:52.184Z"
+      "fingerprint": "show/traques/umc.cmc.4w9agfyrx2fgc5k9rls2cffho|Traqués|https://is1-ssl.mzstatic.com/image/thumb/jfJZWVHmoYgujGyb8e9xZg/600x900CA.TVA23C01.jpg|series|2026-03-04|thriller,mysterie,drama|original",
+      "fetchedAt": "2026-12-31T09:49:57.007Z"
     },
     "show/visible-out-on-television/umc.cmc.1zkna505r4jre6fh7mjcncio0": {
       "path": "show/visible-out-on-television/umc.cmc.1zkna505r4jre6fh7mjcncio0",
@@ -6369,6 +6280,95 @@
       "isAppleOriginal": true,
       "fingerprint": "show/zenumagier/umc.cmc.ym2z4w07kwsi1wywwxtyckr|||series|||original",
       "fetchedAt": "2026-12-26T16:16:52.670Z"
+    },
+    "show/truth-be-told/umc.cmc.6hegr60w8pjyfcblgocjek7oo": {
+      "path": "show/truth-be-told/umc.cmc.6hegr60w8pjyfcblgocjek7oo",
+      "title": "Truth Be Told",
+      "url": "https://tv.apple.com/be/show/truth-be-told/umc.cmc.6hegr60w8pjyfcblgocjek7oo",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/wCaLzcjK77tqvMA2QBG6UA/600x900.jpg",
+      "synopsis": "Duik in de wereld van true-crime podcasts. In deze NAACP Image-winnende dramaserie speelt Octavia Spencer een podcaster die alles op het spel zet - zelfs haar leven - om de waarheid en gerechtigheid na te streven.",
+      "publishedAt": "2019-12-06",
+      "type": "series",
+      "genres": [
+        "drama",
+        "misdaad",
+        "mysterie"
+      ],
+      "isFree": false,
+      "isAppleOriginal": true,
+      "fingerprint": "show/truth-be-told/umc.cmc.6hegr60w8pjyfcblgocjek7oo|Truth Be Told|https://is1-ssl.mzstatic.com/image/thumb/wCaLzcjK77tqvMA2QBG6UA/600x900CA.TVA23C01.jpg|series|2019-12-06|drama|original",
+      "fetchedAt": "2026-12-31T09:49:57.027Z"
+    },
+    "show/vietnam-the-war-that-changed-america/umc.cmc.5louo8zb5eb7zs0dgk06tnk22": {
+      "path": "show/vietnam-the-war-that-changed-america/umc.cmc.5louo8zb5eb7zs0dgk06tnk22",
+      "title": "Vietnam: The War That Changed America",
+      "url": "https://tv.apple.com/be/show/vietnam-the-war-that-changed-america/umc.cmc.5louo8zb5eb7zs0dgk06tnk22",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Bu_n1oC4lTW0_8NeFv6Diw/600x900.jpg",
+      "synopsis": "De hereniging van oude vrienden, persoonlijke verslagen en zelden vertoonde beelden schetsen een buitengewoon en diepgaand beeld van hoe het was om een ​​van de langste oorlogen uit de geschiedenis te doorstaan. Verteld door Ethan Hawke.",
+      "publishedAt": "2025-01-31",
+      "type": "series",
+      "genres": [
+        "documentaire",
+        "geschiedenis",
+        "oorlog"
+      ],
+      "isFree": false,
+      "isAppleOriginal": true,
+      "fingerprint": "show/vietnam-the-war-that-changed-america/umc.cmc.5louo8zb5eb7zs0dgk06tnk22|Vietnam: The War That Changed America|https://is1-ssl.mzstatic.com/image/thumb/Bu_n1oC4lTW0_8NeFv6Diw/600x900CA.TVA23C01.jpg|series|2025-01-31|documentaire,geschiedenis,oorlog|original",
+      "fetchedAt": "2026-12-31T09:49:57.086Z"
+    },
+    "show/snoopy-in-de-ruimte-de-zoektocht-naar-leven/umc.cmc.12l86ri6vfjlimw2m8b8dzszs": {
+      "path": "show/snoopy-in-de-ruimte-de-zoektocht-naar-leven/umc.cmc.12l86ri6vfjlimw2m8b8dzszs",
+      "title": "Snoopy in de ruimte: de zoektocht naar leven",
+      "url": "https://tv.apple.com/be/show/snoopy-in-de-ruimte-de-zoektocht-naar-leven/umc.cmc.12l86ri6vfjlimw2m8b8dzszs",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/fpXWFEe4i0QNhpKYEn1uJw/600x900.jpg",
+      "synopsis": "Ga met Snoopy op reis naar de ruimte! Samen met Charlie Brown, Woodstock en de rest van de Peanuts beleeft Snoopy spannende interstellaire avonturen waarin er een hoop te ontdekken valt.",
+      "publishedAt": "2019-11-01",
+      "type": "series",
+      "genres": [
+        "animatie",
+        "kinderen",
+        "komedie"
+      ],
+      "isFree": false,
+      "isAppleOriginal": true,
+      "fingerprint": "show/snoopy-in-de-ruimte-de-zoektocht-naar-leven/umc.cmc.12l86ri6vfjlimw2m8b8dzszs|Snoopy in de ruimte: de zoektocht naar leven|https://is1-ssl.mzstatic.com/image/thumb/fpXWFEe4i0QNhpKYEn1uJw/600x900CA.TVA23C01.jpg|series|2019-11-01|animatie,kinderen,komedie|original",
+      "fetchedAt": "2026-12-31T09:49:57.087Z"
+    },
+    "movie/night-at-the-museum/umc.cmc.6af6q8820kxoqlv5uvia21a5b": {
+      "path": "movie/night-at-the-museum/umc.cmc.6af6q8820kxoqlv5uvia21a5b",
+      "title": "Night at the Museum",
+      "url": "https://tv.apple.com/be/movie/night-at-the-museum/umc.cmc.6af6q8820kxoqlv5uvia21a5b",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Video118/v4/62/84/a1/6284a172-1fa2-3248-1ed0-b58a5ceae016/pr_source.lsr/600x900.jpg",
+      "synopsis": "In het Natural History Museum komen de tentoonstellingen tot leven.",
+      "publishedAt": "2006-12-22",
+      "type": "film",
+      "genres": [
+        "avontuur",
+        "komedie",
+        "fantasie"
+      ],
+      "isFree": false,
+      "isAppleOriginal": false,
+      "fingerprint": "movie/night-at-the-museum/umc.cmc.6af6q8820kxoqlv5uvia21a5b|Night at the Museum|https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/59/ed/6b/59ed6b34-a751-b4ef-8003-8ad369eec206/NightAtTheMuseum_BckdrpTall_1680x3636.png/600x900BDT.TVA23D01.jpg|film|2006-12-22|avontuur|",
+      "fetchedAt": "2026-12-31T09:49:57.474Z"
+    },
+    "show/the-reluctant-traveler-with-eugene-levy/umc.cmc.237ur6qdup9h826huv7jg25yu": {
+      "path": "show/the-reluctant-traveler-with-eugene-levy/umc.cmc.237ur6qdup9h826huv7jg25yu",
+      "title": "The Reluctant Traveler with Eugene Levy",
+      "url": "https://tv.apple.com/be/show/the-reluctant-traveler-with-eugene-levy/umc.cmc.237ur6qdup9h826huv7jg25yu",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/S0ywLqvJ5QE90nKrp5odgQ/600x900.jpg",
+      "synopsis": "Bekroonde acteur en schuwe ontdekkingsreiziger Eugene Levy stapt buiten zijn comfortzone en gaat op reis naar 's werelds mooiste en fascinerendste bestemmingen.",
+      "publishedAt": "2023-02-24",
+      "type": "series",
+      "genres": [
+        "documentaire",
+        "komedie"
+      ],
+      "isFree": false,
+      "isAppleOriginal": true,
+      "fingerprint": "show/the-reluctant-traveler-with-eugene-levy/umc.cmc.237ur6qdup9h826huv7jg25yu|The Reluctant Traveler with Eugene Levy|https://is1-ssl.mzstatic.com/image/thumb/S0ywLqvJ5QE90nKrp5odgQ/600x900CA.TVA23C01.jpg|series|2023-02-24||original",
+      "fetchedAt": "2026-12-31T09:49:57.496Z"
     }
   },
   "skippedPages": {}
