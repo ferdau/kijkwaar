@@ -19,7 +19,7 @@ StreamGids lag voor de hand, maar `streamgids.be`, `streamgids.com` en `streamgi
 
 Woordmerk: KijkWaar, strak grotesk.
 
-Beeldmerk: een oude tv in avondlicht, met een play-driehoek op het scherm. Favicon en app-icoon tonen alleen dat beeldmerk, zonder woordmerk.
+Beeldmerk: een oude tv in avondlicht, met een play-driehoek op het scherm. Favicon en app-icoon tonen alleen dat beeldmerk, zonder woordmerk. De favicon heeft geen achtergrondvlak. In lichtmodus is het merk Nacht, in donkere modus Avondlicht.
 
 Bestanden:
 
