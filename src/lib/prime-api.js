@@ -5,7 +5,7 @@ import { sleep } from "./http.js";
 
 const ORIGIN = "https://www.primevideo.com";
 const LOCALE_ROOT = `${ORIGIN}/-/nl`;
-const PAGINATE_URL = `${ORIGIN}/api/paginateCollection`;
+const PAGINATE_URL = `${ORIGIN}/api/paginateCollection?tr=be`;
 const UA = "KijkWaar/0.1 (+https://kijkwaar.be; catalogusgids; geen video-download)";
 const BROWSER_UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
@@ -361,7 +361,7 @@ function nextStorefrontUrl(currentUrl, pagination) {
   if (pagination.targetId) next.searchParams.set("targetId", pagination.targetId);
   if (pagination.pageNumber) next.searchParams.set("page", String(pagination.pageNumber));
   if (pagination.pageSize) next.searchParams.set("pageSize", String(pagination.pageSize));
-  return next.toString();
+  return withBelgium(next.toString());
 }
 
 function mergeListed(programs, program) {
@@ -442,11 +442,21 @@ function compactIdFromPath(value) {
   return match ? match[1] : "";
 }
 
+function withBelgium(url) {
+  try {
+    const parsed = new URL(url, ORIGIN);
+    parsed.searchParams.set("tr", "be");
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
 function absoluteUrl(path) {
   const raw = decodeEntities(String(path || "").trim());
   if (!raw) return "";
-  if (/^https?:\/\//i.test(raw)) return raw;
-  return `${ORIGIN}${raw.startsWith("/") ? raw : `/${raw}`}`;
+  if (/^https?:\/\//i.test(raw)) return withBelgium(raw);
+  return withBelgium(`${ORIGIN}${raw.startsWith("/") ? raw : `/${raw}`}`);
 }
 
 function pageKey(url) {
@@ -469,7 +479,7 @@ function assertBelgium(page) {
 
 async function fetchCatalogPage(url, { chromePath } = {}, attempt = 1) {
   try {
-    const html = await fetchPublic(url, { chromePath });
+    const html = await fetchPublic(withBelgium(url), { chromePath });
     const page = parsePage(html);
     assertBelgium(page);
     return page;

@@ -1,7 +1,7 @@
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { buildSections, weeklyNewFilmSeries } from "./sections.js";
-import { WEEK_PROVIDERS, absoluteUrl, jsonLdScript, robotsTxt, sitemapXml, titlePageSeo, weekPageSeo } from "./seo.js";
+import { WEEK_PROVIDERS, absoluteUrl, jsonLdScript, llmsTxt, robotsTxt, sitemapXml, titlePageSeo, weekPageSeo } from "./seo.js";
 import { readJson } from "./lib/http.js";
 import { brusselsDate, brusselsHour, daysAgo, escapeHtml, formatDate, formatWhen, slugify } from "./lib/text.js";
 import { isInactiveShow } from "./lib/cadence.js";
@@ -68,6 +68,7 @@ async function main() {
   imageSizeCache = (await readJson(resolve(root, "data/cache/image-sizes.json"), {})) || {};
   landscapeImageIndex = await loadLandscapeImageIndex();
   const statusById = Object.fromEntries((catalog.providers || []).map((item) => [item.id, item]));
+  const providerKinds = Object.fromEntries((providers || []).map((item) => [item.id, item.kind]));
   const youtubeIds = Object.fromEntries((sources.youtube || []).map((channel) => [channel.name, channel.id || slugify(channel.name)]));
 
   await mkdir(dist, { recursive: true });
@@ -328,7 +329,7 @@ async function main() {
   );
 
   for (const title of catalog.titles) {
-    const seo = title.type === "film" || title.type === "series" ? titlePageSeo(title, PROVIDER_LABELS) : null;
+    const seo = title.type === "film" || title.type === "series" ? titlePageSeo(title, PROVIDER_LABELS, providerKinds) : null;
     await writeFile(
       resolve(dist, "titel", `${title.slug}.html`),
       layout({
@@ -338,7 +339,7 @@ async function main() {
         image: seo?.image,
         jsonLd: seo?.jsonLd,
         nav: titleNav(title.type),
-        body: titleHtml(title, "../"),
+        body: titleHtml(title, "../", seo),
         providers,
         statusById,
         base: "../",
@@ -385,6 +386,7 @@ async function main() {
     ]),
   );
   await writeFile(resolve(dist, "robots.txt"), robotsTxt());
+  await writeFile(resolve(dist, "llms.txt"), llmsTxt());
 
   console.log(`Tijd site bouwen: ${formatDuration(buildMs)}`);
   console.log(`Site gebouwd in dist/ (${catalog.titles.length} titels, ${sections.length} secties)`);
@@ -867,7 +869,7 @@ function airingParts(iso) {
   };
 }
 
-function titleHtml(title, base) {
+function titleHtml(title, base, seo = null) {
   const externalIcon = `<svg class="watch-ext" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3h7v7M13 3 7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 9v4H3V5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const links = Object.entries(title.links || {})
     .map(([provider, url]) => {
@@ -893,7 +895,7 @@ function titleHtml(title, base) {
     <div>
       <p class="kicker">${escapeHtml(title.type)}</p>
       <h1>${escapeHtml(title.title)}</h1>
-      ${title.type === "film" || title.type === "series" ? `<p class="seo-lead">${escapeHtml(titlePageSeo(title, PROVIDER_LABELS).phrase)}</p>` : ""}
+      ${seo?.answer ? `<p class="watch-answer">${escapeHtml(seo.answer)}</p>` : ""}
       ${genreLine(title)}
       <p>${escapeHtml(title.synopsis || "Geen beschrijving beschikbaar. Open de aanbieder voor details.")}</p>
       ${extra.join("")}
@@ -1289,64 +1291,35 @@ function titleNav(type) {
   return "";
 }
 
-function adminHtml(catalog, buildMs, report = {}, providers = []) {
-  const phases = catalog.timings?.phases || [];
-  const ingestMs = catalog.timings?.totalMs;
-  const problems = (catalog.providers || []).filter(
-    (item) => item.status !== "ok" || (item.errors || []).length,
-  );
-  const missingImages = (catalog.titles || []).filter((title) => !title.image);
-  const missingSynopses = (catalog.titles || []).filter(
-    (title) => ["series", "film"].includes(title.type) && !usableAdminSynopsis(title.synopsis),
-  );
+function adminHtml(catalog, _buildMs, _report = {}, providers = []) {
   const generated = catalog.generatedAt ? formatWhen(catalog.generatedAt) : "onbekend";
   const titles = catalog.titles || [];
-  const withImage = titles.filter((title) => title.image).length;
-  const filmsAndSeries = titles.filter((title) => ["series", "film"].includes(title.type));
-  const withSynopsis = filmsAndSeries.filter((title) => usableAdminSynopsis(title.synopsis)).length;
+  const statusById = Object.fromEntries((catalog.providers || []).map((item) => [item.id, item]));
+  const ids = providers.length ? providers.map((item) => item.id) : Object.keys(PROVIDER_LABELS);
 
-  return `<section class="page-head"><h1>Admin</h1><p>Publieke status van de catalogus. Hier zie je per dienst welke gegevens we ophalen, hoe volledig de bron is, en waar nog gaten zitten.</p></section>
+  return `<section class="page-head"><h1>Status</h1><p>Laatste update: ${escapeHtml(generated)}.</p></section>
     <section class="admin">
       <div class="admin-stats">
-        ${adminStat("Catalogus", generated)}
+        ${adminStat("Laatste update", generated)}
         ${adminStat("Titels", String(titles.length))}
-        ${adminStat("Met afbeelding", `${withImage}/${titles.length}`)}
-        ${adminStat("Met omschrijving", `${withSynopsis}/${filmsAndSeries.length}`)}
-        ${adminStat("Ingest", formatDuration(ingestMs))}
-        ${adminStat("Site bouwen", formatDuration(buildMs))}
       </div>
-      ${sourceNotesHtml(catalog, providers)}
-      <h2>Tijden</h2>
-      ${
-        phases.length
-          ? `<ol class="admin-times">
-                ${phases
-                  .map(
-                    (phase) =>
-                      `<li><span>${escapeHtml(phase.label || phase.id)}</span><strong>${escapeHtml(formatDuration(phase.ms))}</strong></li>`,
-                  )
-                  .join("")}
-                <li><span>Ingest totaal</span><strong>${escapeHtml(formatDuration(ingestMs))}</strong></li>
-                <li><span>Site bouwen</span><strong>${escapeHtml(formatDuration(buildMs))}</strong></li>
-            </ol>`
-          : `<p class="empty">Nog geen tijden. Draai eerst een ingest.</p>`
-      }
-      <h2>Aandachtspunten</h2>
-      ${
-        problems.length
-          ? `<ul class="admin-problems">${problems
-              .map((item) => {
-                const label = PROVIDER_LABELS[item.id] || item.id;
-                const detail = (item.errors || []).join(" ") || statusLabel(item.status);
-                return `<li><strong>${escapeHtml(label)}</strong><span class="status-pill is-${escapeHtml(item.status || "error")}">${escapeHtml(statusLabel(item.status))}</span><p>${escapeHtml(detail)}</p></li>`;
-              })
-              .join("")}</ul>`
-          : `<p class="empty">Geen bronfouten in de laatste catalogus.</p>`
-      }
-      <h2>Zonder afbeelding <span>${missingImages.length}</span></h2>
-      ${adminTitleList(missingImages, "Elke titel heeft een afbeelding.")}
-      <h2>Zonder omschrijving <span>${missingSynopses.length}</span></h2>
-      ${adminTitleList(missingSynopses, "Elke serie en film heeft een omschrijving.")}
+      <h2>Diensten</h2>
+      <div class="admin-sources">
+        ${ids
+          .map((id) => {
+            const status = statusById[id];
+            const label = providers.find((item) => item.id === id)?.name || PROVIDER_LABELS[id] || id;
+            const count = titles.filter((title) => (title.providers || []).includes(id)).length;
+            return `<article class="admin-source">
+          <header>
+            <h3>${escapeHtml(label)}</h3>
+            <span class="status-pill is-${escapeHtml(status?.status || "unsupported")}">${escapeHtml(statusLabel(status?.status))}</span>
+          </header>
+          <p class="admin-source-meta">${count} titels</p>
+        </article>`;
+          })
+          .join("")}
+      </div>
     </section>`;
 }
 
@@ -1460,7 +1433,7 @@ function layout({
   const searchPlaceholder = "Zoeken";
   const canonicalUrl = absoluteUrl(canonical);
   return `<!doctype html>
-<html lang="nl">
+<html lang="nl-BE">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1503,8 +1476,8 @@ function layout({
   </header>
   <main id="inhoud"${serviceFilter ? "" : ` data-service-filter="off"`}>${body}</main>
   <footer>
-    <p>KijkWaar is geen streamingdienst, maar een gids. <a href="${base}nieuw.html">Nieuw deze week</a> · <a href="https://forms.gle/SXZs9Y3co3t6tc2a7" target="_blank" rel="noopener noreferrer">Feedback</a> · <a href="https://github.com/ferdau/kijkwaar" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-    <p>Open source. Catalogus, posters en beschikbaarheid komen van de publieke pagina's van elke dienst. Ontbrekende posters en omschrijvingen kunnen van Wikipedia komen, met afbeeldingen van Wikimedia Commons.</p>
+    <p>KijkWaar is geen streamingdienst, maar een gids. <a href="${base}nieuw.html">Nieuw deze week</a> · <a href="https://forms.gle/SXZs9Y3co3t6tc2a7" target="_blank" rel="noopener noreferrer">Feedback</a> · <a href="https://github.com/ferdau/kijkwaar" target="_blank" rel="noopener noreferrer">Broncode</a></p>
+    <p>Open source onder AGPL-3.0. Catalogus, posters en beschikbaarheid komen van de publieke pagina's van elke dienst. Ontbrekende posters en omschrijvingen kunnen van Wikipedia komen, met afbeeldingen van Wikimedia Commons.</p>
     <p>Bezoeken tellen we anoniem met Cloudflare, zonder cookies.</p>
   </footer>
   <script>window.KIJKWAAR_BASE=${JSON.stringify(base)};window.KIJKWAAR_PROVIDERS=${JSON.stringify(providers)};window.KIJKWAAR_STATUS=${JSON.stringify(statusById)};</script>

@@ -4,7 +4,7 @@ KijkWaar is een Vlaamse kijk-gids. De site toont waar je series, films, tv-progr
 
 - Tagline: **Alles wat je kan kijken. Op één plek.**
 - Merkregels: [BRAND.md](BRAND.md)
-- Licentie: [MIT](LICENSE)
+- Licentie: [AGPL-3.0-or-later](LICENSE), met een [commerciële licentie](COMMERCIAL.md) voor wie de AGPL-plichten niet wil
 - Meewerken: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 De site staat op [kijkwaar.be](https://kijkwaar.be/). Broncode: [github.com/ferdau/kijkwaar](https://github.com/ferdau/kijkwaar).
@@ -13,7 +13,7 @@ De site staat op [kijkwaar.be](https://kijkwaar.be/). Broncode: [github.com/ferd
 
 - Dagelijkse catalogus van Vlaamse tv, streaming, YouTube en podcasts
 - Per titel: waar je kan kijken, met link naar de aanbieder. Op een film- of seriepagina staan jouw diensten eerst. Diensten die de titel aanbieden maar die je niet aan hebt staan, verschijnen daaronder apart
-- Elke film en serie heeft een indexeerbare pagina met de titel “Waar kijk je [titel] in België”, een beschrijving, canonical-URL en structured data. De sitemap staat op `/sitemap.xml`, robots.txt verwijst ernaar
+- Elke film en serie heeft een indexeerbare pagina met de titel “Waar kijk je [titel] in België?” en de diensten, een beschrijving, een kort HTML-antwoord bovenaan, canonical-URL en structured data. De sitemap staat op `/sitemap.xml`, robots.txt verwijst ernaar. `llms.txt` staat op de siteroot
 - Filter op jouw diensten: bij je eerste bezoek staan alle beschikbare diensten aan. Je keuzes blijven bewaard in je browser
 - Homepage zonder de rijen Nieuw in de laatste 24 uur, Nieuw deze week, Podcasts, Vanavond om 20 uur, Gratis kijken en Online. Die blijven bereikbaar via hun eigen pagina
 - Vanavond op tv toont de volledige strook: per zender de bewaarde primetimeprogramma's, inclusief Canvas, Play5, VTM 2 en de andere gevolgde zenders
@@ -41,7 +41,7 @@ bronnen  →  npm run ingest  →  data/catalog.json  →  npm run build  →  d
 
 1. **Ingest** (`src/ingest.js`) leest elke bron, voegt titels samen en vult ontbrekende posters en omschrijvingen aan. Voor films en series kiest die samenvoeging een portraitbeeld als een van de bronnen dat heeft.
 2. **Catalogus** (`data/catalog.json`) is de enige databron voor de site. Tijdens ontwikkeling kan je die catalogus en `data/cache/` committen, zodat de live site jouw lokale sync gebruikt.
-3. **Build** (`src/generate.js`) schrijft statische HTML naar `dist/`: homepage, titelpagina's, secties, podcasts, zoeken, weekpagina's per dienst, `sitemap.xml`, `robots.txt`, plus `films.json` en `series.json` voor de film- en seriepagina's.
+3. **Build** (`src/generate.js`) schrijft statische HTML naar `dist/`: homepage, titelpagina's, secties, podcasts, zoeken, weekpagina's per dienst, `sitemap.xml`, `robots.txt`, `llms.txt`, plus `films.json` en `series.json` voor de film- en seriepagina's.
 4. **Serve** (`src/serve.js`) zet `dist/` lokaal klaar op poort 4173.
 
 Er zijn geen npm-dependencies. Node 20 of nieuwer volstaat.
@@ -63,7 +63,7 @@ npm run daily
 npm run serve
 ```
 
-Open [http://localhost:4173](http://localhost:4173). De publieke statuspagina staat op [http://localhost:4173/admin.html](http://localhost:4173/admin.html). De sitemap staat op [http://localhost:4173/sitemap.xml](http://localhost:4173/sitemap.xml). Canonical-URL's, de sitemap en robots.txt gebruiken `https://kijkwaar.be`, tenzij je `KIJKWAAR_SITE_URL` zet.
+Open [http://localhost:4173](http://localhost:4173). De publieke statuspagina staat op [http://localhost:4173/admin.html](http://localhost:4173/admin.html). Die pagina toont per dienst de status, het aantal titels en de laatste update. De sitemap staat op [http://localhost:4173/sitemap.xml](http://localhost:4173/sitemap.xml). `llms.txt` staat op [http://localhost:4173/llms.txt](http://localhost:4173/llms.txt). Canonical-URL's, de sitemap, robots.txt en llms.txt gebruiken `https://kijkwaar.be`, tenzij je `KIJKWAAR_SITE_URL` zet.
 
 | Commando | Wat het doet |
 | --- | --- |
@@ -77,7 +77,7 @@ Open [http://localhost:4173](http://localhost:4173). De publieke statuspagina st
 
 De catalogus heeft twee flows. Op deze laptop mag `npm run catalog:full` de streamingcatalogi volledig opbouwen. Daarna houdt `npm run daily`, ook in de nachtelijke Actions-job, die bronnen incrementeel bij: alleen nieuwe of gewijzigde titels worden opnieuw gelezen. Eén keer per maand kan je `npm run catalog:check` draaien. Die scrape wijzigt de snapshots niet, maar schrijft per dienst een sync-rapport in `data/` met het aantal ontbrekende, extra en gewijzigde titels.
 
-De eerste ingest duurt langer: elke dienst leest haar publieke catalogus, ontbrekende VRT-posters worden per programmapagina opgezocht, en posterformaten worden gemeten zodat films en series een portraitbeeld kunnen kiezen. Resultaten komen in `data/cache/` en versnellen de volgende run. De ingest haalt de bronnen parallel op en logt de duur van elke fase. Die tijden, bronfouten en titels zonder afbeelding of omschrijving staan op `admin.html`.
+De eerste ingest duurt langer: elke dienst leest haar publieke catalogus, ontbrekende VRT-posters worden per programmapagina opgezocht, en posterformaten worden gemeten zodat films en series een portraitbeeld kunnen kiezen. Resultaten komen in `data/cache/` en versnellen de volgende run. De ingest haalt de bronnen parallel op en logt de duur van elke fase.
 
 ## Elke nacht om 00:00
 
@@ -104,7 +104,7 @@ Op een andere machine volstaat cron:
 
 De live site is [https://kijkwaar.be/](https://kijkwaar.be/). GitHub Pages toont de gegenereerde HTML. Er is geen applicatieserver.
 
-`public/CNAME` zet het custom domain `kijkwaar.be`. Canonical-URL's, Open Graph, JSON-LD, `sitemap.xml` en `robots.txt` komen uit `SITE_URL` in `src/seo.js`.
+`public/CNAME` zet het custom domain `kijkwaar.be`. Canonical-URL's, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt` en `llms.txt` komen uit `SITE_URL` in `src/seo.js`. `robots.txt` laat OAI-SearchBot, PerplexityBot en Claude-SearchBot toe. GPTBot blijft geblokkeerd.
 
 De workflow in `.github/workflows/pages.yml` publiceert `dist/` naar GitHub Pages. GitHub bewaart `data/catalog.json` en `data/cache/` in de Actions-cache. Die bestanden mogen ook in git, als je een lokale sync live wil zetten.
 
@@ -164,7 +164,7 @@ Per programma lezen we titel, start, einde, beschrijving en, als die er is, de E
 | **Streamz Premium+** | Zelfde Streamz-catalogus. De Premium+-lijst en de titelpagina bepalen exclusieve titels | Publieke Premium+-titels | Betalend. Wie Streamz Premium+ aanvinkt, ziet ook de gewone Streamz-titels |
 | **Netflix BE** | Publieke Belgische genrepagina's van `netflix.com/be`, daarna titel, tekst, genres en afbeelding per titelpagina | Publieke Netflix-subset, Netflix-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Zoeken, de ledenbibliotheek en genrepagina's achter login blijven buiten |
 | **Disney+ BE** | Publieke sitemap van `disneyplus.com`, alleen `nl-be`-titels, daarna elke titelpagina | Volledige publieke Disney+-catalogus, Disney+-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. De lijst leest wereldwijde deelsitemaps |
-| **Prime Video** | Publieke storefront van `primevideo.com/-/nl`, daarna elke titelpagina | Titels inbegrepen bij Prime in België, Prime-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Huur- of kooptitels en extra zenderabonnementen blijven buiten. Als de storefront geen Belgische catalogus teruggeeft, blijft de vorige Belgische snapshot staan |
+| **Prime Video** | Publieke storefront van `primevideo.com/-/nl` met `tr=be`, daarna elke titelpagina | Titels inbegrepen bij Prime in België, Prime-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Huur- of kooptitels en extra zenderabonnementen blijven buiten. `tr=be` vraagt de Belgische catalogus, ook als de server in een ander land staat. Als de storefront geen Belgische catalogus teruggeeft, blijft de vorige Belgische snapshot staan |
 | **HBO Max** | Publieke sitemaps van `hbomax.com/be/nl` voor films en series, daarna elke titelpagina | Volledige publieke HBO Max-catalogus, HBO Max-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Sport- en live-titels vallen buiten |
 | **Apple TV** | Publieke sitemaps en cataloguspagina's van `tv.apple.com/be`, daarna elke titelpagina | Apple Originals en titels op het Apple TV-abonnement, Apple TV-link, synopsis, genres en afbeelding | Geen TMDB. Geen streams. Huur- of kooptitels uit de iTunes-winkel blijven buiten |
 
@@ -176,7 +176,7 @@ Publieke RSS per kanaal, geen YouTube Data API en geen API-sleutel.
 - Shorts: video-id's van de publieke Shorts-pagina van het kanaal, `#shorts` in titel of beschrijving, of een korte speelduur
 - Collector: `src/collectors/youtube.js`
 - Config: `youtube` in `config/sources.json`
-- Als een feed tijdelijk 503 geeft, blijven de laatst bekende video's van dat kanaal in de catalogus
+- Als een feed tijdelijk 503 geeft, blijven de laatst bekende video's van dat kanaal in de catalogus. De YouTube-status is dan beperkt, niet in orde
 
 De kanalenlijst staat alleen in `config/sources.json`. Een nieuw kanaal voeg je toe met een pull request: zet de naam en de YouTube-handle in die lijst. De ingest zoekt het channel-id zelf op via de publieke kanaalpagina. Een `channelId` mag, maar is niet nodig.
 
@@ -257,7 +257,11 @@ dist/                    gegenereerde site, lokaal
 
 ## Licentie en attributie
 
-De code valt onder de [MIT-licentie](LICENSE).
+De code valt onder de [GNU Affero General Public License v3.0 of later](LICENSE). Wie de code gebruikt, aanpast of als publieke website aanbiedt, moet de bijbehorende broncode beschikbaar maken.
+
+Wie KijkWaar of een afgeleide versie wil gebruiken zonder die AGPL-plichten, kan een [commerciële licentie](COMMERCIAL.md) aanvragen. Dat kan zolang de auteursrechten bij de huidige rechthebbende blijven.
+
+De naam KijkWaar, het logo en kijkwaar.be vallen buiten de AGPL.
 
 Catalogusdata blijft eigendom van de respectieve aanbieders. KijkWaar linkt ernaar.
 

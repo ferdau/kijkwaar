@@ -141,7 +141,7 @@ h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.05; margin: 0 0 12px; }
 .home-search, main > .page-search { padding-top: 8px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 16px; padding: 0 28px 28px; }
 .grid-landscape { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-.grid-mixed { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
+.grid-mixed { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); }
 .grid-short { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
 .grid-square { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); }
 .grid .card, .grid .channel-card { flex: none; }
@@ -260,7 +260,8 @@ input, select, textarea { font: inherit; font-size: 16px; }
 .note { color: var(--muted); }
 .title-filter { color: var(--muted); margin: 12px 0 0; }
 .title-filter a { color: var(--amber); }
-.seo-lead { color: var(--muted); max-width: 68ch; }
+.seo-lead, .watch-answer { color: var(--muted); max-width: 68ch; }
+.watch-answer { color: var(--papier); }
 .seo-links { padding: 0 28px 16px; color: var(--muted); }
 .seo-links a { color: var(--amber); }
 .week-home { padding: 12px 0 28px; }
@@ -389,7 +390,7 @@ html.js:not(.filter-klaar) .week-home {
   nav { order: 4; width: 100%; }
   .top .zoek-wrap.is-open { flex: 1 1 100%; }
   .top .zoek-wrap.is-open .zoek-paneel { width: min(320px, calc(100vw - 96px)); }
-  .page-head, .note, .services, .title-page, .section-index, .page-search, .admin, .zoek-sectie-note, .seo-links, .nieuw-index, .week-home-grid { padding-left: 16px; padding-right: 16px; }
+  .page-head, .note, .services, .title-page, .section-index, .page-search, .admin, .zoek-sectie-note, .seo-links, .nieuw-index, .week-home-grid, .grid, .channel-grid { padding-left: 16px; padding-right: 16px; }
   .week-home .row-head { padding-left: 16px; padding-right: 16px; }
   .admin-sources { grid-template-columns: 1fr; }
   .genre-filters { padding-left: 16px; padding-right: 16px; }

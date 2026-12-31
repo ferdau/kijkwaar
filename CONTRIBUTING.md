@@ -2,7 +2,7 @@
 
 Fijn dat je wil helpen. KijkWaar is een gids: we tonen waar iets te kijken is, we hosten geen video.
 
-Lees eerst de [README](README.md) voor installatie, bronnen en grenzen. Merkregels staan in [BRAND.md](BRAND.md).
+Lees eerst de [README](README.md) voor installatie, bronnen en grenzen. Merkregels staan in [BRAND.md](BRAND.md). Bijdragen vallen onder de [AGPL-3.0-or-later](LICENSE). Een [commerciële licentie](COMMERCIAL.md) kan alleen voor code waarvan de auteursrechthebbende de rechten heeft.
 
 ## Snel starten
 

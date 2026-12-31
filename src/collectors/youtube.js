@@ -47,7 +47,7 @@ export async function collectYoutube(channels, previousTitles = []) {
   }
   return {
     provider: "youtube",
-    status: items.length ? "ok" : "error",
+    status: !items.length ? "error" : errors.length ? "limited" : "ok",
     items,
     errors,
   };

@@ -32,17 +32,55 @@ export function providerNames(ids, labels) {
   return names;
 }
 
+const RENT_PROVIDERS = new Set(["vtmcinema", "playkinepolis"]);
+
 export function whereToWatchPhrase(title, labels) {
-  const names = providerNames(title.providers, labels);
-  const lead = `Waar kijk je ${title.title} in België`;
-  return names.length ? `${lead}: ${names.join(", ")}.` : `${lead}.`;
+  const names = providerNames(
+    (title.providers || []).filter((id) => id !== "tv"),
+    labels,
+  );
+  const lead = `Waar kijk je ${title.title} in België?`;
+  return names.length ? `${lead} ${names.join(", ")}.` : lead;
 }
 
-export function titlePageSeo(title, labels) {
+export function watchAnswer(title, labels, kinds = {}) {
+  const offers = [];
+  for (const id of title.providers || []) {
+    if (id === "tv") continue;
+    const name = labels[id] || id;
+    let access = "betalend";
+    if (RENT_PROVIDERS.has(id)) access = "huren of kopen";
+    else if (kinds[id] === "free") access = "gratis";
+    offers.push(`${name} (${access})`);
+  }
+  const channels = [...new Set((title.airings || []).map((airing) => airing.channel).filter(Boolean))];
+  const sentences = [];
+  if (offers.length) {
+    sentences.push(`Je kan ${title.title} in België kijken op ${joinNl(offers)}.`);
+  } else {
+    sentences.push(`Waar kijk je ${title.title} in België?`);
+  }
+  if (channels.length) sentences.push(`Op lineaire tv: ${channels.join(", ")}.`);
+  else if ((title.providers || []).includes("tv")) sentences.push("Ook op lineaire tv.");
+  return sentences.join(" ");
+}
+
+function joinNl(items) {
+  if (items.length <= 1) return items[0] || "";
+  if (items.length === 2) return `${items[0]} en ${items[1]}`;
+  return `${items.slice(0, -1).join(", ")} en ${items.at(-1)}`;
+}
+
+export function titlePageSeo(title, labels, kinds = {}) {
   const phrase = whereToWatchPhrase(title, labels);
+  const answer = watchAnswer(title, labels, kinds);
   const kind = title.type === "series" ? "serie" : "film";
+  const names = providerNames(
+    (title.providers || []).filter((id) => id !== "tv"),
+    labels,
+  );
   const synopsis = String(title.synopsis || "").replace(/\s+/g, " ").trim();
-  const description = [phrase, synopsis].filter(Boolean).join(" ").slice(0, 300);
+  const description = (answer || phrase).slice(0, 300);
   const url = absoluteUrl(`titel/${title.slug}.html`);
   const genres = catalogGenres(title.genres).map((genre) => GENRE_LABELS[genre] || genre);
   const watchTargets = Object.values(title.links || {}).filter(Boolean);
@@ -82,9 +120,12 @@ export function titlePageSeo(title, labels) {
     },
   ];
   return {
-    pageTitle: `Waar kijk je ${title.title} in België — KijkWaar`,
-    description: description || `Waar kijk je deze ${kind} in België.`,
+    pageTitle: names.length
+      ? `Waar kijk je ${title.title} in België? ${names.join(", ")} — KijkWaar`
+      : `Waar kijk je ${title.title} in België? — KijkWaar`,
+    description: description || `Waar kijk je deze ${kind} in België?`,
     phrase,
+    answer,
     jsonLd,
     canonical: `titel/${title.slug}.html`,
     image: title.image || "",
@@ -128,5 +169,47 @@ export function sitemapXml(entries) {
 }
 
 export function robotsTxt() {
-  return `User-agent: *\nAllow: /\nDisallow: /admin.html\nSitemap: ${absoluteUrl("sitemap.xml")}\n`;
+  const sitemap = absoluteUrl("sitemap.xml");
+  return [
+    "User-agent: *",
+    "Allow: /",
+    "Disallow: /admin.html",
+    "",
+    "User-agent: OAI-SearchBot",
+    "Allow: /",
+    "Disallow: /admin.html",
+    "",
+    "User-agent: PerplexityBot",
+    "Allow: /",
+    "Disallow: /admin.html",
+    "",
+    "User-agent: Claude-SearchBot",
+    "Allow: /",
+    "Disallow: /admin.html",
+    "",
+    "User-agent: GPTBot",
+    "Disallow: /",
+    "",
+    `Sitemap: ${sitemap}`,
+    "",
+  ].join("\n");
+}
+
+export function llmsTxt() {
+  const weekLinks = WEEK_PROVIDERS.map(
+    (provider) => `- [Nieuw deze week op ${provider.name}](${absoluteUrl(`nieuw/${provider.id}.html`)})`,
+  );
+  return [
+    "# KijkWaar",
+    "",
+    "> KijkWaar is een Vlaamse kijk-gids. De site toont waar je series, films, tv-programma's, YouTube-video's, Shorts en podcasts kan kijken in België. Het is geen streamingdienst: we spelen geen video af en we downloaden niets.",
+    "",
+    "## Pagina's",
+    "",
+    `- [Homepage](${absoluteUrl("/")})`,
+    `- [Diensten](${absoluteUrl("diensten.html")})`,
+    `- [Nieuw deze week](${absoluteUrl("nieuw.html")})`,
+    ...weekLinks,
+    "",
+  ].join("\n");
 }
