@@ -25,7 +25,10 @@ Bestanden:
 
 - `public/assets/logo.svg`
 - `public/assets/icon.svg`
+- `public/assets/icon-maskable.svg`
 - `public/assets/favicon.svg`
+
+App-iconen zijn vierkante, ondoorzichtige tegels. Het manifest geeft `icon-192-maskable.png` en `icon-512-maskable.png` als maskable door, zodat het toestel zelf de afronding of andere vorm toepast.
 
 ## Kleuren
 
