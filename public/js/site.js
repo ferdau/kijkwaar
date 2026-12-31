@@ -94,7 +94,7 @@ function setupTonight() {
   rail.innerHTML = picked
     .map((title) => {
       const image = title.image
-        ? `<img src="${escapeHtml(title.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(title.title)}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
+        ? `<img src="${escapeHtml(title.image)}" alt="${escapeHtml(title.title)}" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(title.title)}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
         : `<div class="poster-fallback">${escapeHtml(title.title)}</div>`;
       return `<article class="card" data-providers="${escapeHtml((title.providers || []).join(","))}" data-type="${escapeHtml(title.type || "series")}">
         <a href="${base}titel/${escapeHtml(title.slug)}.html">
@@ -117,7 +117,7 @@ function setupTonight() {
     const watch = hero.querySelector(".hero-actions .btn");
     const heroImage = heroPick.heroImage || heroPick.image;
     if (media) {
-      media.innerHTML = `<img src="${escapeHtml(heroImage)}" alt="" referrerpolicy="no-referrer" data-fallback="${escapeHtml(heroPick.title)}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`;
+      media.innerHTML = `<img src="${escapeHtml(heroImage)}" alt="${escapeHtml(heroPick.title)}" referrerpolicy="no-referrer" data-fallback="${escapeHtml(heroPick.title)}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`;
     }
     if (kicker) kicker.textContent = `Vanavond op ${heroPick.channel}`;
     if (heading) heading.textContent = heroPick.title;
@@ -464,7 +464,7 @@ function neededServiceLabel(title, selected) {
 function resultCard(title, base, selected, other = false) {
   const providers = (title.providers || []).join(",");
   const image = title.image
-    ? `<img src="${escapeHtml(title.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(title.title)}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
+    ? `<img src="${escapeHtml(title.image)}" alt="${escapeHtml(title.title)}" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(title.title)}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
     : `<div class="poster-fallback">${escapeHtml(title.title)}</div>`;
   const price = homePriceBadge(title);
   const media = price ? `<span class="poster-wrap">${image}${price}</span>` : image;
@@ -481,7 +481,7 @@ function resultCard(title, base, selected, other = false) {
 
 function podcastShowCard(show, base, other = false) {
   const image = show.image
-    ? `<img src="${escapeHtml(show.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(show.name)}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
+    ? `<img src="${escapeHtml(show.image)}" alt="${escapeHtml(show.name)}" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(show.name)}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
     : `<div class="poster-fallback">${escapeHtml(show.name)}</div>`;
   const meta = other ? "Nodig: Podcasts" : (show.cadence?.label || "Podcast");
   return `<article class="channel-card${other ? " is-other-service" : ""}" data-providers="podcast" data-type="channel">
@@ -513,7 +513,7 @@ function priceBadgeHtml(title) {
 function catalogCardHtml(title, base, showPrice) {
   const providers = (title.providers || []).join(",");
   const image = title.image
-    ? `<img src="${escapeHtml(title.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(String(title.title || "").slice(0, 42))}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
+    ? `<img src="${escapeHtml(title.image)}" alt="${escapeHtml(title.title || "")}" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(String(title.title || "").slice(0, 42))}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
     : `<div class="poster-fallback">${escapeHtml(String(title.title || "").slice(0, 42))}</div>`;
   const price = showPrice ? priceBadgeHtml(title) : "";
   const media = price ? `<span class="poster-wrap">${image}${price}</span>` : image;

@@ -75,6 +75,7 @@ async function main() {
   await rm(resolve(dist, "titel"), { recursive: true, force: true });
   await mkdir(resolve(dist, "titel"), { recursive: true });
   await mkdir(resolve(dist, "sectie"), { recursive: true });
+  await rm(resolve(dist, "podcast"), { recursive: true, force: true });
   await mkdir(resolve(dist, "podcast"), { recursive: true });
   await rm(resolve(dist, "kanaal"), { recursive: true, force: true });
   await mkdir(resolve(dist, "kanaal"), { recursive: true });
@@ -672,7 +673,7 @@ function cardHtml(title, base, showPrice = false) {
 
 function channelCard(channel, base) {
   const image = channel.image
-    ? `<img src="${escapeHtml(channel.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(channel.name.slice(0, 42))}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
+    ? `<img src="${escapeHtml(channel.image)}" alt="${escapeHtml(channel.name)}" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(channel.name.slice(0, 42))}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`
     : `<div class="poster-fallback">${escapeHtml(channel.name.slice(0, 42))}</div>`;
   return `<article class="channel-card" data-providers="${escapeHtml(channel.providers)}" data-type="channel" data-channel="${escapeHtml(channel.name)}" data-search="${escapeHtml(`${channel.name} ${channel.meta || ""}`.toLowerCase())}">
     <a href="${base}${channel.href}">
@@ -760,7 +761,7 @@ function imageIndexKeys(url) {
 
 function poster(title, kind = "card") {
   if (title.image) {
-    return `<img src="${escapeHtml(title.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(title.title.slice(0, 42))}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`;
+    return `<img src="${escapeHtml(title.image)}" alt="${escapeHtml(title.title)}" loading="lazy" referrerpolicy="no-referrer" data-fallback="${escapeHtml(title.title.slice(0, 42))}" onerror="window.kijkwaarFallback&&window.kijkwaarFallback(this)">`;
   }
   return `<div class="poster-fallback ${kind}">${escapeHtml(title.title.slice(0, 42))}</div>`;
 }
