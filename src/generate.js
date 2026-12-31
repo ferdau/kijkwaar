@@ -1,7 +1,7 @@
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { buildSections, weeklyNewFilmSeries } from "./sections.js";
-import { WEEK_PROVIDERS, absoluteUrl, jsonLdScript, llmsTxt, robotsTxt, sitemapXml, titlePageSeo, weekPageSeo } from "./seo.js";
+import { WEEK_PROVIDERS, absoluteUrl, jsonLdScript, llmsTxt, mediaPageSeo, robotsTxt, sitemapXml, titlePageSeo, weekPageSeo } from "./seo.js";
 import { readJson } from "./lib/http.js";
 import { brusselsDate, brusselsHour, daysAgo, escapeHtml, formatDate, formatWhen, slugify } from "./lib/text.js";
 import { isInactiveShow } from "./lib/cadence.js";
@@ -213,7 +213,7 @@ async function main() {
     await writeFile(
       resolve(dist, "kanaal", `${channel.slug}.html`),
       layout({
-        title: `${channel.name} — KijkWaar`,
+        title: channel.kind === "short" ? `Shorts van ${channel.name} — KijkWaar` : `Video's van ${channel.name} — KijkWaar`,
         nav: channel.kind === "short" ? "shorts" : "online",
         body: `${pageHead(channel.name, { search: { scope: channel.kind === "short" ? "short" : "youtube", placeholder: "Zoek in dit kanaal" }, channel: channel.name })}
           ${gridHtml(items, "../", channel.kind === "short" ? "short" : "landscape")}`,
@@ -231,7 +231,7 @@ async function main() {
     await writeFile(
       resolve(dist, "podcast", `${show.slug}.html`),
       layout({
-        title: `${show.name} — KijkWaar`,
+        title: `Afleveringen van ${show.name} — KijkWaar`,
         nav: "podcasts",
         body: podcastShowHtml(show, episodes, "../"),
         providers,
@@ -329,7 +329,12 @@ async function main() {
   );
 
   for (const title of catalog.titles) {
-    const seo = title.type === "film" || title.type === "series" ? titlePageSeo(title, PROVIDER_LABELS, providerKinds) : null;
+    const seo =
+      title.type === "film" || title.type === "series"
+        ? titlePageSeo(title, PROVIDER_LABELS, providerKinds)
+        : title.type === "youtube" || title.type === "short" || title.type === "podcast"
+          ? mediaPageSeo(title)
+          : null;
     await writeFile(
       resolve(dist, "titel", `${title.slug}.html`),
       layout({

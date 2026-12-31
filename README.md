@@ -13,7 +13,7 @@ De site staat op [kijkwaar.be](https://kijkwaar.be/). Broncode: [github.com/ferd
 
 - Dagelijkse catalogus van Vlaamse tv, streaming, YouTube en podcasts
 - Per titel: waar je kan kijken, met link naar de aanbieder. Op een film- of seriepagina staan jouw diensten eerst. Diensten die de titel aanbieden maar die je niet aan hebt staan, verschijnen daaronder apart
-- Elke film en serie heeft een indexeerbare pagina met de titel “Waar kijk je [titel] in België?” en de diensten, een beschrijving, een kort HTML-antwoord bovenaan, canonical-URL en structured data. De sitemap staat op `/sitemap.xml`, robots.txt verwijst ernaar. `llms.txt` staat op de siteroot
+- Elke film en serie heeft een indexeerbare pagina met de titel “Waar kijk je [titel] in België?” en de diensten, een beschrijving, een kort HTML-antwoord bovenaan, canonical-URL en structured data. YouTube-video’s, Shorts en podcastafleveringen krijgen een paginatitel met de titel en het kanaal of de reeks. De sitemap staat op `/sitemap.xml`, robots.txt verwijst ernaar. `llms.txt` staat op de siteroot
 - Filter op jouw diensten: bij je eerste bezoek staan alle beschikbare diensten aan. Je keuzes blijven bewaard in je browser
 - Homepage zonder de rijen Nieuw in de laatste 24 uur, Nieuw deze week, Podcasts, Vanavond om 20 uur, Gratis kijken en Online. Die blijven bereikbaar via hun eigen pagina
 - Vanavond op tv toont de volledige strook: per zender de bewaarde primetimeprogramma's, inclusief Canvas, Play5, VTM 2 en de andere gevolgde zenders

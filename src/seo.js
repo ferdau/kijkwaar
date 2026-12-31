@@ -132,6 +132,31 @@ export function titlePageSeo(title, labels, kinds = {}) {
   };
 }
 
+export function mediaPageSeo(title) {
+  const channel = title.channel || title.showTitle || "";
+  let pageTitle;
+  if (title.type === "podcast") {
+    pageTitle = channel
+      ? `Beluister ${title.title} van ${channel} — KijkWaar`
+      : `Beluister ${title.title} — KijkWaar`;
+  } else if (title.type === "short") {
+    pageTitle = channel
+      ? `Bekijk de Short ${title.title} van ${channel} — KijkWaar`
+      : `Bekijk de Short ${title.title} — KijkWaar`;
+  } else {
+    pageTitle = channel
+      ? `Kijk ${title.title} van ${channel} — KijkWaar`
+      : `Kijk ${title.title} — KijkWaar`;
+  }
+  const synopsis = String(title.synopsis || "").replace(/\s+/g, " ").trim();
+  return {
+    pageTitle,
+    description: (synopsis || pageTitle).slice(0, 300),
+    canonical: `titel/${title.slug}.html`,
+    image: title.image || "",
+  };
+}
+
 export function weekPageSeo(provider) {
   const pageTitle = `Nieuw deze week op ${provider.name} — KijkWaar`;
   const description = `Nieuw deze week op ${provider.name} in België. Films en series die recent bij deze dienst zijn bijgekomen.`;
