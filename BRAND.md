@@ -19,7 +19,7 @@ StreamGids lag voor de hand, maar `streamgids.be`, `streamgids.com` en `streamgi
 
 Woordmerk: KijkWaar, strak grotesk.
 
-Beeldmerk: afgeronde rechthoek als scherm, met een uitsparing in de vorm van een plaats-pin.
+Beeldmerk: een oude tv in avondlicht, met een play-driehoek op het scherm. Favicon en app-icoon tonen alleen dat beeldmerk, zonder woordmerk.
 
 Bestanden:
 

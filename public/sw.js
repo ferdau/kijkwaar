@@ -1,4 +1,4 @@
-const CACHE = "kijkwaar-shell-v1";
+const CACHE = "kijkwaar-shell-v2";
 const SHELL = ["./index.html", "./css/site.css", "./js/site.js", "./assets/logo.svg", "./assets/icon-192.png", "./manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
